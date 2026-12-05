@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoología Unidad 1 - Parte 1 (Preguntas 1 a 50)</title>
+  <style>
+    :root {
+      --primary: #0f3d3e;
+      --primary-light: #1b5e60;
+      --bg: #f3f6f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      padding: 26px 24px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(15, 61, 62, 0.18);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .status-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .badge-orange {
+      background: var(--orange-bg);
+      color: var(--orange);
+    }
+
+    .badge-blue {
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .question-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .question-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: #eef6f6;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.correct-chosen {
+      background-color: var(--green-bg);
+      border-color: var(--green);
+      color: #1b5e20;
+      font-weight: 600;
+    }
+
+    .option-btn.correct-chosen .option-letter {
+      background-color: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong-chosen {
+      background-color: var(--orange-bg);
+      border-color: var(--orange);
+      color: #bf360c;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong-chosen .option-letter {
+      background-color: var(--orange);
+      color: #ffffff;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background-color: #f8fafc;
+      border-left: 4px solid var(--orange);
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .error-reason {
+      margin-bottom: 8px;
+    }
+
+    .correct-answer-blue {
+      color: var(--blue);
+      background-color: var(--blue-bg);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      border: none;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-blue {
+      background-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: #475569;
+      color: #ffffff;
+    }
+
+    .final-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px 22px;
+      margin-top: 26px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 61, 62, 0.14);
+    }
+
+    .final-panel.visible {
+      display: block;
+    }
+
+    .final-grade {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .final-details {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .final-verdict {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .final-verdict.fail {
+      background-color: var(--orange-bg);
+      color: #bf360c;
+      border: 1px solid var(--orange);
+    }
+
+    .final-verdict.pass {
+      background-color: var(--green-bg);
+      color: #1b5e20;
+      border: 1px solid var(--green);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Zoología · Unidad 1: ¿Qué son los animales? (Parte 1 de 5)</h1>
+      <p>Preguntas 1 a 50 · Concepto de Zoología, Biodiversidad y Caracteres Exclusivos de Metazoa</p>
+    </header>
+
+    <div class="status-bar">
+      <div class="status-top">
+        <span id="progress-text">Respondidas: 0 / 50</span>
+        <div class="badges">
+          <span class="badge badge-green" id="correct-text">Aciertos: 0</span>
+          <span class="badge badge-orange" id="wrong-text">Fallos: 0</span>
+          <span class="badge badge-blue" id="grade-text">Nota: 0.0 / 10</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="final-panel" id="final-panel">
+      <div class="final-grade" id="final-grade">Nota: 0.0 / 10</div>
+      <div class="final-details" id="final-details">0 aciertos de 50 (0 %)</div>
+      <div class="final-verdict" id="final-verdict"></div>
+      <div class="actions-bar">
+        <button class="btn btn-primary" type="button" onclick="resetQuiz()">Reiniciar cuestionario</button>
+        <button class="btn btn-blue" type="button" onclick="downloadResults()">Descargar resultados (.txt)</button>
+      </div>
+    </div>
+
+    <div class="actions-bar" id="bottom-actions">
+      <button class="btn btn-primary" type="button" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      <button class="btn btn-blue" type="button" onclick="downloadResults()">Descargar resultados (.txt)</button>
+      <button class="btn btn-secondary" type="button" onclick="downloadHtmlCopy()">Guardar copia HTML</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "¿Cómo define Hickman la Zoología según el inicio de la Unidad 1?",
+        options: [
+          "Como el estudio científico de los animales.",
+          "Como la catalogación exclusiva de los vertebrados terrestres.",
+          "Como el análisis químico de las células eucariotas fotosintéticas.",
+          "Como la rama de la botánica dedicada a los organismos móviles."
+        ],
+        correct: 0,
+        reason: "En los apuntes, Hickman define de forma concisa la Zoología como el estudio científico de los animales, mientras que Díaz y Santos amplían esa definición hacia sus causas históricas y actuales."
+      },
+      {
+        q: "Según Díaz y Santos, ¿qué estudia la Zoología en un sentido más completo?",
+        options: [
+          "Únicamente la anatomía interna de los mamíferos domésticos.",
+          "Las causas históricas y actuales que explican la diversidad y organización de los animales y su adaptación al ambiente.",
+          "Exclusivamente los fósiles anteriores al periodo Cámbrico.",
+          "La distribución geográfica de los hongos y las plantas vasculares."
+        ],
+        correct: 1,
+        reason: "Díaz y Santos definen la Zoología como el estudio de las causas históricas y actuales que explican la diversidad, organización y adaptación ambiental de los animales."
+      },
+      {
+        q: "¿Cuál de las siguientes cuestiones NO forma parte de los cuatro ejes enumerados por Díaz y Santos para estudiar los animales?",
+        options: [
+          "Cómo son (forma, estructura y organización).",
+          "Para qué sirven sus estructuras (adaptación).",
+          "Cómo sintetizan clorofila en sus cloroplastos.",
+          "Cómo han evolucionado y sus relaciones de parentesco (filogenia y sistemática)."
+        ],
+        correct: 2,
+        reason: "Los animales son heterótrofos y no poseen cloroplastos; los cuatro aspectos señalados son forma/organización, adaptación, evolución y filogenia/sistemática."
+      },
+      {
+        q: "¿Cuántas especies de seres vivos se han descrito aproximadamente hasta la actualidad según los apuntes?",
+        options: [
+          "Entre 100.000 y 250.000 especies.",
+          "Exactamente 10 millones de especies.",
+          "Alrededor de 500.000 especies.",
+          "Entre 1,5 y 1,9 millones de especies."
+        ],
+        correct: 3,
+        reason: "El documento indica que existen entre 1,5 y 1,9 millones de especies descritas frente a un total estimado de unos 10 millones."
+      },
+      {
+        q: "¿Cuántas especies se estima que existen en total en la Tierra según la Unidad 1?",
+        options: [
+          "Unos 10 millones de especies.",
+          "Unos 1,9 millones de especies.",
+          "Unos 740.000 millones de especies.",
+          "Unos 290.000 millones de especies."
+        ],
+        correct: 0,
+        reason: "Las cifras descritas son 1,5–1,9 millones, pero el total estimado de especies existentes asciende a unos 10 millones."
+      },
+      {
+        q: "¿Qué grupo de organismos presenta la mayor diversidad de especies descritas en el planeta?",
+        options: [
+          "Las plantas.",
+          "Los animales.",
+          "Los hongos.",
+          "Las algas."
+        ],
+        correct: 1,
+        reason: "Los animales constituyen el grupo más diverso de todos los seres vivos, impulsados especialmente por el enorme número de insectos."
+      },
+      {
+        q: "Dentro del reino animal, ¿qué grupo domina de manera abrumadora en número de especies descritas?",
+        options: [
+          "Los cordados.",
+          "Los moluscos.",
+          "Los insectos.",
+          "Los anélidos."
+        ],
+        correct: 2,
+        reason: "Dentro de los animales dominan con mucho los insectos, con unas 740.000 especies descritas."
+      },
+      {
+        q: "Según el gráfico de la Encyclopædia Britannica (2010) incluido en los apuntes, ¿cuántas especies de insectos están representadas?",
+        options: [
+          "280.000 especies.",
+          "290.000 especies.",
+          "66.000 especies.",
+          "740.000 especies."
+        ],
+        correct: 3,
+        reason: "El gráfico muestra aproximadamente 740.000 especies de insectos, superando por sí solos a todos los demás grupos."
+      },
+      {
+        q: "¿Qué proporción aproximada ocupan los insectos respecto al total de especies descritas (diapositiva 4)?",
+        options: [
+          "Casi la mitad de todas las especies descritas.",
+          "Menos del 5 % de las especies descritas.",
+          "Exactamente una décima parte de las especies descritas.",
+          "Más del 95 % de toda la biodiversidad conocida."
+        ],
+        correct: 0,
+        reason: "La nota al pie del gráfico señala explícitamente que los insectos ocupan casi la mitad del total de especies descritas."
+      },
+      {
+        q: "En el gráfico de diversidad biológica (2010), ¿cuántas especies de plantas («plants») figuran?",
+        options: [
+          "740.000 especies.",
+          "290.000 especies.",
+          "280.000 especies.",
+          "23.000 especies."
+        ],
+        correct: 1,
+        reason: "Las plantas figuran con 290.000 especies descritas, cifra claramente inferior a las 740.000 especies de insectos."
+      },
+      {
+        q: "¿Qué afirmación compara correctamente la diversidad descrita de insectos y plantas según el texto?",
+        options: [
+          "Las plantas duplican en número de especies a los insectos.",
+          "Ambos grupos tienen exactamente el mismo número de especies descritas.",
+          "Hay más especies descritas de insectos (~740.000) que de todas las plantas juntas (~290.000).",
+          "Las plantas superan a los insectos únicamente si se suman las algas y los hongos."
+        ],
+        correct: 2,
+        reason: "El texto destaca que los insectos (~740.000) son más numerosos que todas las plantas juntas (~290.000)."
+      },
+      {
+        q: "Según el gráfico de la página 1, ¿cuántas especies corresponden a «otros animales» («other animals», excluyendo insectos)?",
+        options: [
+          "740.000 especies.",
+          "66.000 especies.",
+          "30.000 especies.",
+          "280.000 especies."
+        ],
+        correct: 3,
+        reason: "El sector azul del gráfico registra 280.000 especies para el conjunto de «otros animales»."
+      },
+      {
+        q: "¿Cuántas especies de hongos («fungi») aparecen indicadas en el gráfico de diversidad de 2010?",
+        options: [
+          "66.000 especies.",
+          "30.000 especies.",
+          "23.000 especies.",
+          "4.600 especies."
+        ],
+        correct: 0,
+        reason: "En el diagrama circular de 2010, los hongos («fungi») figuran con 66.000 especies descritas."
+      },
+      {
+        q: "¿Cuántas especies de protozoos («protozoa») señala el gráfico de la Encyclopædia Britannica (2010)?",
+        options: [
+          "23.000 especies.",
+          "30.000 especies.",
+          "66.000 especies.",
+          "4.600 especies."
+        ],
+        correct: 1,
+        reason: "El gráfico indica 30.000 especies para los protozoos («protozoa»)."
+      },
+      {
+        q: "¿Cuántas especies de algas («algae») recoge el gráfico de diversidad biológica de la página 1?",
+        options: [
+          "66.000 especies.",
+          "30.000 especies.",
+          "23.000 especies.",
+          "1.000 especies."
+        ],
+        correct: 2,
+        reason: "Las algas («algae») aparecen cuantificadas en 23.000 especies en el diagrama."
+      },
+      {
+        q: "¿Cuántas especies de móneras («monera: bacteria and similar forms») muestra el gráfico de 2010?",
+        options: [
+          "30.000 especies.",
+          "23.000 especies.",
+          "1.000 especies.",
+          "4.600 especies."
+        ],
+        correct: 3,
+        reason: "El grupo «monera (bacteria and similar forms)» aparece con 4.600 especies en el gráfico."
+      },
+      {
+        q: "¿Cuántas formas de virus («viruses») aparecen en el gráfico de biodiversidad de la página 1?",
+        options: [
+          "1.000.",
+          "4.600.",
+          "23.000.",
+          "30.000."
+        ],
+        correct: 0,
+        reason: "El sector más estrecho del diagrama corresponde a los virus («viruses») con 1.000."
+      },
+      {
+        q: "¿Cuáles son los tres «sesgos del conocimiento» que explican por qué conocemos unas especies mejor que otras?",
+        options: [
+          "Coloración, velocidad de locomoción y temperatura corporal.",
+          "Tamaño, relación con los humanos y capacidad de discriminación.",
+          "Longevidad, tipo de reproducción y simetría bilateral.",
+          "Número de cromosomas, hábitat polar y dieta herbívora."
+        ],
+        correct: 1,
+        reason: "Los apuntes enumeran exactamente tres sesgos: tamaño, relación con los humanos y capacidad de discriminación."
+      },
+      {
+        q: "¿De qué manera influye el sesgo del «tamaño» en nuestro conocimiento de la biodiversidad?",
+        options: [
+          "Los animales gigantes son imposibles de catalogar.",
+          "Solo se describen especies microscópicas.",
+          "Los organismos pequeños pasan desapercibidos.",
+          "El tamaño no afecta en absoluto al descubrimiento de especies."
+        ],
+        correct: 2,
+        reason: "Debido al sesgo del tamaño, los organismos pequeños pasan mucho más desapercibidos que los de gran porte."
+      },
+      {
+        q: "Dentro del sesgo de «relación con los humanos», ¿qué especies se conocen mejor según su impacto práctico?",
+        options: [
+          "Las especies abisales sin contacto humano.",
+          "Las especies extinguidas hace más de 500 millones de años.",
+          "Las especies parásitas exclusivas de bacterias.",
+          "Las especies útiles o peligrosas para el ser humano."
+        ],
+        correct: 3,
+        reason: "La relación directa con los humanos hace que se estudien y conozcan mejor las especies que resultan útiles o peligrosas."
+      },
+      {
+        q: "Según el sesgo de cercanía en la «relación con los humanos», ¿qué medio presenta especies mejor conocidas?",
+        options: [
+          "Las especies terrestres se conocen mejor que las acuáticas.",
+          "Las especies acuáticas se conocen mejor que las terrestres.",
+          "Las especies subterráneas se conocen mejor que las aéreas.",
+          "Ambas se conocen exactamente en la misma proporción."
+        ],
+        correct: 0,
+        reason: "Por cercanía al entorno humano, las especies terrestres se conocen mejor que las acuáticas."
+      },
+      {
+        q: "¿Cómo ejemplifican los apuntes el sesgo de «capacidad de discriminación»?",
+        options: [
+          "Es más fácil distinguir especies de gusanos entre sí que familias de aves.",
+          "Es más fácil distinguir grupos con caracteres llamativos (como los insectos) que distintos tipos de gusanos.",
+          "Los organismos transparentes son más fáciles de clasificar que los pigmentados.",
+          "Todas las especies presentan caracteres externos igualmente llamativos."
+        ],
+        correct: 1,
+        reason: "La capacidad de discriminación favorece a los grupos con caracteres externos llamativos (como los insectos) frente a organismos de aspecto más uniforme (como los gusanos)."
+      },
+      {
+        q: "¿Qué naturalista formuló la célebre sentencia latina «Nomina si nescis, perit et cognitio rerum»?",
+        options: [
+          "Aristóteles.",
+          "Charles Darwin.",
+          "Carlos Linneo.",
+          "Willi Hennig."
+        ],
+        correct: 2,
+        reason: "La cita pertenece a Linneo y subraya que nombrar y clasificar es la base de la Zoología."
+      },
+      {
+        q: "¿Qué significa la máxima de Linneo «Nomina si nescis, perit et cognitio rerum»?",
+        options: [
+          "La evolución ocurre siempre por selección natural.",
+          "Todos los animales proceden de una colonia de esponjas.",
+          "La forma de un órgano determina siempre su función.",
+          "Si no conoces el nombre, se pierde el conocimiento de las cosas."
+        ],
+        correct: 3,
+        reason: "Significa literalmente «si no conoces el nombre, se pierde el conocimiento de las cosas», destacando que nombrar y clasificar es fundamental."
+      },
+      {
+        q: "¿Qué nombre científico recibe el clado o grupo taxonómico de todos los animales?",
+        options: [
+          "Metazoa.",
+          "Holomycota.",
+          "Archaeplastida.",
+          "Amoebozoa."
+        ],
+        correct: 0,
+        reason: "El grupo de los animales se denomina formalmente Metazoa."
+      },
+      {
+        q: "¿Cuál de las siguientes características de los animales NO es exclusiva del grupo Metazoa?",
+        options: [
+          "Presencia de colágeno IV y fibrilar en la matriz extracelular.",
+          "Nutrición heterótrofa.",
+          "Desarrollo embrionario con fase de blástula.",
+          "Genes homeóticos homeobox de la clase ANTP."
+        ],
+        correct: 1,
+        reason: "Ser heterótrofos es un rasgo no exclusivo compartido con muchos otros grupos (como hongos o diversos protistas)."
+      },
+      {
+        q: "Además de ser heterótrofos y pluricelulares, ¿qué otro carácter general de los animales aparece en la columna de rasgos NO exclusivos?",
+        options: [
+          "Poseer uniones estrechas (tight junctions).",
+          "Presentar anisogamia con espermatozoide uniflagelado.",
+          "Ser diploides.",
+          "Tener genes Hox y ParaHox."
+        ],
+        correct: 2,
+        reason: "En la tabla de definición de animal, los tres rasgos NO exclusivos son: heterótrofos, diploides y pluricelulares."
+      },
+      {
+        q: "¿Qué precisión hacen los apuntes respecto a la «pluricelularidad» como rasgo de los animales?",
+        options: [
+          "Los animales son unicelulares en su fase adulta.",
+          "Ningún otro grupo de seres vivos es pluricelular.",
+          "La pluricelularidad apareció después de la extinción de los dinosaurios.",
+          "No es exclusiva en sí misma, pero la forma en que los animales son pluricelulares sí es exclusiva."
+        ],
+        correct: 3,
+        reason: "Aunque existen otros grupos pluricelulares (plantas, hongos, algas), la manera en que se organizan las células animales sí es exclusiva."
+      },
+      {
+        q: "¿Cuántas sinapomorfías (caracteres exclusivos) definen a Metazoa según el cuadro de la página 1?",
+        options: [
+          "5 caracteres exclusivos.",
+          "2 caracteres exclusivos.",
+          "8 caracteres exclusivos.",
+          "12 caracteres exclusivos."
+        ],
+        correct: 0,
+        reason: "El cuadro recoge 5 sinapomorfías exclusivas de los animales (más su modo particular de pluricelularidad)."
+      },
+      {
+        q: "¿Qué regla mnemotécnica proponen los apuntes para recordar los 5 caracteres exclusivos de los animales?",
+        options: [
+          "H-O-X-M-E.",
+          "A-B-C-U-H.",
+          "L-U-C-A-M.",
+          "C-I-N-Z-A."
+        ],
+        correct: 1,
+        reason: "El truco A-B-C-U-H corresponde a Anisogamia, Blástula, Colágeno, Uniones estrechas y Hox/ANTP."
+      },
+      {
+        q: "¿Qué significan exactamente las siglas de la regla mnemotécnica A-B-C-U-H?",
+        options: [
+          "Autotrofía, Bipartición, Celulosa, Uracilo, Hemoglobina.",
+          "Amnios, Branquias, Celoma, Uropigio, Hueso.",
+          "Anisogamia, Blástula, Colágeno, Uniones estrechas, Hox/ANTP.",
+          "Algas, Bacterias, Ciliados, Urmetazoo, Hongos."
+        ],
+        correct: 2,
+        reason: "A-B-C-U-H resume las cinco sinapomorfías animales: Anisogamia, Blástula, Colágeno, Uniones estrechas y Hox/ANTP."
+      },
+      {
+        q: "¿Cómo se denomina el último ancestro común de todos los animales en el que ya estaban presentes los 5 caracteres exclusivos?",
+        options: [
+          "LUCA.",
+          "LECA.",
+          "FECA.",
+          "Urmetazoo."
+        ],
+        correct: 3,
+        reason: "El Urmetazoo es el último ancestro común hipotético de todos los animales y ya poseía la pluricelularidad y las 5 sinapomorfías."
+      },
+      {
+        q: "¿En qué consiste la «anisogamia» propia de los animales según la tabla de sinapomorfías?",
+        options: [
+          "Fecundación entre un óvulo grande e inmóvil y un espermatozoide pequeño y uniflagelado que da un cigoto diploide.",
+          "Fusión de dos gametos idénticos en tamaño y carentes de flagelos.",
+          "Reproducción exclusivamente asexual por gemación de células somáticas.",
+          "Producción de esporas haploides con pared de quitina."
+        ],
+        correct: 0,
+        reason: "La anisogamia animal implica un gameto femenino grande e inmóvil (óvulo) y uno masculino pequeño y uniflagelado (espermatozoide), originando un cigoto diploide."
+      },
+      {
+        q: "¿Qué característica morfológica distingue al gameto masculino típico de los animales en la anisogamia?",
+        options: [
+          "Es grande, inmóvil y está rodeado de celulosa.",
+          "Es pequeño y uniflagelado.",
+          "Carece de núcleo y posee cuatro flagelos anteriores.",
+          "Es idéntico al óvulo en volumen y reservas nutritivas."
+        ],
+        correct: 1,
+        reason: "El espermatozoide animal se describe como pequeño y uniflagelado."
+      },
+      {
+        q: "¿Qué ploidía tiene el cigoto formado tras la fecundación anisógama en los animales?",
+        options: [
+          "Haploide (n).",
+          "Triploide (3n).",
+          "Diploide (2n).",
+          "Tetraploide (4n)."
+        ],
+        correct: 2,
+        reason: "La unión del óvulo y el espermatozoide origina un cigoto diploide."
+      },
+      {
+        q: "¿Cómo se define la «blástula» como carácter exclusivo del desarrollo embrionario animal?",
+        options: [
+          "Un órgano digestivo tubular con boca y ano diferenciados.",
+          "Una larva ciliada de vida libre exclusiva de los vertebrados.",
+          "Una masa sólida de células musculares contráctiles.",
+          "Una esfera hueca de células indiferenciadas por la que pasa el embrión."
+        ],
+        correct: 3,
+        reason: "En el desarrollo animal, el embrión pasa por la fase de blástula, una esfera hueca formada por células indiferenciadas."
+      },
+      {
+        q: "¿Cómo son las células que constituyen la blástula según la definición de la página 1?",
+        options: [
+          "Células indiferenciadas.",
+          "Neuronas mielinizadas.",
+          "Fibras musculares estriadas.",
+          "Células con pared celular lignificada."
+        ],
+        correct: 0,
+        reason: "La blástula es una esfera hueca de células indiferenciadas."
+      },
+      {
+        q: "¿Dónde se localiza el colágeno que caracteriza a los animales?",
+        options: [
+          "En el interior de las mitocondrias.",
+          "En la matriz extracelular.",
+          "En la pared celular de quitina.",
+          "En el interior del nucléolo."
+        ],
+        correct: 1,
+        reason: "Los animales presentan una matriz extracelular con colágeno."
+      },
+      {
+        q: "¿Qué variantes concretas de colágeno parecen ser exclusivas de los animales según los apuntes?",
+        options: [
+          "El colágeno I y el colágeno X.",
+          "El colágeno vegetal y el quitinoso.",
+          "El colágeno IV y el colágeno fibrilar.",
+          "El colágeno globular y el silíceo."
+        ],
+        correct: 2,
+        reason: "El cuadro especifica que, dentro de la matriz extracelular con colágeno, el colágeno IV y el fibrilar parecen exclusivos de los animales."
+      },
+      {
+        q: "¿Cuál es la función fisiológica de las «uniones estrechas» entre las células de los animales?",
+        options: [
+          "Permitir la fotosíntesis entre células vecinas.",
+          "Almacenar almidón en el citoplasma.",
+          "Facilitar la fisión binaria rápida del embrión.",
+          "Impermeabilizar el espacio intercelular."
+        ],
+        correct: 3,
+        reason: "Las uniones estrechas sellan las células contiguas para impermeabilizar el espacio intercelular."
+      },
+      {
+        q: "¿Cuál de los siguientes términos NO es un sinónimo o equivalente de «uniones estrechas» citado en los apuntes?",
+        options: [
+          "Plasmodesmos.",
+          "Zonula occludens.",
+          "Tight junctions.",
+          "Uniones septadas / oclusivas / estancas."
+        ],
+        correct: 0,
+        reason: "Los plasmodesmos son propios de las plantas; en los apuntes las uniones estrechas animales se denominan estancas, oclusivas, septadas, zonula occludens o tight junctions."
+      },
+      {
+        q: "¿A qué tipo de carácter pertenece la quinta sinapomorfía de los animales (genes Hox, ParaHox, NK)?",
+        options: [
+          "Carácter ecológico.",
+          "Carácter molecular.",
+          "Carácter etológico.",
+          "Carácter paleontológico."
+        ],
+        correct: 1,
+        reason: "El punto 5 del cuadro lo clasifica explícitamente como «Carácter molecular»."
+      },
+      {
+        q: "¿A qué clase pertenecen los genes homeóticos homeobox que son exclusivos de los animales?",
+        options: [
+          "Clase MADS-box.",
+          "Clase RuBisCO.",
+          "Clase ANTP.",
+          "Clase CRISPR."
+        ],
+        correct: 2,
+        reason: "Se trata de los genes homeóticos homeobox de la clase ANTP."
+      },
+      {
+        q: "¿Qué familias de genes se citan como ejemplos dentro de los genes homeobox de la clase ANTP?",
+        options: [
+          "Actina, miosina y tubulina.",
+          "Hemoglobina, mioglobina y ferritina.",
+          "Queratina, elastina y quitina.",
+          "Hox, ParaHox y NK."
+        ],
+        correct: 3,
+        reason: "Los apuntes citan expresamente los genes Hox, ParaHox y NK dentro de la clase ANTP."
+      },
+      {
+        q: "¿Qué función desempeñan los genes homeóticos homeobox de la clase ANTP en los animales?",
+        options: [
+          "Determinan la posición de las partes del cuerpo.",
+          "Catalizan la digestión extracelular de la celulosa.",
+          "Regulan exclusivamente la síntesis de pigmentos respiratorios.",
+          "Impiden la formación de la blástula durante la segmentación."
+        ],
+        correct: 0,
+        reason: "Los genes homeobox de la clase ANTP (Hox, ParaHox, NK) determinan la posición de las distintas partes del cuerpo."
+      },
+      {
+        q: "Si un organismo pluricelular es heterótrofo y diploide, ¿podemos asegurar solo con esos tres datos que es un animal?",
+        options: [
+          "Sí, porque ningún otro ser vivo reúne esos tres rasgos.",
+          "No, porque heterotrofía, diploidía y pluricelularidad son rasgos no exclusivos compartidos con otros grupos.",
+          "Sí, siempre que viva en medio terrestre.",
+          "No, porque los animales son autótrofos y haploides."
+        ],
+        correct: 1,
+        reason: "Esos tres caracteres son no exclusivos; para confirmar que es un animal debe presentar las sinapomorfías propias de Metazoa (A-B-C-U-H)."
+      },
+      {
+        q: "Según los datos del gráfico de biodiversidad (2010), ¿cuántas especies de animales en total (insectos + otros animales) figuran descritas?",
+        options: [
+          "290.000 especies.",
+          "740.000 especies.",
+          "1.020.000 especies.",
+          "1.900.000 especies."
+        ],
+        correct: 2,
+        reason: "Sumando los insectos (740.000) y los otros animales (280.000) del gráfico se obtienen 1.020.000 especies descritas de animales."
+      },
+      {
+        q: "¿Cuál de los siguientes grupos tiene MENOR número de especies descritas en el gráfico de 2010?",
+        options: [
+          "Hongos (fungi).",
+          "Protozoos (protozoa).",
+          "Algas (algae).",
+          "Móneras (monera: bacteria and similar forms)."
+        ],
+        correct: 3,
+        reason: "En el gráfico, las móneras figuran con 4.600 especies, cifra inferior a algas (23.000), protozoos (30.000) y hongos (66.000)."
+      },
+      {
+        q: "¿Por qué los apuntes afirman que «nombrar y clasificar es la base de la Zoología»?",
+        options: [
+          "Porque, como señaló Linneo, si se desconoce el nombre de los organismos se pierde también el conocimiento sobre ellos.",
+          "Porque las especies cambian de nombre científico cada diez años.",
+          "Porque la morfología no tiene ninguna relación con la historia evolutiva.",
+          "Porque solo existen 1.000 especies animales que requieran nombre."
+        ],
+        correct: 0,
+        reason: "Esta idea se apoya directamente en el aforismo de Linneo «Nomina si nescis, perit et cognitio rerum»."
+      },
+      {
+        q: "¿Qué combinación de estructuras confirma que un embrión pertenece al clado Metazoa?",
+        options: [
+          "Pared de celulosa, cloroplastos con clorofila b y plasmodesmos.",
+          "Blástula hueca de células indiferenciadas, matriz extracelular con colágeno IV/fibrilar y uniones estrechas.",
+          "Hifas cenocíticas con pared de quitina y esporangios haploides.",
+          "Células procariotas sin núcleo ni mitocondrias con pared de peptidoglicano."
+        ],
+        correct: 1,
+        reason: "La blástula, el colágeno IV/fibrilar en la matriz extracelular y las uniones estrechas son sinapomorfías exclusivas de Metazoa."
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D"];
+    let answeredCount = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    const userResponses = new Array(questions.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      questions.forEach((item, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${qIndex}`;
+
+        const title = document.createElement("div");
+        title.className = "question-title";
+        title.innerHTML = `<span class="question-num">${qIndex + 1}.</span>${item.q}`;
+        card.appendChild(title);
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options-list";
+
+        item.options.forEach((optText, oIndex) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.type = "button";
+          btn.innerHTML = `<span class="option-letter">${letters[oIndex]}</span><span>${optText}</span>`;
+          btn.onclick = () => selectOption(qIndex, oIndex);
+          optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optionsDiv);
+
+        const expBox = document.createElement("div");
+        expBox.className = "explanation-box";
+        expBox.id = `exp-${qIndex}`;
+        card.appendChild(expBox);
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(qIndex, selectedIndex) {
+      const card = document.getElementById(`q-card-${qIndex}`);
+      const buttons = card.querySelectorAll(".option-btn");
+      if (buttons[0].disabled) return;
+
+      const item = questions[qIndex];
+      const correctIndex = item.correct;
+      answeredCount++;
+      userResponses[qIndex] = selectedIndex;
+
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+      });
+
+      if (selectedIndex === correctIndex) {
+        correctCount++;
+        buttons[selectedIndex].classList.add("correct-chosen");
+      } else {
+        wrongCount++;
+        buttons[selectedIndex].classList.add("wrong-chosen");
+        const expBox = document.getElementById(`exp-${qIndex}`);
+        expBox.innerHTML = `
+          <div class="error-reason"><strong>Motivo del error:</strong> ${item.reason}</div>
+          <span class="correct-answer-blue">Respuesta correcta (${letters[correctIndex]}): ${item.options[correctIndex]}</span>
+        `;
+        expBox.classList.add("visible");
+      }
+
+      updateHeader();
+
+      if (answeredCount === questions.length) {
+        showFinalPanel();
+      }
+    }
+
+    function updateHeader() {
+      const total = questions.length;
+      const pct = Math.round((answeredCount / total) * 100);
+      const currentGrade = ((correctCount / total) * 10).toFixed(1);
+
+      document.getElementById("progress-text").textContent = `Respondidas: ${answeredCount} / ${total}`;
+      document.getElementById("correct-text").textContent = `Aciertos: ${correctCount}`;
+      document.getElementById("wrong-text").textContent = `Fallos: ${wrongCount}`;
+      document.getElementById("grade-text").textContent = `Nota: ${currentGrade} / 10`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function getVerdict(gradeNum) {
+      if (gradeNum < 5.0) {
+        return {
+          text: "SUSPENDIDO. Tu nota es inferior a 5 (menos del 50 % de aciertos). Debes repasar el documento con tranquilidad antes de volver a realizar el cuestionario.",
+          isPass: false
+        };
+      } else if (gradeNum < 6.0) {
+        return {
+          text: "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.",
+          isPass: true
+        };
+      } else if (gradeNum < 7.0) {
+        return {
+          text: "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.",
+          isPass: true
+        };
+      } else if (gradeNum < 9.0) {
+        return {
+          text: "Notable. Demuestras un buen dominio de la materia.",
+          isPass: true
+        };
+      } else {
+        return {
+          text: "Sobresaliente. Dominas por completo el video o documento estudiado.",
+          isPass: true
+        };
+      }
+    }
+
+    function showFinalPanel() {
+      const total = questions.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const gradeStr = ((correctCount / total) * 10).toFixed(1);
+      const gradeNum = parseFloat(gradeStr);
+      const verdict = getVerdict(gradeNum);
+
+      document.getElementById("final-grade").textContent = `Nota final: ${gradeStr} / 10`;
+      document.getElementById("final-details").textContent = `${correctCount} aciertos y ${wrongCount} fallos de ${total} preguntas (${pct} %)`;
+
+      const verdictEl = document.getElementById("final-verdict");
+      verdictEl.textContent = verdict.text;
+      verdictEl.className = "final-verdict " + (verdict.isPass ? "pass" : "fail");
+
+      const panel = document.getElementById("final-panel");
+      panel.classList.add("visible");
+      document.getElementById("bottom-actions").style.display = "none";
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetQuiz() {
+      answeredCount = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      userResponses.fill(null);
+      updateHeader();
+      document.getElementById("final-panel").classList.remove("visible");
+      document.getElementById("bottom-actions").style.display = "flex";
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadResults() {
+      const total = questions.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const gradeStr = ((correctCount / total) * 10).toFixed(1);
+      const verdict = getVerdict(parseFloat(gradeStr));
+
+      let lines = [
+        "RESULTADOS - ZOOLOGÍA UNIDAD 1 (PARTE 1 DE 5: PREGUNTAS 1-50)",
+        "=============================================================",
+        `Respondidas: ${answeredCount} / ${total}`,
+        `Aciertos: ${correctCount}`,
+        `Fallos: ${wrongCount}`,
+        `Porcentaje: ${pct} %`,
+        `Calificación sobre 10: ${gradeStr} / 10`,
+        `Valoración: ${verdict.text}`,
+        "",
+        "DETALLE DE PREGUNTAS FALLADAS:",
+        "------------------------------"
+      ];
+
+      let hasErrors = false;
+      questions.forEach((item, idx) => {
+        const chosen = userResponses[idx];
+        if (chosen !== null && chosen !== item.correct) {
+          hasErrors = true;
+          lines.push(`${idx + 1}. ${item.q}`);
+          lines.push(`   - Tu respuesta (${letters[chosen]}): ${item.options[chosen]}`);
+          lines.push(`   - Respuesta correcta (${letters[item.correct]}): ${item.options[item.correct]}`);
+          lines.push(`   - Explicación: ${item.reason}`);
+          lines.push("");
+        }
+      });
+
+      if (!hasErrors) {
+        lines.push("Ningún fallo registrado hasta el momento.");
+      }
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad1Parte1.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadHtmlCopy() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad1Parte1.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
