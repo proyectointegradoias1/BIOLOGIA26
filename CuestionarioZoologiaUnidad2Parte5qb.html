@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 2: Evolución (Parte 5 de 5 · Preguntas 201-250)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --border: #d1d5db;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-top: 74px;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--primary);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .topbar-stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      max-width: 920px;
+      margin: 6px auto 0;
+      background: rgba(255,255,255,0.25);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+      margin-bottom: 22px;
+    }
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .header-card p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 14px;
+      color: #111827;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--primary);
+    }
+    .opt-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct-chosen .opt-letter {
+      color: var(--green);
+    }
+    .opt-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .opt-btn.wrong-chosen .opt-letter {
+      color: var(--orange);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .opt-btn.correct-reveal .opt-letter {
+      color: var(--blue);
+    }
+    .feedback {
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback.err {
+      display: block;
+      background: var(--orange-bg);
+      border-left: 4px solid var(--orange);
+      color: #7c2d12;
+    }
+    .correct-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 6px;
+    }
+    .summary-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+    }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .grade-msg {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px auto;
+      max-width: 720px;
+      background: var(--primary-light);
+      color: #102a43;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: #9a3412;
+      border: 1.5px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: #1b5e20;
+      border: 1.5px solid var(--green);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; }
+    .action-btn.secondary {
+      background: #374151;
+    }
+    .action-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Zoología · Unidad 2: Evolución (Parte 5 de 5 · Preguntas 201–250)</div>
+      <div class="topbar-stats">
+        <span id="stat-answered">Respondidas: 0 / 50</span>
+        <span id="stat-correct">Aciertos: 0</span>
+        <span id="stat-score">Nota: 0.0 / 10</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <span class="badge">BATERÍA LARGA · BLOQUE 5 DE 5 (PREGUNTAS 201 A 250 · CIERRE)</span>
+      <h1>Unidad 2: Evolución — Zoogeografía, Regiones Biogeográficas, Dispersión y Vicariancia</h1>
+      <p><strong>Instrucciones:</strong> Responde a las 50 preguntas tipo test finales de la batería. Al seleccionar una opción, la pregunta quedará bloqueada y se corregirá al instante: en <strong>verde</strong> si aciertas, o en <strong>naranja</strong> si fallas, mostrando la explicación y la <strong>respuesta correcta destacada en azul</strong>.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="summary-card" id="summary-card">
+      <h2>Resultado del Cuestionario (Parte 5 de 5)</h2>
+      <div class="score-big" id="final-score">0.0 / 10</div>
+      <p id="final-detail">Has respondido 0 de 50 preguntas (0 aciertos, 0 fallos).</p>
+      <div class="grade-msg" id="grade-msg">Completa las 50 preguntas para obtener tu calificación final y valoración detallada.</div>
+      <div class="actions">
+        <button class="action-btn" onclick="downloadTxtResults()">Descargar informe de resultados (.txt)</button>
+        <button class="action-btn secondary" onclick="downloadSelfHtml()">Descargar cuestionario (.html)</button>
+        <button class="action-btn outline" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"num": 201, "q": "¿Cuál es el objeto de estudio principal de la «zoogeografía» como disciplina de la zoología?", "options": ["Clasificar exclusivamente la estructura microscópica de los tejidos epiteliales de los vertebrados.", "Analizar la distribución geográfica actual e histórica de las especies animales y los factores ecológicos y evolutivos que la explican.", "Estudiar únicamente los ciclos bioquímicos de la respiración celular en las mitocondrias.", "Medir la velocidad de contracción de las fibras musculares estriadas en condiciones de laboratorio."], "correct": 1, "explanation": "La zoogeografía investiga cómo y por qué los animales se distribuyen de una determinada manera sobre la Tierra, integrando factores ecológicos actuales y procesos históricos o evolutivos."}, {"num": 202, "q": "¿Qué diferencia fundamental existe entre la «zoogeografía ecológica» y la «zoogeografía histórica»?", "options": ["La ecológica se ocupa solo de animales marinos y la histórica únicamente de insectos terrestres.", "No existe ninguna diferencia: ambas disciplinas emplean exactamente los mismos métodos y escalas de tiempo.", "La ecológica estudia especies extintas del Paleozoico y la histórica solo animales domésticos.", "La ecológica estudia los factores ambientales y bióticos actuales que limitan la distribución, mientras que la histórica analiza procesos geológicos y evolutivos a gran escala temporal."], "correct": 3, "explanation": "Mientras la zoogeografía ecológica examina el clima, el hábitat y las interacciones actuales, la zoogeografía histórica reconstruye el efecto de la tectónica de placas, glaciaciones y filogenias."}, {"num": 203, "q": "¿A qué se denomina «área de distribución» (o rango geográfico) de una especie animal?", "options": ["A la longitud máxima del tubo digestivo medida desde la boca hasta el ano.", "Al tamaño medio del territorio defendido por un único macho durante el cortejo.", "Al espacio geográfico delimitado donde una especie habita y mantiene poblaciones de forma natural.", "Al volumen total de agua que filtra una esponja marina a lo largo de toda su vida."], "correct": 2, "explanation": "El área de distribución representa la fracción de la superficie terrestre o acuática ocupada de manera natural por las poblaciones de una especie."}, {"num": 204, "q": "¿Qué caracteriza a una especie «cosmopolita» frente a una especie «endémica»?", "options": ["Las especies cosmopolitas carecen de capacidad de dispersión y las endémicas migran entre polos.", "La especie cosmopolita es siempre parásita interna y la endémica es siempre fotosintética.", "La especie cosmopolita vive exclusivamente en islas oceánicas y la endémica en todos los continentes.", "La especie cosmopolita presenta una distribución muy amplia en gran parte del planeta, mientras que la endémica está restringida de forma natural a una región o isla concreta."], "correct": 3, "explanation": "El endemismo implica exclusividad geográfica en un área delimitada (por ejemplo, una isla, cordillera o cuenca), en contraste con la amplia distribución de los taxones cosmopolitas."}, {"num": 205, "q": "¿Qué diferencia a un «paleoendemismo» de un «neoendemismo»?", "options": ["El paleoendemismo carece de ADN nuclear y el neoendemismo posee cromosomas circulares.", "El paleoendemismo vive solo en aguas dulces y el neoendemismo únicamente en fondos abisales.", "El paleoendemismo es un linaje antiguo cuya área antes extensa se redujo a un refugio, mientras que el neoendemismo es una especie surgida recientemente por especiación local.", "El paleoendemismo se originó hace menos de diez años y el neoendemismo en el Precámbrico."], "correct": 2, "explanation": "Los paleoendemismos son taxones relictos de grupos antiguos que sobrevivieron en áreas restringidas (como el tuátara en Nueva Zelanda), mientras que los neoendemismos son especies jóvenes de origen reciente."}, {"num": 206, "q": "¿Qué explica el fenómeno de «disyunción» (distribución disyunta) en zoogeografía?", "options": ["El desplazamiento diario del zooplancton entre la superficie y aguas profundas.", "La presencia de poblaciones de una misma especie o taxones estrechamente emparentados en áreas geográficas separadas entre sí por regiones donde están ausentes.", "La fusión de dos continentes que antes estaban separados por un océano profundo.", "La pérdida de simetría bilateral durante la metamorfosis de los equinodermos."], "correct": 1, "explanation": "Una distribución disyunta aparece cuando el área de un grupo queda fragmentada en dos o más sectores aislados, ya sea por vicariancia o por eventos de dispersión a larga distancia."}, {"num": 207, "q": "¿Cuál es la diferencia esencial entre «dispersión» y «vicariancia» como explicaciones de las distribuciones disyuntas?", "options": ["En la dispersión los continentes se parten y en la vicariancia los animales nadan entre islas.", "La dispersión solo se da en fósiles y la vicariancia exclusivamente en ambientes urbanos.", "En la dispersión los organismos cruzan una barrera preexistente para colonizar nuevas áreas; en la vicariancia surge una barrera nueva que fragmenta un área ancestral continua.", "La dispersión ocurre únicamente en animales sésiles y la vicariancia solo en aves migratorias."], "correct": 2, "explanation": "En la dispersión el taxón es más joven que la barrera y la atraviesa; en la vicariancia el taxón ancestral ya ocupaba toda la región antes de que apareciera la barrera geográfica."}, {"num": 208, "q": "En zoogeografía, ¿qué se entiende por «centro de origen» de un grupo taxonómico?", "options": ["La región geográfica donde surgió evolutivamente un linaje ancestral y desde la cual se dispersó hacia otras áreas.", "El punto exacto del océano donde la salinidad alcanza su valor máximo.", "El órgano embrionario del que derivan todas las glándulas endocrinas.", "La latitud donde la radiación ultravioleta impide la vida terrestre."], "correct": 0, "explanation": "La hipótesis dispersalista clásica buscaba identificar el centro de origen desde el cual los miembros de un grupo irradiaban atravesando barreras."}, {"num": 209, "q": "¿Qué diferencia a la «dispersión activa» de la «dispersión pasiva» en los animales?", "options": ["La dispersión activa solo existe en esponjas adultas y la pasiva en grandes mamíferos corredores.", "La dispersión activa se realiza mediante el propio desplazamiento locomotor del animal, mientras que la pasiva depende de agentes externos como el viento, corrientes marinas u otros organismos.", "La dispersión activa requiere transporte en embarcaciones humanas y la pasiva vuelo batido.", "La dispersión activa ocurre solo durante el sueño y la pasiva exclusivamente durante el cortejo."], "correct": 1, "explanation": "El vuelo de aves o insectos es dispersión activa, mientras que el transporte de larvas planctónicas por corrientes o de pequeños artrópodos sobre balsas de vegetación es dispersión pasiva."}, {"num": 210, "q": "¿A qué se denomina «foresia» como mecanismo de dispersión pasiva en zoología?", "options": ["A la digestión extracelular mediante enzimas vertidas sobre la presa.", "Al cambio de coloración del tegumento según la temperatura ambiental.", "A la formación de quistes de resistencia durante la desecación estival.", "Al transporte mecánico de un organismo pequeño (como un ácaro o pseudoescorpión) sobre el cuerpo de otro animal más móvil sin parasitarlo."], "correct": 3, "explanation": "La foresia es una interacción temporal de transporte (por ejemplo, ácaros o pseudoescorpiones viajando sujetos a escarabajos o moscas) que facilita colonizar nuevos microhábitats."}, {"num": 211, "q": "En biogeografía, ¿qué caracteriza a un «corredor» frente a un «filtro» como rutas de dispersión?", "options": ["Un corredor permite el paso libre de la mayoría de las especies de dos regiones conectadas, mientras que un filtro solo deja pasar a un subconjunto tolerante a ciertas condiciones.", "Un corredor bloquea al 100 % de las especies y un filtro permite el paso sin restricción alguna.", "Un corredor solo conecta islas volcánicas y un filtro únicamente fosas abisales.", "Un corredor funciona solo para reptiles y un filtro exclusivamente para anfibios."], "correct": 0, "explanation": "Los corredores poseen hábitats similares a las áreas conectadas y permiten un intercambio faunístico amplio, mientras que los filtros (como un istmo estrecho o zona árida) seleccionan qué taxones logran cruzar."}, {"num": 212, "q": "¿Qué es una «ruta de dispersión aleatoria» (o «de lotería», sweepstakes route) según George Gaylord Simpson?", "options": ["La migración anual predecible de millones de aves entre sus áreas de cría e invernada.", "Una autopista terrestre amplia que conecta dos bosques idénticos durante millones de años.", "Una barrera muy difícil de cruzar que solo es superada excepcionalmente y por azar por unos pocos individuos (por ejemplo, sobre balsas naturales hacia islas oceánicas).", "El intercambio genético constante entre poblaciones vecinas de una misma pradera."], "correct": 2, "explanation": "Las rutas sweepstakes implican probabilidades muy bajas de éxito (como llegar a Madagascar o las Galápagos arrastrado por tormentas), explicando faunas insulares disarmónicas."}, {"num": 213, "q": "¿Por qué las faunas de islas oceánicas remotas suelen calificarse como «disarmónicas»?", "options": ["Porque sus especies nunca experimentan selección natural ni radiación adaptativa.", "Porque carecen de muchos grupos continentales enteros (como grandes mamíferos terrestres o anfibios) y están sobrerrepresentados aquellos con alta capacidad de dispersión.", "Porque en ellas conviven exactamente las mismas familias que en el continente vecino.", "Porque todos sus animales carecen de órganos de los sentidos funcionales."], "correct": 1, "explanation": "La dificultad para cruzar el océano filtra a los colonizadores: llegan aves, murciélagos, insectos voladores o reptiles resistentes a la salinidad, mientras faltan mamíferos terrestres y anfibios intolerantes al agua salada."}, {"num": 214, "q": "¿Qué efecto tuvo la fragmentación del supercontinente «Pangea» en Laurasia y Gondwana sobre la zoogeografía actual?", "options": ["Impidió por completo que surgieran mamíferos y aves durante el Mesozoico y el Cenozoico.", "Explicó mediante vicariancia que grupos antiguos como las aves ratites, los peces dipnoos o las tortugas pleurodiras presenten distribuciones actuales en continentes australes separados.", "Eliminó todas las diferencias faunísticas entre Australia, Sudamérica y Europa.", "Hizo que todos los continentes actuales quedaran unidos por puentes terrestres permanentes."], "correct": 1, "explanation": "La deriva continental y la ruptura de Gondwana (Sudamérica, África, Madagascar, India, Australia y Antártida) aisló linajes ancestrales en los continentes del hemisferio sur."}, {"num": 215, "q": "¿Qué fenómeno biogeográfico desencadenó el cierre definitivo del «istmo de Panamá» hace unos 3 millones de años?", "options": ["La extinción simultánea de todas las aves y mamíferos de América del Norte y del Sur.", "La separación física de África y Eurasia mediante un nuevo océano ecuatorial.", "El Gran Intercambio Biótico Americano (GABI) entre fauna neártica y neotropical en tierra, junto con la vicariancia de organismos marinos entre el Pacífico y el Caribe.", "La llegada de marsupiales canguros y ornitorrincos desde Australia hasta Canadá."], "correct": 2, "explanation": "El puente terrestre de Panamá actuó como corredor/filtro para los vertebrados terrestres americanos y al mismo tiempo dividió las poblaciones marinas en dos océanos aislados (especiación alopátrica por vicariancia)."}, {"num": 216, "q": "Durante el Gran Intercambio Biótico Americano, ¿qué grupos de origen neotropical lograron dispersarse y establecerse con éxito en América del Norte?", "options": ["Armadillos, zarigüeyas (didélfidos) y puercoespines neotropicales, entre otros.", "Lémures, tenrecs, fosas y camaleones.", "Orangutanes, gibones, pangolines y gaviales.", "Canguros, koalas, equidnas y ornitorrincos."], "correct": 0, "explanation": "Aunque muchos mamíferos placentarios norteamericanos colonizaron Sudamérica, varios linajes sudamericanos como zarigüeyas (Didelphis), armadillos (Dasypus) y puercoespines (Erethizon) se expandieron hacia Norteamérica."}, {"num": 217, "q": "¿Qué naturalista del siglo XIX estableció el sistema clásico de seis grandes regiones zoogeográficas mundiales aún utilizado como referencia?", "options": ["Georges Cuvier.", "Alfred Russel Wallace.", "Gregor Mendel.", "Thomas Hunt Morgan."], "correct": 1, "explanation": "Basándose en trabajos previos de Philip Sclater y en sus extensas exploraciones en Sudamérica y el archipiélago malayo, Alfred Russel Wallace sistematizó en 1876 las seis regiones zoogeográficas."}, {"num": 218, "q": "¿Cuáles son las seis regiones zoogeográficas clásicas definidas por Alfred Russel Wallace?", "options": ["Ártica, Antártica, Atlántica, Pacífica, Índica y Mediterránea.", "Laurásica, Gondwánica, Panthalásica, Tetiana, Insular y Continental.", "Paleártica, Neártica, Neotropical, Etiópica (Afrotropical), Oriental (Indomalaya) y Australiana.", "Boreal, Templada, Tropical, Desértica, Alpina y Abisal."], "correct": 2, "explanation": "Las seis regiones clásicas de Wallace dividen las tierras emergidas según la composición histórica de sus faunas terrestres y dulceacuícolas."}, {"num": 219, "q": "¿Qué territorios abarca la «región Paleártica»?", "options": ["Europa, Asia al norte de la cordillera del Himalaya y el norte de África (incluido el Sáhara).", "África al sur del desierto del Sáhara y la isla de Madagascar.", "Exclusivamente América del Sur y las islas del Caribe.", "Australia, Nueva Guinea, Tasmania y Nueva Zelanda."], "correct": 0, "explanation": "La región Paleártica es la más extensa en superficie e incluye Europa, la mayor parte de Asia al norte del Himalaya y el norte de África."}, {"num": 220, "q": "¿Qué territorios comprende la «región Neártica» y por qué suele agruparse con la Paleártica bajo el nombre de «región Holártica»?", "options": ["Comprende Sudamérica y África, unidas recientemente por un puente volcánico en el Atlántico.", "Comprende Australia y la Antártida, conectadas por glaciares durante todo el año.", "Comprende únicamente la India y el sudeste asiático, que comparten clima monzónico con Europa.", "Comprende Groenlandia y América del Norte hasta el centro de México, y comparte numerosos taxones con la Paleártica debido a las conexiones pasadas por Beringia."], "correct": 3, "explanation": "Los puentes terrestres periódicos a través del estrecho de Bering (Beringia) permitieron un intenso intercambio faunístico entre Eurasia y Norteamérica, generando una marcada afinidad holártica."}, {"num": 221, "q": "¿Qué barrera geográfica separa principalmente a la región Paleártica de la región Etiópica (Afrotropical)?", "options": ["El estrecho de Bering.", "El desierto del Sáhara (y los desiertos de Arabia).", "La cordillera de los Andes.", "La fosa de las Marianas."], "correct": 1, "explanation": "El cinturón árido del Sáhara y la península arábiga actúa como una potente barrera ecológica que delimita la fauna paleártica del norte frente a la afrotropical subsahariana."}, {"num": 222, "q": "¿Qué grupos de mamíferos y aves son especialmente característicos de la «región Etiópica (Afrotropical)»?", "options": ["Osos polares, renos, bisontes americanos y berrendos.", "Monos platirrinos, osos hormigueros, perezosos y tucanes.", "Jiráfidos, hipopotámidos, rinocerontes africanos, elefante africano, grandes simios (gorilas y chimpancés) y lémures en Madagascar.", "Monotremas (ornitorrinco y equidnas), canguros, koalas y aves del paraíso."], "correct": 2, "explanation": "La región Afrotropical conserva una megafauna muy diversa (proboscídeos, perisodáctilos, artiodáctilos, homínidos) y alberga en Madagascar una fauna altamente endémica como los lémures."}, {"num": 223, "q": "¿Por qué la isla de «Madagascar» presenta una fauna tan singular y rica en endemismos (como los lémures, tenrecs y fosas)?", "options": ["Porque se separó de África y posteriormente de la India hace decenas de millones de años, permitiendo la evolución aislada de unos pocos linajes colonizadores.", "Porque carece por completo de bosques tropicales y ríos permanentes.", "Porque todos sus mamíferos fueron introducidos por navegantes en el siglo XX.", "Porque permanece unida a África continental mediante una península boscosa de mil kilómetros."], "correct": 0, "explanation": "El prolongado aislamiento geográfico de Madagascar desde el Mesozoico convirtió a la isla en un laboratorio de radiación adaptativa para los escasos grupos que lograron colonizarla."}, {"num": 224, "q": "¿Qué extensión geográfica cubre la «región Neotropical»?", "options": ["América del Sur, América Central, las tierras bajas del sur de México y las islas del Caribe (Antillas).", "La península del Decán, Sri Lanka y Borneo.", "Toda América del Norte desde Alaska hasta Texas.", "Europa occidental y la cuenca mediterránea."], "correct": 0, "explanation": "La región Neotropical abarca Sudamérica, Centroamérica, el sur tropical de México y las Antillas, destacando por su extraordinaria biodiversidad."}, {"num": 225, "q": "¿Qué grupos animales son emblemas biogeográficos de la «región Neotropical»?", "options": ["Monotremas ponedores de huevos y marsupiales diprotodontos como canguros y wombats.", "Orangutanes, tigres, pandas gigantes y gaviales.", "Jirafas, cebras, ñus y avestruces.", "Xenartros (perezosos, armadillos y osos hormigueros), monos platirrinos, marsupiales didélfidos y una enorme diversidad de aves (colibríes, tucanes)."], "correct": 3, "explanation": "Durante millones de años de aislamiento insular en el Cenozoico, Sudamérica desarrolló una fauna única dominada por xenartros, marsupiales, roedores caviomorfos, platirrinos y aves suboscinas."}, {"num": 226, "q": "¿Qué región zoogeográfica comprende el subcontinente indio, el sudeste asiático (al sur del Himalaya) y las islas occidentales del archipiélago malayo (Sumatra, Java, Borneo)?", "options": ["La región Oriental (o Indomalaya).", "La región Paleártica.", "La región Neártica.", "La región Australiana."], "correct": 0, "explanation": "La región Oriental está delimitada al norte por la barrera montañosa del Himalaya y hacia el sureste por la línea de Wallace."}, {"num": 227, "q": "¿Cuál de las siguientes combinaciones de animales es característica de la «región Oriental (Indomalaya)»?", "options": ["Jaguar, llama, capibara, cóndor andino y anaconda.", "Orangután, gibones, elefante asiático, tigre, tapir malayo y gavial del Ganges.", "Caribú, buey almizclero, glotón y morsa.", "Ornitorrinco, equidna, demonio de Tasmania y kiwi."], "correct": 1, "explanation": "La región Oriental comparte algunos grupos con África (elefantes, rinocerontes, grandes félidos y primates catarrinos), pero posee taxones propios como orangutanes, gibones, tarsios y el gavial."}, {"num": 228, "q": "¿Qué rasgo evolutivo y faunístico distingue de forma única a la «región Australiana»?", "options": ["La supervivencia exclusiva de los mamíferos monotremas y una espectacular radiación adaptativa de marsupiales ante la escasez de mamíferos placentarios terrestres nativos.", "La ausencia total de aves, reptiles e insectos terrestres.", "La presencia exclusiva de grandes simios antropomorfos y jiráfidos.", "La dominancia absoluta de osos, lobos, ciervos y felinos autóctonos."], "correct": 0, "explanation": "El temprano aislamiento de Australia tras separarse de la Antártida permitió que monotremas y marsupiales radiaran ocupando casi todos los nichos terrestres (herbívoros, carnívoros, arborícolas, excavadores)."}, {"num": 229, "q": "¿Qué es la «Línea de Wallace» en zoogeografía?", "options": ["Una frontera biogeográfica profunda en el archipiélago malayo (entre Bali y Lombok, y entre Borneo y Célebes) que separa faunas de afinidad asiática (Oriental) de faunas de afinidad australiana.", "El paralelo ecuatorial que divide exactamente la región Neártica de la Paleártica.", "El límite altitudinal por encima del cual no existen insectos voladores.", "La línea costera que separa los arrecifes de coral de la zona pelágica."], "correct": 0, "explanation": "Incluso durante las glaciaciones, cuando bajó el nivel del mar, las fosas marinas profundas de la línea de Wallace mantuvieron separadas las plataformas continentales de Sonda (Asia) y Sahul (Australia)."}, {"num": 230, "q": "¿A qué se denomina «Wallacea» en biogeografía?", "options": ["A la región biogeográfica que abarca exclusivamente la península ibérica.", "Al conjunto de lagos glaciares del norte de Canadá.", "Al antiguo supercontinente formado por Norteamérica y Europa en el Devónico.", "A la zona de transición insular situada entre la línea de Wallace y la línea de Lydekker (incluyendo Célebes, Molucas y las islas menores de la Sonda), con mezcla de elementos orientales y australianos y alto endemismo."], "correct": 3, "explanation": "Wallacea comprende islas oceánicas que nunca estuvieron conectadas por tierra firme ni a Asia ni a Australia, albergando una fauna mixta y altamente endémica (como el babirusa o el dragón de Komodo)."}, {"num": 231, "q": "¿Qué representa la «Línea de Weber» dentro de la región de Wallacea?", "options": ["El límite meridional de distribución del oso polar en el Ártico.", "La línea de equilibrio faunístico al este de la línea de Wallace donde las especies de origen australiano pasan a representar más del 50 % frente a las de origen asiático.", "La divisoria de aguas entre el océano Atlántico y el mar Mediterráneo.", "La frontera entre el desierto del Sáhara y la selva del Congo."], "correct": 1, "explanation": "La línea de Weber marca el punto de balance faunístico dentro de Wallacea a partir del cual predomina claramente el componente biogeográfico australiano."}, {"num": 232, "q": "En las actualizaciones modernas de las regiones zoogeográficas globales (como la de Holt et al., 2013 basada en filogenias de vertebrados), ¿qué se añade al esquema clásico de Wallace?", "options": ["Se clasifican los continentes únicamente según la temperatura media del mes de enero.", "Se reduce todo el planeta a una única región biogeográfica homogénea.", "Se incorporan datos filogenéticos y se reconocen regiones de transición o adicionales (como la Panameña, Saharo-Arábiga, Sino-Japonesa, Madagascarense y Oceánica).", "Se elimina por completo la existencia de diferencias faunísticas entre continentes."], "correct": 2, "explanation": "Los análisis filogenéticos modernos refinan las fronteras de Wallace identificando grandes zonas de transición y regiones con historias evolutivas propias como Madagascar, Oceanía o la región Panameña."}, {"num": 233, "q": "¿Qué establece la «teoría del equilibrio de la biogeografía insular» formulada por Robert MacArthur y Edward O. Wilson?", "options": ["Que el número de especies en una isla tiende a un equilibrio dinámico determinado por el balance entre la tasa de inmigración de nuevas especies y la tasa de extinción local.", "Que las islas más pequeñas y alejadas del continente tienen siempre más especies que las islas grandes y cercanas.", "Que en las islas oceánicas nunca se produce extinción de ninguna especie.", "Que el número de especies de una isla permanece absolutamente fijo desde el momento en que emerge del mar."], "correct": 0, "explanation": "MacArthur y Wilson demostraron que la riqueza específica insular es un equilibrio dinámico en el que las especies cambian (recambio o turnover), aunque el número total se mantenga estable."}, {"num": 234, "q": "Según el modelo de MacArthur y Wilson, ¿cómo influyen el «tamaño de la isla» y su «distancia al continente» sobre la riqueza de especies en equilibrio?", "options": ["Solo las islas situadas en los polos pueden alcanzar un equilibrio de especies.", "Las islas pequeñas y muy lejanas alcanzan el máximo número de especies posible.", "El tamaño de la isla no afecta a la tasa de extinción y la distancia no afecta a la inmigración.", "Las islas grandes y cercanas al continente alcanzan mayor número de especies (alta inmigración y baja extinción) que las islas pequeñas y remotas."], "correct": 3, "explanation": "La cercanía al continente aumenta la tasa de llegada de colonizadores (inmigración), mientras que una mayor superficie reduce la probabilidad de extinción al sostener poblaciones más grandes y hábitats más diversos."}, {"num": 235, "q": "¿A qué se denomina «regla insular» (o regla de Foster) en evolución y zoogeografía?", "options": ["A la obligación de que todos los animales insulares pierdan completamente el sentido de la vista.", "A la tendencia evolutiva por la cual, en islas aisladas, los mamíferos de gran tamaño suelen experimentar enanismo insular mientras que los pequeños tienden al gigantismo insular.", "A la desaparición automática de todas las aves no voladoras en cualquier archipiélago.", "A la regla según la cual las islas continentales nunca tienen especies endémicas."], "correct": 1, "explanation": "La escasez de recursos limitados favorece el enanismo en grandes herbívoros (como los elefantes enanos mediterráneos), mientras que la ausencia de depredadores y competidores favorece el gigantismo en roedores o aves."}, {"num": 236, "q": "¿Por qué muchas aves de islas oceánicas aisladas (como el dodo, el kiwi o los rálidos insulares) han evolucionado hacia la pérdida de la capacidad de vuelo?", "options": ["Porque la gravedad en las islas oceánicas es diez veces mayor que en los continentes.", "Porque carecen por completo de sistema nervioso central.", "Porque en ausencia de depredadores terrestres nativos, mantener la musculatura pectoral y el vuelo supone un alto coste energético innecesario.", "Porque sus plumas se transforman en escamas córneas al beber agua salada."], "correct": 2, "explanation": "El aparato locomotor del vuelo consume mucha energía; sin depredadores terrestres que exijan huida aérea, la selección favorece el ahorro energético y la pérdida secundaria del vuelo."}, {"num": 237, "q": "¿Qué diferencia a una «isla continental» (como Gran Bretaña o Borneo) de una «isla oceánica» (como Hawái o Galápagos)?", "options": ["La isla continental es siempre de origen coralino y la oceánica está formada por granito continental.", "No existe ninguna diferencia geológica ni biogeográfica entre ambos tipos de islas.", "La isla continental estuvo unida al continente en el pasado sobre la plataforma continental, mientras que la isla oceánica emergió directamente del fondo marino sin conexión terrestre previa.", "La isla continental carece de animales terrestres y la oceánica tiene toda la fauna del continente."], "correct": 2, "explanation": "Las islas continentales heredan inicialmente una muestra de la fauna continental cuando sube el nivel del mar, mientras que las islas oceánicas parten estériles y solo se pueblan por dispersión transoceánica."}, {"num": 238, "q": "¿Qué es un «taxón relicto» desde el punto de vista biogeográfico y evolutivo?", "options": ["Un grupo de organismos que hoy sobrevive en un área muy restringida como último representante de un linaje que en el pasado fue mucho más diverso y ampliamente distribuido.", "Un híbrido estéril generado en laboratorio entre dos especies domésticas.", "Una larva planctónica que aún no ha sufrido la metamorfosis.", "Una especie exótica invasora introducida accidentalmente por el comercio marítimo actual."], "correct": 0, "explanation": "Los taxones relictos (como el tuátara Sphenodon o el desmán ibérico Galemys pyrenaicus) testimonian distribuciones pasadas más extensas reducidas por cambios climáticos o competencia."}, {"num": 239, "q": "¿Qué papel desempeñaron los «refugios glaciares» (como las penínsulas Ibérica, Itálica y Balcánica en Europa) durante las glaciaciones del Pleistoceno?", "options": ["Provocaron la extinción total de todos los anfibios, reptiles y mamíferos europeos.", "Fueron las únicas zonas de Europa cubiertas por casquetes de hielo de tres kilómetros de espesor.", "Impidieron cualquier tipo de diferenciación genética entre poblaciones aisladas.", "Permitieron la supervivencia de numerosas especies templadas durante los máximos glaciares, actuando como centros de divergencia y posterior recolonización postglaciar."], "correct": 3, "explanation": "El aislamiento en distintos refugios meridionales durante los periodos fríos del Cuaternario generó linajes genéticos diferenciados que hoy se detectan mediante filogeografía."}, {"num": 240, "q": "¿Qué estudia la «filogeografía» como disciplina integradora de la zoología evolutiva?", "options": ["La composición química de las rocas volcánicas del manto terrestre.", "Exclusivamente la anatomía comparada de los huesos del cráneo de los peces fósiles.", "El comportamiento de caza cooperativa de los lobos en parques naturales.", "La distribución geográfica de los linajes genealógicos (variación genética intraespecífica y entre especies próximas) para reconstruir su historia demográfica y biogeográfica."], "correct": 3, "explanation": "La filogeografía combina árboles genealógicos moleculares con información geográfica para inferir rutas de expansión, cuellos de botella, refugios y barreras históricas."}, {"num": 241, "q": "¿Cómo afecta la historia geológica a la distribución de los «peces de agua dulce estrictos» (primarios)?", "options": ["Vuelan entre continentes durante las tormentas tropicales.", "Su distribución actual es completamente aleatoria y no guarda relación con las cuencas hidrográficas.", "Se dispersan habitualmente nadando a través de los océanos Atlántico y Pacífico.", "Al no tolerar el agua salada, su dispersión depende de las conexiones entre cuencas fluviales y de la historia geológica de los continentes, siendo excelentes indicadores de vicariancia."], "correct": 3, "explanation": "Los peces dulceacuícolas primarios (como los carácidos o los dipnoos) están confinados a las redes fluviales, por lo que sus patrones biogeográficos reflejan fielmente capturas fluviales y deriva continental."}, {"num": 242, "q": "¿Por qué los «anfibios» constituyen un grupo especialmente sensible a las barreras marinas y climáticas en zoogeografía?", "options": ["Porque poseen un caparazón calcáreo grueso que les impide desplazarse.", "Porque requieren temperaturas superiores a los 60 °C para completar la metamorfosis.", "Porque su piel permeable y sus huevos sin cáscara impermeable los hacen muy intolerantes a la salinidad y a la desecación extrema.", "Porque son animales exclusivamente marinos que no pueden sobrevivir en tierra firme."], "correct": 2, "explanation": "La fisiología tegumentaria y reproductiva de los anfibios limita su dispersión a través de océanos o desiertos, convirtiéndolos en valiosos indicadores biogeográficos."}, {"num": 243, "q": "¿A qué se denomina «convergencia evolutiva intercontinental» (o equivalentes ecológicos) entre regiones zoogeográficas aisladas?", "options": ["A la hibridación directa entre mamíferos placentarios europeos y marsupiales australianos.", "Al desarrollo independiente de adaptaciones morfológicas y ecológicas muy similares en linajes no emparentados que ocupan nichos parecidos en continentes distintos (como el lobo placentario y el tilacino marsupial).", "A la pérdida de todas las diferencias genéticas entre dos filos distintos.", "A la migración anual de los mismos individuos entre Australia y Sudamérica."], "correct": 1, "explanation": "La selección natural ante presiones ecológicas equivalentes moldea formas análogas en linajes separados geográficamente (por ejemplo, topos placentarios, topos marsupiales y topos dorados)."}, {"num": 244, "q": "¿Qué es una «especie exótica invasora» desde el punto de vista biogeográfico y ecológico?", "options": ["Una especie introducida por acción humana fuera de su área de distribución natural que logra establecerse, expandirse y causar impactos graves sobre la biodiversidad nativa o los ecosistemas.", "Un fósil viviente descubierto en una fosa oceánica profunda.", "Una especie migratoria que regresa cada primavera a su lugar habitual de cría.", "Cualquier especie endémica que aumenta su población dentro de su propio hábitat ancestral."], "correct": 0, "explanation": "La actividad humana rompe barreras biogeográficas históricas transportando especies a regiones donde las faunas nativas carecen de defensas coevolutivas frente a ellas."}, {"num": 245, "q": "¿Por qué las faunas insulares son especialmente vulnerables ante la introducción antropogénica de depredadores o competidores exóticos (como ratas, gatos o serpientes)?", "options": ["Porque muchas especies insulares evolucionaron en ausencia de depredadores terrestres y perdieron conductas defensivas o capacidad de vuelo («ingenuidad ecológica»).", "Porque los animales insulares son inmunes a cualquier depredador continental.", "Porque las islas carecen por completo de redes tróficas.", "Porque las especies insulares tienen tasas de reproducción infinitas que saturan la isla."], "correct": 0, "explanation": "La falta de coevolución con depredadores continentales hace que las especies insulares carezcan de respuestas de huida eficaces, provocando gran parte de las extinciones recientes documentadas."}, {"num": 246, "q": "¿Qué fenómeno global describen los biólogos bajo el término «homogeneización biótica»?", "options": ["El aumento de la diversidad de endemismos exclusivos en todas las ciudades del mundo.", "La creciente similitud entre las faunas de distintas regiones del planeta debido a la expansión de un mismo conjunto de especies invasoras cosmopolitas y la extinción de endemismos locales.", "La separación acelerada de los continentes a razón de cien kilómetros por año.", "La aparición espontánea de miles de regiones zoogeográficas nuevas cada década."], "correct": 1, "explanation": "La homogeneización biótica erosiona la singularidad biogeográfica histórica de las regiones de Wallace al sustituir especies endémicas únicas por especies generalistas introducidas."}, {"num": 247, "q": "¿Cómo influye el «gradiente latitudinal de diversidad» en la distribución global de las especies animales?", "options": ["La biodiversidad animal es máxima en los polos y prácticamente nula en las selvas ecuatoriales.", "El número de especies por unidad de superficie es exactamente idéntico en todas las latitudes.", "La riqueza de especies alcanza sus valores máximos en las regiones tropicales y disminuye progresivamente hacia las latitudes templadas y polares.", "Solo existen invertebrados en las regiones polares y vertebrados en el ecuador."], "correct": 2, "explanation": "El gradiente latitudinal de biodiversidad es uno de los patrones biogeográficos más universales, impulsado por la energía solar, estabilidad climática tropical, área y tiempo evolutivo."}, {"num": 248, "q": "¿Qué relación existe entre la «tectónica de placas» y la «especiación alopátrica por vicariancia»?", "options": ["La tectónica de placas fusiona siempre las especies distintas en una única población panmíctica.", "La tectónica de placas impide que existan diferencias faunísticas entre islas y continentes.", "El movimiento de las placas litosféricas solo afecta a microorganismos anaerobios del núcleo terrestre.", "La fragmentación de masas continentales y la elevación de grandes cordilleras crean barreras físicas duraderas que dividen poblaciones ancestrales e impulsan su divergencia en nuevas especies."], "correct": 3, "explanation": "La dinámica geológica de la Tierra (apertura de océanos, cierre de istmos, orogenias) proporciona el escenario físico fundamental para la vicariancia y la radiación de los clados."}, {"num": 249, "q": "¿Por qué la zoogeografía aporta una de las pruebas más sólidas de la teoría de la evolución?", "options": ["Porque demuestra que las especies fueron creadas de forma independiente en cada isla sin parentesco con el continente vecino.", "Porque demuestra que la distribución de los animales no responde solo al clima actual, sino a su historia evolutiva común y al aislamiento geográfico de sus ancestros.", "Porque prueba que todas las regiones con el mismo clima poseen exactamente las mismas especies.", "Porque niega cualquier relación entre fósiles y fauna actual de una misma región."], "correct": 1, "explanation": "Como ya advirtió Darwin en El origen de las especies, regiones con climas idénticos (como desiertos o selvas de distintos continentes) albergan faunas evolutivamente distintas emparentadas con los grupos vecinos de cada región."}, {"num": 250, "q": "¿Cómo sintetiza la «Unidad 2: Evolución» la conexión entre genética de poblaciones, desarrollo (evo-devo), especiación y zoogeografía?", "options": ["La evolución actúa únicamente sobre individuos aislados durante su vida sin heredarse ni reflejarse en la distribución geográfica.", "La zoogeografía demuestra que la selección natural y los genes Hox no intervienen en la diversificación animal.", "Cada una de estas cuatro disciplinas estudia organismos completamente distintos que no comparten código genético ni historia evolutiva.", "Los cambios génicos y del desarrollo (microevolución) originan novedades fenotípicas que, moldeadas por la selección, la deriva y el aislamiento geográfico o reproductivo, generan nuevas especies (especiación) distribuidas según la historia de la Tierra (zoogeografía)."], "correct": 3, "explanation": "La biología evolutiva moderna integra los mecanismos poblacionales, la regulación del desarrollo, la cladogénesis reproductiva y la historia biogeográfica del planeta para explicar la biodiversidad animal."}];
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + idx;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-num">${item.num}.</span> ${item.q}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.id = `opt-${idx}-${optIdx}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]})</span><span>${optText}</span>`;
+          btn.onclick = () => handleAnswer(idx, optIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.id = "fb-" + idx;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIdx, chosenIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = chosenIdx;
+
+      const item = QUESTIONS[qIdx];
+      const isCorrect = chosenIdx === item.correct;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${qIdx}-${i}`);
+        btn.disabled = true;
+        if (i === chosenIdx) {
+          btn.classList.add(isCorrect ? "correct-chosen" : "wrong-chosen");
+        } else if (!isCorrect && i === item.correct) {
+          btn.classList.add("correct-reveal");
+        }
+      }
+
+      const fb = document.getElementById("fb-" + qIdx);
+      if (isCorrect) {
+        fb.className = "feedback ok";
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.className = "feedback err";
+        fb.innerHTML = `<strong>Incorrecto.</strong> Has marcado la opción ${LETTERS[chosenIdx]}. ${item.explanation}<span class="correct-blue">Respuesta correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function getEvaluationMessage(notaNum) {
+      if (notaNum < 5.0) {
+        return {
+          cls: "grade-msg fail",
+          text: "SUSPENDIDO (nota inferior a 5). Debes repasar detenidamente el documento de la Unidad 2 (bloque de zoogeografía, regiones biogeográficas, dispersión y vicariancia) antes de volver a realizar el cuestionario."
+        };
+      } else if (notaNum < 6.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados."
+        };
+      } else if (notaNum < 7.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles."
+        };
+      } else if (notaNum < 9.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Notable. Demuestras un buen dominio de la materia."
+        };
+      } else {
+        return {
+          cls: "grade-msg pass",
+          text: "Sobresaliente. Dominas por completo el documento estudiado."
+        };
+      }
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const wrong = answered - correct;
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(notaStr);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-score").textContent = `Nota: ${notaStr} / 10`;
+      document.getElementById("progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      document.getElementById("final-score").textContent = `${notaStr} / 10`;
+      document.getElementById("final-detail").textContent = `Has respondido ${answered} de ${QUESTIONS.length} preguntas (${correct} aciertos, ${wrong} fallos).`;
+
+      const gradeBox = document.getElementById("grade-msg");
+      if (answered === 0) {
+        gradeBox.className = "grade-msg";
+        gradeBox.textContent = "Completa las 50 preguntas para obtener tu calificación final y valoración detallada.";
+      } else {
+        const evalRes = getEvaluationMessage(notaNum);
+        gradeBox.className = evalRes.cls;
+        if (answered < QUESTIONS.length) {
+          gradeBox.textContent = `Progreso actual (${answered}/50): ${evalRes.text}`;
+        } else {
+          gradeBox.textContent = evalRes.text;
+        }
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadTxtResults() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      let lines = [
+        "INFORME DE RESULTADOS - ZOOLOGIA UNIDAD 2: EVOLUCION (PARTE 5 DE 5 · PREGUNTAS 201-250)",
+        "=====================================================================================",
+        `Preguntas respondidas: ${answered} / ${QUESTIONS.length}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${answered - correct}`,
+        `Calificacion sobre 10: ${notaStr} / 10`,
+        `Valoracion: ${getEvaluationMessage(parseFloat(notaStr)).text}`,
+        "",
+        "DETALLE POR PREGUNTA:",
+        "---------------------"
+      ];
+      QUESTIONS.forEach((item, idx) => {
+        const ua = userAnswers[idx];
+        const status = ua === null ? "SIN RESPONDER" : (ua === item.correct ? "ACIERTO" : "FALLO");
+        const chosenTxt = ua === null ? "-" : `${LETTERS[ua]}) ${item.options[ua]}`;
+        lines.push(`${item.num}. [${status}] ${item.q}`);
+        lines.push(`   Tu respuesta: ${chosenTxt}`);
+        lines.push(`   Correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad2Parte5.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSelfHtml() {
+      const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad2Parte5.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
