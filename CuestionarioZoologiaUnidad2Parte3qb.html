@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 2: Evolución (Parte 3 de 5 · Preguntas 101-150)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --border: #d1d5db;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-top: 74px;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--primary);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .topbar-stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      max-width: 920px;
+      margin: 6px auto 0;
+      background: rgba(255,255,255,0.25);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+      margin-bottom: 22px;
+    }
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .header-card p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 14px;
+      color: #111827;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--primary);
+    }
+    .opt-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct-chosen .opt-letter {
+      color: var(--green);
+    }
+    .opt-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .opt-btn.wrong-chosen .opt-letter {
+      color: var(--orange);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .opt-btn.correct-reveal .opt-letter {
+      color: var(--blue);
+    }
+    .feedback {
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback.err {
+      display: block;
+      background: var(--orange-bg);
+      border-left: 4px solid var(--orange);
+      color: #7c2d12;
+    }
+    .correct-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 6px;
+    }
+    .summary-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+    }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .grade-msg {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px auto;
+      max-width: 720px;
+      background: var(--primary-light);
+      color: #102a43;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: #9a3412;
+      border: 1.5px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: #1b5e20;
+      border: 1.5px solid var(--green);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; }
+    .action-btn.secondary {
+      background: #374151;
+    }
+    .action-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Zoología · Unidad 2: Evolución (Parte 3 de 5 · Preguntas 101–150)</div>
+      <div class="topbar-stats">
+        <span id="stat-answered">Respondidas: 0 / 50</span>
+        <span id="stat-correct">Aciertos: 0</span>
+        <span id="stat-score">Nota: 0.0 / 10</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <span class="badge">BATERÍA LARGA · BLOQUE 3 DE 5 (PREGUNTAS 101 A 150)</span>
+      <h1>Unidad 2: Evolución — Evo-Devo, Genes Hox y Heterocronías</h1>
+      <p><strong>Instrucciones:</strong> Responde a las 50 preguntas tipo test. Al seleccionar una opción, la pregunta quedará bloqueada y se corregirá al instante: en <strong>verde</strong> si aciertas, o en <strong>naranja</strong> si fallas, mostrando la explicación y la <strong>respuesta correcta destacada en azul</strong>.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="summary-card" id="summary-card">
+      <h2>Resultado del Cuestionario (Parte 3 de 5)</h2>
+      <div class="score-big" id="final-score">0.0 / 10</div>
+      <p id="final-detail">Has respondido 0 de 50 preguntas (0 aciertos, 0 fallos).</p>
+      <div class="grade-msg" id="grade-msg">Completa las 50 preguntas para obtener tu calificación final y valoración detallada.</div>
+      <div class="actions">
+        <button class="action-btn" onclick="downloadTxtResults()">Descargar informe de resultados (.txt)</button>
+        <button class="action-btn secondary" onclick="downloadSelfHtml()">Descargar cuestionario (.html)</button>
+        <button class="action-btn outline" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"num": 101, "q": "¿Cuál es el objetivo central de estudio de la Biología Evolutiva del Desarrollo (Evo-Devo)?", "options": ["Clasificar a los animales únicamente según su distribución geográfica actual en continentes e islas.", "Analizar las mutaciones puntuales del ADN mitocondrial sin relación con la morfogénesis.", "Comparar los procesos del desarrollo embrionario entre distintos taxones para comprender cómo evolucionan los planes corporales.", "Determinar exclusivamente las frecuencias alélicas de una población en equilibrio de Hardy-Weinberg."], "correct": 2, "explanation": "La Evo-Devo estudia cómo los cambios en los mecanismos genéticos y celulares del desarrollo embrionario generan novedades morfológicas y explican la evolución de los planes corporales animales."}, {"num": 102, "q": "En biología evolutiva, ¿qué significan respectivamente los términos «ontogenia» y «filogenia»?", "options": ["La historia evolutiva de un linaje y el desarrollo embrionario de un individuo.", "El desarrollo individual de un organismo desde el cigoto hasta el adulto, y la historia evolutiva de una especie o grupo taxonómico.", "La herencia de caracteres adquiridos y la selección sexual entre machos.", "La especiación en simpatría y el aislamiento reproductivo postcigótico."], "correct": 1, "explanation": "La ontogenia abarca todo el desarrollo de un individuo desde la fecundación hasta la senescencia, mientras que la filogenia representa la historia evolutiva y las relaciones de parentesco de un linaje."}, {"num": 103, "q": "¿Qué enunciaba la «ley biogenética fundamental» formulada por Ernst Haeckel en el siglo XIX?", "options": ["Que todos los genes reguladores mutan a velocidad constante en todos los animales.", "Que la filogenia es completamente independiente de cualquier etapa embrionaria.", "Que los caracteres particulares de una especie aparecen en el embrión antes que los rasgos generales del filo.", "Que la ontogenia es una recapitulación breve y rápida de la filogenia (el embrión atraviesa las formas adultas de sus ancestros)."], "correct": 3, "explanation": "Haeckel propuso que el desarrollo embrionario de un animal (ontogenia) recapitula en orden secuencial las etapas adultas de sus antepasados evolutivos (filogenia)."}, {"num": 104, "q": "¿Por qué la biología moderna rechaza la versión estricta de la recapitulación de Haeckel?", "options": ["Porque los mamíferos carecen de hendiduras faríngeas en cualquier fase de su ontogenia.", "Porque la ontogenia ocurre siempre en sentido inverso a la aparición fósil de los grupos.", "Porque los embriones de vertebrados no comparten ninguna estructura anatómica durante su desarrollo.", "Porque los embriones de especies derivadas se parecen a los embriones de sus ancestros, nunca a sus formas adultas."], "correct": 3, "explanation": "Un embrión humano, por ejemplo, presenta arcos faríngeos similares a los de un embrión de pez, pero jamás adopta la anatomía funcional de un pez adulto."}, {"num": 105, "q": "¿Qué establecen las leyes del desarrollo embrionario de Karl Ernst von Baer?", "options": ["Que cada embrión recapitula exactamente al adulto de la especie inmediatamente anterior.", "Que los embriones de distintos filos convergen hacia una forma adulta idéntica.", "Que los rasgos especializados de la especie se forman en la fase de blástula antes que los del filo.", "Que los caracteres más generales del grupo aparecen en el embrión antes que los caracteres particulares o especializados."], "correct": 3, "explanation": "Von Baer demostró que en los embriones de vertebrados primero surgen los rasgos generales del filo (notocorda, tubo neural) y solo más tarde se diferencian los rasgos propios de clase, orden y especie."}, {"num": 106, "q": "¿Qué describe el modelo del «reloj de arena» (hourglass model) en el desarrollo animal?", "options": ["Una identidad absoluta entre los cigotos de todos los animales y una divergencia lineal desde la primera división.", "Una máxima similitud morfológica y transcriptómica en un estadio intermedio (estadio filotípico), con mayor divergencia al inicio y al final.", "La reducción progresiva del tamaño del genoma a medida que avanza la organogénesis.", "La desaparición de los genes Hox durante la gastrulación de los bilaterales."], "correct": 1, "explanation": "El modelo del reloj de arena muestra que las etapas muy tempranas (segmentación) y tardías divergen bastante entre especies, pero convergen en un estadio medio altamente conservado llamado estadio filotípico."}, {"num": 107, "q": "¿En qué se diferencian los genes reguladores de la «caja de herramientas genética» (genetic toolkit) respecto a los genes estructurales?", "options": ["Codifican exclusivamente enzimas digestivas y proteínas contráctiles del músculo.", "Controlan cuándo, dónde y con qué intensidad se activan o reprimen otros genes durante el desarrollo embrionario.", "Solo están presentes en los vertebrados terrestres y faltan por completo en artrópodos y moluscos.", "No producen proteínas ni ARN reguladores, sino que actúan como lípidos de membrana."], "correct": 1, "explanation": "Los genes de la caja de herramientas codifican factores de transcripción y vías de señalización que dirigen la arquitectura corporal regulando la expresión de genes subordinados."}, {"num": 108, "q": "¿Cómo pueden surgir grandes diferencias morfológicas entre dos especies animales que comparten proteínas casi idénticas?", "options": ["Debido a que la transcripción ocurre exclusivamente en el citoplasma sin participación nuclear.", "Porque las proteínas idénticas cambian su secuencia de aminoácidos sin modificar el ADN.", "Mediante mutaciones en elementos reguladores en cis (enhancers) que alteran el momento, lugar o nivel de expresión génica.", "Por la eliminación completa de todos los factores de transcripción durante la fecundación."], "correct": 2, "explanation": "Los cambios en interruptores reguladores (enhancers) permiten reutilizar los mismos genes maestros en nuevas regiones o momentos del embrión, generando diversidad morfológica."}, {"num": 109, "q": "¿Por qué las mutaciones en secuencias reguladoras específicas de tejido suelen ser evolutivamente más viables que las mutaciones en la región codificante de un gen regulador pleiotrópico?", "options": ["Porque evitan alterar la función de la proteína en todos los demás tejidos donde ese gen pleiotrópico es indispensable.", "Porque los genes reguladores carecen de regiones codificantes en los metazoos.", "Porque las secuencias reguladoras nunca se heredan a la descendencia.", "Porque las mutaciones en regiones codificantes siempre aumentan la eficacia biológica."], "correct": 0, "explanation": "Un gen regulador pleiotrópico actúa en múltiples órganos; mutar su proteína suele ser letal, mientras que mutar un enhancer concreto modifica solo una estructura sin dañar el resto."}, {"num": 110, "q": "¿Qué es la «caja homeótica» (homeobox) característica de genes clave del desarrollo animal?", "options": ["Una membrana extracelular que rodea a la blástula antes de la implantación.", "Un tipo de cromosoma sexual accesorio presente únicamente en los insectos holometábolos.", "Una secuencia conservada de ADN de unos 180 pares de bases que codifica un dominio proteico (homeodominio) de unión al ADN.", "Un orgánulo citoplasmático exclusivo de las células germinales primordiales."], "correct": 2, "explanation": "La caja homeótica es una secuencia de ~180 pb altamente conservada que traduce un homeodominio de 60 aminoácidos capaz de reconocer y regular secuencias diana en el ADN."}, {"num": 111, "q": "¿Cuál es la función primordial de los genes Hox en los animales bilaterales?", "options": ["Regular la glucólisis anaerobia en las fibras musculares esqueléticas.", "Determinar la identidad posicional de las regiones y segmentos a lo largo del eje anteroposterior del cuerpo.", "Controlar el ritmo circadiano de sueño y vigilia en los mamíferos adultos.", "Sintetizar el colágeno fibrilar de la matriz extracelular de las esponjas."], "correct": 1, "explanation": "Los genes Hox actúan como coordenadas moleculares que especifican qué estructuras debe formar cada región a lo largo del eje cabeza-cola (anteroposterior) del embrión."}, {"num": 112, "q": "¿En qué consiste la «colinealidad espacial» de los genes Hox?", "options": ["En que todos los genes Hox se expresan simultáneamente con la misma intensidad en todas las células del cuerpo.", "En que la longitud de cada gen Hox es proporcional a la longitud total del animal adulto.", "En que el orden lineal de los genes Hox en el cromosoma (de 3' a 5') coincide con el orden de sus dominios de expresión desde la región anterior hacia la posterior.", "En que los genes Hox están dispersos al azar por todos los cromosomas sin formar agrupaciones."], "correct": 2, "explanation": "La colinealidad espacial implica que los genes situados hacia el extremo 3' del clúster se expresan en regiones anteriores (cabeza/tórax) y los del extremo 5' en regiones cada vez más posteriores."}, {"num": 113, "q": "¿Qué significa la «colinealidad temporal» observada en muchos complejos de genes Hox?", "options": ["Que los genes Hox solo se activan durante la senescencia del organismo.", "Que cada gen Hox permanece activo exactamente durante 24 horas seguidas.", "Que los genes situados en el extremo 3' se activan más temprano en el desarrollo que los situados hacia el extremo 5'.", "Que los genes del extremo 5' se transcriben antes de la fecundación del ovocito."], "correct": 2, "explanation": "Además de ordenarse en el espacio, los genes Hox muestran colinealidad temporal: los genes 3' anteriores se encienden primero y los 5' posteriores se activan secuencialmente más tarde."}, {"num": 114, "q": "¿Qué ocurre cuando se produce una mutación homeótica como Antennapedia en la mosca Drosophila melanogaster?", "options": ["El embrión detiene su desarrollo en el estadio de mórula sin formar blastodermo.", "La mosca pierde todos sus pigmentos oculares pero conserva intactos todos sus apéndices.", "Se duplica el número de cromosomas convirtiendo al individuo en tetraploide.", "Una parte del cuerpo adquiere la identidad de otra estructura distinta, desarrollando patas en lugar de antenas en la cabeza."], "correct": 3, "explanation": "Las mutaciones homeóticas transforman la identidad de un segmento corporal en la de otro: en Antennapedia, la expresión ectópica de un gen Hox torácico en la cabeza origina patas donde irían antenas."}, {"num": 115, "q": "¿Cuántos complejos o clústeres de genes Hox presentan típicamente los vertebrados mandibulados frente a la mayoría de invertebrados como el anfioxo o Drosophila?", "options": ["Un único complejo en vertebrados frente a cuatro complejos en Drosophila.", "Ningún complejo Hox en vertebrados, ya que fueron sustituidos por cloroplastos.", "Cuatro complejos (HoxA, HoxB, HoxC y HoxD) en vertebrados frente a un único complejo ancestral en la mayoría de invertebrados.", "Veinte complejos idénticos en todos los metazoos sin excepción."], "correct": 2, "explanation": "Durante el origen de los vertebrados ocurrieron dos rondas de duplicación genómica completa que multiplicaron el único complejo Hox ancestral en cuatro clústeres (HoxA, B, C y D)."}, {"num": 116, "q": "¿Qué consecuencia evolutiva tuvieron las duplicaciones de los complejos Hox en los vertebrados?", "options": ["Aportaron redundancia genética que permitió a los genes duplicados adquirir nuevas funciones (neofuncionalización) y diversificar el plan corporal.", "Eliminar la simetría bilateral en todos los gnatostomados.", "Impidieron el desarrollo de extremidades pares y mandíbulas.", "Redujeron la diversidad anatómica al impedir cualquier diferenciación regional de la columna vertebral."], "correct": 0, "explanation": "Al existir varias copias de cada grupo parálogo, unas copias mantuvieron la función básica mientras otras pudieron divergir y especializarse en nuevas estructuras como mandíbulas o extremidades."}, {"num": 117, "q": "¿A qué se denomina «homología profunda» (deep homology) en Evo-Devo?", "options": ["A los fósiles enterrados a mayor profundidad en los estratos del Cámbrico.", "A la identidad cromosómica entre los gametos masculinos y femeninos de una misma especie.", "A la conservación de los mismos genes reguladores maestros para dirigir el desarrollo de estructuras morfológicamente dispares en linajes muy alejados.", "A la similitud superficial entre estructuras análogas sin ninguna base genética compartida."], "correct": 2, "explanation": "La homología profunda demuestra que órganos estructuralmente diferentes (como el ojo compuesto de insectos y el ojo en cámara de vertebrados) comparten circuitos genéticos reguladores heredados de un ancestro común."}, {"num": 118, "q": "¿Qué gen maestro ilustra clásicamente la homología profunda al controlar el desarrollo ocular tanto en insectos como en vertebrados?", "options": ["El gen de la pepsina gástrica.", "El gen Pax6 (homólogo de eyeless en Drosophila).", "El gen de la hemoglobina beta.", "El gen de la queratina epidérmica."], "correct": 1, "explanation": "Pax6 inicia la cascada de formación ocular en animales tan distantes como moscas, calamares y ratones; incluso el gen Pax6 de ratón puede inducir ojos ectópicos en Drosophila."}, {"num": 119, "q": "¿Cómo se define el concepto evolutivo de «heterocronía»?", "options": ["La aparición de un órgano en una región anatómica diferente a la del antepasado.", "El desplazamiento de una población hacia un nuevo continente por deriva continental.", "La coexistencia de dos especies crípticas en el mismo hábitat sin hibridación.", "Un cambio evolutivo en el ritmo, la velocidad o el momento de inicio y finalización de un proceso del desarrollo respecto al ancestro."], "correct": 3, "explanation": "La heterocronía es una alteración evolutiva en la cronología o velocidad relativa de los eventos del desarrollo somático y/o reproductivo en comparación con la especie ancestral."}, {"num": 120, "q": "¿Cuáles son los dos grandes resultados morfológicos opuestos en los que se agrupan las heterocronías?", "options": ["Pedomorfosis y peramorfosis.", "Alopatría y simpatría.", "Anisogamia y partenogénesis.", "Homología y homoplasia."], "correct": 0, "explanation": "Las heterocronías desembocan en pedomorfosis (el adulto conserva rasgos juveniles ancestrales) o en peramorfosis (el adulto lleva el desarrollo de un rasgo más allá del estado adulto ancestral)."}, {"num": 121, "q": "¿Qué es la «pedomorfosis» en evolución y desarrollo?", "options": ["La retención de rasgos juveniles o larvarios ancestrales en el individuo adulto sexualmente maduro de una especie descendiente.", "La adquisición de caracteres hiperdesarrollados en la vejez del individuo.", "La pérdida completa de la reproducción sexual en favor de la gemación.", "La aceleración extrema del envejecimiento celular tras la primera puesta."], "correct": 0, "explanation": "En la pedomorfosis, los descendientes alcanzan la madurez sexual conservando la morfología juvenil o larvaria que presentaban sus antepasados antes de ser adultos."}, {"num": 122, "q": "¿Qué es la «peramorfosis» en el estudio de las heterocronías?", "options": ["La regresión de los órganos reproductores tras alcanzar la talla máxima.", "El desarrollo exagerado o prolongado de una estructura que supera el grado de desarrollo adulto alcanzado por el ancestro.", "La detención temprana del crecimiento corporal dejando al adulto con aspecto embrionario.", "La transformación de una larva nadadora en un organismo sésil sin metamorfosis."], "correct": 1, "explanation": "La peramorfosis ocurre cuando el desarrollo somático continúa más allá del punto terminal ancestral, generando adultos con rasgos hipertrofiados o más complejos."}, {"num": 123, "q": "¿Qué mecanismo heterocrónico concreto define a la «neotenia»?", "options": ["La ralentización de la velocidad del desarrollo somático mientras la maduración sexual ocurre en el momento normal.", "La aceleración de la maduración sexual mientras el crecimiento somático avanza a velocidad normal.", "El retraso de la maduración sexual prolongando el crecimiento durante décadas.", "La duplicación completa del genoma durante la segmentación del cigoto."], "correct": 0, "explanation": "En la neotenia, el reloj reproductivo avanza a ritmo normal, pero el desarrollo somático se frena (tasa más lenta), de modo que al llegar la madurez sexual el cuerpo aún conserva forma juvenil."}, {"num": 124, "q": "¿Qué caracteriza al mecanismo heterocrónico denominado «progénesis»?", "options": ["La maduración sexual se acelera y ocurre precozmente, deteniendo de forma temprana el desarrollo somático.", "El inicio de la organogénesis se retrasa hasta después de la madurez sexual.", "El desarrollo somático se acelera el doble de rápido que en el ancestro.", "La tasa de crecimiento corporal es idéntica a la ancestral pero dura el doble de tiempo."], "correct": 0, "explanation": "La progénesis produce pedomorfosis porque las gónadas maduran antes de tiempo y detienen el crecimiento somático, originando adultos sexualmente funcionales de tamaño reducido y aspecto juvenil."}, {"num": 125, "q": "¿Qué ocurre en el mecanismo heterocrónico llamado «posdesplazamiento»?", "options": ["Un órgano se forma antes de que ocurra la gastrulación.", "Un proceso del desarrollo somático comienza más tarde de lo habitual, por lo que al llegar la madurez alcanza menor desarrollo (pedomorfosis).", "La velocidad de división celular se triplica en los tejidos adultos.", "La maduración sexual se adelanta a la fase de blástula."], "correct": 1, "explanation": "El posdesplazamiento retrasa el momento de inicio (onset) de un rasgo somático manteniendo la velocidad y el final normales, lo que da lugar a un carácter menos desarrollado (pedomórfico)."}, {"num": 126, "q": "¿Cuál es la diferencia fundamental entre «neotenia» y «progénesis», si ambas producen adultos pedomórficos?", "options": ["La neotenia produce peramorfosis y la progénesis produce alometría negativa.", "La neotenia solo ocurre en plantas y la progénesis únicamente en vertebrados.", "La neotenia ralentiza el desarrollo somático (con talla adulta similar al ancestro), mientras que la progénesis adelanta la maduración sexual (originando adultos más pequeños).", "En la neotenia no hay reproducción sexual y en la progénesis no hay desarrollo embrionario."], "correct": 2, "explanation": "Aunque ambas dejan rasgos juveniles en el adulto, la neotenia frena la velocidad somática (conservando tamaño grande), mientras que la progénesis trunca el crecimiento al adelantar la madurez gonadal (miniaturización)."}, {"num": 127, "q": "¿Qué anfibio urodelo constituye el ejemplo zoológico más emblemático de neotenia al alcanzar la madurez sexual conservando branquias externas y vida acuática?", "options": ["El sapo partero común (Alytes obstetricans).", "La cecilia tropical (Siphonops annulatus).", "La rana toro americana (Lithobates catesbeianus).", "El ajolote mexicano (Ambystoma mexicanum)."], "correct": 3, "explanation": "El ajolote (Ambystoma mexicanum) alcanza la madurez sexual y se reproduce manteniendo su morfología larvaria acuática (branquias externas plumosas y aleta caudal) sin sufrir metamorfosis."}, {"num": 128, "q": "¿Qué factor fisiológico explica el mantenimiento del estado neoténico en el ajolote (Ambystoma mexicanum)?", "options": ["La ausencia total de glándula hipófisis y de sistema nervioso central.", "Una baja secreción o respuesta a las hormonas tiroideas (tiroxina), que normalmente desencadenan la metamorfosis hacia el adulto terrestre.", "Una producción excesiva de insulina pancreática durante la fase larvaria.", "La presencia de cloroplastos simbiontes en las branquias externas."], "correct": 1, "explanation": "La metamorfosis en anfibios depende de las hormonas tiroideas; en el ajolote la baja actividad del eje hipotálamo-hipófisis-tiroides mantiene el estado larvario adulto, aunque puede inducirse administrando tiroxina."}, {"num": 129, "q": "¿Qué rasgos de la evolución humana (Homo sapiens) se interpretan frecuentemente como resultado de procesos neoténicos respecto a otros primates?", "options": ["La aparición de branquias funcionales durante la infancia.", "El cráneo globoso con cara plana, menor prognatismo, ausencia de arcos superciliares marcados y prolongada plasticidad cerebral.", "La pérdida completa del pulgar oponible y la reducción de la capacidad craneal.", "El desarrollo de grandes crestas sagitales y caninos muy prominentes en el adulto."], "correct": 1, "explanation": "El cráneo de un humano adulto conserva proporciones muy semejantes a las de las crías jóvenes de chimpancé (bóveda craneal grande, rostro plano, foramen magno ventral) y prolonga el periodo de aprendizaje."}, {"num": 130, "q": "¿Qué propuso la hipótesis clásica de Walter Garstang sobre el origen de los cordados/vertebrados?", "options": ["Que se originaron por pedomorfosis a partir de una larva nadadora libre similar a la de los tunicados (ascidias), que adquirió madurez sexual sin fijarse al sustrato.", "Que surgieron por peramorfosis a partir de artrópodos terrestres gigantes.", "Que aparecieron por simbiosis entre un anélido y un equinodermo adulto.", "Que derivan directamente de esponjas calcáreas que desarrollaron huesos."], "correct": 0, "explanation": "Garstang sugirió que la larva renacuajo de un ancestro tipo tunicado (con notocorda, tubo neural dorsal y cola postanal) adelantó su madurez sexual (pedomorfosis) suprimiendo la fase adulta sésil."}, {"num": 131, "q": "¿Qué mecanismo heterocrónico produce peramorfosis al retrasar la maduración sexual y prolongar así el periodo de crecimiento somático?", "options": ["Neotenia.", "Progénesis.", "Hipermorfosis.", "Posdesplazamiento."], "correct": 2, "explanation": "En la hipermorfosis se retrasa el final del desarrollo (offset) por una maduración sexual tardía, permitiendo que el cuerpo o ciertas estructuras sigan creciendo más allá del límite ancestral."}, {"num": 132, "q": "¿Qué ejemplo fósil clásico ilustra la peramorfosis (y la alometría positiva) mediante una cornamenta de envergadura descomunal?", "options": ["El trilobites cámbrico Olenellus.", "El braquiópodo inarticulado Lingula.", "El celacanto actual Latimeria chalumnae.", "El ciervo gigante irlandés (Megaloceros giganteus)."], "correct": 3, "explanation": "Megaloceros giganteus desarrolló astas de hasta 3,5 metros de envergadura como resultado de una prolongación del crecimiento (hipermorfosis) combinada con alometría positiva respecto al tamaño corporal."}, {"num": 133, "q": "¿En qué consiste el mecanismo heterocrónico de «aceleración»?", "options": ["En retrasar el inicio de la segmentación del cigoto durante varios meses.", "En adelantar la muerte celular programada antes de formar las extremidades.", "En frenar el ritmo de división celular hasta detener el crecimiento embrionario.", "En aumentar la velocidad del desarrollo somático manteniendo la duración normal, lo que produce un rasgo peramórfico."], "correct": 3, "explanation": "La aceleración incrementa la tasa de crecimiento o diferenciación de un órgano durante el mismo intervalo temporal que el ancestro, logrando un estado final más desarrollado (peramórfico)."}, {"num": 134, "q": "¿Cómo actúa el mecanismo heterocrónico denominado «predesplazamiento»?", "options": ["Desplaza los ojos hacia la región caudal del abdomen.", "Retrasa el inicio de la maduración gonadal hasta el final de la vida.", "Adelanta el momento de inicio (onset) de un proceso somático manteniendo la velocidad y el final normales, originando un rasgo peramórfico.", "Reduce a la mitad el número de segmentos torácicos en los insectos."], "correct": 2, "explanation": "Al iniciarse antes en la ontogenia (predesplazamiento) y crecer al mismo ritmo hasta el mismo momento final, la estructura dispone de más tiempo de desarrollo y alcanza un grado peramórfico."}, {"num": 135, "q": "¿Qué define el concepto de «heterotopía» en biología evolutiva del desarrollo?", "options": ["La separación geográfica de dos poblaciones por una cordillera montañosa.", "Un cambio evolutivo en la localización espacial donde se expresa un gen o se desarrolla una estructura anatómica respecto al ancestro.", "La variación en la temperatura óptima de actividad de una enzima digestiva.", "Un cambio exclusivamente en la velocidad de división mitótica del cigoto."], "correct": 1, "explanation": "La heterotopía es una modificación en el lugar del cuerpo donde se activa un programa de desarrollo o se forma un órgano (por ejemplo, cambios de posición en apéndices o estructuras tegumentarias)."}, {"num": 136, "q": "¿Cuál de los siguientes casos ejemplifica una «heterotopía» en la evolución de los vertebrados?", "options": ["La conservación exacta de la misma posición de las branquias en todos los peces.", "El aumento del tamaño cerebral sin cambio de posición en los cetáceos.", "La reducción del tamaño corporal en mamíferos insulares.", "El desplazamiento evolutivo de las aletas pélvicas hacia una posición anterior (torácica o yugular) en muchos peces teleósteos derivados."], "correct": 3, "explanation": "En los peces teleósteos más derivados, las aletas pélvicas se han desplazado espacialmente hacia delante situándose debajo o incluso por delante de las pectorales, un caso típico de heterotopía."}, {"num": 137, "q": "¿A qué se refiere el término «heterometría» dentro de los mecanismos de cambio del desarrollo en Evo-Devo?", "options": ["A la pérdida de la simetría radial en los cnidarios adultos.", "A la aparición de un tejido completamente nuevo inexistente en cualquier otro animal.", "A la medición de la profundidad oceánica donde habitan los equinodermos.", "Al cambio evolutivo en la cantidad o proporción de un producto génico o estructura desarrollada respecto al ancestro."], "correct": 3, "explanation": "La heterometría alude a cambios cuantitativos (más o menos cantidad de expresión génica, mayor o menor tamaño relativo de un órgano, como las diferencias de grosor y longitud del pico en los pinzones de Darwin)."}, {"num": 138, "q": "¿Qué distingue a la «heterotipia» frente a la heterocronía, la heterotopía y la heterometría?", "options": ["Se refiere exclusivamente al desplazamiento de las aletas hacia la cabeza.", "Implica un cambio cualitativo en el tipo o naturaleza bioquímica/estructural de un carácter, generando una novedad de tipo.", "Es sinónimo de crecimiento estrictamente isométrico.", "Consiste únicamente en adelantar dos días la eclosión del huevo."], "correct": 1, "explanation": "La heterotipia supone un cambio cualitativo en la naturaleza misma del producto o estructura (por ejemplo, la evolución de nuevas proteínas como las cristalinas del cristalino a partir de enzimas metabólicas)."}, {"num": 139, "q": "¿Qué es el «crecimiento alométrico» (alometría) durante el desarrollo de un animal?", "options": ["El aumento de tamaño debido exclusivamente a la acumulación de agua extracelular.", "El crecimiento de distintas partes u órganos del cuerpo a tasas diferentes respecto al crecimiento del tamaño corporal total.", "La detención total del crecimiento celular inmediatamente después de nacer.", "El crecimiento exactamente igual en porcentaje de todos los órganos desde el embrión hasta el adulto."], "correct": 1, "explanation": "La alometría describe cómo las proporciones corporales cambian con el tamaño porque unos órganos crecen más rápido (alometría positiva) o más lento (alometría negativa) que el conjunto del cuerpo."}, {"num": 140, "q": "¿Cuál es la diferencia entre «crecimiento isométrico» y «crecimiento alométrico»?", "options": ["En el isométrico las proporciones entre partes se mantienen constantes al crecer; en el alométrico las proporciones cambian con el tamaño.", "No existe ninguna diferencia: ambos términos designan el mismo fenómeno.", "El isométrico implica mutaciones cromosómicas y el alométrico no tiene base genética.", "El isométrico solo ocurre en animales acuáticos y el alométrico solo en terrestres."], "correct": 0, "explanation": "En la isometría la forma permanece invariante al aumentar el tamaño (coeficiente alométrico = 1), mientras que en la alometría la forma cambia necesariamente al variar la escala corporal."}, {"num": 141, "q": "¿Qué ejemplo zoológico ilustra de forma clásica la alometría positiva en un apéndice corporal?", "options": ["La pinza hipertrofiada de los machos del cangrejo violinista (género Uca), que crece mucho más deprisa que el resto del caparazón.", "El diámetro constante de los ojos de los mamíferos respecto al tamaño del corazón.", "La igualdad de tamaño entre las dos valvas de un mejillón adulto.", "La reducción progresiva de las alas en las avestruces adultas."], "correct": 0, "explanation": "En los machos del cangrejo violinista (Uca), la quela mayor crece con fuerte alometría positiva, llegando a representar casi la mitad del peso corporal en los ejemplares más grandes."}, {"num": 142, "q": "¿Por qué la «modularidad» del desarrollo facilita la evolución morfológica de los animales?", "options": ["Porque elimina la necesidad de información posicional durante la embriogénesis.", "Porque obliga a que todas las partes del cuerpo cambien exactamente en la misma proporción.", "Porque organiza el cuerpo en unidades semiindependientes (módulos) que pueden modificarse evolutivamente sin desestabilizar el funcionamiento de los demás módulos.", "Porque impide que cualquier gen se exprese en más de una célula del organismo."], "correct": 2, "explanation": "Al estar compartimentado en módulos (segmentos, extremidades, piezas bucales), un módulo puede especializarse o cambiar de forma sin comprometer la viabilidad del resto del organismo."}, {"num": 143, "q": "¿Qué es la «plasticidad fenotípica» (o polifenismo del desarrollo) frente a señales ambientales?", "options": ["El cambio aleatorio de la secuencia de nucleótidos provocado por la selección sexual.", "La capacidad de un mismo genotipo para producir distintos fenotipos morfológicos, fisiológicos o conductuales según las condiciones del ambiente durante el desarrollo.", "La hibridación fértil entre dos géneros distintos de vertebrados.", "La incapacidad absoluta del ambiente para influir en la expresión de los genes."], "correct": 1, "explanation": "La plasticidad fenotípica permite que individuos genéticamente idénticos o muy similares desarrollen morfos distintos en respuesta a factores ambientales como dieta, temperatura o presencia de depredadores."}, {"num": 144, "q": "¿Cuál de los siguientes es un ejemplo zoológico claro de polifenismo (plasticidad del desarrollo)?", "options": ["El grupo sanguíneo ABO en los seres humanos.", "La determinación cromosómica XX/XY del sexo en los mamíferos placentarios.", "La presencia de cuatro extremidades en todos los tetrápodos.", "La diferenciación entre abeja reina fértil y obrera estéril a partir de larvas con el mismo potencial genético según la alimentación recibida."], "correct": 3, "explanation": "En las abejas melíferas, una misma larva hembra diploide puede convertirse en reina o en obrera dependiendo de si es alimentada continuamente con jalea real o con polen y néctar."}, {"num": 145, "q": "¿Qué describió Conrad Waddington bajo el concepto de «asimilación genética»?", "options": ["El proceso por el cual un fenotipo inicialmente inducido por un estímulo ambiental acaba fijándose genéticamente tras varias generaciones de selección, apareciendo incluso sin el estímulo.", "La digestión enzimática de los ácidos nucleicos en el tubo digestivo.", "La pérdida de heterocigosidad por deriva genética en poblaciones isleñas.", "La transferencia horizontal de genes entre bacterias y arqueas en el océano primitivo."], "correct": 0, "explanation": "Waddington demostró que un rasgo plástico desencadenado inicialmente por el ambiente puede quedar asimilado en el genoma mediante selección de variantes reguladoras subyacentes."}, {"num": 146, "q": "¿A qué llamó Waddington «canalización» del desarrollo embrionario?", "options": ["A la capacidad de las vías del desarrollo para amortiguar perturbaciones genéticas o ambientales y producir un fenotipo estándar estable.", "A la pérdida completa de regulación génica en los tejidos adultos.", "A la migración de especies marinas a través de canales artificiales.", "A la formación exclusiva de vasos sanguíneos durante la neurulación."], "correct": 0, "explanation": "La canalización explica por qué los individuos de una especie mantienen una anatomía sorprendentemente uniforme a pesar de albergar numerosas mutaciones silenciosas y variaciones ambientales."}, {"num": 147, "q": "¿Cómo influyen las «constricciones del desarrollo» (developmental constraints) en la evolución animal?", "options": ["Permiten que cualquier forma geométrica imaginable aparezca con la misma probabilidad en cualquier filo.", "Garantizan que todas las especies evolucionen siempre hacia un mayor tamaño corporal.", "Aceleran la tasa de mutación únicamente en los cromosomas sexuales.", "Limitan o sesgan las direcciones posibles del cambio morfológico debido a las propiedades internas de los sistemas embrionarios, como el número casi fijo de 7 vértebras cervicales en mamíferos."], "correct": 3, "explanation": "Las constricciones del desarrollo restringen el espacio morfológico accesible: por ejemplo, alterar el número de vértebras cervicales en mamíferos suele asociarse a graves defectos pleiotrópicos."}, {"num": 148, "q": "¿Qué es una «exaptación», término acuñado por Stephen Jay Gould y Elisabeth Vrba?", "options": ["Un órgano vestigial que nunca tuvo utilidad en ningún ancestro.", "Una mutación letal que elimina por completo una población en una sola generación.", "Una estructura que evolucionó originalmente para una función (o sin función adaptativa) y fue cooptada posteriormente para desempeñar una nueva función distinta.", "La adaptación exclusiva de un parásito a un único hospedador definitivo."], "correct": 2, "explanation": "Las exaptaciones son rasgos cooptados para un uso nuevo: por ejemplo, las plumas surgieron en dinosaurios terópodos para aislamiento térmico o exhibición y luego fueron cooptadas para el vuelo."}, {"num": 149, "q": "¿Cuál es la diferencia conceptual entre una «adaptación» en sentido estricto y una «exaptación»?", "options": ["La adaptación fue moldeada por la selección natural para su función actual, mientras que la exaptación surgió por otra razón y luego fue reutilizada para la función actual.", "La adaptación ocurre en el adulto y la exaptación exclusivamente en el cigoto.", "No existe distinción alguna entre ambos conceptos en biología evolutiva.", "La adaptación no tiene base hereditaria y la exaptación solo ocurre en microorganismos."], "correct": 0, "explanation": "Distinguir adaptación de exaptación evita asumir que la utilidad actual de un órgano coincide necesariamente con la presión selectiva que originó su aparición."}, {"num": 150, "q": "En síntesis, ¿cuál es la principal aportación de la Evo-Devo a la teoría evolutiva moderna?", "options": ["Explicar el origen de las novedades morfológicas y los grandes cambios de plan corporal mediante modificaciones en la regulación temporal, espacial y combinatoria de una caja de herramientas genética muy conservada.", "Probar que cada filo animal posee genes completamente exclusivos sin homología con ningún otro ser vivo.", "Demostrar que la selección natural no actúa sobre los fenotipos animales.", "Sustituir por completo la genética de poblaciones por el fijismo tipológico."], "correct": 0, "explanation": "La Evo-Devo integra desarrollo y evolución mostrando que la diversidad animal nace sobre todo de reconfigurar cuándo, dónde y cuánto se expresan genes reguladores altamente conservados."}];
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + idx;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-num">${item.num}.</span> ${item.q}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.id = `opt-${idx}-${optIdx}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]})</span><span>${optText}</span>`;
+          btn.onclick = () => handleAnswer(idx, optIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.id = "fb-" + idx;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIdx, chosenIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = chosenIdx;
+
+      const item = QUESTIONS[qIdx];
+      const isCorrect = chosenIdx === item.correct;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${qIdx}-${i}`);
+        btn.disabled = true;
+        if (i === chosenIdx) {
+          btn.classList.add(isCorrect ? "correct-chosen" : "wrong-chosen");
+        } else if (!isCorrect && i === item.correct) {
+          btn.classList.add("correct-reveal");
+        }
+      }
+
+      const fb = document.getElementById("fb-" + qIdx);
+      if (isCorrect) {
+        fb.className = "feedback ok";
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.className = "feedback err";
+        fb.innerHTML = `<strong>Incorrecto.</strong> Has marcado la opción ${LETTERS[chosenIdx]}. ${item.explanation}<span class="correct-blue">Respuesta correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function getEvaluationMessage(notaNum) {
+      if (notaNum < 5.0) {
+        return {
+          cls: "grade-msg fail",
+          text: "SUSPENDIDO (nota inferior a 5). Debes repasar detenidamente los apuntes de la Unidad 2 (bloque de Evo-Devo, genes Hox y heterocronías) antes de volver a realizar el cuestionario."
+        };
+      } else if (notaNum < 6.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados."
+        };
+      } else if (notaNum < 7.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles."
+        };
+      } else if (notaNum < 9.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Notable. Demuestras un buen dominio de la materia."
+        };
+      } else {
+        return {
+          cls: "grade-msg pass",
+          text: "Sobresaliente. Dominas por completo el documento estudiado."
+        };
+      }
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const wrong = answered - correct;
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(notaStr);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-score").textContent = `Nota: ${notaStr} / 10`;
+      document.getElementById("progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      document.getElementById("final-score").textContent = `${notaStr} / 10`;
+      document.getElementById("final-detail").textContent = `Has respondido ${answered} de ${QUESTIONS.length} preguntas (${correct} aciertos, ${wrong} fallos).`;
+
+      const gradeBox = document.getElementById("grade-msg");
+      if (answered === 0) {
+        gradeBox.className = "grade-msg";
+        gradeBox.textContent = "Completa las 50 preguntas para obtener tu calificación final y valoración detallada.";
+      } else {
+        const evalRes = getEvaluationMessage(notaNum);
+        gradeBox.className = evalRes.cls;
+        if (answered < QUESTIONS.length) {
+          gradeBox.textContent = `Progreso actual (${answered}/50): ${evalRes.text}`;
+        } else {
+          gradeBox.textContent = evalRes.text;
+        }
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadTxtResults() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      let lines = [
+        "INFORME DE RESULTADOS - ZOOLOGIA UNIDAD 2: EVOLUCION (PARTE 3 DE 5 · PREGUNTAS 101-150)",
+        "=====================================================================================",
+        `Preguntas respondidas: ${answered} / ${QUESTIONS.length}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${answered - correct}`,
+        `Calificacion sobre 10: ${notaStr} / 10`,
+        `Valoracion: ${getEvaluationMessage(parseFloat(notaStr)).text}`,
+        "",
+        "DETALLE POR PREGUNTA:",
+        "---------------------"
+      ];
+      QUESTIONS.forEach((item, idx) => {
+        const ua = userAnswers[idx];
+        const status = ua === null ? "SIN RESPONDER" : (ua === item.correct ? "ACIERTO" : "FALLO");
+        const chosenTxt = ua === null ? "-" : `${LETTERS[ua]}) ${item.options[ua]}`;
+        lines.push(`${item.num}. [${status}] ${item.q}`);
+        lines.push(`   Tu respuesta: ${chosenTxt}`);
+        lines.push(`   Correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad2Parte3.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSelfHtml() {
+      const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad2Parte3.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
