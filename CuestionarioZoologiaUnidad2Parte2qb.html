@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 2: Evolución (Parte 2 de 5: Preguntas 51-100)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1b4965;
+      --primary-light: #2c6e91;
+      --accent: #0077b6;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dbe3ec;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .sticky-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .stat-badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: #eef3f8;
+      color: var(--primary);
+    }
+    .stat-badge.ok {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .stat-badge.err {
+      background: var(--orange-bg);
+      color: var(--orange);
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e5ecf3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    button.btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    button.btn:hover {
+      opacity: 0.92;
+    }
+    button.btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary) !important;
+    }
+    main {
+      max-width: 920px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem 1.4rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .q-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    .q-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .q-text {
+      font-weight: 600;
+      font-size: 1.03rem;
+      color: var(--text);
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      width: 100%;
+      text-align: left;
+      background: #f9fbfd;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #eef5fc;
+      border-color: var(--accent);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 0.08rem;
+    }
+    /* Acierto: Verde #2e7d32 */
+    .option-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #1b5e20;
+      font-weight: 600;
+    }
+    .option-btn.correct-chosen .opt-letter {
+      background: var(--green);
+      color: #ffffff;
+    }
+    /* Error elegido: Naranja #e65100 */
+    .option-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: #bf360c;
+      font-weight: 600;
+    }
+    .option-btn.wrong-chosen .opt-letter {
+      background: var(--orange);
+      color: #ffffff;
+    }
+    /* Respuesta correcta revelada en azul tras fallo: #1565c0 */
+    .option-btn.correct-reveal-blue {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: #0d47a1;
+      font-weight: 600;
+    }
+    .option-btn.correct-reveal-blue .opt-letter {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .feedback-box {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      display: none;
+    }
+    .feedback-box.visible {
+      display: block;
+    }
+    .feedback-box.ok {
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback-box.error {
+      background: var(--blue-bg);
+      border-left: 4px solid var(--blue);
+      color: #0d47a1;
+    }
+    .correct-answer-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 0.35rem;
+    }
+    .result-panel {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-top: 2rem;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(27, 73, 101, 0.1);
+      display: none;
+    }
+    .result-panel.visible {
+      display: block;
+    }
+    .grade-big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0.4rem 0;
+    }
+    .grade-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .grade-msg {
+      font-size: 1.08rem;
+      font-weight: 600;
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      margin: 1rem auto 1.25rem;
+      max-width: 720px;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: var(--orange);
+      border: 1px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+    .result-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Zoología · Unidad 2: Evolución</h1>
+    <p>Batería de 250 preguntas · Parte 2 de 5 (Preguntas 51 a 100: Mecanismos de la evolución, Tipos de selección, Adaptación, Selección sexual, Exaptación y Características del proceso evolutivo)</p>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="stats">
+        <span class="stat-badge" id="stat-progress">Respondidas: 0 / 50</span>
+        <span class="stat-badge ok" id="stat-correct">Aciertos: 0</span>
+        <span class="stat-badge err" id="stat-wrong">Fallos: 0</span>
+        <span class="stat-badge" id="stat-grade">Nota provisional: 0.0 / 10</span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-outline" onclick="downloadHtmlFile()">Descargar HTML</button>
+        <button class="btn btn-accent" onclick="downloadResults()">Descargar resultados</button>
+        <button class="btn btn-primary" onclick="resetQuiz()">Reiniciar</button>
+      </div>
+    </div>
+    <div class="sticky-inner">
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div id="quiz-container"></div>
+
+    <div class="result-panel" id="result-panel">
+      <h2>Resultado Final · Parte 2 de 5</h2>
+      <div class="grade-big" id="final-grade">0.0 / 10</div>
+      <div class="grade-sub" id="final-detail">0 aciertos de 50 preguntas (0%)</div>
+      <div class="grade-msg" id="final-message"></div>
+      <div class="result-buttons">
+        <button class="btn btn-primary" onclick="resetQuiz()">Volver a hacer el cuestionario</button>
+        <button class="btn btn-accent" onclick="downloadResults()">Descargar informe de resultados (.txt)</button>
+        <button class="btn btn-outline" onclick="downloadHtmlFile()">Guardar copia del cuestionario (.html)</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Material de estudio basado estrictamente en «Apuntes-Zoologia-Unidad2-Evolucion.pdf» · Archivo: CuestionarioZoologiaUnidad2Parte2.html
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "q": "¿Cuál de las siguientes afirmaciones define correctamente las mutaciones como mecanismo de la evolución?",
+    "options": [
+      "Son cambios en el ADN que ocurren al azar, sin que el ambiente provoque las que serían útiles.",
+      "Son modificaciones reversibles en las histonas provocadas por la necesidad de adaptarse al clima.",
+      "Son desplazamientos de individuos entre poblaciones que homogeneizan las frecuencias génicas.",
+      "Son cambios dirigidos en el genoma que aparecen exclusivamente cuando la especie está en peligro."
+    ],
+    "correct": 0,
+    "explanation": "Según los apuntes, las mutaciones son cambios en el ADN que ocurren al azar; el ambiente no provoca las mutaciones que resultarían útiles."
+  },
+  {
+    "q": "¿Qué estudia la epigenética dentro de los mecanismos evolutivos del tema?",
+    "options": [
+      "Las sustituciones permanentes de nucleótidos que crean nuevos alelos en el ADN.",
+      "Los cambios heredables en la expresión de los genes sin alterar la secuencia del ADN.",
+      "El aislamiento reproductivo causado por barreras geográficas entre dos continentes.",
+      "La pérdida aleatoria de alelos en poblaciones de tamaño muy reducido."
+    ],
+    "correct": 1,
+    "explanation": "La epigenética abarca los cambios heredables en la expresión de los genes sin modificar la secuencia del ADN."
+  },
+  {
+    "q": "¿Qué dos mecanismos moleculares se citan en los apuntes como ejemplos de regulación epigenética?",
+    "options": [
+      "La duplicación cromosómica y la inversión pericéntrica.",
+      "La selección disruptiva y la deriva genética.",
+      "La metilación y las modificaciones en las histonas.",
+      "La hibridación interespecífica y la poliploidía."
+    ],
+    "correct": 2,
+    "explanation": "En el apartado 3 se mencionan explícitamente la metilación y las histonas como mecanismos epigenéticos que alteran la expresión génica sin cambiar el ADN."
+  },
+  {
+    "q": "¿Qué característica diferencial presentan los cambios epigenéticos respecto a las mutaciones clásicas del ADN?",
+    "options": [
+      "Nunca pueden transmitirse de una generación a otra bajo ninguna circunstancia.",
+      "Solo ocurren en organismos unicelulares procariotas.",
+      "Cambian siempre la secuencia completa de bases nitrogenadas del ADN.",
+      "Pueden ser reversibles y explican que las células de un mismo cuerpo sean distintas."
+    ],
+    "correct": 3,
+    "explanation": "Los apuntes señalan que los cambios epigenéticos pueden ser reversibles, explican que las células de un mismo organismo sean distintas y algunos llegan a transmitirse entre generaciones."
+  },
+  {
+    "q": "¿Qué ejemplo de transmisión transgeneracional de cambios epigenéticos en humanos mencionan los apuntes?",
+    "options": [
+      "Los efectos del trauma del Holocausto en los descendientes.",
+      "La aparición del mentón saliente frente al australopiteco.",
+      "La inmunidad adquirida frente a la malaria en poblaciones mediterráneas.",
+      "El aumento de la capacidad craneal por el uso de herramientas."
+    ],
+    "correct": 0,
+    "explanation": "Como ejemplo de cambios epigenéticos transmitidos entre generaciones, el texto cita los efectos del trauma del Holocausto en los descendientes."
+  },
+  {
+    "q": "¿En qué consiste el flujo génico como mecanismo evolutivo?",
+    "options": [
+      "En la variación aleatoria de las frecuencias génicas dentro de una población aislada.",
+      "En el movimiento de individuos entre poblaciones que difunde los genotipos.",
+      "En la eliminación de los fenotipos extremos en un ambiente estable.",
+      "En la transformación de una preadaptación en una nueva función adaptativa."
+    ],
+    "correct": 1,
+    "explanation": "El flujo génico se define en el tema como el movimiento de individuos entre poblaciones que difunde los genotipos."
+  },
+  {
+    "q": "¿Qué consecuencia evolutiva puede producirse si se interrumpe el flujo génico entre poblaciones?",
+    "options": [
+      "La desaparición inmediata de todas las mutaciones neutras.",
+      "La reversión de las especies hacia su estado ancestral según el principio de Dollo.",
+      "Puede producirse especiación.",
+      "Se detiene por completo la selección natural en ambas poblaciones."
+    ],
+    "correct": 2,
+    "explanation": "Según los apuntes, si el flujo génico entre poblaciones se interrumpe, puede haber especiación."
+  },
+  {
+    "q": "¿Sobre qué nivel actúa directamente la selección natural y qué resultado produce?",
+    "options": [
+      "Actúa directamente sobre las histonas y produce metilación reversible.",
+      "Actúa sobre el azar geográfico y produce aislamiento peripátrico.",
+      "Actúa sobre el esfuerzo individual y produce caracteres adquiridos.",
+      "Actúa sobre el fenotipo y produce reproducción diferencial."
+    ],
+    "correct": 3,
+    "explanation": "El apartado 3 indica de forma precisa que la selección natural actúa sobre el fenotipo y produce reproducción diferencial."
+  },
+  {
+    "q": "¿Cómo se define la deriva génica en los apuntes de la Unidad 2?",
+    "options": [
+      "Cambios de las frecuencias génicas por azar, independientes de los demás mecanismos.",
+      "Desplazamiento direccional de la media fenotípica por presión ambiental.",
+      "Intercambio constante de individuos fértiles entre subpoblaciones vecinas.",
+      "Selección de caracteres sexuales secundarios costosos en especies polígamas."
+    ],
+    "correct": 0,
+    "explanation": "La deriva génica consiste en cambios de las frecuencias génicas debidos al azar, independientes de los demás mecanismos evolutivos."
+  },
+  {
+    "q": "¿Por qué en biología de la conservación son necesarias poblaciones grandes según el mecanismo de la deriva génica?",
+    "options": [
+      "Porque en poblaciones grandes la selección estabilizadora elimina todas las mutaciones.",
+      "Porque la deriva génica es más fuerte en poblaciones pequeñas y hace perder variabilidad genética.",
+      "Porque las poblaciones pequeñas impiden que actúe la reproducción diferencial.",
+      "Porque solo en poblaciones grandes se cumple el principio de irreversibilidad de Dollo."
+    ],
+    "correct": 1,
+    "explanation": "La deriva génica tiene mayor intensidad en poblaciones pequeñas; por eso en conservación hacen falta poblaciones grandes para no perder variabilidad."
+  },
+  {
+    "q": "En la selección estabilizadora, ¿qué fenotipos resultan favorecidos?",
+    "options": [
+      "Exclusivamente los de uno de los extremos de la distribución.",
+      "Los de ambos extremos simultáneamente, perjudicando a los intermedios.",
+      "Los fenotipos intermedios o de la media.",
+      "Ningún fenotipo en particular, pues solo actúa el azar."
+    ],
+    "correct": 2,
+    "explanation": "La tabla de tipos de selección indica que la selección estabilizadora favorece a los fenotipos de la media."
+  },
+  {
+    "q": "¿Qué efecto estadístico produce la selección estabilizadora sobre la población y en qué tipo de ambientes suele darse?",
+    "options": [
+      "Desplaza la media hacia un extremo y es típica de ambientes muy cambiantes.",
+      "Aumenta la varianza creando dos modas y provoca especiación simpátrica.",
+      "Duplica el tamaño poblacional sin modificar la varianza fenotípica.",
+      "Mantiene la media y disminuye la varianza; es típica de ambientes estables."
+    ],
+    "correct": 3,
+    "explanation": "En la selección estabilizadora la media se mantiene, disminuye la varianza y es característica de ambientes estables."
+  },
+  {
+    "q": "¿Qué ocurre con la media y la distribución fenotípica cuando actúa la selección direccional?",
+    "options": [
+      "Se favorece un extremo y la media se desplaza, produciendo cambios detectables entre generaciones.",
+      "Se favorecen ambos extremos y aparecen dos modas sin que cambie la media.",
+      "Se mantienen invariables tanto la media como la varianza a lo largo del tiempo.",
+      "Desaparecen los fenotipos extremos y la población regresa al fenotipo ancestral."
+    ],
+    "correct": 0,
+    "explanation": "La selección direccional favorece uno de los extremos de la distribución, por lo que la media se desplaza y genera cambios detectables entre generaciones."
+  },
+  {
+    "q": "¿Qué tipo de selección favorece simultáneamente a ambos extremos fenotípicos?",
+    "options": [
+      "La selección estabilizadora.",
+      "La selección disruptiva.",
+      "La selección direccional.",
+      "La selección purificadora."
+    ],
+    "correct": 1,
+    "explanation": "La selección disruptiva favorece a los fenotipos situados en ambos extremos de la curva."
+  },
+  {
+    "q": "¿Cuál es el efecto de la selección disruptiva sobre la varianza, la moda y la media de una población?",
+    "options": [
+      "Disminuye la varianza, mantiene una sola moda y desplaza la media.",
+      "Reduce tanto la varianza como la media hasta hacerlas coincidir.",
+      "Aumenta la varianza y aparecen dos modas, mientras que la media no cambia.",
+      "Mantiene constante la varianza y elimina por completo ambos extremos."
+    ],
+    "correct": 2,
+    "explanation": "En la selección disruptiva aumenta la varianza y se producen dos modas en la distribución, pero la media no cambia."
+  },
+  {
+    "q": "¿Con qué modalidad de especiación relacionan los apuntes a la selección disruptiva?",
+    "options": [
+      "Con la especiación alopátrica por vicariancia.",
+      "Con la especiación alopátrica por efecto fundador.",
+      "Con la especiación anagénica lineal.",
+      "Con la especiación simpátrica."
+    ],
+    "correct": 3,
+    "explanation": "La tabla del apartado 3 señala explícitamente que la selección disruptiva puede causar especiación simpátrica."
+  },
+  {
+    "q": "Según el apartado 4 («¿Qué significa más adaptado?»), ¿por qué es erróneo reducir la adaptación a «la supervivencia del más fuerte»?",
+    "options": [
+      "Porque una adaptación es cualquier característica que aumenta la probabilidad de tener descendencia fértil, no solo la fuerza física.",
+      "Porque en la naturaleza siempre sobreviven los individuos más débiles y enfermos.",
+      "Porque la selección natural no guarda ninguna relación con la reproducción.",
+      "Porque todos los individuos de una especie tienen idéntica probabilidad de dejar descendencia."
+    ],
+    "correct": 0,
+    "explanation": "Los apuntes aclaran que «más adaptado» no equivale a «la supervivencia del más fuerte», sino a poseer características que aumentan la probabilidad de tener descendencia fértil."
+  },
+  {
+    "q": "¿Cómo se define exactamente una «adaptación» en el apartado 4 de los apuntes?",
+    "options": [
+      "Un cambio fisiológico voluntario que un animal realiza durante su vida para sobrevivir.",
+      "Cualquier característica que aumenta la probabilidad de tener descendencia fértil.",
+      "Una mutación neutra que se fija exclusivamente por azar en poblaciones pequeñas.",
+      "Un rasgo complejo que solo aparece en mamíferos y aves."
+    ],
+    "correct": 1,
+    "explanation": "El texto define literalmente: «Una adaptación es cualquier característica que aumenta la probabilidad de tener descendencia fértil»."
+  },
+  {
+    "q": "¿Qué tres estrategias de coloración se enumeran en los apuntes como ejemplos de adaptaciones?",
+    "options": [
+      "Homeotermia, neotenia y progénesis.",
+      "Metilación, vicariancia y anagénesis.",
+      "Cripsis, aposematismo y mimetismo.",
+      "Corología, endemismo y dispersión."
+    ],
+    "correct": 2,
+    "explanation": "Dentro de los ejemplos de adaptaciones del apartado 4 se citan expresamente tres modalidades de coloración: cripsis, aposematismo y mimetismo."
+  },
+  {
+    "q": "Además de tolerar el ambiente, la coloración y la estrategia reproductiva, ¿qué dos ámbitos de relaciones incluye el apartado 4 como fuentes de adaptación?",
+    "options": [
+      "Relaciones con los fósiles y relaciones con el clima del Precámbrico.",
+      "Relaciones con las células somáticas y relaciones con los genes Hox.",
+      "Relaciones con las especies invasoras y relaciones con las aguas de lastre.",
+      "Relaciones con otras especies (depredación, parasitismo, mutualismo) y con la propia especie (competencia, vida social)."
+    ],
+    "correct": 3,
+    "explanation": "Los apuntes incluyen tanto las relaciones con otras especies (depredación, parasitismo, mutualismo) como las relaciones con la propia especie (competencia, vida social)."
+  },
+  {
+    "q": "¿Qué acontecimiento histórico-geológico mencionan los apuntes para ilustrar que el azar también influye en qué grupos sobreviven y prosperan?",
+    "options": [
+      "El impacto del meteorito de Chicxulub, que fue mala suerte para los dinosaurios y buena para los mamíferos.",
+      "La apertura del Canal de Suez en 1869, que permitió la migración lessepsiana.",
+      "El tsunami japonés de 2011, que arrastró una barca hasta las costas de Oregón.",
+      "La glaciación del Pleistoceno, que aisló a los conejos de la Península Ibérica."
+    ],
+    "correct": 0,
+    "explanation": "El apartado 4 destaca que también influye el azar, poniendo como ejemplo el meteorito de Chicxulub, que supuso mala suerte para los dinosaurios y buena suerte para los mamíferos."
+  },
+  {
+    "q": "¿Qué rasgos favorece la selección sexual propuesta por Darwin?",
+    "options": [
+      "Únicamente los rasgos que prolongan la longevidad tras la etapa reproductiva.",
+      "Los rasgos que dan éxito a la hora de conseguir pareja.",
+      "Los caracteres que reducen la varianza fenotípica en ambientes estables.",
+      "Exclusivamente los órganos digestivos y respiratorios."
+    ],
+    "correct": 1,
+    "explanation": "Según los apuntes, la selección sexual (Darwin) favorece aquellos rasgos que proporcionan éxito al conseguir pareja."
+  },
+  {
+    "q": "¿Qué papel cumplen los caracteres sexuales secundarios (colores, colas, cuernas, cantos, danzas) según el tema?",
+    "options": [
+      "Son rasgos sin coste energético que aparecen por igual en machos y hembras.",
+      "Son estructuras vestigiales heredadas por el desuso lamarckiano.",
+      "Son costosos y funcionan como señales honestas de calidad, produciendo dimorfismo sexual.",
+      "Son mutaciones perjudiciales que eliminan siempre al individuo antes de reproducirse."
+    ],
+    "correct": 2,
+    "explanation": "Los caracteres sexuales secundarios son costosos para el organismo, actúan como señales honestas de su calidad y originan dimorfismo sexual."
+  },
+  {
+    "q": "En la selección sexual, ¿qué sexo suele exhibirse y qué sexo suele elegir pareja?",
+    "options": [
+      "Suele exhibirse el que más invierte en la cría y elegir el de menor coste reproductivo.",
+      "Ambos sexos se exhiben y eligen exactamente con la misma intensidad en todas las especies.",
+      "Suele exhibirse siempre la hembra y elegir siempre el macho sin excepción.",
+      "Suele exhibirse el sexo con más potencial reproductivo (normalmente el macho) y elegir el que más invierte en la cría (normalmente la hembra)."
+    ],
+    "correct": 3,
+    "explanation": "Los apuntes explican que suele exhibirse el sexo con mayor potencial reproductivo (normalmente el macho) y elegir el sexo que más invierte en la cría (normalmente la hembra)."
+  },
+  {
+    "q": "¿En qué tipo de sistemas de apareamiento es mayor el dimorfismo sexual?",
+    "options": [
+      "En las especies polígamas.",
+      "En las especies estrictamente monógamas.",
+      "En las especies partenogenéticas asexuales.",
+      "En las especies con fecundación externa sincrónica."
+    ],
+    "correct": 0,
+    "explanation": "Según el apartado 4, el dimorfismo sexual es mayor en las especies polígamas."
+  },
+  {
+    "q": "¿Qué mecanismo frena que los rasgos exagerados por la selección sexual crezcan sin límite?",
+    "options": [
+      "La deriva génica.",
+      "La selección natural.",
+      "El flujo génico.",
+      "La anagénesis."
+    ],
+    "correct": 1,
+    "explanation": "El texto señala literalmente que «la selección natural limita la exageración de los rasgos» favorecidos por la selección sexual."
+  },
+  {
+    "q": "¿Qué autores acuñaron los conceptos de preadaptación y exaptación en 1983?",
+    "options": [
+      "Darwin y Wallace.",
+      "Dobzhansky y Mayr.",
+      "Gould y Vrba.",
+      "Eldredge y Simpson."
+    ],
+    "correct": 2,
+    "explanation": "Los conceptos de preadaptación y exaptación fueron formulados por Stephen Jay Gould y Elisabeth Vrba en 1983."
+  },
+  {
+    "q": "¿Cómo se define la «exaptación» frente a la «preadaptación» según Gould y Vrba (1983)?",
+    "options": [
+      "La exaptación es la pérdida de un órgano por desuso y la preadaptación es su reaparición posterior.",
+      "La exaptación ocurre solo en embriones y la preadaptación solo en adultos.",
+      "La exaptación es un cambio epigenético reversible y la preadaptación es una mutación puntual.",
+      "Un carácter que cumplía otra función, o ninguna (preadaptación), adquiere posteriormente una función nueva (exaptación)."
+    ],
+    "correct": 3,
+    "explanation": "En el esquema de Gould y Vrba (1983), un carácter con otra función o sin función (preadaptación) adquiere después una función nueva distinta de la original (exaptación)."
+  },
+  {
+    "q": "¿Qué ejemplo clásico de exaptación aparece explicado en los apuntes de la Unidad 2?",
+    "options": [
+      "Las plumas de los dinosaurios, usadas primero para termorregulación y exhibición y después para el vuelo.",
+      "El cuello de la jirafa, estirado para alcanzar las hojas más altas de los árboles.",
+      "Las aletas de los peces, convertidas directamente en branquias en los cetáceos.",
+      "El pico del águila real, surgido para anidar en zonas montañosas."
+    ],
+    "correct": 0,
+    "explanation": "Los apuntes ponen como ejemplo las plumas de los dinosaurios: surgieron primero para termorregulación y exhibición, y más tarde adquirieron la nueva función del vuelo."
+  },
+  {
+    "q": "¿Qué advertencia conceptual hacen los apuntes a propósito de la exaptación de las plumas?",
+    "options": [
+      "Que demuestra que la evolución planifica con antelación las necesidades futuras.",
+      "Que no es finalista: la pluma no estaba «pensada» para volar.",
+      "Que constituye una prueba a favor de la ley biogenética de Haeckel.",
+      "Que refuta la existencia de selección natural en los arcosaurios."
+    ],
+    "correct": 1,
+    "explanation": "El texto recalca: «¡No es finalista: la pluma no estaba «pensada» para volar!»."
+  },
+  {
+    "q": "¿Por qué las distintas velocidades del cambio evolutivo en diferentes líneas son una de las mayores fuentes de confusión en filogenia?",
+    "options": [
+      "Porque impiden calcular las frecuencias alélicas de las poblaciones actuales.",
+      "Porque demuestran que los organismos más complejos no tienen ancestros comunes.",
+      "Porque hacen que dos grupos muy parecidos externamente puedan estar menos emparentados entre sí que con otro grupo de aspecto muy distinto.",
+      "Porque obligan a clasificar todos los animales según el concepto tipológico de especie."
+    ],
+    "correct": 2,
+    "explanation": "Cuando una línea evoluciona muy rápido y otra conserva rasgos ancestrales, el parecido externo deja de coincidir con el parentesco filogenético."
+  },
+  {
+    "q": "Según el cladograma y el texto del apartado 5, ¿con qué grupo están más emparentados los cocodrilos y por qué?",
+    "options": [
+      "Con los lagartos, porque ambos tienen piel escamosa y cuatro patas.",
+      "Con los mamíferos, porque ambos poseen paladar secundario.",
+      "Con los peces, porque ambos viven vinculados al medio acuático.",
+      "Con las aves, porque ambos pertenecen al grupo de los arcosaurios."
+    ],
+    "correct": 3,
+    "explanation": "Aunque los cocodrilos se parecen más a los lagartos, están filogenéticamente más emparentados con las aves, ya que ambos son arcosaurios."
+  },
+  {
+    "q": "¿Qué frase resume la lección filogenética del ejemplo entre lagartos, cocodrilos y aves en el apartado 5?",
+    "options": [
+      "«Parecido no es lo mismo que parentesco».",
+      "«La ontogenia recapitula la filogenia».",
+      "«Más complejo equivale a más evolucionado».",
+      "«La función crea siempre el órgano»."
+    ],
+    "correct": 0,
+    "explanation": "El apartado 5 concluye este punto con la máxima: «Parecido no es lo mismo que parentesco»."
+  },
+  {
+    "q": "En el esquema de la diapositiva 26 sobre los arcosaurios, ¿qué dos caracteres compartidos sitúan juntos a cocodrilos y aves frente a los lagartos?",
+    "options": [
+      "Plumas y pico córneo.",
+      "Ventana anteorbital y molleja.",
+      "Paladar secundario y narinas terminales.",
+      "Homeotermia y pérdida de dientes."
+    ],
+    "correct": 1,
+    "explanation": "En el cladograma de la diapositiva 26, la rama común de los arcosaurios (cocodrilos y aves) presenta ventana anteorbital y molleja."
+  },
+  {
+    "q": "¿Qué dos caracteres derivados aparecen en la rama propia de los cocodrilos en el esquema de la diapositiva 26?",
+    "options": [
+      "Ventana anteorbital y molleja.",
+      "Plumas y brazo volador.",
+      "Paladar secundario y narinas terminales.",
+      "Homeotermia y pico córneo."
+    ],
+    "correct": 2,
+    "explanation": "El esquema de la diapositiva 26 asigna a la rama de los cocodrilos el paladar secundario y las narinas terminales."
+  },
+  {
+    "q": "¿Qué cinco caracteres aparecen enumerados en la rama de las aves dentro del esquema de la diapositiva 26?",
+    "options": [
+      "Escamas, cola prensil, dientes tecodontos, ectotermia y molleja.",
+      "Ventana anteorbital, paladar secundario, narinas terminales, garras y plumas.",
+      "Aletas pares, branquias, vejiga natatoria, escamas y pico córneo.",
+      "Plumas, homeotermia, brazo volador, pérdida de dientes y pico córneo."
+    ],
+    "correct": 3,
+    "explanation": "En el cladograma de la diapositiva 26, la rama de las aves incluye cinco rasgos: plumas, homeotermia, brazo volador, pérdida de dientes y pico córneo."
+  },
+  {
+    "q": "¿Qué afirma el apartado 5 sobre la relación entre complejidad y grado de evolución?",
+    "options": [
+      "Que «más complejo = más evolucionado» es falso; aunque hay tendencia general a aumentarla, cada cambio puede aumentar o disminuir la complejidad.",
+      "Que «más complejo = más evolucionado» es una ley universal sin excepciones en biología.",
+      "Que la evolución siempre reduce la complejidad de todos los linajes animales.",
+      "Que solo los mamíferos y las aves han evolucionado desde el Precámbrico."
+    ],
+    "correct": 0,
+    "explanation": "Los apuntes califican «Más complejo = más evolucionado» como ¡FALSO!, señalando que cada cambio puede aumentar o disminuir la complejidad y que las bacterias siguen siendo los organismos más abundantes."
+  },
+  {
+    "q": "¿Qué organismo utilizan los apuntes como prueba de que ser más complejo no significa estar más evolucionado ni tener mayor éxito biológico?",
+    "options": [
+      "El lince ibérico.",
+      "Las bacterias, que siguen siendo los organismos más abundantes.",
+      "El águila real.",
+      "La curruca capirotada."
+    ],
+    "correct": 1,
+    "explanation": "El texto recuerda que «más complejo = más evolucionado» es falso, destacando que las bacterias siguen siendo los organismos más abundantes de la Tierra."
+  },
+  {
+    "q": "¿Qué representa el «Muro de Gould» (diapositiva 27) en la evolución de la complejidad?",
+    "options": [
+      "Una barrera geográfica que separa la fauna paleártica de la neotropical.",
+      "El límite máximo de tamaño cerebral que puede alcanzar un primate.",
+      "Un límite de mínima complejidad posible (como las bacterias) a partir del cual la variación solo puede expandirse hacia mayor complejidad sin implicar progreso finalista.",
+      "La frontera ecológica que impide el flujo génico en la especiación parapátrica."
+    ],
+    "correct": 2,
+    "explanation": "En el diagrama del «Muro de Gould» (Gould, 1999), existe un límite de mínima complejidad posible a la izquierda (bacterias), de modo que la expansión hacia la derecha desde el Precámbrico al presente no significa que los organismos complejos estén «más evolucionados»."
+  },
+  {
+    "q": "¿Qué establece el principio de Dollo mencionado en las características del proceso evolutivo?",
+    "options": [
+      "La evolución es siempre reversible si se repiten exactamente las condiciones ambientales del pasado.",
+      "Todas las especies evolucionan exactamente a la misma velocidad molecular.",
+      "Los órganos que dejan de usarse desaparecen en una sola generación.",
+      "La irreversibilidad: una línea evolutiva no vuelve a un estado ancestral deshaciendo su camino."
+    ],
+    "correct": 3,
+    "explanation": "El principio de Dollo postula la irreversibilidad evolutiva: una línea no vuelve a un estado ancestral deshaciendo su propio camino."
+  },
+  {
+    "q": "¿Qué ejemplo ilustra el principio de irreversibilidad de Dollo en los apuntes?",
+    "options": [
+      "Los cetáceos volvieron al medio acuático, pero no se convirtieron en peces.",
+      "Las plumas de los dinosaurios pasaron de termorregulación al vuelo.",
+      "Los cocodrilos conservaron el aspecto de reptiles mientras las aves desarrollaron plumas.",
+      "El perro doméstico conserva rasgos juveniles respecto al lobo."
+    ],
+    "correct": 0,
+    "explanation": "Los apuntes ilustran el principio de Dollo explicando que los cetáceos regresaron al agua, pero mantuvieron su condición de mamíferos y no volvieron a convertirse en peces."
+  },
+  {
+    "q": "¿Hacia qué tiende el proceso evolutivo además de llevar a la adaptación, y qué ejemplo clásico se cita al final del apartado 5?",
+    "options": [
+      "Tiende a la uniformidad global, como en el tiburón blanco.",
+      "Tiende a la especialización, como en los pinzones de Darwin de las Galápagos.",
+      "Tiende a la pérdida de variabilidad, como en las especies estenoicas en extinción.",
+      "Tiende a la anagénesis lineal, como en las currucas capirotadas."
+    ],
+    "correct": 1,
+    "explanation": "El apartado 5 cierra indicando que la evolución lleva a la adaptación y tiende a la especialización, poniendo como ejemplo los pinzones de Darwin de las islas Galápagos."
+  },
+  {
+    "q": "Si una población sufre una reducción drástica de individuos tras una catástrofe y sus frecuencias génicas cambian aleatoriamente con pérdida de diversidad, ¿qué mecanismo predomina?",
+    "options": [
+      "La selección estabilizadora.",
+      "El flujo génico.",
+      "La deriva génica.",
+      "La exaptación."
+    ],
+    "correct": 2,
+    "explanation": "Los cambios aleatorios de las frecuencias génicas, especialmente intensos en poblaciones pequeñas y responsables de la pérdida de variabilidad, corresponden a la deriva génica."
+  },
+  {
+    "q": "¿Por qué la selección estabilizadora es característica de los ambientes estables?",
+    "options": [
+      "Porque en ambientes estables se favorecen los individuos con mutaciones extremas.",
+      "Porque en ambientes estables la media fenotípica se desplaza continuamente hacia un extremo.",
+      "Porque en ambientes estables desaparece la reproducción diferencial.",
+      "Porque en ambientes estables los individuos con fenotipos intermedios (de la media) son los mejor adaptados y se eliminan los extremos, reduciendo la varianza."
+    ],
+    "correct": 3,
+    "explanation": "En ambientes estables, la selección estabilizadora favorece a los fenotipos de la media, manteniendo constante el valor medio y reduciendo la varianza."
+  },
+  {
+    "q": "En el gráfico de las diapositivas 15-17 sobre los tipos de selección, ¿cómo cambia la curva de distribución en la selección disruptiva tras varias generaciones?",
+    "options": [
+      "Se ensancha (aumenta la varianza) y se divide en dos picos o modas, manteniendo la misma media.",
+      "Se estrecha alrededor de un único pico central más alto.",
+      "Se desplaza íntegramente hacia la derecha cambiando el valor de la media.",
+      "Se convierte en una línea horizontal plana sin ninguna moda."
+    ],
+    "correct": 0,
+    "explanation": "En la selección disruptiva se favorecen ambos extremos, por lo que aumenta la varianza y aparecen dos modas mientras la media permanece en el mismo punto."
+  },
+  {
+    "q": "¿Qué diferencia fundamental existe entre la selección direccional y la selección disruptiva respecto a la media de la población?",
+    "options": [
+      "En la direccional la media no cambia y en la disruptiva la media se desplaza.",
+      "En la direccional la media se desplaza hacia un extremo, mientras que en la disruptiva la media no cambia.",
+      "En ambas selecciones la media desaparece por completo.",
+      "En ambas selecciones la media se mantiene idéntica y disminuye la varianza."
+    ],
+    "correct": 1,
+    "explanation": "Según la tabla del apartado 3, en la selección direccional la media se desplaza, mientras que en la selección disruptiva la media no cambia."
+  },
+  {
+    "q": "¿Por qué los caracteres sexuales secundarios vistosos (como colas largas o colores llamativos) funcionan como «señales honestas de calidad»?",
+    "options": [
+      "Porque no tienen ningún coste metabólico ni de supervivencia para quien los porta.",
+      "Porque solo los individuos más débiles son capaces de producirlos.",
+      "Porque son rasgos costosos que solo pueden mantener los individuos sanos y de alta calidad genética.",
+      "Porque garantizan que el individuo nunca sufrirá depredación."
+    ],
+    "correct": 2,
+    "explanation": "Al ser caracteres costosos de producir y mantener, solo los individuos en buen estado pueden exhibirlos, funcionando así como señales honestas de calidad frente a la pareja."
+  },
+  {
+    "q": "¿Cuál de las siguientes parejas relaciona correctamente un concepto con su definición según los apartados 3, 4 y 5?",
+    "options": [
+      "Preadaptación — Pérdida definitiva de un órgano por falta de uso.",
+      "Deriva génica — Movimiento de individuos entre poblaciones que difunde genotipos.",
+      "Selección estabilizadora — Favorecimiento de ambos extremos fenotípicos con aparición de dos modas.",
+      "Exaptación — Adquisición de una función nueva por parte de un carácter que tenía otra función o ninguna."
+    ],
+    "correct": 3,
+    "explanation": "La exaptación es la adquisición de una nueva función por un carácter preexistente que cumplía otra función o ninguna (preadaptación)."
+  },
+  {
+    "q": "Si comparamos un lagarto, un cocodrilo y un ave desde el punto de vista filogenético (apartado 5), ¿qué afirmación es correcta?",
+    "options": [
+      "Cocodrilos y aves comparten un ancestro común más reciente (son arcosaurios) que cocodrilos y lagartos, aunque los cocodrilos se parezcan más externamente a los lagartos.",
+      "Cocodrilos y lagartos forman un grupo monofilético exclusivo por su parecido morfológico.",
+      "Las aves son menos evolucionadas que los lagartos porque han perdido los dientes.",
+      "Los lagartos tienen ventana anteorbital y molleja compartidas únicamente con las aves."
+    ],
+    "correct": 0,
+    "explanation": "Cocodrilos y aves son arcosaurios (comparten ventana anteorbital y molleja) y están más emparentados entre sí que con los lagartos, pese al mayor parecido externo entre lagartos y cocodrilos."
+  },
+  {
+    "q": "¿Cuál de estos factores NO es uno de los cinco mecanismos de la evolución enumerados en el apartado 3 de los apuntes?",
+    "options": [
+      "Epigenética.",
+      "Herencia de los caracteres adquiridos por esfuerzo individual.",
+      "Flujo génico.",
+      "Deriva génica."
+    ],
+    "correct": 1,
+    "explanation": "Los cinco mecanismos listados en el apartado 3 son: mutaciones, epigenética, flujo génico, selección natural y deriva génica. La herencia de los caracteres adquiridos pertenece al lamarckismo rechazado."
+  }
+];
+
+    const START_NUMBER = 51;
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, qIndex) => {
+        const card = document.createElement("section");
+        card.className = "question-card";
+        card.id = "q-card-" + qIndex;
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `<span class="q-num">Pregunta ${START_NUMBER + qIndex}</span><div class="q-text">${item.q}</div>`;
+        card.appendChild(header);
+
+        const optList = document.createElement("div");
+        optList.className = "options-list";
+
+        item.options.forEach((optText, optIndex) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.id = `q-${qIndex}-opt-${optIndex}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIndex]}</span><span>${optText}</span>`;
+          btn.addEventListener("click", () => handleAnswer(qIndex, optIndex));
+          optList.appendChild(btn);
+        });
+
+        card.appendChild(optList);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback-box";
+        fb.id = `fb-${qIndex}`;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIndex, chosenIndex) {
+      if (userAnswers[qIndex] !== null) return;
+      userAnswers[qIndex] = chosenIndex;
+
+      const item = QUESTIONS[qIndex];
+      const correctIndex = item.correct;
+      const isCorrect = chosenIndex === correctIndex;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`q-${qIndex}-opt-${i}`);
+        btn.disabled = true;
+        if (isCorrect && i === chosenIndex) {
+          btn.classList.add("correct-chosen");
+        } else if (!isCorrect && i === chosenIndex) {
+          btn.classList.add("wrong-chosen");
+        } else if (!isCorrect && i === correctIndex) {
+          btn.classList.add("correct-reveal-blue");
+        }
+      }
+
+      const fb = document.getElementById(`fb-${qIndex}`);
+      fb.classList.add("visible");
+      if (isCorrect) {
+        fb.classList.add("ok");
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.classList.add("error");
+        fb.innerHTML = `<strong>Respuesta incorrecta.</strong> ${item.explanation}<span class="correct-answer-blue">Respuesta correcta (${LETTERS[correctIndex]}): ${item.options[correctIndex]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === QUESTIONS[idx].correct) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const grade = ((correct / total) * 10).toFixed(1);
+      const pct = Math.round((correct / total) * 100);
+
+      document.getElementById("stat-progress").textContent = `Respondidas: ${answered} / ${total}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-wrong").textContent = `Fallos: ${wrong}`;
+      document.getElementById("stat-grade").textContent = `Nota provisional: ${grade} / 10`;
+      document.getElementById("progress-fill").style.width = `${(answered / total) * 100}%`;
+
+      const panel = document.getElementById("result-panel");
+      if (answered === total) {
+        panel.classList.add("visible");
+        document.getElementById("final-grade").textContent = `${grade} / 10`;
+        document.getElementById("final-detail").textContent = `${correct} aciertos y ${wrong} fallos de ${total} preguntas (${pct}%)`;
+
+        const msgBox = document.getElementById("final-message");
+        const numericGrade = parseFloat(grade);
+        if (numericGrade < 5.0) {
+          msgBox.className = "grade-msg fail";
+          msgBox.textContent = "Suspendido. No has alcanzado el 50% de aciertos (nota inferior a 5); debes repasar el documento antes de volver a realizar el cuestionario.";
+        } else if (numericGrade < 6.0) {
+          msgBox.className = "grade-msg pass";
+          msgBox.textContent = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+        } else if (numericGrade < 7.0) {
+          msgBox.className = "grade-msg pass";
+          msgBox.textContent = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+        } else if (numericGrade < 9.0) {
+          msgBox.className = "grade-msg pass";
+          msgBox.textContent = "Notable. Demuestras un buen dominio de la materia.";
+        } else {
+          msgBox.className = "grade-msg pass";
+          msgBox.textContent = "Sobresaliente. Dominas por completo el video o documento estudiado.";
+        }
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        panel.classList.remove("visible");
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadResults() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      let lines = [
+        "RESULTADOS - CUESTIONARIO ZOOLOGÍA · UNIDAD 2: EVOLUCIÓN (PARTE 2 DE 5)",
+        "========================================================================",
+        ""
+      ];
+      QUESTIONS.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans !== null) answered++;
+        if (ans === q.correct) correct++;
+        const status = ans === null ? "Sin responder" : (ans === q.correct ? "ACIERTO" : "FALLO");
+        const chosenText = ans === null ? "-" : `${LETTERS[ans]}) ${q.options[ans]}`;
+        lines.push(`Pregunta ${START_NUMBER + idx} [${status}]: ${q.q}`);
+        lines.push(`  Tu respuesta: ${chosenText}`);
+        if (ans !== q.correct) {
+          lines.push(`  Respuesta correcta: ${LETTERS[q.correct]}) ${q.options[q.correct]}`);
+        }
+        lines.push("");
+      });
+      const grade = ((correct / total) * 10).toFixed(1);
+      lines.splice(3, 0, `Respondidas: ${answered}/${total} | Aciertos: ${correct} | Nota sobre 10: ${grade}`, "");
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad2Parte2.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadHtmlFile() {
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad2Parte2.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
