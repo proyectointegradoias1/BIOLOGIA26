@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoología · Unidad 1 (Parte 3 de 5: Preguntas 101–150)</title>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #1565c0;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+    .sticky-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sticky-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .stats-pill {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .progress-track {
+      max-width: 920px;
+      margin: 8px auto 0;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #74c69d;
+      transition: width 0.3s ease;
+    }
+    .container {
+      max-width: 920px;
+      margin: 26px auto 60px;
+      padding: 0 16px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 28px 26px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(27, 67, 50, 0.16);
+    }
+    header.hero .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    header.hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+    }
+    header.hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(16, 42, 67, 0.04);
+      transition: border-color 0.2s ease;
+    }
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .topic-tag {
+      background: #e6f4ea;
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .question-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+      color: #102a43;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #edf2f7;
+      border-color: #9fb3c8;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #102a43;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #1b5e20;
+      font-weight: 600;
+    }
+    .option-btn.correct .option-letter {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .option-btn.incorrect {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: #bf360c;
+      font-weight: 600;
+    }
+    .option-btn.incorrect .option-letter {
+      background: var(--orange);
+      color: #ffffff;
+    }
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback-box.ok {
+      display: block;
+      background: var(--green-bg);
+      border-left: 5px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback-box.fail {
+      display: block;
+      background: var(--blue-bg);
+      border-left: 5px solid var(--blue);
+      color: #0d47a1;
+    }
+    .correct-highlight {
+      display: block;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #90caf9;
+      border-radius: 7px;
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .summary-panel {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 6px 20px rgba(27, 67, 50, 0.12);
+    }
+    .summary-panel h2 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 1.4rem;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .score-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .score-box .val {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .score-box .lbl {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .grade-message {
+      padding: 15px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 14px 0 18px;
+      background: #eef2f6;
+      color: #102a43;
+    }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-action {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .btn-action:hover {
+      opacity: 0.9;
+    }
+    .btn-calc {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-download {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .btn-reset {
+      background: #486581;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-title">Zoología · Unidad 1 — Bloque 3 de 5 (Preguntas 101–150)</div>
+      <div class="stats-pill">
+        <span id="stat-answered">Respondidas: 0/50</span>
+        <span id="stat-correct">Aciertos: 0</span>
+        <span id="stat-wrong">Fallos: 0</span>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="badge">BATERÍA DE AUTOEVALUACIÓN · BLOQUE 3 DE 5</div>
+      <h1>Unidad 1: ¿Qué son los animales? Fundamentos de Zoología</h1>
+      <p>Preguntas 101 a 150 · Responde cada cuestión para obtener corrección inmediata, explicación razonada y calificación final sobre 10.</p>
+    </header>
+
+    <main id="quiz-container"></main>
+
+    <section class="summary-panel" id="summary-panel">
+      <h2>Resultado y Calificación Final (Bloque 3: Preguntas 101–150)</h2>
+      <div class="score-grid">
+        <div class="score-box">
+          <span class="val" id="res-answered">0 / 50</span>
+          <span class="lbl">Respondidas</span>
+        </div>
+        <div class="score-box">
+          <span class="val" id="res-correct" style="color: var(--green);">0</span>
+          <span class="lbl">Aciertos</span>
+        </div>
+        <div class="score-box">
+          <span class="val" id="res-wrong" style="color: var(--orange);">0</span>
+          <span class="lbl">Fallos</span>
+        </div>
+        <div class="score-box">
+          <span class="val" id="res-grade">0.0 / 10</span>
+          <span class="lbl">Nota sobre 10 (<span id="res-pct">0%</span>)</span>
+        </div>
+      </div>
+      <div class="grade-message" id="grade-message">
+        Completa las 50 preguntas (o pulsa «Calcular nota actual») para ver tu valoración final.
+      </div>
+      <div class="actions-row">
+        <button class="btn-action btn-calc" onclick="updateSummary(true)">Calcular nota final</button>
+        <button class="btn-action btn-download" onclick="downloadResults()">Descargar informe (.txt)</button>
+        <button class="btn-action btn-reset" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "num": 101,
+    "topic": "Concepto de Zoología",
+    "q": "Mientras Hickman define la Zoología como el estudio científico de los animales, ¿qué dimensión temporal incorporan Díaz y Santos en su definición más completa?",
+    "options": [
+      "Exclusivamente los procesos fisiológicos actuales observables en condiciones de laboratorio",
+      "La distribución geográfica futura de los taxones ante cambios climáticos globales",
+      "La clasificación morfológica estática anterior a la teoría de la selección natural",
+      "Las causas históricas y actuales que explican su diversidad, organización y adaptación"
+    ],
+    "correct": 3,
+    "explanation": "Díaz y Santos amplían la definición indicando que la Zoología estudia tanto las causas históricas como las actuales que explican la diversidad y organización de los animales y su adaptación al ambiente."
+  },
+  {
+    "num": 102,
+    "topic": "Biodiversidad animal",
+    "q": "Si se estima que existen unos 10 millones de especies en la Tierra y se han descrito entre 1,5 y 1,9 millones, ¿qué fracción aproximada de la biodiversidad total permanece aún sin describir?",
+    "options": [
+      "Exactamente un tercio del total estimado",
+      "Menos del 15 % de la fauna mundial",
+      "Más del 80 % de las especies estimadas",
+      "Alrededor de la mitad (50 %)"
+    ],
+    "correct": 2,
+    "explanation": "Con 1,5–1,9 millones de especies descritas sobre unos 10 millones estimadas, queda por describir más del 80 % (entre el 81 % y el 85 %) de la biodiversidad."
+  },
+  {
+    "num": 103,
+    "topic": "Sesgos del conocimiento",
+    "q": "¿Por qué la biodiversidad marina se encuentra menos descrita que la terrestre según los sesgos del conocimiento expuestos en el tema?",
+    "options": [
+      "Por la menor cercanía y relación directa con los humanos respecto al medio terrestre",
+      "Porque el Código Internacional de Nomenclatura excluye las especies pelágicas",
+      "Porque los organismos acuáticos carecen de genes homeóticos de clase ANTP",
+      "Porque en el medio marino no existen filos con esqueletos duros fosilizables"
+    ],
+    "correct": 0,
+    "explanation": "Dentro del sesgo de relación con los humanos (cercanía), se conocen mejor las especies útiles o peligrosas y las terrestres mejor que las acuáticas."
+  },
+  {
+    "num": 104,
+    "topic": "Sesgos del conocimiento",
+    "q": "La dificultad para catalogar diferentes especies de gusanos frente a la facilidad para distinguir mariposas o escarabajos ilustra el sesgo de:",
+    "options": [
+      "Capacidad de discriminación de caracteres llamativos",
+      "Peligrosidad sanitaria directa",
+      "Tamaño corporal microscópico",
+      "Convergencia adaptativa secundaria"
+    ],
+    "correct": 0,
+    "explanation": "El sesgo de capacidad de discriminación señala que es mucho más sencillo distinguir grupos con caracteres externos llamativos (como los insectos) que grupos morfológicamente uniformes como distintos tipos de gusanos."
+  },
+  {
+    "num": 105,
+    "topic": "Diversidad por grupos",
+    "q": "En el reparto de especies descritas por grandes grupos, ¿cómo se compara el número de especies descritas de insectos (~740.000) con el de todas las plantas juntas (~290.000)?",
+    "options": [
+      "Los insectos representan menos de una décima parte de las especies vegetales",
+      "Los insectos superan en más del doble al total de especies de plantas descritas",
+      "Las plantas duplican el número de especies descritas de insectos",
+      "Ambos grupos presentan cifras prácticamente idénticas cercanas al millón"
+    ],
+    "correct": 1,
+    "explanation": "Los insectos cuentan con unas 740.000 especies descritas (casi la mitad de todas las especies descritas), superando ampliamente a todas las plantas juntas (~290.000)."
+  },
+  {
+    "num": 106,
+    "topic": "Principio de Linneo",
+    "q": "¿Qué idea fundamental resume el aforismo de Linneo «Nomina si nescis, perit et cognitio rerum» en los fundamentos de la Zoología?",
+    "options": [
+      "Que nombrar y clasificar es la base indispensable para conservar y transmitir el conocimiento",
+      "Que solo las especies con utilidad económica merecen recibir un binomio científico",
+      "Que los nombres vernáculos tienen prioridad sobre los nombres científicos internacionales",
+      "Que la anatomía comparada debe sustituir por completo a la nomenclatura latina"
+    ],
+    "correct": 0,
+    "explanation": "El lema de Linneo significa «si no conoces el nombre, se pierde el conocimiento de las cosas», destacando que nombrar y clasificar constituye la base de la Zoología."
+  },
+  {
+    "num": 107,
+    "topic": "Caracteres de Metazoa",
+    "q": "Si un investigador descubre un organismo pluricelular, diploide y heterótrofo, ¿puede afirmar automáticamente que pertenece a Metazoa?",
+    "options": [
+      "Sí, porque la combinación de heterotrofía y diploidía solo existe en animales",
+      "No, porque esos tres rasgos son caracteres no exclusivos compartidos con otros grupos",
+      "Sí, siempre que carezca de cloroplastos de origen cianobacteriano",
+      "No, salvo que posea pared celular quitinosa en todas sus fases vitales"
+    ],
+    "correct": 1,
+    "explanation": "Ser heterótrofos, diploides y pluricelulares son caracteres no exclusivos de los animales; lo que define a Metazoa son sus 5 sinapomorfías exclusivas (A-B-C-U-H)."
+  },
+  {
+    "num": 108,
+    "topic": "Sinapomorfías de Metazoa",
+    "q": "En la gamia exclusiva de los animales (anisogamia), ¿qué dotación cromosómica tiene el cigoto resultante de la fusión del óvulo inmóvil y el espermatozoide uniflagelado?",
+    "options": [
+      "Triploide (3n)",
+      "Diploide (2n)",
+      "Haploide (n)",
+      "Poliploide sincitial"
+    ],
+    "correct": 1,
+    "explanation": "En la anisogamia animal, la unión de un óvulo grande e inmóvil con un espermatozoide pequeño y uniflagelado origina un cigoto diploide."
+  },
+  {
+    "num": 109,
+    "topic": "Sinapomorfías de Metazoa",
+    "q": "¿Qué tipo específico de colágeno en la matriz extracelular destaca el temario como aparentemente exclusivo de los animales?",
+    "options": [
+      "El colágeno IX y el colágeno cartilaginoso elástico",
+      "El colágeno silíceo de las espículas de protistas",
+      "El colágeno IV y el colágeno fibrilar",
+      "Únicamente el colágeno transmembrana de tipo XVII"
+    ],
+    "correct": 2,
+    "explanation": "Todos los animales poseen matriz extracelular con colágeno, siendo el colágeno IV y el colágeno fibrilar los que parecen exclusivos de Metazoa."
+  },
+  {
+    "num": 110,
+    "topic": "Sinapomorfías de Metazoa",
+    "q": "¿Cuál es la función fisiológica principal de las uniones estrechas (zonula occludens, septadas o tight junctions) características de los animales?",
+    "options": [
+      "Impermeabilizar el espacio intercelular creando un medio interno aislado",
+      "Permitir la transferencia horizontal de genes entre bacterias y núcleo",
+      "Impulsar el desplazamiento mediante el batido sincronizado de flagelos",
+      "Sintetizar ATP mediante fosforilación oxidativa aerobia"
+    ],
+    "correct": 0,
+    "explanation": "Las uniones estrechas entre células animales (estancas, oclusivas, septadas, zonula occludens o tight junctions) impermeabilizan el espacio intercelular."
+  },
+  {
+    "num": 111,
+    "topic": "Sinapomorfías de Metazoa",
+    "q": "¿Qué papel desempeñan los genes homeóticos homeobox de la clase ANTP (Hox, ParaHox, NK…) en el desarrollo animal?",
+    "options": [
+      "Impiden la formación de la blástula durante la segmentación embrionaria",
+      "Regulan exclusivamente la síntesis de celulosa en la matriz extracelular",
+      "Codifican las enzimas de la fotosíntesis oxigénica en los tejidos epidérmicos",
+      "Determinan la identidad y posición de las distintas partes del cuerpo"
+    ],
+    "correct": 3,
+    "explanation": "Los genes homeobox de la clase ANTP (Hox, ParaHox, NK…) constituyen una sinapomorfía molecular que determina la posición de las partes del cuerpo."
+  },
+  {
+    "num": 112,
+    "topic": "El Urmetazoo",
+    "q": "De acuerdo con la regla mnemotécnica A-B-C-U-H, ¿qué entidad biológica reunía ya estos cinco caracteres exclusivos junto con la pluricelularidad?",
+    "options": [
+      "LUCA (último ancestro común universal)",
+      "LECA (último ancestro común eucariota)",
+      "El Urmetazoo (último ancestro común de todos los animales)",
+      "El ancestro común de Archaea y Bacteria"
+    ],
+    "correct": 2,
+    "explanation": "Los cinco caracteres exclusivos (Anisogamia, Blástula, Colágeno, Uniones estrechas y genes Hox/ANTP) más la pluricelularidad ya estaban presentes en el Urmetazoo."
+  },
+  {
+    "num": 113,
+    "topic": "Clasificación y dominios",
+    "q": "¿Por qué el sistema tradicional de los 5 reinos de Whittaker falla al clasificar tanto organismos muy sencillos como organismos muy complejos?",
+    "options": [
+      "Porque excluyó por completo a los hongos y a las bacterias del árbol filogenético",
+      "Porque los organismos unicelulares carecen de material genético heredable",
+      "Porque en los sencillos hay pocos caracteres morfológicos y en los complejos la convergencia altera su aspecto",
+      "Porque Whittaker utilizó únicamente secuencias de ARN ribosómico mitocondrial"
+    ],
+    "correct": 2,
+    "explanation": "La clasificación puramente morfológica de Whittaker falla en organismos sencillos (escasez de caracteres) y en complejos (el aspecto cambia mucho por adaptación o convergencia)."
+  },
+  {
+    "num": 114,
+    "topic": "Dominios de la vida",
+    "q": "En la transición de 5 reinos a 2 o 3 dominios, ¿qué debate taxonómico existe respecto a la ubicación de Eukarya?",
+    "options": [
+      "Si los coanoflagelados pertenecen a Bacteria y los animales a Archaea",
+      "Si debe incluirse dentro del dominio Bacteria o dentro de los virus gigantes",
+      "Si constituye un tercer dominio independiente o se sitúa dentro de las arqueas",
+      "Si debe dividirse en dos dominios según posean o no pared celular"
+    ],
+    "correct": 2,
+    "explanation": "Se pasa de 5 reinos a 2 o 3 dominios (Bacteria, Archaea y Eukarya), considerándose Eukarya, según los autores, como un tercer dominio o bien anidado dentro de las arqueas."
+  },
+  {
+    "num": 115,
+    "topic": "Eucariogénesis",
+    "q": "¿Qué papel desempeñó una arquea anaerobia del grupo Asgard durante la eucariogénesis (hace 1.500–2.000 MA)?",
+    "options": [
+      "Originó el flagelo posterior único de los primeros opistocontos terrestres",
+      "Fue fagocitada por una alfaproteobacteria para dar lugar al retículo endoplasmático",
+      "Actuó como endosimbionte aerobia que originó directamente los cloroplastos",
+      "Formó la mayor parte de la célula huésped e incorporó genes bacterianos por transferencia horizontal"
+    ],
+    "correct": 3,
+    "explanation": "En la eucariogénesis, una arquea anaerobia del grupo Asgard formó la mayor parte de la célula e incorporó genes de varias bacterias mediante transferencia horizontal."
+  },
+  {
+    "num": 116,
+    "topic": "Eucariogénesis",
+    "q": "¿Qué hito evolutivo marca exactamente la aparición de LECA (último ancestro común eucariota)?",
+    "options": [
+      "La aparición de la blástula hueca en las colonias de coanoflagelados",
+      "La integración de una alfaproteobacteria aerobia endosimbionte que da lugar a la mitocondria",
+      "La separación inicial entre los dominios Bacteria y Archaea desde LUCA",
+      "La adquisición de cloroplastos a partir de una cianobacteria endosimbionte"
+    ],
+    "correct": 1,
+    "explanation": "Tras la incorporación de genes bacterianos en la arquea Asgard, una alfaproteobacteria aerobia endosimbionte originó la mitocondria (cediendo luego genes al núcleo), surgiendo así LECA."
+  },
+  {
+    "num": 117,
+    "topic": "Cleptoplastia",
+    "q": "El fenómeno observado en babosas marinas como Elysia, que roban cloroplastos de las algas que ingieren y los mantienen funcionales temporalmente, se denomina:",
+    "options": [
+      "Sincitialización trófica",
+      "Transferencia horizontal mitocondrial",
+      "Endosimbiosis primaria obligada",
+      "Cleptoplastia"
+    ],
+    "correct": 3,
+    "explanation": "La cleptoplastia es el secuestro temporal de cloroplastos vivos procedentes de las algas consumidas por animales como la babosa marina Elysia."
+  },
+  {
+    "num": 118,
+    "topic": "Clados de eucariotas (Adl et al. 2019)",
+    "q": "Dentro del supergrupo Amorphea, ¿cómo se denomina el subclado de Opisthokonta que engloba a los animales y sus parientes unicelulares más cercanos, frente a Holomycota (hongos)?",
+    "options": [
+      "Holozoa",
+      "Archaeplastida",
+      "Amoebozoa",
+      "Excavata"
+    ],
+    "correct": 0,
+    "explanation": "Dentro de Amorphea se encuentran Amoebozoa y Opisthokonta; este último se divide en Holomycota (hongos) y Holozoa (animales y sus parientes cercanos)."
+  },
+  {
+    "num": 119,
+    "topic": "Clados de eucariotas (Adl et al. 2019)",
+    "q": "¿A qué clado eucariota pertenecen los protistas flagelados con surco alimenticio como Giardia y Trypanosoma?",
+    "options": [
+      "SAR",
+      "Archaeplastida",
+      "Choanozoa",
+      "Excavata"
+    ],
+    "correct": 3,
+    "explanation": "Excavata agrupa a eucariotas flagelados con surco alimenticio, entre los que destacan parásitos de interés sanitario como Giardia y Trypanosoma."
+  },
+  {
+    "num": 120,
+    "topic": "Clados de eucariotas (Adl et al. 2019)",
+    "q": "En el esquema de Adl et al. (2019), ¿qué dos grandes grupos componen el clado Diaphoretickes?",
+    "options": [
+      "Amoebozoa y Opisthokonta",
+      "Holomycota y Holozoa",
+      "Archaeplastida y SAR",
+      "Choanoflagellata y Porifera"
+    ],
+    "correct": 2,
+    "explanation": "Diaphoretickes está integrado por Archaeplastida (algas rojas, verdes y plantas) y SAR (algas pardas, diatomeas, ciliados, dinoflagelados, radiolarios, foraminíferos y Plasmodium)."
+  },
+  {
+    "num": 121,
+    "topic": "Coanoflagelados y Choanozoa",
+    "q": "¿Qué característica ultraestructural comparten los coanoflagelados (~150 especies) con los coanocitos de las esponjas?",
+    "options": [
+      "Un collar de microvellosidades rodeando un único flagelo",
+      "Una teca silícea bivalva con poros aeríferos",
+      "Dos flagelos anteriores insertos en un surco ventral",
+      "Cloroplastos con doble membrana derivados de algas rojas"
+    ],
+    "correct": 0,
+    "explanation": "Los coanoflagelados (grupo hermano de los animales; juntos forman Choanozoa) poseen un collar de microvellosidades alrededor del flagelo, idéntico al de los coanocitos de las esponjas."
+  },
+  {
+    "num": 122,
+    "topic": "Estatus de los protozoos",
+    "q": "¿Por qué no existen «protozoos» dentro del grupo Archaeplastida?",
+    "options": [
+      "Porque todos los miembros de Archaeplastida son pluricelulares terrestres",
+      "Porque carecen por completo de mitocondrias funcionales",
+      "Porque los Archaeplastida pertenecen al dominio Archaea y no a Eukarya",
+      "Porque «protozoos» designa protistas heterótrofos y todos los Archaeplastida son autótrofos"
+    ],
+    "correct": 3,
+    "explanation": "«Protozoos» es una agrupación artificial parafilética de protistas heterótrofos presente en casi todos los clados eucariotas excepto en Archaeplastida, cuyos miembros son todos autótrofos."
+  },
+  {
+    "num": 123,
+    "topic": "Hipótesis sobre el origen animal",
+    "q": "¿En qué se diferencia la hipótesis sincitial de la hipótesis colonial respecto al origen de la pluricelularidad animal?",
+    "options": [
+      "La sincitial propone división de núcleos seguida de tabicación del citoplasma, y la colonial la cooperación de células flageladas",
+      "La sincitial se basa en fósiles cámbricos y la colonial en bacterias fotosintéticas",
+      "Ambas coinciden en que los animales derivan de hongos terrestres pluricelulares",
+      "La sincitial postula la unión de especies distintas y la colonial la fusión de gametos"
+    ],
+    "correct": 0,
+    "explanation": "Frente a la hipótesis colonial (colonias de protistas tipo coanoflagelados con división del trabajo), la hipótesis sincitial propone la división repetida de núcleos sin citocinesis y su posterior compartimentación."
+  },
+  {
+    "num": 124,
+    "topic": "Apoyo a la hipótesis colonial",
+    "q": "¿Qué organismo actual se cita como ejemplo vivo de colonia de protistas parecida a coanoflagelados que ilustra la hipótesis colonial?",
+    "options": [
+      "Elysia",
+      "Proterospongia",
+      "Anomalocaris",
+      "Plasmodium"
+    ],
+    "correct": 1,
+    "explanation": "Proterospongia es el ejemplo actual de colonia de células tipo coanoflagelado que ilustra el tránsito hacia la división del trabajo celular."
+  },
+  {
+    "num": 125,
+    "topic": "Fósiles precámbricos",
+    "q": "¿Qué rasgo anatómico del fósil Bicellum brasieri (1.000 MA) respalda la transición temprana hacia la diferenciación celular?",
+    "options": [
+      "La distinción clara entre células internas y células de recubrimiento",
+      "Un sistema nervioso centralizado con notocorda dorsal",
+      "La presencia de mandíbulas quitinosas articuladas",
+      "Un esqueleto externo de carbonato cálcico con espículas triaxonas"
+    ],
+    "correct": 0,
+    "explanation": "Bicellum brasieri (1.000 MA) aporta apoyo fósil a la hipótesis colonial al mostrar ya diferenciación entre células internas y células de recubrimiento."
+  },
+  {
+    "num": 126,
+    "topic": "Criogénico y plancton",
+    "q": "Según Brocks et al. (2017), ¿qué ocurrió en los océanos inmediatamente después de la glaciación esturtiana (~715–660 MA)?",
+    "options": [
+      "Se produjo la Gran Oxidación inicial que elevó el oxígeno desde cero",
+      "Aparecieron los primeros tetrápodos terrestres en los márgenes continentales",
+      "Se extinguieron todos los eucariotas fotosintéticos por falta de dióxido de carbono",
+      "El plancton pasó de procariota a eucariota gracias al enriquecimiento en nutrientes por erosión glaciar"
+    ],
+    "correct": 3,
+    "explanation": "Tras la glaciación esturtiana del Criogénico, la erosión glaciar enriqueció el mar en nutrientes y el plancton pasó de estar dominado por procariotas a eucariotas (Brocks et al. 2017)."
+  },
+  {
+    "num": 127,
+    "topic": "Fósiles dudosos de esponjas",
+    "q": "¿Por qué Otavia antiqua y otros fósiles de hace 760–630 MA con canales y orificios NO se consideran pruebas seguras de esponjas?",
+    "options": [
+      "Porque aparecieron en estratos terrestres desérticos sin influencia marina",
+      "Porque carecen de espículas y de tipos celulares visibles que confirmen su naturaleza animal",
+      "Porque son posteriores a la Explosión Cámbrica de Burgess Shale",
+      "Porque contienen cloroplastos fósiles propios de algas pardas"
+    ],
+    "correct": 1,
+    "explanation": "Aunque Otavia antiqua (760–630 MA) presenta canales y orificios, la ausencia de espículas y de tipos celulares visibles impide considerarlo una prueba segura de esponjas."
+  },
+  {
+    "num": 128,
+    "topic": "Fauna de Ediacara",
+    "q": "¿Qué dos fósiles del Ediacárico (635–539 MA) aportan respectivamente evidencia de depredación cnidaria (560 MA) y de desplazamiento bilateral con huellas (550 MA)?",
+    "options": [
+      "Pikaia y Hallucigenia",
+      "Kimberella y Proterospongia",
+      "Dickinsonia y Otavia",
+      "Auroralumina y Yilingia"
+    ],
+    "correct": 3,
+    "explanation": "Auroralumina (560 MA) se interpreta como el primer cnidario depredador, mientras que Yilingia (550 MA) es un organismo bilateral conservado junto a sus huellas."
+  },
+  {
+    "num": 129,
+    "topic": "Fauna de Ediacara",
+    "q": "¿Qué evidencia asociada al fósil ediacárico Kimberella (555 MA) sugiere un comportamiento animal activo?",
+    "options": [
+      "La presencia de dientes cónicos de esmalte",
+      "Un caparazón articulado de fosfato cálcico",
+      "La conservación de marcas de raspado junto al organismo",
+      "La presencia de alas membranosas para planeo"
+    ],
+    "correct": 2,
+    "explanation": "Kimberella (555 MA) aparece asociada a marcas de raspado sobre el sustrato, lo que respalda su interpretación como organismo de rasgos animales."
+  },
+  {
+    "num": 130,
+    "topic": "Explosión Cámbrica",
+    "q": "¿Qué relación cronológica y geográfica existe entre los yacimientos cámbricos de Chengjiang y Burgess?",
+    "options": [
+      "Chengjiang (China, 520 MA) es unos 15 millones de años más antiguo que Burgess (Canadá, 505 MA)",
+      "Chengjiang pertenece al Ediacárico y Burgess al Criogénico",
+      "Burgess (China, 539 MA) es anterior a Chengjiang (Canadá, 480 MA)",
+      "Ambos se encuentran en Canadá y datan exactamente de 557 MA"
+    ],
+    "correct": 0,
+    "explanation": "Durante la Explosión Cámbrica (desde ~539 MA) destacan los yacimientos de Chengjiang en China (520 MA) y Burgess en Canadá (505 MA)."
+  },
+  {
+    "num": 131,
+    "topic": "Causas de la Explosión Cámbrica",
+    "q": "¿Cuál de los siguientes factores se cita entre las causas ecológicas propuestas para la Explosión Cámbrica?",
+    "options": [
+      "La reducción drástica del oxígeno atmosférico por debajo del 1 %",
+      "La desaparición total de los depredadores con apéndices captores",
+      "La mayor complejidad ecológica generada por los propios organismos, como la bioturbación y las heces",
+      "La pérdida de todos los genes Hox mediante deleciones genómicas masivas"
+    ],
+    "correct": 2,
+    "explanation": "Entre las causas discutidas de la Explosión Cámbrica figuran el aumento del oxígeno, las duplicaciones genómicas y la mayor complejidad ecológica creada por los propios organismos (bioturbación, heces…)."
+  },
+  {
+    "num": 132,
+    "topic": "Historia de la Zoología",
+    "q": "¿Qué criterio empleó Aristóteles (s. IV a. C.) para establecer la primera gran división de las ~500 especies animales que estudió?",
+    "options": [
+      "Animales con simetría pentarradial y animales con notocorda",
+      "Animales de vida terrestre y animales exclusivamente abisales",
+      "Animales monofiléticos y animales parafiléticos",
+      "Animales «con sangre» (aproximadamente vertebrados) y «sin sangre» (aproximadamente invertebrados)"
+    ],
+    "correct": 3,
+    "explanation": "Aristóteles inició la anatomía y taxonomía clasificando ~500 especies en animales «con sangre» (≈vertebrados) y «sin sangre» (≈invertebrados)."
+  },
+  {
+    "num": 133,
+    "topic": "Historia de la Zoología",
+    "q": "¿Qué autor medieval del siglo IX anticipó en «El Libro de los Animales» nociones como los ancestros comunes, la influencia del ambiente y la lucha por la vida?",
+    "options": [
+      "Georges Cuvier",
+      "Al-Jahiz",
+      "San Alberto Magno",
+      "San Isidoro de Sevilla"
+    ],
+    "correct": 1,
+    "explanation": "Al-Jahiz (siglo IX), en «El Libro de los Animales», expuso ideas protoevolucionistas sobre ancestros comunes, influencia ambiental y lucha por la vida."
+  },
+  {
+    "num": 134,
+    "topic": "Historia de la Zoología",
+    "q": "¿Qué obra de 1809 contiene la primera teoría evolutiva estructurada anterior a Darwin y Wallace?",
+    "options": [
+      "El origen de las especies, de Alfred Russel Wallace",
+      "Systema Naturae (10.ª edición), de Carlos Linneo",
+      "Filogenia Sistemática, de Willi Hennig",
+      "Filosofía Zoológica, de Jean-Baptiste Lamarck"
+    ],
+    "correct": 3,
+    "explanation": "Lamarck publicó en 1809 «Filosofía Zoológica», considerada la primera teoría evolutiva formal, medio siglo antes de Darwin y Wallace (1858–59)."
+  },
+  {
+    "num": 135,
+    "topic": "Historia de la Zoología",
+    "q": "¿Quiénes fueron los principales artífices de la Nueva Síntesis del siglo XX que integró la selección natural con la genética?",
+    "options": [
+      "Hickman, Díaz, Santos y Adl",
+      "Dobzhansky, Mayr, Huxley y Simpson",
+      "Whittaker, Rowe, Blainville y Brocks",
+      "Aristóteles, Linneo, Lamarck y Al-Jahiz"
+    ],
+    "correct": 1,
+    "explanation": "En el siglo XX, Dobzhansky, Mayr, Huxley y Simpson desarrollaron la Nueva Síntesis (selección natural + genética), mientras Willi Hennig fundó el Cladismo."
+  },
+  {
+    "num": 136,
+    "topic": "Disciplinas zoológicas",
+    "q": "¿Qué disciplina zoológica estudia los requerimientos ambientales, el alimento, los depredadores, la competencia y las simbiosis de una especie concreta?",
+    "options": [
+      "Etología",
+      "Zoogeografía",
+      "Morfología funcional",
+      "Autoecología"
+    ],
+    "correct": 3,
+    "explanation": "La Autoecología analiza las relaciones de una especie con su entorno: requerimientos ambientales, alimentación, depredadores, competencia y simbiosis."
+  },
+  {
+    "num": 137,
+    "topic": "Taxonomía frente a Sistemática",
+    "q": "¿Cuál es la diferencia esencial entre Taxonomía y Sistemática según el tema?",
+    "options": [
+      "La Sistemática prohíbe el uso de caracteres morfológicos y la Taxonomía prohíbe los moleculares",
+      "La Taxonomía clasifica según caracteres (no necesariamente evolutivos), mientras la Sistemática ordena según relaciones evolutivas reconstruyendo el pasado",
+      "La Taxonomía solo trabaja con fósiles y la Sistemática únicamente con especies vivas",
+      "Son términos exactamente sinónimos que no presentan ninguna diferencia conceptual"
+    ],
+    "correct": 1,
+    "explanation": "La Taxonomía es la ciencia de la clasificación según caracteres (no necesariamente evolutiva), mientras que la Sistemática es una ciencia histórica que ordena los seres vivos por sus relaciones evolutivas."
+  },
+  {
+    "num": 138,
+    "topic": "Homología y caracteres",
+    "q": "¿Cómo se denomina una apomorfía que es exclusiva de un único taxón terminal y, por tanto, no sirve para agruparlo con otros taxones?",
+    "options": [
+      "Plesiomorfía",
+      "Sinapomorfía",
+      "Autapomorfía",
+      "Homoplasia convergente"
+    ],
+    "correct": 2,
+    "explanation": "Las apomorfías (caracteres derivados) se dividen en sinapomorfías (compartidas por varios taxones, prueban parentesco) y autapomorfías (exclusivas de un solo taxón)."
+  },
+  {
+    "num": 139,
+    "topic": "Homoplasia",
+    "q": "¿Con qué expresión resume el temario el fenómeno de la homoplasia o analogía?",
+    "options": [
+      "«Divergencia morfológica de estructuras homólogas»",
+      "«Soluciones semejantes a problemas semejantes»",
+      "«Conservación de caracteres ancestrales sin cambio»",
+      "«Herencia compartida desde el Urmetazoo»"
+    ],
+    "correct": 1,
+    "explanation": "La homoplasia (analogía) es la semejanza no debida a ascendencia común, sino a evolución convergente: «soluciones semejantes a problemas semejantes»."
+  },
+  {
+    "num": 140,
+    "topic": "Tipos de grupos filogenéticos",
+    "q": "¿Por qué el grupo tradicional de los «reptiles» (excluyendo a las aves) se considera un grupo parafilético?",
+    "options": [
+      "Porque no incluye al ancestro común más reciente de sus integrantes",
+      "Porque incluye al ancestro común más reciente pero excluye a uno de sus linajes descendientes (las aves)",
+      "Porque reúne animales endotermos por simple convergencia adaptativa",
+      "Porque carece por completo de especies fósiles conocidas"
+    ],
+    "correct": 1,
+    "explanation": "Un grupo parafilético incluye el ancestro común más reciente pero deja fuera a parte de sus descendientes, como ocurre con los «reptiles» clásicos al excluir a las aves."
+  },
+  {
+    "num": 141,
+    "topic": "Tipos de grupos filogenéticos",
+    "q": "¿Qué tipo de agrupación artificial forman los animales endotermos (aves + mamíferos) al unirse por un carácter surgido independientemente sin incluir su ancestro común más reciente?",
+    "options": [
+      "Grupo parafilético",
+      "Grupo polifilético",
+      "Grupo monofilético (clado)",
+      "Grupo corona"
+    ],
+    "correct": 1,
+    "explanation": "Los endotermos (aves + mamíferos) constituyen un grupo polifilético: no incluyen su ancestro común más reciente y se agrupan por homoplasia."
+  },
+  {
+    "num": 142,
+    "topic": "Lectura de cladogramas (diapositiva 42)",
+    "q": "En el cladograma de práctica con taxones {a, b, c, d, e}, si el carácter 6 aparece de forma independiente en el taxón b y en el taxón d, ¿qué conclusión filogenética es correcta?",
+    "options": [
+      "El carácter 6 es una homoplasia y no define ningún grupo monofilético",
+      "Los taxones b y d son taxones hermanos más cercanos entre sí que d y e",
+      "El carácter 6 es una sinapomorfía que define el clado {b, d}",
+      "El carácter 6 es una plesiomorfía heredada directamente del nudo basal 1"
+    ],
+    "correct": 0,
+    "explanation": "Cuando un carácter (como el 6) surge en dos ramas separadas (b y d), se trata de una homoplasia y no puede emplearse para definir un grupo monofilético."
+  },
+  {
+    "num": 143,
+    "topic": "Definición de clados (diapositiva 42)",
+    "q": "En ese mismo cladograma donde la rama del carácter 2 agrupa a {a, b, c} frente a {d, e}, ¿qué definición por rama corresponde exactamente al conjunto {a, b, c}?",
+    "options": [
+      "Todos los taxones que comparten el carácter derivado 3",
+      "El ancestro común más reciente de b y e y todos sus descendientes",
+      "Todos los taxones más relacionados con a que con d",
+      "Todos los taxones más relacionados con d que con a"
+    ],
+    "correct": 2,
+    "explanation": "Definido por rama, «todos los que están más relacionados con a que con d» abarca exactamente la rama del carácter 2: {a, b, c}."
+  },
+  {
+    "num": 144,
+    "topic": "Grupos corona, troncal y total",
+    "q": "Según el esquema de Rowe (2020), ¿qué estatus filogenético tiene un grupo troncal (stem), como los sinápsidos no mamíferos, y qué ocurre al sumarlo al grupo corona?",
+    "options": [
+      "El grupo troncal es monofilético y al sumarlo al corona se vuelve polifilético",
+      "El grupo troncal es parafilético y al sumarlo al grupo corona forma el grupo total, que sí es monofilético",
+      "El grupo troncal incluye solo especies actuales y el corona solo fósiles",
+      "Ambos son grupos artificiales polifiléticos sin valor en sistemática"
+    ],
+    "correct": 1,
+    "explanation": "El grupo troncal (linajes basales extinguidos sin representantes actuales) es parafilético; al unirse al grupo corona (monofilético por nudo) constituye el grupo total (monofilético por apomorfía o rama)."
+  },
+  {
+    "num": 145,
+    "topic": "Categoría frente a taxón",
+    "q": "Si afirmamos que «Orden» es una categoría taxonómica, ¿cuál de los siguientes ejemplos corresponde correctamente a un taxón de dicha categoría?",
+    "options": [
+      "El ejemplar holotipo depositado en un museo nacional",
+      "El rango jerárquico situado entre Clase y Familia",
+      "La cursiva obligatoria de los epítetos específicos",
+      "Passeriformes (o el grupo real concreto clasificado en ese rango)"
+    ],
+    "correct": 3,
+    "explanation": "La categoría es el rango abstracto (Orden, Clase, Filo), mientras que el taxón es el grupo real concreto de organismos asignado a ese rango (por ejemplo, Aves en Clase)."
+  },
+  {
+    "num": 146,
+    "topic": "Categorías obligatorias y Filo",
+    "q": "¿Cuál de los siguientes filos NO figura en la lista de los 10 filos animales principales con más de 5.000 especies descritas citada en el tema?",
+    "options": [
+      "Nematoda",
+      "Echinodermata",
+      "Cycliophora",
+      "Bryozoa"
+    ],
+    "correct": 2,
+    "explanation": "Los 10 filos principales (>5.000 spp.) son Porifera, Cnidaria, Platyhelminthes, Nematoda, Annelida, Mollusca, Arthropoda, Bryozoa, Echinodermata y Chordata. Cycliophora solo tiene dos especies (Symbion pandora y S. americanus)."
+  },
+  {
+    "num": 147,
+    "topic": "Normas de escritura del CINZ",
+    "q": "De acuerdo con las normas de escritura del Código Internacional de Nomenclatura Zoológica, ¿cómo debe escribirse el nombre de un taxón supragenérico en latín frente a su adaptación al castellano?",
+    "options": [
+      "En latín con mayúscula inicial (Chondrichthyes) y en castellano con minúscula (condrictios)",
+      "En latín con minúscula inicial (chondrichthyes) y en castellano con mayúscula (Condrictios)",
+      "Ambos obligatoriamente en letra cursiva y totalmente en mayúsculas",
+      "En latín subrayado y en castellano siempre entre comillas angulares"
+    ],
+    "correct": 0,
+    "explanation": "Los taxones supragenéricos en latín se escriben con mayúscula inicial (Chondrichthyes), mientras que su forma castellanizada va en minúscula (condrictios)."
+  },
+  {
+    "num": 148,
+    "topic": "Homonimia y exclusividad",
+    "q": "Respecto al principio de exclusividad (homonimia) en el CINZ, ¿qué elemento es estrictamente único en el nivel de especie?",
+    "options": [
+      "El epíteto específico aislado, que jamás puede repetirse en otro género",
+      "El apellido del autor que describió la especie en el siglo XVIII",
+      "El binomio completo (Género + epíteto), pudiendo repetirse el género o el epíteto en otras especies",
+      "El nombre vulgar en lengua castellana o inglesa"
+    ],
+    "correct": 2,
+    "explanation": "En los niveles supragenéricos y de género el nombre único corresponde a un solo taxón, pero en especie lo exclusivo es el binomio completo: tanto el género como el epíteto pueden repetirse en otras combinaciones."
+  },
+  {
+    "num": 149,
+    "topic": "Ejemplares tipo",
+    "q": "¿Cuál es la diferencia fundamental entre un paratipo y un alotipo dentro de la serie tipo original de una especie?",
+    "options": [
+      "El alotipo es obligatorio en todas las descripciones desde 1758 y el paratipo está prohibido",
+      "El paratipo es portanombre oficial y el alotipo se designa cuando se pierde el holotipo",
+      "El alotipo es un paratipo designado específicamente por ser del sexo contrario al holotipo, y ninguno es portanombre",
+      "El paratipo se elige entre los sintipos antiguos y el alotipo sustituye al lectotipo"
+    ],
+    "correct": 2,
+    "explanation": "Los paratipos son el resto de ejemplares de la serie original distintos del holotipo; el alotipo es un paratipo del sexo contrario al holotipo (no obligatorio), y ninguno actúa como portanombre."
+  },
+  {
+    "num": 150,
+    "topic": "Ejemplares tipo",
+    "q": "Cuando un autor antiguo describió una especie basándose en una serie de ejemplares (sintipos) sin designar holotipo, y un investigador posterior selecciona uno de ellos como portanombre único, ¿qué nombre reciben ese ejemplar elegido y los demás de la serie?",
+    "options": [
+      "Lectotipo el elegido (portanombre) y paralectotipos los restantes (no portanombres)",
+      "Holotipo el elegido y sintipos secundarios los restantes",
+      "Neotipo el elegido y paratipos los restantes",
+      "Alotipo el elegido y neotipos los restantes"
+    ],
+    "correct": 0,
+    "explanation": "El ejemplar seleccionado posteriormente entre los sintipos pasa a ser el lectotipo (portanombre), mientras que el resto de esa serie pasan a denominarse paralectotipos (no portanombres)."
+  }
+];
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      QUESTIONS.forEach((item, qIdx) => {
+        const card = document.createElement('article');
+        card.className = 'question-card';
+        card.id = `card-${qIdx}`;
+
+        const meta = document.createElement('div');
+        meta.className = 'question-meta';
+        meta.innerHTML = `<span>Pregunta ${item.num} (Bloque 3: ${qIdx + 1}/50)</span><span class="topic-tag">${item.topic}</span>`;
+        card.appendChild(meta);
+
+        const qText = document.createElement('p');
+        qText.className = 'question-text';
+        qText.textContent = `${item.num}. ${item.q}`;
+        card.appendChild(qText);
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'options-list';
+
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.id = `btn-${qIdx}-${oIdx}`;
+          btn.innerHTML = `<span class="option-letter">${LETTERS[oIdx]}</span><span>${optText}</span>`;
+          btn.onclick = () => selectOption(qIdx, oIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement('div');
+        fb.className = 'feedback-box';
+        fb.id = `fb-${qIdx}`;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(qIdx, selectedIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = selectedIdx;
+
+      const item = QUESTIONS[qIdx];
+      const isCorrect = selectedIdx === item.correct;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`btn-${qIdx}-${i}`);
+        btn.disabled = true;
+        if (i === selectedIdx) {
+          btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+        }
+      }
+
+      const fb = document.getElementById(`fb-${qIdx}`);
+      if (isCorrect) {
+        fb.className = 'feedback-box ok';
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.className = 'feedback-box fail';
+        fb.innerHTML = `
+          <strong>Respuesta incorrecta.</strong> ${item.explanation}
+          <span class="correct-highlight">Respuesta correcta (${LETTERS[item.correct]}): ${item.options[item.correct]}</span>
+        `;
+      }
+
+      updateStats();
+      const answeredCount = userAnswers.filter(v => v !== null).length;
+      if (answeredCount === QUESTIONS.length) {
+        updateSummary(true);
+      }
+    }
+
+    function updateStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === QUESTIONS[idx].correct) correct++;
+          else wrong++;
+        }
+      });
+
+      document.getElementById('stat-answered').textContent = `Respondidas: ${answered}/50`;
+      document.getElementById('stat-correct').textContent = `Aciertos: ${correct}`;
+      document.getElementById('stat-wrong').textContent = `Fallos: ${wrong}`;
+      document.getElementById('progress-fill').style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      document.getElementById('res-answered').textContent = `${answered} / 50`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+
+      const grade = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      document.getElementById('res-grade').textContent = `${grade} / 10`;
+      document.getElementById('res-pct').textContent = `${pct}%`;
+    }
+
+    function updateSummary(showFinalMessage) {
+      updateStats();
+      let correct = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null && ans === QUESTIONS[idx].correct) correct++;
+      });
+      const pct = (correct / QUESTIONS.length) * 100;
+      const grade = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const msgBox = document.getElementById('grade-message');
+
+      if (!showFinalMessage) return;
+
+      if (pct < 50) {
+        msgBox.style.background = '#fff3e0';
+        msgBox.style.color = '#bf360c';
+        msgBox.textContent = `Nota: ${grade} / 10 (${Math.round(pct)}%). Suspendido: debes repasar el documento antes de volver a realizar el cuestionario.`;
+      } else if (pct < 60) {
+        msgBox.style.background = '#e3f2fd';
+        msgBox.style.color = '#0d47a1';
+        msgBox.textContent = `Nota: ${grade} / 10 (${Math.round(pct)}%). Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.`;
+      } else if (pct < 70) {
+        msgBox.style.background = '#e3f2fd';
+        msgBox.style.color = '#0d47a1';
+        msgBox.textContent = `Nota: ${grade} / 10 (${Math.round(pct)}%). Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.`;
+      } else if (pct < 90) {
+        msgBox.style.background = '#e8f5e9';
+        msgBox.style.color = '#1b5e20';
+        msgBox.textContent = `Nota: ${grade} / 10 (${Math.round(pct)}%). Notable. Demuestras un buen dominio de la materia.`;
+      } else {
+        msgBox.style.background = '#e8f5e9';
+        msgBox.style.color = '#1b5e20';
+        msgBox.textContent = `Nota: ${grade} / 10 (${Math.round(pct)}%). Sobresaliente. Dominas por completo el documento estudiado.`;
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      updateStats();
+      const msgBox = document.getElementById('grade-message');
+      msgBox.style.background = '#eef2f6';
+      msgBox.style.color = '#102a43';
+      msgBox.textContent = 'Completa las 50 preguntas (o pulsa «Calcular nota actual») para ver tu valoración final.';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function downloadResults() {
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      let lines = [
+        'INFORME DE AUTOEVALUACIÓN - ZOOLOGÍA · UNIDAD 1 (BLOQUE 3 DE 5: PREGUNTAS 101-150)',
+        '====================================================================================',
+        ''
+      ];
+
+      QUESTIONS.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans === null) {
+          unanswered++;
+          lines.push(`Pregunta ${q.num}: SIN RESPONDER | Correcta: ${LETTERS[q.correct]}) ${q.options[q.correct]}`);
+        } else if (ans === q.correct) {
+          correct++;
+          lines.push(`Pregunta ${q.num}: ACERTO (${LETTERS[ans]})`);
+        } else {
+          wrong++;
+          lines.push(`Pregunta ${q.num}: FALLO (Marcada: ${LETTERS[ans]}) | Correcta: ${LETTERS[q.correct]}) ${q.options[q.correct]}`);
+        }
+      });
+
+      const grade = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      lines.splice(3, 0,
+        `Aciertos: ${correct} / 50 | Fallos: ${wrong} | Sin responder: ${unanswered}`,
+        `Calificación final: ${grade} / 10 (${pct}%)`,
+        ''
+      );
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ResultadosZoologiaUnidad1Parte3.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
