@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 2: Evolución (Parte 1 de 5: Preguntas 1-50)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1b4965;
+      --primary-light: #2c6e91;
+      --accent: #0077b6;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dbe3ec;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .sticky-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .stat-badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: #eef3f8;
+      color: var(--primary);
+    }
+    .stat-badge.ok {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .stat-badge.err {
+      background: var(--orange-bg);
+      color: var(--orange);
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e5ecf3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    button.btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    button.btn:hover {
+      opacity: 0.92;
+    }
+    button.btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary) !important;
+    }
+    main {
+      max-width: 920px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem 1.4rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .q-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    .q-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .q-text {
+      font-weight: 600;
+      font-size: 1.03rem;
+      color: var(--text);
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      width: 100%;
+      text-align: left;
+      background: #f9fbfd;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #eef5fc;
+      border-color: var(--accent);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 0.08rem;
+    }
+    /* Acierto: Verde #2e7d32 */
+    .option-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #1b5e20;
+      font-weight: 600;
+    }
+    .option-btn.correct-chosen .opt-letter {
+      background: var(--green);
+      color: #ffffff;
+    }
+    /* Error elegido: Naranja #e65100 */
+    .option-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: #bf360c;
+      font-weight: 600;
+    }
+    .option-btn.wrong-chosen .opt-letter {
+      background: var(--orange);
+      color: #ffffff;
+    }
+    /* Respuesta correcta revelada en azul tras fallo: #1565c0 */
+    .option-btn.correct-reveal-blue {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: #0d47a1;
+      font-weight: 600;
+    }
+    .option-btn.correct-reveal-blue .opt-letter {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .feedback-box {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      display: none;
+    }
+    .feedback-box.visible {
+      display: block;
+    }
+    .feedback-box.ok {
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback-box.error {
+      background: var(--blue-bg);
+      border-left: 4px solid var(--blue);
+      color: #0d47a1;
+    }
+    .correct-answer-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 0.35rem;
+    }
+    .result-panel {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-top: 2rem;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(27, 73, 101, 0.1);
+      display: none;
+    }
+    .result-panel.visible {
+      display: block;
+    }
+    .grade-big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0.4rem 0;
+    }
+    .grade-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .grade-msg {
+      font-size: 1.08rem;
+      font-weight: 600;
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      margin: 1rem auto 1.25rem;
+      max-width: 720px;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: var(--orange);
+      border: 1px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+    .result-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Zoología · Unidad 2: Evolución</h1>
+    <p>Batería de 250 preguntas · Parte 1 de 5 (Preguntas 1 a 50: Definiciones previas, Teorías evolutivas y Neodarwinismo)</p>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="stats">
+        <span class="stat-badge" id="stat-progress">Respondidas: 0 / 50</span>
+        <span class="stat-badge ok" id="stat-correct">Aciertos: 0</span>
+        <span class="stat-badge err" id="stat-wrong">Fallos: 0</span>
+        <span class="stat-badge" id="stat-grade">Nota provisional: 0.0 / 10</span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-outline" onclick="downloadHtmlFile()">Descargar HTML</button>
+        <button class="btn btn-accent" onclick="downloadResults()">Descargar resultados</button>
+        <button class="btn btn-primary" onclick="resetQuiz()">Reiniciar</button>
+      </div>
+    </div>
+    <div class="sticky-inner">
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div id="quiz-container"></div>
+
+    <div class="result-panel" id="result-panel">
+      <h2>Resultado Final · Parte 1 de 5</h2>
+      <div class="grade-big" id="final-grade">0.0 / 10</div>
+      <div class="grade-sub" id="final-detail">0 aciertos de 50 preguntas (0%)</div>
+      <div class="grade-msg" id="final-message"></div>
+      <div class="result-buttons">
+        <button class="btn btn-primary" onclick="resetQuiz()">Volver a hacer el cuestionario</button>
+        <button class="btn btn-accent" onclick="downloadResults()">Descargar informe de resultados (.txt)</button>
+        <button class="btn btn-outline" onclick="downloadHtmlFile()">Guardar copia del cuestionario (.html)</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Material de estudio basado estrictamente en «Apuntes-Zoologia-Unidad2-Evolucion.pdf» · Archivo: CuestionarioZoologiaUnidad2Parte1.html
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "q": "¿Cuál de las siguientes opciones define correctamente el concepto de evolución según los apuntes de la Unidad 2?",
+    "options": [
+      "El proceso por el que las características de los seres vivos cambian a través de las generaciones.",
+      "La ordenación de los organismos según su semejanza morfológica externa con un ejemplar tipo.",
+      "El esfuerzo individual de cada organismo para adquirir órganos nuevos durante su vida.",
+      "La transformación dirigida de las especies hacia una perfección biológica predeterminada."
+    ],
+    "correct": 0,
+    "explanation": "En las definiciones previas del tema, la evolución se define exactamente como el proceso por el que las características de los seres vivos cambian a través de las generaciones."
+  },
+  {
+    "q": "¿Qué disciplina biológica se encarga de ordenar los organismos según su ascendencia común, determinando su filogenia?",
+    "options": [
+      "La corología.",
+      "La sistemática.",
+      "La ontogenia.",
+      "La epigenética."
+    ],
+    "correct": 1,
+    "explanation": "La sistemática es la disciplina que ordena los organismos según su ascendencia común, es decir, la que determina su filogenia."
+  },
+  {
+    "q": "¿A qué hace referencia el término «filogenia»?",
+    "options": [
+      "Al desarrollo embrionario y postembrionario de un individuo desde el cigoto hasta la muerte.",
+      "A la distribución geográfica actual de un taxón en un territorio concreto.",
+      "A la historia evolutiva de un organismo, grupo o carácter, incluyendo sus ancestros y parentescos.",
+      "Al conjunto de cambios reversibles en la expresión génica provocados por la metilación del ADN."
+    ],
+    "correct": 2,
+    "explanation": "La filogenia es la historia evolutiva de un organismo, grupo o carácter, con sus ancestros y relaciones de parentesco."
+  },
+  {
+    "q": "¿Cómo se denominan los cambios adaptativos que ocurren dentro de las poblaciones y que se basan en la variación individual?",
+    "options": [
+      "Macroevolución.",
+      "Anagénesis.",
+      "Esencialismo.",
+      "Microevolución."
+    ],
+    "correct": 3,
+    "explanation": "La microevolución comprende los cambios adaptativos dentro de las poblaciones basados en la variación individual, lo que Darwin llamó «descendencia con modificación»."
+  },
+  {
+    "q": "¿Con qué expresión de Darwin se identifica directamente la microevolución en los apuntes?",
+    "options": [
+      "«Descendencia con modificación».",
+      "«La ontogenia recapitula la filogenia».",
+      "«La función crea el órgano».",
+      "«La supervivencia del más fuerte»."
+    ],
+    "correct": 0,
+    "explanation": "Los apuntes señalan que la microevolución (cambios adaptativos dentro de las poblaciones basados en la variación individual) corresponde a la «descendencia con modificación» de Darwin."
+  },
+  {
+    "q": "¿Qué fenómenos abarca el concepto de macroevolución?",
+    "options": [
+      "Exclusivamente las variaciones epigenéticas heredables dentro de una misma familia.",
+      "El origen de nuevas especies, las divisiones por encima de especie y las adaptaciones complejas.",
+      "Únicamente el cambio en las frecuencias alélicas de una población aislada durante una generación.",
+      "El crecimiento diferencial de los órganos de un individuo durante su etapa juvenil."
+    ],
+    "correct": 1,
+    "explanation": "La macroevolución estudia el origen de nuevas especies, las divisiones taxonómicas por encima de especie y las adaptaciones complejas."
+  },
+  {
+    "q": "¿Cuál de estos niveles evolutivos estudian sobre todo la filogenia y la sistemática?",
+    "options": [
+      "Únicamente la microevolución a escala individual.",
+      "La variación circunstancial del ejemplar tipo.",
+      "Sobre todo la macroevolución.",
+      "Exclusivamente la deriva génica en poblaciones pequeñas."
+    ],
+    "correct": 2,
+    "explanation": "Según el apartado 1 de los apuntes, la filogenia y la sistemática estudian sobre todo la macroevolución."
+  },
+  {
+    "q": "¿Cuáles son los cinco bloques temáticos anunciados al inicio de la Unidad 2: Evolución?",
+    "options": [
+      "Fijismo, Lamarckismo, Darwinismo, Neodarwinismo y Cladismo.",
+      "Mutaciones, Epigenética, Flujo génico, Selección natural y Deriva génica.",
+      "Ontogenia, Filogenia, Evo-devo, Heterocronías y Evolución en mosaico.",
+      "Ideas sobre la diversidad, Mecanismos y características de la evolución, Evolución y desarrollo, Especiación y Conceptos básicos de distribución."
+    ],
+    "correct": 3,
+    "explanation": "La cabecera de la Unidad 2 enumera exactamente esos cinco bloques: Ideas sobre la diversidad, Mecanismos y características de la evolución, Evolución y desarrollo, Especiación y Conceptos básicos de distribución."
+  },
+  {
+    "q": "¿Qué dos naturalistas históricos aparecen asociados al fijismo en la tabla de las tres explicaciones de la biodiversidad?",
+    "options": [
+      "Linneo y Cuvier.",
+      "Darwin y Wallace.",
+      "Mendel y Weismann.",
+      "Dobzhansky y Mayr."
+    ],
+    "correct": 0,
+    "explanation": "En la tabla del apartado 2, el fijismo aparece asociado a Linneo y Cuvier."
+  },
+  {
+    "q": "¿Qué postura filosófica está estrechamente ligada al fijismo según los apuntes?",
+    "options": [
+      "El cladismo.",
+      "El esencialismo.",
+      "El gradualismo poblacional.",
+      "El equilibrio puntuado."
+    ],
+    "correct": 1,
+    "explanation": "El fijismo está ligado al esencialismo, según el cual cada especie posee una «esencia» fija y cualquier variación observada es meramente circunstancial."
+  },
+  {
+    "q": "Para el esencialismo vinculado al fijismo, ¿cómo se interpretan las diferencias individuales dentro de una misma especie?",
+    "options": [
+      "Como el motor principal de la especiación ramificada.",
+      "Como mutaciones germinales seleccionadas por el ambiente.",
+      "Como algo meramente circunstancial que no altera la «esencia» fija de la especie.",
+      "Como caracteres adquiridos por el uso y desuso que se heredarán."
+    ],
+    "correct": 2,
+    "explanation": "En el esencialismo ligado al fijismo, cada especie tiene una «esencia» fija y la variación entre individuos se considera solo circunstancial."
+  },
+  {
+    "q": "¿Qué prácticas habituales en la zoología actual tienen su origen en el fijismo?",
+    "options": [
+      "Construir árboles filogenéticos moleculares y calcular tasas de mutación.",
+      "Analizar la expresión de los genes Hox y medir la heterocronía.",
+      "Estudiar el aislamiento reproductivo y la deriva génica en islas.",
+      "Definir taxones, designar tipos y usar guías y claves de identificación."
+    ],
+    "correct": 3,
+    "explanation": "Los apuntes destacan que aún perviven prácticas metodológicas de origen fijista: definir taxones, designar tipos y utilizar guías y claves."
+  },
+  {
+    "q": "En el esquema gráfico de la diapositiva 4, ¿cómo se representa el fijismo a lo largo del tiempo?",
+    "options": [
+      "Mediante líneas horizontales paralelas en las que cada organismo mantiene idéntica forma desde el pasado hasta el presente.",
+      "Mediante un único árbol que parte de un ancestro común y se ramifica en múltiples especies.",
+      "Mediante líneas inclinadas paralelas que transforman formas simples en otras cada vez más complejas.",
+      "Mediante escalones bruscos separados por largos periodos sin cambios."
+    ],
+    "correct": 0,
+    "explanation": "En el diagrama de la diapositiva 4, el fijismo muestra filas horizontales rectas donde cada tipo de organismo permanece sin cambios a lo largo del eje del tiempo."
+  },
+  {
+    "q": "¿Quién formuló el transformismo y en qué obra y año fue publicado según el tema?",
+    "options": [
+      "Darwin en «El origen de las especies» (1859).",
+      "Lamarck en «Filosofía Zoológica» (1809).",
+      "Weismann en «El plasma germinal» (1892).",
+      "Dobzhansky en «Genética y el origen de las especies» (1937)."
+    ],
+    "correct": 1,
+    "explanation": "El transformismo fue propuesto por Jean-Baptiste Lamarck en su obra «Filosofía Zoológica», publicada en 1809."
+  },
+  {
+    "q": "¿Qué reconocimiento histórico otorgan los apuntes al transformismo de Lamarck?",
+    "options": [
+      "Ser la teoría que unió por primera vez la genética mendeliana con la selección natural.",
+      "Ser el modelo vigente hoy en día para explicar la evolución de los caracteres adquiridos.",
+      "Ser la primera teoría razonada de la evolución.",
+      "Haber demostrado experimentalmente la separación entre células somáticas y germinales."
+    ],
+    "correct": 2,
+    "explanation": "Los apuntes señalan explícitamente que el transformismo de Lamarck (1809) constituye la primera teoría razonada de la evolución."
+  },
+  {
+    "q": "¿Cómo explica el transformismo de Lamarck la aparición inicial de las formas vivas más sencillas?",
+    "options": [
+      "Por la bifurcación de un único ancestro común universal.",
+      "Por mutaciones cromosómicas al azar en poblaciones primitivas.",
+      "Por el aislamiento geográfico de poblaciones periféricas.",
+      "Por generación espontánea de formas simples."
+    ],
+    "correct": 3,
+    "explanation": "Entre las ideas principales del transformismo de Lamarck figura la generación espontánea de formas simples, a partir de las cuales progresan linealmente hacia la complejidad."
+  },
+  {
+    "q": "¿Qué dos mecanismos propuso Lamarck para explicar el cambio evolutivo de los organismos?",
+    "options": [
+      "El uso y desuso de los órganos y la herencia de los caracteres adquiridos.",
+      "La mutación aleatoria del ADN y la deriva génica en poblaciones pequeñas.",
+      "La reproducción diferencial y el aislamiento reproductivo precigótico.",
+      "La selección estabilizadora y el flujo génico entre subpoblaciones."
+    ],
+    "correct": 0,
+    "explanation": "Lamarck propuso que los órganos se desarrollan o atrofian según su uso y desuso, y que esos caracteres adquiridos durante la vida se transmiten a la descendencia."
+  },
+  {
+    "q": "Según el transformismo de Lamarck, ¿qué forma general sigue la evolución?",
+    "options": [
+      "Ramificada, a partir de un ancestro común.",
+      "Lineal, progresando de lo simple hacia la complejidad.",
+      "Cíclica, regresando periódicamente al estado ancestral.",
+      "Errática y sin dirección, gobernada exclusivamente por el azar."
+    ],
+    "correct": 1,
+    "explanation": "Para Lamarck la evolución es lineal y direccional, avanzando desde las formas más simples hasta las más complejas."
+  },
+  {
+    "q": "En el esquema de la diapositiva 4, ¿qué diferencia visualmente al transformismo frente a la evolución ramificada?",
+    "options": [
+      "En el transformismo los organismos no cambian en absoluto con el tiempo.",
+      "En el transformismo todas las especies actuales proceden de un único ancestro en la base.",
+      "En el transformismo hay varias líneas independientes paralelas que ascienden en complejidad sin dividirse ni compartir un ancestro común.",
+      "En el transformismo las líneas retroceden hacia formas más simples en el presente."
+    ],
+    "correct": 2,
+    "explanation": "En el gráfico del transformismo de la diapositiva 4 aparecen cinco linajes independientes paralelos que ascienden diagonalmente hacia mayor complejidad, sin ramificarse desde un ancestro común."
+  },
+  {
+    "q": "¿Qué dos autores formularon la teoría de la selección natural publicada en 1859?",
+    "options": [
+      "Linneo y Cuvier.",
+      "Lamarck y Haeckel.",
+      "Mendel y Huxley.",
+      "Darwin y Wallace."
+    ],
+    "correct": 3,
+    "explanation": "La teoría de la selección natural fue formulada por Charles Darwin y Alfred Russel Wallace (con la publicación de «El origen de las especies» en 1859)."
+  },
+  {
+    "q": "¿Cuál es el punto de partida demográfico de la selección natural según Darwin y Wallace?",
+    "options": [
+      "Nacen más individuos de los que logran sobrevivir.",
+      "Todas las parejas producen exactamente el mismo número de descendientes.",
+      "Las poblaciones mantienen siempre constante su tamaño sin mortalidad juvenil.",
+      "Solo nacen individuos perfectamente adaptados a su entorno."
+    ],
+    "correct": 0,
+    "explanation": "La primera premisa de la selección natural en los apuntes es que nacen más individuos de los que sobreviven."
+  },
+  {
+    "q": "En la teoría de la selección natural, ¿qué ocurre con los individuos más aptos dentro de una población con pequeñas diferencias heredables?",
+    "options": [
+      "Modifican voluntariamente sus órganos y transmiten ese esfuerzo.",
+      "Tienen mayor probabilidad de dejar descendencia fértil, que hereda sus caracteres.",
+      "Evitan toda variación genética en las generaciones siguientes.",
+      "Se transforman linealmente en una especie superior sin dejar ramas laterales."
+    ],
+    "correct": 1,
+    "explanation": "Los individuos más aptos tienen más probabilidad de sobrevivir y dejar descendencia fértil, la cual hereda sus caracteres favorables."
+  },
+  {
+    "q": "¿Qué papel desempeña el ambiente en la adaptación según la selección natural?",
+    "options": [
+      "Induce directamente las mutaciones necesarias para que el organismo sobreviva.",
+      "Obliga al individuo a esforzarse hasta desarrollar el órgano adecuado.",
+      "Decide quién sobrevive y deja descendencia, pues los organismos no se adaptan por su esfuerzo.",
+      "No ejerce ningún efecto sobre la supervivencia ni sobre la reproducción."
+    ],
+    "correct": 2,
+    "explanation": "Como subrayan los apuntes, los organismos no se adaptan por su esfuerzo: es el ambiente el que decide quién sobrevive."
+  },
+  {
+    "q": "¿Cómo es la geometría o forma general de la evolución según Darwin?",
+    "options": [
+      "Estática y horizontal.",
+      "Lineal y paralela.",
+      "Circular y reversible.",
+      "Ramificada: de una especie pueden surgir varias."
+    ],
+    "correct": 3,
+    "explanation": "Para Darwin la evolución es ramificada, de modo que a partir de una especie ancestral pueden originarse varias especies distintas."
+  },
+  {
+    "q": "¿Qué disciplinas integra el Neodarwinismo (también llamado Teoría Sintética o Nueva Síntesis)?",
+    "options": [
+      "La selección natural y la genética.",
+      "El fijismo esencialista y la anatomía comparada.",
+      "La herencia de los caracteres adquiridos y la generación espontánea.",
+      "La embriología de Haeckel y el creacionismo de Cuvier."
+    ],
+    "correct": 0,
+    "explanation": "El Neodarwinismo, Teoría Sintética o Nueva Síntesis une la teoría de la selección natural de Darwin con los conocimientos de la genética."
+  },
+  {
+    "q": "¿En qué año publicó Mendel sus trabajos sobre la herencia y en qué año fueron redescubiertos?",
+    "options": [
+      "Publicados en 1809 y redescubiertos en 1859.",
+      "Publicados en 1866 y redescubiertos en 1900.",
+      "Publicados en 1892 y redescubiertos en 1937.",
+      "Publicados en 1942 y redescubiertos en 1972."
+    ],
+    "correct": 1,
+    "explanation": "Gregor Mendel publicó sus leyes en 1866 y su obra fue redescubierta en 1900, sentando la base genética del neodarwinismo."
+  },
+  {
+    "q": "¿Cuál fue la aportación fundamental de August Weismann (1892) al desarrollo del neodarwinismo?",
+    "options": [
+      "Descubrir los genes homeóticos Hox en la mosca del vinagre.",
+      "Proponer el concepto biológico de especie basado en el aislamiento reproductivo.",
+      "Establecer que solo se heredan las células germinales, sin verse afectadas por lo que ocurre al cuerpo, refutando la herencia de caracteres adquiridos.",
+      "Formular el modelo del equilibrio puntuado frente al gradualismo."
+    ],
+    "correct": 2,
+    "explanation": "Weismann (1892) demostró que únicamente se heredan las células germinales y que estas no se ven afectadas por los cambios sufridos por el cuerpo (células somáticas), lo que rechaza la herencia de caracteres adquiridos."
+  },
+  {
+    "q": "¿Por qué la teoría de Weismann (1892) invalida la herencia de caracteres adquiridos de Lamarck?",
+    "options": [
+      "Porque afirma que los organismos no tienen células germinales.",
+      "Porque sostiene que todas las mutaciones somáticas pasan directamente al cigoto.",
+      "Porque demuestra que el ambiente dirige las mutaciones en el ADN.",
+      "Porque los cambios sufridos por el cuerpo durante la vida no alteran las células germinales, que son las únicas que se heredan."
+    ],
+    "correct": 3,
+    "explanation": "Al quedar aislada la línea germinal respecto a lo que le sucede al resto del cuerpo, las modificaciones adquiridas por un individuo no se transmiten a sus descendientes."
+  },
+  {
+    "q": "¿Qué cuatro autores principales de la Teoría Sintética (Neodarwinismo) se citan con sus fechas en los apuntes?",
+    "options": [
+      "Dobzhansky (1937), Mayr (1942), Huxley (1942) y Simpson (1944).",
+      "Linneo (1758), Cuvier (1812), Lamarck (1809) y Darwin (1859).",
+      "Gould (1972), Eldredge (1972), Vrba (1983) y Dollo (1893).",
+      "Haeckel (1866), von Baer (1828), Mendel (1866) y Weismann (1892)."
+    ],
+    "correct": 0,
+    "explanation": "Los cuatro autores fundamentales de la Teoría Sintética citados en el texto son Dobzhansky (1937), Mayr (1942), Huxley (1942) y Simpson (1944)."
+  },
+  {
+    "q": "Según las ideas básicas de Dobzhansky recogidas en el tema, ¿cómo surge la variabilidad genética?",
+    "options": [
+      "Como respuesta dirigida a las necesidades de supervivencia del individuo.",
+      "Al azar, sin relación alguna con las necesidades del ambiente.",
+      "Por el esfuerzo continuo de los órganos más utilizados.",
+      "Exclusivamente por la hibridación entre especies distintas."
+    ],
+    "correct": 1,
+    "explanation": "La primera idea básica de Dobzhansky (apartado a) establece que la variabilidad genética surge al azar, sin relación con las necesidades del ambiente."
+  },
+  {
+    "q": "Según Dobzhansky, ¿mediante qué proceso evolucionan las poblaciones?",
+    "options": [
+      "Por la transformación simultánea e idéntica de todos sus individuos.",
+      "Por la adquisición de caracteres somáticos reversibles.",
+      "Por cambios en sus frecuencias génicas debidos al flujo génico, la selección natural y la deriva génica.",
+      "Por la desaparición programada de las células germinales."
+    ],
+    "correct": 2,
+    "explanation": "La idea básica b de Dobzhansky indica que las poblaciones evolucionan por cambios en sus frecuencias génicas impulsados por el flujo génico, la selección natural y la deriva génica."
+  },
+  {
+    "q": "¿Qué afirma Dobzhansky respecto al efecto de las mutaciones bruscas frente a las ventajosas?",
+    "options": [
+      "Las mutaciones de efecto brusco son siempre ventajosas y crean taxones nuevos al instante.",
+      "Todas las mutaciones producen cambios imperceptibles y neutros.",
+      "Las mutaciones ventajosas provocan siempre transformaciones anatómicas drásticas.",
+      "Las mutaciones de efecto brusco suelen ser perjudiciales, mientras que las ventajosas suelen producir cambios pequeños."
+    ],
+    "correct": 3,
+    "explanation": "Según la idea básica c de Dobzhansky, las mutaciones de efecto brusco suelen ser perjudiciales, en tanto que las ventajosas suelen producir cambios pequeños."
+  },
+  {
+    "q": "De acuerdo con las ideas básicas de Dobzhansky, ¿cómo se produce la diversificación de las especies?",
+    "options": [
+      "Por especiación, mediante la aparición gradual del aislamiento reproductivo.",
+      "Por generación espontánea independiente en cada continente.",
+      "Por la tendencia interna de cada linaje hacia la perfección.",
+      "Por la recapitulación embrionaria de los estadios adultos ancestrales."
+    ],
+    "correct": 0,
+    "explanation": "La idea básica d de Dobzhansky señala que la diversificación se produce por especiación, entendida como la aparición gradual del aislamiento reproductivo."
+  },
+  {
+    "q": "¿Qué crítica o matización hacen los apuntes a la quinta idea de Dobzhansky (que la acumulación de esos cambios daría los taxones superiores)?",
+    "options": [
+      "Que esa idea fue demostrada por Lamarck en 1809.",
+      "Que es una idea esencialista que hoy ha sido superada por el cladismo.",
+      "Que los taxones superiores no existen en la naturaleza ni en la sistemática.",
+      "Que los taxones superiores surgen únicamente por selección artificial."
+    ],
+    "correct": 1,
+    "explanation": "En el punto e de las ideas de Dobzhansky se aclara entre paréntesis que concebir los taxones superiores como mera acumulación gradual de cambios es una idea esencialista ya superada por el cladismo."
+  },
+  {
+    "q": "En la tabla comparativa entre lamarckismo y (neo)darwinismo, ¿cuál es el origen de la variación en cada teoría?",
+    "options": [
+      "Lamarckismo: mutaciones al azar; Neodarwinismo: uso y desuso.",
+      "Lamarckismo: deriva génica; Neodarwinismo: flujo génico.",
+      "Lamarckismo: respuesta del individuo al ambiente (uso y desuso); Neodarwinismo: al azar (mutaciones), independiente del ambiente.",
+      "Lamarckismo: células germinales; Neodarwinismo: caracteres adquiridos."
+    ],
+    "correct": 2,
+    "explanation": "La tabla compara el origen de la variación: en el lamarckismo es la respuesta del individuo al ambiente (uso y desuso), mientras que en el (neo)darwinismo es al azar (mutaciones), independiente del ambiente."
+  },
+  {
+    "q": "Según la tabla comparativa del tema, ¿cómo se produce la transmisión de los caracteres en el (neo)darwinismo frente al lamarckismo?",
+    "options": [
+      "En el lamarckismo dejan más descendencia los más aptos; en el neodarwinismo se heredan los caracteres adquiridos.",
+      "En ambos modelos se transmiten exclusivamente los cambios producidos por el esfuerzo muscular.",
+      "En el neodarwinismo no existe herencia biológica entre generaciones.",
+      "En el lamarckismo hay herencia de caracteres adquiridos; en el (neo)darwinismo, los que tienen caracteres favorables dejan más descendencia."
+    ],
+    "correct": 3,
+    "explanation": "La transmisión en el lamarckismo ocurre mediante la herencia de los caracteres adquiridos, mientras que en el (neo)darwinismo se basa en que los individuos con caracteres favorables dejan más descendencia."
+  },
+  {
+    "q": "¿A qué nivel biológico ocurre el cambio evolutivo según el (neo)darwinismo en contraste con el lamarckismo?",
+    "options": [
+      "En el (neo)darwinismo el nivel del cambio es la población, mientras que en el lamarckismo es el individuo.",
+      "En el (neo)darwinismo evoluciona el individuo aislado, mientras que en el lamarckismo evoluciona el ecosistema.",
+      "En ambas teorías el cambio evolutivo ocurre exclusivamente en el individuo adulto.",
+      "En el (neo)darwinismo evoluciona únicamente el gen egoísta sin efecto sobre las poblaciones."
+    ],
+    "correct": 0,
+    "explanation": "La tabla comparativa y la idea clave recalcan que en el lamarckismo el cambio ocurre a nivel de individuo, mientras que en el (neo)darwinismo no evolucionan los individuos, sino las poblaciones."
+  },
+  {
+    "q": "¿Cuál es la base de la selección natural según la «Idea clave» del apartado 2?",
+    "options": [
+      "La herencia de los caracteres adquiridos durante la vida.",
+      "La reproducción diferencial: unos individuos dejan más descendencia que otros.",
+      "La mutación dirigida por las condiciones climáticas.",
+      "La igualdad reproductiva de todos los fenotipos de la población."
+    ],
+    "correct": 1,
+    "explanation": "La «Idea clave» del apartado 2 afirma literalmente que la base de la selección natural es la reproducción diferencial: unos individuos dejan más descendencia que otros."
+  },
+  {
+    "q": "¿Qué afirmación sobre el propósito y el esfuerzo en la evolución destaca la «Idea clave» del apartado 2?",
+    "options": [
+      "La evolución persigue siempre alcanzar la mayor complejidad neuronal posible.",
+      "Los individuos evolucionan gracias a su esfuerzo continuo por adaptarse.",
+      "No evolucionan los individuos, sino las poblaciones, y la evolución no tiene propósito ni ocurre por esfuerzo.",
+      "La evolución tiene como finalidad última la aparición de los mamíferos."
+    ],
+    "correct": 2,
+    "explanation": "Los apuntes enfatizan que no evolucionan los individuos, sino las poblaciones, y que la evolución carece de propósito y no ocurre por esfuerzo."
+  },
+  {
+    "q": "¿Qué ejemplo cotidiano mencionan los apuntes para advertir que el lamarckismo sigue vivo en la idea popular de la evolución?",
+    "options": [
+      "«El pez se convirtió en ballena al nadar mucho».",
+      "«El oso polar se volvió blanco por comer nieve».",
+      "«El topo perdió los ojos porque no le gustaba la luz».",
+      "«La jirafa estiró el cuello...»."
+    ],
+    "correct": 3,
+    "explanation": "El texto incluye la advertencia: «¡Ojo! El lamarckismo pervive en la idea popular de la evolución («la jirafa estiró el cuello...»)»."
+  },
+  {
+    "q": "¿Qué diferencia esencial existe entre el fijismo y el transformismo respecto al cambio de las especies?",
+    "options": [
+      "El fijismo sostiene que las especies no cambian (los hijos se parecen a los padres), mientras que el transformismo admite el cambio lineal de las especies hacia la complejidad.",
+      "El fijismo defiende la evolución ramificada y el transformismo defiende que las especies son inmutables.",
+      "El fijismo se basa en las mutaciones al azar y el transformismo en la selección natural.",
+      "No existe ninguna diferencia entre fijismo y transformismo respecto al cambio de las especies."
+    ],
+    "correct": 0,
+    "explanation": "En el fijismo las especies no cambian a lo largo del tiempo, mientras que el transformismo de Lamarck propone que las especies cambian de forma lineal desde formas simples hacia otras más complejas."
+  },
+  {
+    "q": "Si un estudiante afirma que «los osos desarrollaron pelo largo porque necesitaban protegerse del frío», ¿en qué error conceptual cae según los apuntes?",
+    "options": [
+      "En un razonamiento estrictamente neodarwinista.",
+      "En una explicación lamarckiana (finalista y basada en la necesidad o respuesta del individuo al ambiente), hoy no admitida.",
+      "En el principio de irreversibilidad de Dollo.",
+      "En el concepto biológico de especie de Ernst Mayr."
+    ],
+    "correct": 1,
+    "explanation": "Atribuir un rasgo evolutivo a la necesidad del individuo o a su respuesta directa al ambiente es propio del lamarckismo (no admitido hoy), frente al (neo)darwinismo donde la variación surge al azar y el ambiente selecciona."
+  },
+  {
+    "q": "¿Qué relación existe entre la sistemática y la filogenia según las definiciones previas?",
+    "options": [
+      "Son conceptos opuestos: la sistemática rechaza el parentesco evolutivo.",
+      "La filogenia es una rama de la ecología que mide la valencia ecológica.",
+      "La sistemática ordena los organismos según su ascendencia común, es decir, determina su filogenia.",
+      "La sistemática solo estudia la microevolución y la filogenia solo estudia los fósiles."
+    ],
+    "correct": 2,
+    "explanation": "Según el apartado 1, la sistemática ordena los organismos de acuerdo con su ascendencia común, lo que equivale a determinar su filogenia."
+  },
+  {
+    "q": "¿Por qué el fijismo se vincula con la designación de «tipos» y la definición de taxones en la práctica taxonómica?",
+    "options": [
+      "Porque el fijismo descubrió la estructura del ADN y los genes reguladores.",
+      "Porque los ejemplares tipo demuestran que las especies cambian cada generación.",
+      "Porque Darwin prohibió usar claves dicotómicas en «El origen de las especies».",
+      "Porque bajo la óptica esencialista fijista cada especie tiene una «esencia» fija representada por un ejemplar tipo."
+    ],
+    "correct": 3,
+    "explanation": "El fijismo está ligado al esencialismo (cada especie posee una esencia fija), de donde proceden prácticas aún vigentes como definir taxones, designar tipos y emplear guías y claves."
+  },
+  {
+    "q": "¿Qué afirmación sobre el origen de las variaciones distingue al Neodarwinismo del Lamarckismo?",
+    "options": [
+      "En el Neodarwinismo las mutaciones ocurren al azar con independencia de si serán útiles o no en el ambiente.",
+      "En el Neodarwinismo el ambiente provoca las mutaciones que el organismo necesita.",
+      "En el Neodarwinismo las variaciones solo aparecen en las células somáticas.",
+      "En el Neodarwinismo no existe variabilidad genética dentro de las poblaciones."
+    ],
+    "correct": 0,
+    "explanation": "Tanto en las ideas de Dobzhansky como en la tabla comparativa, el (neo)darwinismo establece que la variabilidad genética (mutaciones) surge al azar, de forma independiente de las necesidades del ambiente."
+  },
+  {
+    "q": "¿Qué autores aparecen en los apuntes como puente entre Darwin (1859) y la Síntesis Evolutiva de los años 1937-1944?",
+    "options": [
+      "Linneo (1758) y Cuvier (1812).",
+      "Mendel (1866, redescubierto en 1900) y Weismann (1892).",
+      "Eldredge (1972) y Gould (1972).",
+      "Lamarck (1809) y von Baer (1828)."
+    ],
+    "correct": 1,
+    "explanation": "Los apuntes señalan que el Neodarwinismo une la selección natural con la genética gracias a las aportaciones de Mendel (1866, redescubierto en 1900) y Weismann (1892)."
+  },
+  {
+    "q": "¿Cuál de las siguientes situaciones ilustra mejor la «reproducción diferencial» que constituye la base de la selección natural?",
+    "options": [
+      "Un animal fortalece sus músculos corriendo y sus crías nacen más musculosas por ese entrenamiento.",
+      "Todos los individuos de una población tienen exactamente dos crías supervivientes cada año.",
+      "Los individuos con un rasgo heredable favorable sobreviven mejor y dejan más descendencia fértil que los que carecen de él.",
+      "Una especie permanece idéntica durante millones de años sin ninguna variación entre individuos."
+    ],
+    "correct": 2,
+    "explanation": "La reproducción diferencial significa que unos individuos (los que poseen caracteres favorables en ese ambiente) dejan más descendencia que otros."
+  },
+  {
+    "q": "¿Qué ocurre con la herencia de los caracteres adquiridos en la teoría actual (Neodarwinismo)?",
+    "options": [
+      "Es el mecanismo principal de la macroevolución.",
+      "Se admite plenamente gracias a los experimentos de Weismann.",
+      "Explica la aparición de las divisiones por encima de especie.",
+      "No está admitida hoy en día: solo se heredan las células germinales, no las modificaciones adquiridas por el cuerpo."
+    ],
+    "correct": 3,
+    "explanation": "La tabla comparativa indica explícitamente que el lamarckismo y su herencia de caracteres adquiridos no están admitidos hoy, al haberse demostrado con Weismann que solo se heredan las células germinales."
+  },
+  {
+    "q": "En el diagrama de la evolución ramificada de Darwin (diapositiva 4), ¿qué ocurre a medida que avanza el tiempo desde la base hacia el presente?",
+    "options": [
+      "A partir de un ancestro común inicial, las líneas se van bifurcando y diversificando en múltiples formas distintas en el presente.",
+      "Cinco especies distintas convergen en un único organismo idéntico en el presente.",
+      "Cada organismo avanza en línea recta sin cambiar nunca de forma ni dividirse.",
+      "Todas las ramas desaparecen antes de llegar al presente sin dejar descendencia."
+    ],
+    "correct": 0,
+    "explanation": "El diagrama de evolución ramificada parte de una forma ancestral abajo y muestra sucesivas bifurcaciones hacia arriba (el presente), ilustrando que de una especie pueden surgir varias."
+  },
+  {
+    "q": "¿Cuál de las siguientes parejas relaciona correctamente a un autor con su aportación según los apartados 1 y 2 del tema?",
+    "options": [
+      "Lamarck — Descubrimiento de que solo se heredan las células germinales.",
+      "Wallace — Coformulación de la teoría de la selección natural junto con Darwin.",
+      "Cuvier — Primera teoría razonada de la evolución basada en el uso y desuso.",
+      "Weismann — Definición del fijismo esencialista en «Filosofía Zoológica»."
+    ],
+    "correct": 1,
+    "explanation": "Alfred Russel Wallace formuló junto con Charles Darwin la teoría de la selección natural (1859)."
+  }
+];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, qIndex) => {
+        const card = document.createElement("section");
+        card.className = "question-card";
+        card.id = "q-card-" + qIndex;
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `<span class="q-num">Pregunta ${qIndex + 1}</span><div class="q-text">${item.q}</div>`;
+        card.appendChild(header);
+
+        const optList = document.createElement("div");
+        optList.className = "options-list";
+
+        item.options.forEach((optText, optIndex) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.id = `q-${qIndex}-opt-${optIndex}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIndex]}</span><span>${optText}</span>`;
+          btn.addEventListener("click", () => handleAnswer(qIndex, optIndex));
+          optList.appendChild(btn);
+        });
+
+        card.appendChild(optList);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback-box";
+        fb.id = `fb-${qIndex}`;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIndex, chosenIndex) {
+      if (userAnswers[qIndex] !== null) return;
+      userAnswers[qIndex] = chosenIndex;
+
+      const item = QUESTIONS[qIndex];
+      const correctIndex = item.correct;
+      const isCorrect = chosenIndex === correctIndex;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`q-${qIndex}-opt-${i}`);
+        btn.disabled = true;
+        if (isCorrect && i === chosenIndex) {
+          btn.classList.add("correct-chosen");
+        } else if (!isCorrect && i === chosenIndex) {
+          btn.classList.add("wrong-chosen");
+        } else if (!isCorrect && i === correctIndex) {
+          btn.classList.add("correct-reveal-blue");
+        }
+      }
+
+      const fb = document.getElementById(`fb-${qIndex}`);
+      fb.classList.add("visible");
+      if (isCorrect) {
+        fb.classList.add("ok");
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.classList.add("error");
+        fb.innerHTML = `<strong>Respuesta incorrecta.</strong> ${item.explanation}<span class="correct-answer-blue">Respuesta correcta (${LETTERS[correctIndex]}): ${item.options[correctIndex]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === QUESTIONS[idx].correct) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const grade = ((correct / total) * 10).toFixed(1);
+      const pct = Math.round((correct / total) * 100);
+
+      document.getElementById("stat-progress").textContent = `Respondidas: ${answered} / ${total}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-wrong").textContent = `Fallos: ${wrong}`;
+      document.getElementById("stat-grade").textContent = `Nota provisional: ${grade} / 10`;
+      document.getElementById("progress-fill").style.width = `${(answered / total) * 100}%`;
+
+      const panel = document.getElementById("result-panel");
+      if (answered === total) {
+        panel.classList.add("visible");
+        document.getElementById("final-grade").textContent = `${grade} / 10`;
+        document.getElementById("final-detail").textContent = `${correct} aciertos y ${wrong} fallos de ${total} preguntas (${pct}%)`;
+
+        const msgBox = document.getElementById("final-message");
+        const numericGrade = parseFloat(grade);
+        if (numericGrade < 5.0) {
+          msgBox.className = "grade-msg fail";
+          msgBox.textContent = "Suspendido. No has alcanzado el 50% de aciertos (nota inferior a 5); debes repasar el documento antes de volver a realizar el cuestionario.";
+        } else if (numericGrade < 6.0) {
+          msgBox.className = "grade-msg pass";
+          msgBox.textContent = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+        } else if (numericGrade < 7.0) {
+          msgBox.className = "grade-msg pass";
+          msgBox.textContent = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+        } else if (numericGrade < 9.0) {
+          msgBox.className = "grade-msg pass";
+          msgBox.textContent = "Notable. Demuestras un buen dominio de la materia.";
+        } else {
+          msgBox.className = "grade-msg pass";
+          msgBox.textContent = "Sobresaliente. Dominas por completo el video o documento estudiado.";
+        }
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        panel.classList.remove("visible");
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadResults() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      let lines = [
+        "RESULTADOS - CUESTIONARIO ZOOLOGÍA · UNIDAD 2: EVOLUCIÓN (PARTE 1 DE 5)",
+        "========================================================================",
+        ""
+      ];
+      QUESTIONS.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans !== null) answered++;
+        if (ans === q.correct) correct++;
+        const status = ans === null ? "Sin responder" : (ans === q.correct ? "ACIERTO" : "FALLO");
+        const chosenText = ans === null ? "-" : `${LETTERS[ans]}) ${q.options[ans]}`;
+        lines.push(`Pregunta ${idx + 1} [${status}]: ${q.q}`);
+        lines.push(`  Tu respuesta: ${chosenText}`);
+        if (ans !== q.correct) {
+          lines.push(`  Respuesta correcta: ${LETTERS[q.correct]}) ${q.options[q.correct]}`);
+        }
+        lines.push("");
+      });
+      const grade = ((correct / total) * 10).toFixed(1);
+      lines.splice(3, 0, `Respondidas: ${answered}/${total} | Aciertos: ${correct} | Nota sobre 10: ${grade}`, "");
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad2Parte1.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadHtmlFile() {
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad2Parte1.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
