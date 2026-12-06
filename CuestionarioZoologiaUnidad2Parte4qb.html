@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 2: Evolución (Parte 4 de 5 · Preguntas 151-200)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --border: #d1d5db;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-top: 74px;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--primary);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .topbar-stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      max-width: 920px;
+      margin: 6px auto 0;
+      background: rgba(255,255,255,0.25);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+      margin-bottom: 22px;
+    }
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .header-card p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 14px;
+      color: #111827;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--primary);
+    }
+    .opt-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct-chosen .opt-letter {
+      color: var(--green);
+    }
+    .opt-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .opt-btn.wrong-chosen .opt-letter {
+      color: var(--orange);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .opt-btn.correct-reveal .opt-letter {
+      color: var(--blue);
+    }
+    .feedback {
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback.err {
+      display: block;
+      background: var(--orange-bg);
+      border-left: 4px solid var(--orange);
+      color: #7c2d12;
+    }
+    .correct-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 6px;
+    }
+    .summary-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+    }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .grade-msg {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px auto;
+      max-width: 720px;
+      background: var(--primary-light);
+      color: #102a43;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: #9a3412;
+      border: 1.5px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: #1b5e20;
+      border: 1.5px solid var(--green);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; }
+    .action-btn.secondary {
+      background: #374151;
+    }
+    .action-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Zoología · Unidad 2: Evolución (Parte 4 de 5 · Preguntas 151–200)</div>
+      <div class="topbar-stats">
+        <span id="stat-answered">Respondidas: 0 / 50</span>
+        <span id="stat-correct">Aciertos: 0</span>
+        <span id="stat-score">Nota: 0.0 / 10</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <span class="badge">BATERÍA LARGA · BLOQUE 4 DE 5 (PREGUNTAS 151 A 200)</span>
+      <h1>Unidad 2: Evolución — Concepto de Especie, Aislamiento Reproductivo y Especiación</h1>
+      <p><strong>Instrucciones:</strong> Responde a las 50 preguntas tipo test. Al seleccionar una opción, la pregunta quedará bloqueada y se corregirá al instante: en <strong>verde</strong> si aciertas, o en <strong>naranja</strong> si fallas, mostrando la explicación y la <strong>respuesta correcta destacada en azul</strong>.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="summary-card" id="summary-card">
+      <h2>Resultado del Cuestionario (Parte 4 de 5)</h2>
+      <div class="score-big" id="final-score">0.0 / 10</div>
+      <p id="final-detail">Has respondido 0 de 50 preguntas (0 aciertos, 0 fallos).</p>
+      <div class="grade-msg" id="grade-msg">Completa las 50 preguntas para obtener tu calificación final y valoración detallada.</div>
+      <div class="actions">
+        <button class="action-btn" onclick="downloadTxtResults()">Descargar informe de resultados (.txt)</button>
+        <button class="action-btn secondary" onclick="downloadSelfHtml()">Descargar cuestionario (.html)</button>
+        <button class="action-btn outline" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"num": 151, "q": "¿Cómo define el «concepto biológico de especie» formulado por Ernst Mayr a una especie?", "options": ["Un grupo de poblaciones naturales real o potencialmente interfértiles que están reproductivamente aisladas de otros grupos similares.", "Un conjunto de individuos idénticos en su morfología externa depositados como ejemplares tipo en un museo.", "Un grupo de organismos que comparten exactamente el mismo número diploide de cromosomas aunque no puedan cruzarse.", "Cualquier población aislada en una isla durante más de cien generaciones independientemente de su fertilidad."], "correct": 0, "explanation": "El concepto biológico de especie de Ernst Mayr se fundamenta en el intercambio génico efectivo o potencial entre individuos de la misma especie y en el aislamiento reproductivo respecto a otras especies."}, {"num": 152, "q": "¿Cuál es una de las principales limitaciones prácticas del concepto biológico de especie?", "options": ["No puede aplicarse a organismos con reproducción estrictamente asexual ni evaluarse directamente en el registro fósil.", "Solo funciona en vertebrados terrestres y carece de validez en insectos o moluscos marinos.", "Considera que los machos y las hembras de especies con dimorfismo sexual pertenecen a especies distintas.", "Exige que todos los individuos de una especie vivan en el mismo metro cuadrado de hábitat."], "correct": 0, "explanation": "Al basarse en el cruzamiento sexual y el aislamiento reproductivo, el concepto biológico no es aplicable a especies partenogenéticas o asexuales, ni puede comprobarse experimentalmente en fósiles."}, {"num": 153, "q": "¿En qué se basa el «concepto morfológico (o tipológico) de especie» y cuál es su principal inconveniente en zoología?", "options": ["Define la especie por la dieta exclusiva de cada individuo durante su etapa larvaria.", "Impide por completo clasificar fósiles de animales extintos.", "Clasifica las especies según rasgos anatómicos diagnósticos, pero puede fallar ante especies crípticas o fuerte dimorfismo sexual.", "Se basa únicamente en el análisis de secuencias de ARN ribosómico 16S sin observar la anatomía."], "correct": 2, "explanation": "El criterio morfológico sigue siendo el más usado en paleontología y taxonomía descriptiva, pero puede unir erróneamente especies crípticas idénticas o separar morfos distintos de una misma especie."}, {"num": 154, "q": "¿A qué se denomina «especies crípticas» o «especies gemelas» (sibling species)?", "options": ["A individuos juveniles que viven ocultos bajo tierra antes de sufrir la metamorfosis.", "A organismos que utilizan coloración de camuflaje (cripsis) para pasar desapercibidos ante sus depredadores.", "A especies muy parecidas o prácticamente indistinguibles en su morfología externa, pero que están reproductivamente aisladas y son genéticamente distintas.", "A subespecies domésticas creadas por selección artificial a partir de un mismo ancestro salvaje."], "correct": 2, "explanation": "Las especies crípticas son linajes evolutivos independientes y aislados reproductivamente cuya similitud morfológica oculta su verdadera diversidad específica hasta que se estudian su genética, acústica o comportamiento."}, {"num": 155, "q": "¿Qué establece el «concepto evolutivo de especie» propuesto por George Gaylord Simpson?", "options": ["Que una especie es un linaje único de poblaciones ancestro-descendiente que mantiene su identidad frente a otros linajes y posee sus propias tendencias evolutivas.", "Que una especie existe únicamente durante el tiempo en que no sufre ninguna mutación genética.", "Que solo pueden considerarse especies los grupos con más de diez mil individuos reproductores.", "Que dos poblaciones pertenecen a la misma especie siempre que ocupen continentes distintos."], "correct": 0, "explanation": "Simpson introdujo la dimensión temporal y paleontológica definiendo la especie como un linaje continuo que conserva su cohesión evolutiva e historia propia a lo largo del tiempo."}, {"num": 156, "q": "¿Cómo define el «concepto filogenético de especie» (Cracraft) a una especie?", "options": ["Como cualquier conjunto polifilético de animales que comparten convergencias adaptativas.", "Como el grupo taxonómico de categoría superior que agrupa a varias familias emparentadas.", "Como toda población en la que el 100 % de los loci génicos son completamente homocigotos.", "Como el grupo monofilético más pequeño de organismos diagnosticable por una combinación única de caracteres derivados compartidos (sinapomorfías)."], "correct": 3, "explanation": "El concepto filogenético identifica las especies como las ramas terminales mínimas diagnósticas de un árbol filogenético, aplicándose tanto a organismos sexuales como asexuales."}, {"num": 157, "q": "¿Cuál es el criterio central del «concepto ecológico de especie» (Van Valen)?", "options": ["La identidad exacta del color del plumaje o pelaje durante la estación invernal.", "La incapacidad absoluta de producir descendencia híbrida en condiciones de laboratorio.", "El conjunto de linajes que ocupa un nicho ecológico o zona adaptativa específica y evoluciona separadamente de otros grupos fuera de ese nicho.", "La presencia de órganos homólogos con función idéntica en todos los vertebrados."], "correct": 2, "explanation": "El concepto ecológico destaca el papel de la selección natural en mantener la cohesión de una especie adaptada a un conjunto concreto de recursos y condiciones ambientales."}, {"num": 158, "q": "¿En qué consiste el «concepto de reconocimiento de especie» formulado por Hugh Paterson?", "options": ["Solo se aplica a microorganismos procariotas que intercambian plásmidos.", "Se basa en la capacidad de los depredadores para reconocer a sus presas habituales.", "Define la especie como la población más inclusiva de organismos biparentales que comparten un sistema específico de reconocimiento de pareja (SMRS).", "Sostiene que el aislamiento reproductivo evoluciona siempre para evitar el contacto con otras especies."], "correct": 2, "explanation": "Paterson puso el énfasis en las señales y receptores compartidos (cantos, feromonas, cortejos) que aseguran la fecundación eficaz entre miembros de la misma especie."}, {"num": 159, "q": "¿Por qué las «especies en anillo» (como las salamandras Ensatina alrededor del Valle Central de California) constituyen un fenómeno evolutivo tan revelador?", "options": ["Porque todos los individuos de la especie forman círculos físicos para defenderse de los depredadores.", "Porque demuestran que el flujo génico nunca disminuye con la distancia geográfica.", "Porque tienen cromosomas circulares idénticos a los de las bacterias.", "Porque muestran una serie continua de poblaciones interfértiles rodeando una barrera geográfica cuyos extremos, al volver a encontrarse, ya no se cruzan entre sí."], "correct": 3, "explanation": "En una especie en anillo, el flujo génico persiste entre poblaciones vecinas a lo largo de un gradiente geográfico, pero la acumulación gradual de diferencias hace que los extremos terminales actúen como especies distintas al solaparse."}, {"num": 160, "q": "¿Qué diferencia existe entre «anagénesis» y «cladogénesis» en la evolución de los linajes?", "options": ["La anagénesis ocurre solo en animales marinos y la cladogénesis exclusivamente en insectos.", "La anagénesis es el cambio evolutivo progresivo dentro de un único linaje sin ramificación, mientras que la cladogénesis es la escisión de un linaje ancestral en dos o más especies hijas.", "La anagénesis multiplica exponencialmente el número de especies y la cladogénesis lo reduce a la mitad.", "No existe ninguna diferencia: ambos términos describen la extinción simultánea de dos familias."], "correct": 1, "explanation": "La anagénesis (evolución filética) transforma una especie a lo largo del tiempo sin aumentar el número de ramas, mientras que la cladogénesis genera ramificación y diversidad de especies."}, {"num": 161, "q": "¿Cuál de los dos procesos macroevolutivos es indispensable para que aumente el número total de especies en la Tierra?", "options": ["La selección estabilizadora pura.", "La cladogénesis.", "La anagénesis.", "La canalización del desarrollo."], "correct": 1, "explanation": "Solo mediante la cladogénesis (división de un linaje ancestral en múltiples linajes independientes) se incrementa la riqueza específica de la biosfera."}, {"num": 162, "q": "¿Qué diferencia a una «especie politípica» de una «población polimórfica»?", "options": ["Las especies politípicas solo existen en fósiles y las polimórficas en cautividad.", "Una especie politípica presenta subespecies geográficas diferenciadas, mientras que una población polimórfica alberga varios morfos discretos coexistiendo en el mismo lugar.", "No hay diferencia alguna entre subespecies alopátricas y morfos simpátricos.", "Una especie politípica carece de variabilidad genética y una polimórfica es asexual."], "correct": 1, "explanation": "En las especies politípicas la variación se estructura geográficamente en subespecies reconocibles, mientras que el polimorfismo ocurre dentro de una misma población panmíctica."}, {"num": 163, "q": "¿Cuál es la función biológica de los mecanismos de aislamiento reproductivo entre especies?", "options": ["Eliminar todas las mutaciones neutras dentro de una misma población.", "Garantizar que dos especies distintas ocupen exactamente el mismo nicho sin competir.", "Impedir o reducir drásticamente el intercambio de genes (flujo génico) entre poblaciones de especies distintas, preservando su identidad evolutiva.", "Aumentar la tasa de hibridación interespecífica para fusionar todas las especies de un género."], "correct": 2, "explanation": "Las barreras reproductivas son propiedades biológicas intrínsecas de los organismos que bloquean el flujo génico antes o después de la formación del cigoto."}, {"num": 164, "q": "¿Cómo se clasifican los mecanismos de aislamiento reproductivo según el momento en que actúan respecto a la fecundación?", "options": ["En somáticos (en el adulto) y filotípicos (en la gástrula).", "En precigóticos (impiden el apareamiento o la fecundación) y postcigóticos (reducen la viabilidad o fertilidad de los híbridos ya formados).", "En alopátricos (en continentes) y simpátricos (en islas oceánicas).", "En dominantes (en machos) y recesivos (en hembras)."], "correct": 1, "explanation": "Los mecanismos precigóticos evitan la formación de cigotos híbridos, mientras que los postcigóticos operan una vez ocurrida la fecundación."}, {"num": 165, "q": "Dos especies de serpientes del género Thamnophis viven en la misma región geográfica, pero una es casi exclusivamente acuática y la otra terrestre, por lo que rara vez se encuentran para aparearse. ¿Qué tipo de aislamiento presentan?", "options": ["Aislamiento ecológico o de hábitat (precigótico).", "Aislamiento gamético (precigótico).", "Esterilidad de los híbridos (postcigótico).", "Deterioro de la generación híbrida F2 (postcigótico)."], "correct": 0, "explanation": "Aunque coinciden en la misma macroárea geográfica, su especialización en microhábitats distintos reduce al mínimo los encuentros reproductivos (aislamiento ecológico)."}, {"num": 166, "q": "Dos especies simpátricas de cigarras periódicas (Magicicada) emergen para reproducirse cada 13 y cada 17 años respectivamente, coincidiendo solo una vez cada 221 años. ¿Qué barrera reproductiva actúa entre ellas?", "options": ["Aislamiento por deriva génica insular.", "Aislamiento mecánico (precigótico).", "Aislamiento temporal o estacional (precigótico).", "Inviabilidad embrionaria del híbrido (postcigótico)."], "correct": 2, "explanation": "El aislamiento temporal ocurre cuando las especies tienen periodos reproductivos desfasados en el día, la estación o ciclos plurianuales."}, {"num": 167, "q": "Las hembras de distintas especies de ranas arborícolas o de luciérnagas reconocen exclusivamente los cantos o destellos luminosos específicos de los machos de su propia especie. ¿A qué mecanismo corresponde?", "options": ["Colapso de los híbridos F2 (postcigótico).", "Aislamiento etológico o conductual (precigótico).", "Aislamiento por poliploidía somática.", "Aislamiento mecánico (precigótico)."], "correct": 1, "explanation": "El aislamiento etológico es una de las barreras precigóticas más importantes en animales y se basa en diferencias en señales acústicas, visuales, químicas (feromonas) o táctiles de cortejo."}, {"num": 168, "q": "¿En qué consiste el «aislamiento mecánico» como barrera precigótica?", "options": ["En la incapacidad de los espermatozoides para atravesar la membrana pelúcida del óvulo por diferencias químicas.", "En la separación de dos poblaciones por una barrera física como un río o una cordillera.", "En la muerte temprana del embrión híbrido antes de la implantación.", "En la incompatibilidad morfológica entre las estructuras genitales o corporales de los individuos de distintas especies, que impide la cópula o la transferencia eficaz de gametos."], "correct": 3, "explanation": "El aislamiento mecánico (como el encaje «llave-cerradura» de las genitalias en muchos insectos o la orientación opuesta del enrollamiento de la concha en caracoles) impide físicamente el apareamiento."}, {"num": 169, "q": "En muchos invertebrados marinos con fecundación externa (como erizos de mar o corales que liberan gametos al agua simultáneamente), ¿qué barrera precigótica evita la fecundación cruzada entre especies?", "options": ["El aislamiento estacional por emigración hacia ríos de agua dulce.", "La esterilidad cromosómica de los adultos híbridos F1.", "El aislamiento etológico mediante danzas nupciales complejas.", "El aislamiento gamético, debido a la incompatibilidad molecular entre las proteínas de reconocimiento de espermatozoides y óvulos."], "correct": 3, "explanation": "En el aislamiento gamético, el reconocimiento específico entre proteínas de superficie (como la bindina en erizos de mar) impide que el espermatozoide de otra especie fecunde el óvulo."}, {"num": 170, "q": "¿Qué caracteriza a la «inviabilidad de los híbridos» como mecanismo de aislamiento postcigótico?", "options": ["La fecundación ocurre, pero los genes incompatibles de ambas especies parentales alteran el desarrollo del híbrido provocando su muerte embrionaria, larvaria o juvenil.", "El híbrido alcanza la edad adulta con gran vigor y deja abundante descendencia fértil.", "Los gametos masculinos mueren antes de alcanzar el óvulo.", "Los adultos de ambas especies nunca llegan a encontrarse en la naturaleza."], "correct": 0, "explanation": "En la inviabilidad híbrida, las incompatibilidades genéticas o reguladoras impiden que el cigoto complete con éxito la embriogénesis o sobreviva hasta la madurez."}, {"num": 171, "q": "El cruzamiento entre una yegua (2n = 64) y un burro (2n = 62) origina un mulo (2n = 63) robusto y sano, pero incapaz de reproducirse. ¿Qué mecanismo postcigótico ilustra este ejemplo?", "options": ["Aislamiento ecológico por selección disruptiva.", "Aislamiento mecánico precigótico.", "Esterilidad de los híbridos, causada por fallos en el apareamiento cromosómico durante la meiosis.", "Deterioro exclusivo de la generación F3."], "correct": 2, "explanation": "Los híbridos estériles son viables somáticamente, pero las diferencias en número o estructura cromosómica impiden una meiosis normal y la formación de gametos viables."}, {"num": 172, "q": "¿En qué consiste el «deterioro o colapso de la generación híbrida» (hybrid breakdown)?", "options": ["Dos especies pierden todas sus barreras precigóticas y se fusionan en una sola.", "Los híbridos de primera generación (F1) son viables y fértiles, pero su descendencia (F2 o retrocruzamientos) sufre debilidad, baja supervivencia o esterilidad.", "Los machos parentales rechazan aparearse con hembras de su propia especie.", "Los cigotos híbridos F1 mueren inmediatamente antes de la primera división celular."], "correct": 1, "explanation": "En el colapso híbrido, la combinación heterocigota F1 funciona bien, pero la segregación y recombinación meiótica en la F2 rompe complejos génicos coadaptados."}, {"num": 173, "q": "¿Qué enuncia la «regla de Haldane» observada en la hibridación entre especies animales?", "options": ["El sexo homogamético (XX o ZZ) es siempre el primero en volverse estéril en cualquier cruce.", "Cuando en la descendencia híbrida de dos especies un sexo está ausente, es raro o es estéril, ese sexo es el heterogamético (por ejemplo, XY en mamíferos o ZW en aves).", "Los híbridos entre dos especies son siempre de mayor tamaño que ambos progenitores.", "La especiación simpátrica ocurre únicamente en organismos hermafroditas simultáneos."], "correct": 1, "explanation": "La regla de Haldane refleja que en el sexo heterogamético quedan expuestos alelos recesivos incompatibles ligados a los cromosomas sexuales, provocando inviabilidad o esterilidad preferente."}, {"num": 174, "q": "¿Qué explica el modelo de Dobzhansky-Muller sobre el origen evolutivo de las incompatibilidades postcigóticas?", "options": ["Que dos poblaciones aisladas pueden fijar alelos nuevos perfectamente funcionales en su propio genoma, pero que al juntarse en un híbrido interactúan negativamente (epistasia negativa).", "Que la selección natural favorece directamente la muerte de los embriones dentro de cada población aislada.", "Que las incompatibilidades híbridas aparecen solo cuando dos especies comparten el mismo río.", "Que los híbridos son estériles únicamente porque sufren mutaciones inducidas por el clima."], "correct": 0, "explanation": "El modelo de Dobzhansky-Muller resuelve la paradoja de cómo evoluciona la esterilidad o inviabilidad híbrida sin que ninguna de las dos poblaciones parentales tenga que atravesar un valle adaptativo de baja eficacia."}, {"num": 175, "q": "¿Qué es el proceso de «refuerzo» (reinforcement) durante la especiación?", "options": ["La intensificación por selección natural de las barreras de aislamiento precigótico en zonas de contacto secundario, evitando el coste energético de producir híbridos poco viables o estériles.", "La duplicación artificial de los cromosomas mediante sustancias químicas.", "El aumento del tamaño muscular de los machos tras una época de abundancia de alimento.", "La eliminación de todas las diferencias conductuales entre dos especies simpátricas."], "correct": 0, "explanation": "Cuando dos poblaciones parcialmente divergentes vuelven a contactar y sus híbridos tienen baja eficacia biológica, los individuos que evitan el cruce interespecífico dejan más descendencia fértil, reforzando el aislamiento precigótico."}, {"num": 176, "q": "¿Cuál de las siguientes situaciones constituye la prueba empírica más característica de que ha actuado el «refuerzo» entre dos especies próximas?", "options": ["Ambas especies presentan exactamente el mismo canto en toda su área de distribución.", "Las diferencias en cantos o coloración de cortejo (desplazamiento de caracteres reproductivos) son mucho más marcadas en las poblaciones simpátricas que en las alopátricas.", "Las poblaciones simpátricas hibridan con el 100 % de éxito mientras las alopátricas son estériles.", "Los híbridos F1 tienen el doble de fertilidad que las especies parentales puras."], "correct": 1, "explanation": "El desplazamiento de caracteres reproductivos en simpatría (donde existe riesgo de hibridación costosa) frente a alopatría (donde no existe ese riesgo) es la firma clásica del refuerzo."}, {"num": 177, "q": "¿Qué define a la «especiación alopátrica» (o geográfica)?", "options": ["La divergencia evolutiva de poblaciones separadas por una barrera física externa que interrumpe el flujo génico, permitiendo la acumulación independiente de diferencias genéticas.", "La fusión de dos géneros distintos mediante simbiosis obligada.", "La transformación lineal de una especie en otra sin que exista aislamiento reproductivo.", "La formación de dos especies nuevas dentro del mismo árbol sin ninguna separación espacial."], "correct": 0, "explanation": "En la especiación alopátrica, el aislamiento geográfico (montañas, océanos, desiertos, fragmentación de hábitats) bloquea el flujo génico y permite que mutación, deriva y selección originen aislamiento reproductivo."}, {"num": 178, "q": "¿Qué diferencia a la especiación alopátrica por «vicariancia» de la especiación por «dispersión»?", "options": ["La vicariancia ocurre en un solo día y la dispersión tarda siempre mil millones de años.", "En la vicariancia surge una barrera física que divide una población ancestral continua; en la dispersión, un grupo cruza una barrera preexistente y coloniza un área nueva.", "La vicariancia solo afecta a aves voladoras y la dispersión solo a esponjas sésiles.", "En la vicariancia no se interrumpe nunca el flujo génico y en la dispersión sí."], "correct": 1, "explanation": "Por ejemplo, el cierre del istmo de Panamá fragmentó poblaciones marinas en dos océanos (vicariancia), mientras que la llegada de ancestros continentales a las islas Galápagos ocurrió por dispersión."}, {"num": 179, "q": "¿En qué consiste la «especiación peripátrica» (o por efecto fundador)?", "options": ["Una modalidad de especiación alopátrica en la que un pequeño número de individuos funda una población aislada en la periferia del rango original, acelerándose el cambio por deriva génica.", "La pérdida de aislamiento reproductivo tras desaparecer un glaciar.", "El cruce aleatorio entre especies de distintos órdenes en zonas urbanas.", "La especiación que tiene lugar exclusivamente en el centro de un continente sin barreras físicas."], "correct": 0, "explanation": "Propuesta por Ernst Mayr, la especiación peripátrica destaca que las poblaciones periféricas pequeñas sufren fuerte deriva génica (efecto fundador) y presiones ecológicas marginales que favorecen una rápida divergencia."}, {"num": 180, "q": "¿Por qué las islas oceánicas (como Galápagos o Hawái) son escenarios privilegiados para observar procesos de especiación?", "options": ["Porque el flujo génico con el continente es constante cada semana.", "Porque en las islas no actúa la selección natural ni ocurren mutaciones en el ADN.", "Porque todas las islas oceánicas estuvieron siempre unidas a los continentes por puentes terrestres.", "Porque combinan aislamiento geográfico (barrera marina), efecto fundador en pequeños grupos colonizadores y abundantes nichos ecológicos vacíos."], "correct": 3, "explanation": "El aislamiento oceánico reduce drasticamente el flujo génico con el continente y permite que los colonizadores diverjan por deriva y adaptación a nuevos recursos."}, {"num": 181, "q": "¿Qué caracteriza a la «especiación parapátrica»?", "options": ["Se produce entre poblaciones contiguas que mantienen una estrecha zona de contacto a lo largo de un gradiente ambiental, sin barrera geográfica completa, donde la selección divergente supera al flujo génico.", "Se da únicamente entre fósiles de distintas eras geológicas.", "Requiere obligatoriamente que dos continentes estén separados por un océano profundo.", "Ocurre exclusivamente por duplicación instantánea del genoma en un solo individuo."], "correct": 0, "explanation": "En la especiación parapátrica no hay aislamiento geográfico total: el apareamiento no es aleatorio porque los individuos tienden a cruzarse con vecinos cercanos y la fuerte selección local restringe el flujo génico."}, {"num": 182, "q": "¿Qué es una «zona híbrida» desde el punto de vista evolutivo?", "options": ["Una región geográfica estrecha donde dos poblaciones o especies incipientes genéticamente diferenciadas entran en contacto y producen descendencia híbrida.", "Un laboratorio dedicado exclusivamente a la clonación de mamíferos.", "Una isla deshabitada donde nunca ha llegado ningún animal terrestre.", "El núcleo celular donde se sintetiza el ARN ribosómico."], "correct": 0, "explanation": "Las zonas híbridas actúan como «laboratorios naturales» de especiación cuyo destino puede ser el refuerzo, la estabilidad de una zona de tensión o la fusión de ambas poblaciones."}, {"num": 183, "q": "¿Cómo se define la «especiación simpátrica»?", "options": ["El transporte accidental de especies invasoras en el agua de lastre de los barcos.", "La formación de nuevas especies tras quedar divididas por una cordillera montañosa.", "La extinción simultánea de todos los depredadores de un ecosistema.", "La evolución de aislamiento reproductivo y nuevas especies dentro de la misma área geográfica, sin separación espacial previa de las poblaciones."], "correct": 3, "explanation": "En la especiación simpátrica, las barreras reproductivas surgen en el seno de una población inicialmente panmíctica mediante divergencia ecológica, selección sexual o cambios cromosómicos."}, {"num": 184, "q": "¿Por qué la «poliploidía» puede originar especiación simpátrica de forma prácticamente instantánea?", "options": ["Porque la poliploidía obliga a los animales a migrar miles de kilómetros.", "Porque un individuo tetraploide (4n) que se cruza con un progenitor diploide (2n) produce descendencia triploide (3n) estéril, quedando aislado reproductivamente en una sola generación.", "Porque los organismos poliploides pierden todos sus cromosomas sexuales y se vuelven inmortales.", "Porque duplica únicamente las proteínas digestivas sin afectar a la meiosis."], "correct": 1, "explanation": "Aunque mucho más común en plantas, la especiación por poliploidía (auto y alopoliploidía) también se ha documentado en animales como ciertas ranas (Hyla versicolor), peces y algunos invertebrados."}, {"num": 185, "q": "La mosca de la manzana (Rhagoletis pomonella) divergió en América del Norte en dos razas hospedadoras sympatricas (una en espino autóctono y otra en manzano introducido) con distintos tiempos de maduración. ¿Qué tipo de especiación ilustra?", "options": ["Especiación simpátrica ecológica por cambio de hospedador y desfase temporal reproductivo.", "Especiación alopátrica por deriva continental entre América y Europa.", "Anagénesis lineal sin divergencia ecológica.", "Especiación por poliploidía alopoliploide."], "correct": 0, "explanation": "Como las moscas se aparean sobre el fruto donde se desarrollan sus larvas, el cambio de planta hospedadora y la diferencia en la época de fructificación redujeron drásticamente el flujo génico en simpatría."}, {"num": 186, "q": "¿Qué papel desempeña el «apareamiento clasificado positivo» (assortative mating) en la especiación simpátrica?", "options": ["Fuerza a que los individuos de extremos opuestos se apareen exclusivamente entre sí.", "Impide que la selección disruptiva actúe sobre la población.", "Elimina cualquier diferencia de comportamiento entre machos y hembras.", "Hace que los individuos elijan pareja con fenotipos o preferencias ecológicas similares a los suyos, reduciendo el flujo génico entre los extremos favorecidos por la selección disruptiva."], "correct": 3, "explanation": "Sin apareamiento clasificado positivo, la recombinación sexual desharía las combinaciones adaptativas creadas por la selección disruptiva en simpatría."}, {"num": 187, "q": "¿Cómo contribuye la «selección sexual» a la especiación simpátrica en los peces cíclidos de los grandes lagos africanos?", "options": ["Impide que los machos desarrollen cualquier tipo de coloración durante la época de cría.", "Las preferencias divergentes de las hembras por distintas coloraciones nupciales de los machos generan aislamiento etológico directo dentro del mismo lago.", "Reduce el número de especies a una única forma ancestral uniforme.", "Obliga a todas las especies de cíclidos a hibridar continuamente entre sí."], "correct": 1, "explanation": "En los cíclidos del lago Victoria, especies estrechamente emparentadas coexisten en simpatría mantenidas por la elección femenina basada en el color de los machos (que desaparece en aguas turbias donde no distinguen colores)."}, {"num": 188, "q": "¿Qué es una «radiación adaptativa» en evolución?", "options": ["La adaptación de una misma especie a la radiación solar sin dividirse en nuevas especies.", "La extinción simultánea de todas las ramas de un árbol filogenético.", "El retorno de un animal terrestre al medio marino manteniendo un solo modo de vida.", "La diversificación rápida de un único linaje ancestral en múltiples especies nuevas adaptadas a explotar una variedad de nichos ecológicos diferentes."], "correct": 3, "explanation": "La radiación adaptativa combina cladogénesis rápida con divergencia ecológica y morfológica para ocupar recursos vacíos (oportunidades ecológicas) o aprovechar una innovación evolutiva clave."}, {"num": 189, "q": "¿Qué factores suelen desencadenar una radiación adaptativa según la biología evolutiva?", "options": ["La ausencia total de variabilidad genética y la estabilidad ambiental absoluta durante millones de años.", "La colonización de archipiélagos aislados con nichos vacíos, la liberación ecológica tras una extinción masiva o la aparición de una innovación evolutiva clave.", "La reducción del tamaño poblacional a un único individuo asexual.", "La eliminación de toda competencia y la presencia de un flujo génico máximo con el continente."], "correct": 1, "explanation": "Las oportunidades ecológicas (islas nuevas, lagos recientes, extinción de competidores previos) y las innovaciones clave (como el vuelo o las mandíbulas faríngeas) impulsan las radiaciones adaptativas."}, {"num": 190, "q": "¿Qué ocurre habitualmente si dos poblaciones divergentes entran en contacto secundario antes de haber desarrollado un aislamiento reproductivo completo y sus híbridos son plenamente fértiles?", "options": ["Ambas poblaciones se extinguen instantáneamente en menos de una generación.", "Pierden la capacidad de reproducirse sexualmente.", "El flujo génico elevado puede revertir la divergencia y fusionar nuevamente ambas poblaciones en un único acervo genético.", "Se convierten automáticamente en órdenes taxonómicos distintos."], "correct": 2, "explanation": "Mientras no exista aislamiento reproductivo sólido ni desventaja híbrida, la hibridación continua homogeneiza las frecuencias alélicas y puede deshacer la especiación incipiente."}, {"num": 191, "q": "¿Cómo pueden favorecer los reordenamientos cromosómicos (como fusiones robertsonianas o inversiones) el aislamiento reproductivo entre poblaciones?", "options": ["Porque eliminan por completo el ADN nuclear de las células germinales.", "Porque duplican el tamaño corporal del embrión durante la gastrulación.", "Porque los individuos heterocigotos estructurales suelen sufrir problemas de segregación meiótica que reducen su fertilidad, actuando como barrera postcigótica.", "Porque impiden que el animal pueda desplazarse fuera de su nido."], "correct": 2, "explanation": "Cuando dos poblaciones fijan distintos reordenamientos cromosómicos (como ocurre en ciertas razas de ratones domésticos Mus musculus o topillos), sus híbridos presentan subfertilidad meiótica."}, {"num": 192, "q": "¿Qué es la «introgresión» (o hibridación introgresiva)?", "options": ["La transferencia permanente de alelos de una especie al acervo genético de otra mediante hibridación seguida de retrocruzamientos repetidos con una de las especies parentales.", "La pérdida de un órgano vestigial por falta de uso durante la vida del individuo.", "La fecundación interna dentro del útero materno.", "La migración estacional de las aves entre el hemisferio norte y el hemisferio sur."], "correct": 0, "explanation": "La introgresión demuestra que las fronteras entre especies próximas a veces son semipermeables, permitiendo el paso selectivo de ciertos genes adaptativos sin fusionar las especies."}, {"num": 193, "q": "¿Qué caracteriza a la «especiación híbrida homoploide»?", "options": ["La transformación de un vertebrado en un invertebrado por mutación homeótica.", "La duplicación triple del genoma de un único individuo partenogenético.", "La formación de una nueva especie fértil por hibridación entre dos especies parentales sin que cambie el nivel de ploidía (número de cromosomas), aislada ecológica o espacialmente de ambos progenitores.", "La muerte obligatoria de todos los híbridos en estado embrionario."], "correct": 2, "explanation": "En la especiación híbrida homoploide (documentada en mariposas Heliconius, aves y peces), la recombinación de genomas parentales crea un fenotipo nuevo capaz de explotar un nicho distinto."}, {"num": 194, "q": "¿Cómo influye la capacidad de dispersión (vagilidad) de un grupo animal sobre su tasa de especiación alopátrica?", "options": ["Los animales con mayor capacidad de vuelo siempre se especian en cada valle montañoso.", "Los organismos sésiles nunca experimentan aislamiento geográfico.", "La capacidad de dispersión no tiene ninguna relación con el flujo génico entre poblaciones.", "Los grupos con baja capacidad de dispersión quedan aislados más fácilmente por barreras geográficas pequeñas, mostrando mayores tasas de especiación alopátrica que las especies muy móviles."], "correct": 3, "explanation": "Una barrera moderada (un río o valle) interrumpe el flujo génico en caracoles terrestres o salamandras poco móviles, pero es fácilmente cruzada por aves migratorias de alta vagilidad."}, {"num": 195, "q": "¿Qué determina el cambio neto en la diversidad de especies de un grupo taxonómico a lo largo del tiempo geológico?", "options": ["Únicamente la velocidad de mutación de las proteínas ribosómicas.", "El balance entre la tasa de especiación (origen de nuevos linajes) y la tasa de extinción (desaparición de linajes).", "El número de dientes presentes en la mandíbula superior.", "Exclusivamente el tamaño corporal medio de los individuos adultos."], "correct": 1, "explanation": "La biodiversidad neta de un clado crece cuando la especiación supera a la extinción, y disminuye cuando la tasa de extinción excede a la de especiación."}, {"num": 196, "q": "¿Qué diferencia a la «extinción de fondo» de una «extinción masiva»?", "options": ["La extinción de fondo afecta solo a mamíferos y la masiva solo a bacterias.", "No existe ninguna diferencia: ambos fenómenos tienen exactamente la misma causa e intensidad.", "En la extinción de fondo desaparecen todas las especies de la Tierra cada millón de años.", "La extinción de fondo es la desaparición continua y gradual de especies a ritmo bajo, mientras que una extinción masiva implica la pérdida abrupta y global de gran parte de la biodiversidad en un corto lapso geológico."], "correct": 3, "explanation": "A lo largo de la historia de la vida se han producido cinco grandes extinciones masivas (como la del Pérmico-Triásico o la del Cretácico-Paleógeno) superpuestas a la tasa habitual de extinción de fondo."}, {"num": 197, "q": "¿Qué efecto macroevolutivo ejercen las grandes extinciones masivas sobre la evolución posterior de los grupos supervivientes?", "options": ["Garantizan que solo sobrevivan los organismos de mayor tamaño corporal.", "Hacen que los grupos extintos reaparezcan idénticos posteriormente.", "Detienen por completo cualquier proceso de especiación durante los siguientes cien millones de años.", "Eliminan clados antes dominantes (a menudo por azar ante catástrofes globales) y liberan numerosos nichos ecológicos, desencadenando grandes radiaciones adaptativas en los supervivientes."], "correct": 3, "explanation": "Tras la extinción masiva del final del Cretácico que acabó con los dinosaurios no avianos, los mamíferos y las aves experimentaron explosivas radiaciones adaptativas al ocupar los nichos vacantes."}, {"num": 198, "q": "¿Por qué la expresión «fósiles vivientes» (como el celacanto Latimeria o el cangrejo cacerola Limulus) debe interpretarse con rigor evolutivo?", "options": ["Porque son exactamente los mismos individuos inmortales que vivieron en el Paleozoico.", "Porque carecen por completo de ADN y de mutaciones genéticas.", "Porque aunque muestran estasis o gran conservadurismo morfológico respecto a fósiles antiguos, sus genomas y fisiología han seguido evolucionando durante millones de años.", "Porque nunca han estado sometidos a selección natural ni deriva génica."], "correct": 2, "explanation": "Los llamados «fósiles vivientes» (linajes braditélicos) conservan planes corporales ancestrales debido a selección estabilizadora o nichos estables, pero son especies actuales que han continuado evolucionando molecularmente."}, {"num": 199, "q": "¿Qué diferencia predice la teoría del «equilibrio puntuado» (Eldredge y Gould) frente al «gradualismo filético» respecto al origen de las especies en el registro fósil?", "options": ["El equilibrio puntuado afirma que todas las especies cambian al mismo ritmo constante cada año.", "El equilibrio puntuado niega la existencia de selección natural y el gradualismo niega la existencia de fósiles.", "El equilibrio puntuado plantea largos periodos de estasis morfológica interrumpidos por episodios geológicamente rápidos de especiación cladogenética, mientras que el gradualismo propone cambios lentos y continuos.", "Ambos modelos sostienen que las especies no cambian nunca desde su creación."], "correct": 2, "explanation": "El equilibrio puntuado explica por qué muchas especies fósiles aparecen de forma relativamente súbita (tras especiar en poblaciones periféricas pequeñas) y apenas cambian durante millones de años."}, {"num": 200, "q": "¿Por qué se considera que la «especiación» constituye el puente fundamental entre la microevolución y la macroevolución?", "options": ["Porque demuestra que los taxones superiores (clases y filos) no tienen relación con las especies.", "Porque la especiación impide que actúen la selección natural y la deriva génica.", "Porque la microevolución solo ocurre en plantas y la macroevolución exclusivamente en vertebrados.", "Porque los mecanismos microevolutivos (mutación, selección, deriva y flujo génico), al actuar sobre poblaciones reproductivamente aisladas, generan nuevas especies independientes a partir de las cuales surgen los patrones macroevolutivos."], "correct": 3, "explanation": "La especiación consolida la divergencia genética intrapoblacional en linajes evolutivos separados (cladogénesis), originando la diversidad de especies y los grandes clados estudiados por la macroevolución."}];
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + idx;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-num">${item.num}.</span> ${item.q}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.id = `opt-${idx}-${optIdx}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]})</span><span>${optText}</span>`;
+          btn.onclick = () => handleAnswer(idx, optIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.id = "fb-" + idx;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIdx, chosenIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = chosenIdx;
+
+      const item = QUESTIONS[qIdx];
+      const isCorrect = chosenIdx === item.correct;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${qIdx}-${i}`);
+        btn.disabled = true;
+        if (i === chosenIdx) {
+          btn.classList.add(isCorrect ? "correct-chosen" : "wrong-chosen");
+        } else if (!isCorrect && i === item.correct) {
+          btn.classList.add("correct-reveal");
+        }
+      }
+
+      const fb = document.getElementById("fb-" + qIdx);
+      if (isCorrect) {
+        fb.className = "feedback ok";
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.className = "feedback err";
+        fb.innerHTML = `<strong>Incorrecto.</strong> Has marcado la opción ${LETTERS[chosenIdx]}. ${item.explanation}<span class="correct-blue">Respuesta correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function getEvaluationMessage(notaNum) {
+      if (notaNum < 5.0) {
+        return {
+          cls: "grade-msg fail",
+          text: "SUSPENDIDO (nota inferior a 5). Debes repasar detenidamente los apuntes de la Unidad 2 (bloque de concepto de especie, aislamiento reproductivo y especiación) antes de volver a realizar el cuestionario."
+        };
+      } else if (notaNum < 6.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados."
+        };
+      } else if (notaNum < 7.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles."
+        };
+      } else if (notaNum < 9.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Notable. Demuestras un buen dominio de la materia."
+        };
+      } else {
+        return {
+          cls: "grade-msg pass",
+          text: "Sobresaliente. Dominas por completo el documento estudiado."
+        };
+      }
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const wrong = answered - correct;
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(notaStr);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-score").textContent = `Nota: ${notaStr} / 10`;
+      document.getElementById("progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      document.getElementById("final-score").textContent = `${notaStr} / 10`;
+      document.getElementById("final-detail").textContent = `Has respondido ${answered} de ${QUESTIONS.length} preguntas (${correct} aciertos, ${wrong} fallos).`;
+
+      const gradeBox = document.getElementById("grade-msg");
+      if (answered === 0) {
+        gradeBox.className = "grade-msg";
+        gradeBox.textContent = "Completa las 50 preguntas para obtener tu calificación final y valoración detallada.";
+      } else {
+        const evalRes = getEvaluationMessage(notaNum);
+        gradeBox.className = evalRes.cls;
+        if (answered < QUESTIONS.length) {
+          gradeBox.textContent = `Progreso actual (${answered}/50): ${evalRes.text}`;
+        } else {
+          gradeBox.textContent = evalRes.text;
+        }
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadTxtResults() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      let lines = [
+        "INFORME DE RESULTADOS - ZOOLOGIA UNIDAD 2: EVOLUCION (PARTE 4 DE 5 · PREGUNTAS 151-200)",
+        "=====================================================================================",
+        `Preguntas respondidas: ${answered} / ${QUESTIONS.length}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${answered - correct}`,
+        `Calificacion sobre 10: ${notaStr} / 10`,
+        `Valoracion: ${getEvaluationMessage(parseFloat(notaStr)).text}`,
+        "",
+        "DETALLE POR PREGUNTA:",
+        "---------------------"
+      ];
+      QUESTIONS.forEach((item, idx) => {
+        const ua = userAnswers[idx];
+        const status = ua === null ? "SIN RESPONDER" : (ua === item.correct ? "ACIERTO" : "FALLO");
+        const chosenTxt = ua === null ? "-" : `${LETTERS[ua]}) ${item.options[ua]}`;
+        lines.push(`${item.num}. [${status}] ${item.q}`);
+        lines.push(`   Tu respuesta: ${chosenTxt}`);
+        lines.push(`   Correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad2Parte4.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSelfHtml() {
+      const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad2Parte4.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
