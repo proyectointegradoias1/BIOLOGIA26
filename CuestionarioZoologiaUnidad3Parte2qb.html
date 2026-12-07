@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 3: Reproducción y desarrollo (Parte 2 de 5 · Preguntas 51-100)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --border: #d1d5db;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-top: 74px;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--primary);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .topbar-stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      max-width: 920px;
+      margin: 6px auto 0;
+      background: rgba(255,255,255,0.25);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+      margin-bottom: 22px;
+    }
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .header-card p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 14px;
+      color: #111827;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--primary);
+    }
+    .opt-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct-chosen .opt-letter {
+      color: var(--green);
+    }
+    .opt-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .opt-btn.wrong-chosen .opt-letter {
+      color: var(--orange);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .opt-btn.correct-reveal .opt-letter {
+      color: var(--blue);
+    }
+    .feedback {
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback.err {
+      display: block;
+      background: var(--orange-bg);
+      border-left: 4px solid var(--orange);
+      color: #7c2d12;
+    }
+    .correct-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 6px;
+    }
+    .summary-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+    }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .grade-msg {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px auto;
+      max-width: 720px;
+      background: var(--primary-light);
+      color: #102a43;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: #9a3412;
+      border: 1.5px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: #1b5e20;
+      border: 1.5px solid var(--green);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; }
+    .action-btn.secondary {
+      background: #374151;
+    }
+    .action-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Zoología · Unidad 3: Reproducción y desarrollo (Parte 2 de 5 · Preguntas 51–100)</div>
+      <div class="topbar-stats">
+        <span id="stat-answered">Respondidas: 0 / 50</span>
+        <span id="stat-correct">Aciertos: 0</span>
+        <span id="stat-score">Nota: 0.0 / 10</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <span class="badge">BATERÍA LARGA · BLOQUE 2 DE 5 (PREGUNTAS 51 A 100)</span>
+      <h1>Unidad 3: Reproducción y desarrollo animal — Fecundación y organización del huevo</h1>
+      <p><strong>Instrucciones:</strong> Responde a las 50 preguntas tipo test de este segundo bloque. Al marcar una opción, la pregunta quedará bloqueada y se corregirá al instante: en <strong>verde</strong> si aciertas, o en <strong>naranja</strong> si fallas, mostrando la explicación y la <strong>respuesta correcta destacada en azul</strong>.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="summary-card" id="summary-card">
+      <h2>Resultado del Cuestionario (Parte 2 de 5)</h2>
+      <div class="score-big" id="final-score">0.0 / 10</div>
+      <p id="final-detail">Has respondido 0 de 50 preguntas (0 aciertos, 0 fallos).</p>
+      <div class="grade-msg" id="grade-msg">Completa las 50 preguntas para obtener tu calificación final y valoración detallada.</div>
+      <div class="actions">
+        <button class="action-btn" onclick="downloadTxtResults()">Descargar informe de resultados (.txt)</button>
+        <button class="action-btn secondary" onclick="downloadSelfHtml()">Descargar cuestionario (.html)</button>
+        <button class="action-btn outline" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"num": 51, "q": "¿Qué dos fenómenos esenciales integran el proceso de fecundación (singamia) en la reproducción sexual animal?", "options": ["La fusión de dos gametos haploides (óvulo y espermatozoide) para restaurar la diploidía (2n) y la activación metabólica del huevo para iniciar el desarrollo.", "La duplicación cromosómica previa a la meiosis y la expulsión de tres cuerpos polares funcionales.", "La fragmentación del cigoto en blastómeros aislados y la pérdida definitiva de la polaridad del embrión.", "La división mitótica de una célula somática totipotente y la formación de dos yemas laterales idénticas."], "correct": 0, "explanation": "La fecundación combina la unión de los pronúcleos haploides (anfimixis) para restablecer la dotación diploide con la activación del huevo para comenzar la embriogénesis."}, {"num": 52, "q": "¿Qué condiciones y adaptaciones suele exigir la fecundación externa en los animales acuáticos que la practican?", "options": ["Sincronización ambiental o química en la liberación de gametos y producción de un elevado número de óvulos y espermatozoides para compensar la dispersión y depredación.", "Desarrollo obligado de órganos copuladores complejos y síntesis de cáscaras calcáreas impermeables antes de la puesta.", "Ausencia total de reconocimiento molecular entre gametos para permitir el cruzamiento libre entre distintas clases zoológicas.", "Retención de todos los embriones en el oviducto materno hasta alcanzar el estado adulto completamente formado."], "correct": 0, "explanation": "Al liberarse los gametos al agua, la fecundación externa depende de señales que coordinen el desove simultáneo y de una alta producción gamética."}, {"num": 53, "q": "¿Cuál es la principal ventaja adaptativa de la fecundación interna frente a la externa?", "options": ["Elimina por completo la necesidad de cualquier tipo de cortejo, reconocimiento de pareja o contacto entre individuos.", "Garantiza que todos los embriones sean genéticamente idénticos a la madre al evitar la recombinación meiótica.", "Permite que los gametos masculinos prescindan de flagelo, mitocondrias y vesícula acrosómica en todos los vertebrados.", "Independiza la unión de los gametos de la presencia de masas de agua externas y reduce drásticamente la pérdida de gametos por dispersión ambiental."], "correct": 3, "explanation": "La fecundación interna deposita los espermatozoides directamente en el tracto reproductor femenino, protegiéndolos de la desecación y aumentando la eficiencia del encuentro gamético."}, {"num": 54, "q": "¿En qué consiste la transferencia espermática indirecta mediante espermatóforos?", "options": ["Dos individuos hermafroditas intercambian células somáticas epidérmicas que luego sufren meiosis en el celoma.", "La hembra libera óvulos encapsulados en el agua que penetran activamente en los testículos del macho.", "El macho deposita una cápsula o paquete de espermatozoides en el sustrato o lo entrega a la hembra, quien lo recoge e introduce en su abertura genital.", "El macho inyecta los gametos directamente a través de la pared dorsal de la hembra perforando su cutícula."], "correct": 2, "explanation": "Los espermatóforos (presentes en salamandras, cefalópodos y numerosos artrópodos) son paquetes espermáticos protectores transferidos sin necesidad de cópula directa tradicional."}, {"num": 55, "q": "¿Cómo se denomina la modalidad de fecundación interna en la que el macho perfora el tegumento de la pareja e inyecta los espermatozoides directamente en la cavidad corporal?", "options": ["Partenogénesis ameiótica.", "Fecundación externa pelágica.", "Inseminación traumática o fecundación hipodérmica.", "Poliembrionía somática."], "correct": 2, "explanation": "En la inseminación traumática o hipodérmica (descrita en chinches de cama, algunos rotíferos y platelmintos), los espermatozoides atraviesan el tejido somático hasta alcanzar los ovarios."}, {"num": 56, "q": "¿Qué mecanismos suelen presentar los animales con hermafroditismo simultáneo para favorecer la fecundación cruzada y evitar la autofecundación?", "options": ["Separación anatómica de los orificios genitales, maduración temporal escalonada de ambos sexos (dicogamia) o barreras bioquímicas de autoincompatibilidad.", "Producción exclusiva de óvulos sin membrana vitelina ni gránulos corticales en el ovario.", "Sustitución de la meiosis por mitosis somática en todos los espermatocitos primarios.", "Eliminación permanente de las gónadas femeninas en cuanto el individuo alcanza la madurez sexual."], "correct": 0, "explanation": "Aunque poseen ambos sexos, la mayoría de los hermafroditas simultáneos (como caracoles y lombrices) evitan autofecundarse mediante disposiciones anatómicas o fisiológicas que promueven el intercambio recíproco."}, {"num": 57, "q": "¿Qué estructuras funcionales integran la organización típica de un espermatozoide animal flagelado?", "options": ["Blastoporo dorsal, arquénteron primitivo, notocorda embrionaria y tubo neural.", "Disco germinativo periférico, chalazas de albúmina, cavidad amniótica y membrana testácea.", "Córtex con gránulos corticales, abundante vitelo lipoproteico, membrana pelúcida y cuerpos polares.", "Cabeza (con núcleo haploide condensado y acrosoma), pieza intermedia (rica en mitocondrias y centríolo) y cola o flagelo locomotor."], "correct": 3, "explanation": "El espermatozoide está especializado en la motilidad y entrega del ADN: la cabeza porta el núcleo y el acrosoma, la pieza intermedia suministra ATP mitocondrial y el flagelo impulsa la célula."}, {"num": 58, "q": "¿Qué nombre recibe la envoltura acelular primaria situada inmediatamente por fuera de la membrana plasmática del óvulo en invertebrados (equivalente a la zona pelúcida en mamíferos)?", "options": ["Membrana vitelina (o cubierta vitelina).", "Membrana nuclear interna.", "Córtex mesodérmico.", "Vaina de mielina."], "correct": 0, "explanation": "La membrana vitelina (y su homóloga funcional, la zona pelúcida en mamíferos) rodea directamente al ovolema y contiene los receptores específicos de reconocimiento espermático."}, {"num": 59, "q": "¿Qué papel desempeña la quimiotaxis durante el acercamiento de los gametos en especies con fecundación externa?", "options": ["Induce la meiosis reductora en los espermatozoides maduros después de penetrar en el núcleo del óvulo.", "Guía direccionalmente el nado de los espermatozoides hacia el óvulo mediante moléculas quimioatrayentes específicas de especie secretadas por el óvulo o sus cubiertas.", "Disuelve la cáscara calcárea de los huevos amniotas antes de que sean fecundados en el oviducto.", "Provoca la expulsión simultánea de los cuerpos polares en todos los machos de la población."], "correct": 1, "explanation": "Mediante péptidos o moléculas señalizadoras (como el resact en erizos de mar), el óvulo atrae de forma específica a los espermatozoides de su propia especie."}, {"num": 60, "q": "¿En qué consiste la «capacitación» de los espermatozoides en los mamíferos?", "options": ["En la duplicación de su dotación cromosómica de haploide a diploide antes de abandonar el testículo.", "En la pérdida definitiva del flagelo antes de entrar en contacto con el útero.", "En una serie de modificaciones fisiológicas en la membrana del espermatozoide dentro del tracto reproductor femenino que lo habilitan para realizar la reacción acrosómica.", "En la síntesis de reservas de vitelo dentro de la cabeza espermática para nutrir al cigoto."], "correct": 2, "explanation": "Los espermatozoides de mamíferos recién eyaculados no son aún capaces de fecundar; requieren el paso por el tracto femenino (capacitación) para fluidificar su membrana y activar su motilidad hiperactiva."}, {"num": 61, "q": "¿Qué ocurre durante la reacción acrosómica cuando el espermatozoide entra en contacto con las cubiertas del óvulo?", "options": ["El núcleo del espermatozoide se fragmenta en cuatro pronúcleos haploides que fecundan cuatro óvulos distintos.", "La membrana vitelina se transforma en una cáscara calcárea rígida antes de que el espermatozoide toque el ovolema.", "El óvulo expulsa todas sus mitocondrias al exterior para dejar espacio al flagelo del espermatozoide.", "La vesícula acrosómica se fusiona con la membrana plasmática del espermatozoide, libera enzimas hidrolíticas que abren paso en las cubiertas y expone proteínas de adhesión."], "correct": 3, "explanation": "La exocitosis del acrosoma libera enzimas que digieren localmente las cubiertas externas del óvulo y deja expuestas las proteínas de reconocimiento (como la bindina)."}, {"num": 62, "q": "¿Cuál es la función biológica de proteínas como la «bindina» (en erizos de mar) o su equivalente en el reconocimiento gamético?", "options": ["Catalizar la síntesis de vitelogenina en el hígado durante la fase de crecimiento del ovocito primario.", "Mediar la adhesión específica de especie entre el espermatozoide activado y receptores concretos de la membrana vitelina del óvulo, evitando fecundaciones interespecíficas.", "Formar los microtúbulos del axonema flagelar durante la espermiogénesis en el testículo.", "Despolarizar eléctricamente el ovolema para permitir la entrada simultánea de decenas de espermatozoides."], "correct": 1, "explanation": "La interacción llave-cerradura entre proteínas acrosómicas (como la bindina) y los receptores de la membrana vitelina asegura la especificidad de especie en la fecundación."}, {"num": 63, "q": "¿Qué estructura se forma en la superficie de óvulos como los de equinodermos en el punto de fusión de las membranas plasmáticas de ambos gametos?", "options": ["El cono de fecundación, una prolongación citoplasmática mediada por actina que engloba e introduce la cabeza del espermatozoide.", "El arquénteron primitivo, que dará origen al tubo digestivo embrionario.", "El blastoporo ventral, por donde migran las células del mesodermo.", "La media luna gris, causada por la rotación del córtex en el hemisferio opuesto."], "correct": 0, "explanation": "La polimerización de microfilamentos de actina en el sitio de contacto origina el cono de fecundación, facilitando la incorporación del núcleo y el centríolo paternos."}, {"num": 64, "q": "¿Por qué la polispermia patológica resulta letal para el desarrollo del embrión en la mayoría de los animales?", "options": ["Porque impide que el ovocito complete la síntesis de ribosomas durante la vida adulta.", "Porque la entrada de múltiples espermatozoides aporta centríolos y juegos cromosómicos extra, generando husos mitóticos multipolares y repartos anómalos de cromosomas.", "Porque transforma el cigoto diploide en una colonia modular polimórfica incapaz de gastrular.", "Porque provoca la expulsión inmediata del pronúcleo femenino fuera del citoplasma del cigoto."], "correct": 1, "explanation": "Cada espermatozoide suele aportar un centríolo; si entran varios, se forman husos multipolares que segregan los cromosomas de forma desigual, causando aneuploidía y muerte embrionaria."}, {"num": 65, "q": "¿En qué consiste el «bloqueo rápido» de la polispermia observado en invertebrados marinos como el erizo de mar?", "options": ["En la secreción inmediata de una cáscara calcárea alrededor del cigoto dentro del ovario.", "En la división instantánea del cigoto en dos embriones independientes antes de la cariogamia.", "En un cambio brusco y transitorio del potencial eléctrico de membrana (despolarización) del óvulo por entrada de iones Na⁺ segundos después de fusionarse el primer espermatozoide.", "En la fagocitosis directa de los espermatozoides sobrantes por parte de los cuerpos polares."], "correct": 2, "explanation": "La entrada rápida de Na⁺ invierte el potencial de reposo del ovolema (de negativo a positivo), impidiendo eléctricamente que otros espermatozoides se fusionen mientras se organiza el bloqueo lento."}, {"num": 66, "q": "¿Qué señal intracelular desencadena el «bloqueo lento» (reacción cortical) de la polispermia tras la fusión del primer espermatozoide?", "options": ["La entrada masiva de iones cloruro (Cl⁻) desde el núcleo hacia el espacio perivitelino.", "Una oleada de liberación de iones calcio (Ca²⁺) desde el retículo endoplasmático que recorre el citoplasma del óvulo desde el punto de entrada.", "La degradación completa de los microfilamentos de actina del citoesqueleto materno.", "Una caída brusca de la concentración de ATP que detiene toda actividad enzimática cortical."], "correct": 1, "explanation": "El aumento transitorio de Ca²⁺ libre citosólico induce la fusión de los gránulos corticales con la membrana plasmática del óvulo (reacción cortical)."}, {"num": 67, "q": "¿Cómo se forma la «membrana (o cubierta) de fecundación» durante el bloqueo lento de la polispermia?", "options": ["Las enzimas vertidas por los gránulos corticales rompen las uniones entre el ovolema y la membrana vitelina, los mucopolisacáridos atraen agua elevándola y otras enzimas la endurecen.", "El flagelo del primer espermatozoide se enrolla alrededor del óvulo formando una malla proteica impermeable.", "Las mitocondrias del óvulo migran al exterior del ovolema y secretan fibras de colágeno calcificado.", "Los cuerpos polares se aplanan y se fusionan sobre la superficie externa del óvulo formando un epitelio continuo."], "correct": 0, "explanation": "La exocitosis de los gránulos corticales despega, eleva por ósmosis y entrecruza enzimáticamente la membrana vitelina, convirtiéndola en una membrana de fecundación infranqueable."}, {"num": 68, "q": "¿Cómo funciona el bloqueo lento de la polispermia en los mamíferos, donde no se forma una membrana de fecundación elevada como en el erizo de mar?", "options": ["Mediante la expulsión del óvulo fecundado hacia la cavidad abdominal antes de que lleguen otros espermatozoides.", "Mediante la fusión de varios espermatozoides entre sí formando un tapón multicelular.", "Mediante la transformación del ovolema en una pared rígida de celulosa y quitina.", "Mediante la «reacción de zona»: las enzimas de los gránulos corticales modifican las glucoproteínas de la zona pelúcida (como ZP2 y ZP3) impidiendo que nuevos espermatozoides se unan o la atraviesen."], "correct": 3, "explanation": "En mamíferos, la exocitosis de los gránulos corticales altera bioquímicamente la zona pelúcida (reacción de zona), anulando los sitios de reconocimiento espermático."}, {"num": 69, "q": "¿Qué efectos produce la activación metabólica del huevo desencadenada por la fecundación?", "options": ["Eleva el Ca²⁺ y el pH intracelular, reactiva la respiración celular y la síntesis proteica a partir de ARNm maternos, y completa la meiosis femenina si estaba detenida.", "Induce la eliminación inmediata de todos los ribosomas y mitocondrias heredados de la madre.", "Convierte las células germinales primordiales en células somáticas musculares diferenciadas.", "Detiene por completo la replicación del ADN y mantiene al cigoto en latencia metabólica durante toda su vida."], "correct": 0, "explanation": "La entrada del espermatozoide despierta el metabolismo dormido del ovocito, reanudando la síntesis macromolecular y concluyendo la división meiótica pendiente."}, {"num": 70, "q": "¿Qué fenómeno específico designa el término «anfimixis» (o cariogamia) en la etapa final de la fecundación?", "options": ["La aproximación, descondensación y fusión de los pronúcleos haploide femenino y masculino para reconstituir el genoma diploide del cigoto.", "La liberación de enzimas hidrolíticas desde la vesícula acrosómica.", "La atracción química inicial de los espermatozoides hacia la capa gelatinosa del óvulo.", "La distribución asimétrica de las reservas de vitelo entre el polo animal y el polo vegetal."], "correct": 0, "explanation": "La anfimixis o cariogamia culmina la fecundación al reunir los cromosomas maternos y paternos en el núcleo diploide único del cigoto."}, {"num": 71, "q": "¿Qué componentes aporta fundamentalmente cada gameto al cigoto en la mayoría de los animales?", "options": ["Ambos gametos aportan exactamente la misma cantidad de vitelo, gránulos corticales y retículo endoplasmático.", "El óvulo aporta solo el centríolo organizador y el espermatozoide suministra todo el citoplasma embrionario.", "El espermatozoide aporta el núcleo haploide y el centríolo, mientras que el óvulo aporta el núcleo haploide, el citoplasma, los orgánulos (mitocondrias), ARNm maternos y el vitelo.", "El espermatozoide aporta todas las mitocondrias y el vitelo nutritivo, mientras que el óvulo aporta únicamente el flagelo."], "correct": 2, "explanation": "Existe una marcada asimetría citoplasmática: el óvulo provee la maquinaria metabólica, orgánulos (herencia mitocondrial materna) y reservas, y el espermatozoide aporta su genoma y el centríolo."}, {"num": 72, "q": "¿En qué consiste la «polispermia fisiológica» descrita en animales con huevos muy ricos en vitelo (como aves, reptiles, elasmobranquios y urodelos)?", "options": ["Todos los espermatozoides que entran se fusionan simultáneamente con el pronúcleo femenino formando un cigoto poliploide viable.", "Cada espermatozoide fecunda un cuerpo polar distinto dando lugar a cuatro embriones separados.", "Entran varios espermatozoides en el disco germinativo, pero solo uno se fusiona con el pronúcleo femenino mientras los núcleos espermáticos restantes degeneran sin formar husos multipolares.", "Ningún espermatozoide llega a penetrar en el citoplasma y el huevo se desarrolla siempre por partenogénesis ameiótica."], "correct": 2, "explanation": "En los grandes huevos telolecitos de estos grupos es normal que entren varios espermatozoides (polispermia fisiológica), pero mecanismos citoplasmáticos aseguran que solo uno participe en la anfimixis."}, {"num": 73, "q": "¿Qué función cumple el «micrópilo» presente en las cubiertas externas (corion) de los huevos de insectos y peces teleósteos?", "options": ["Es una válvula excretora por la que el embrión expulsa urea y amoníaco hacia el exterior.", "Es un fino conducto o poro especializado que permite el paso directo del espermatozoide hacia la membrana plasmática del óvulo a través de una cubierta rígida.", "Es una invaginación del ectodermo que origina el sistema nervioso central en los vertebrados.", "Es el punto donde se anclan las chalazas de albúmina en el polo vegetal del huevo."], "correct": 1, "explanation": "Dado que el corion de insectos y teleósteos es grueso y endurecido antes de la fecundación, el espermatozoide accede al ovolema atravesando el micrópilo."}, {"num": 74, "q": "¿Qué caracteriza a la estrategia reproductiva denominada «oviparidad»?", "options": ["El progenitor adulto se fragmenta somáticamente en múltiples trozos que regeneran individuos adultos.", "La hembra deposita los huevos en el medio externo, donde los embriones completan su desarrollo alimentándose de las reservas de vitelo contenidas en el huevo.", "El embrión permanece unido a la pared uterina mediante una placenta corioalantoidea durante toda la gestación.", "El desarrollo embrionario ocurre íntegramente en el interior de los testículos del macho."], "correct": 1, "explanation": "En los animales ovíparos, la puesta tiene lugar en fases muy tempranas y el desarrollo embrionario transcurre fuera del cuerpo materno a expensas del vitelo."}, {"num": 75, "q": "¿Cuál es la diferencia fundamental entre «ovoviviparidad» y «viviparidad» (matrotrófica)?", "options": ["La ovoviviparidad solo existe en aves y mamíferos placentarios, mientras que la viviparidad es exclusiva de esponjas.", "En la viviparidad los embriones carecen por completo de intercambio de gases con la madre hasta el nacimiento.", "En la ovoviviparidad la fecundación es siempre externa en el agua, mientras que en la viviparidad es asexual.", "En la ovoviviparidad los huevos eclosionan dentro del tracto materno nutriéndose solo de su propio vitelo, mientras que en la viviparidad la madre aporta nutrientes directamente al embrión."], "correct": 3, "explanation": "Ambas modalidades implican el nacimiento de crías vivas, pero difieren en la fuente trófica: vitelo del propio huevo (lecitotrofía) en la ovoviviparidad frente a aporte materno continuo (matrotrofía) en la viviparidad."}, {"num": 76, "q": "¿Qué es el «vitelo» (o deutoplasma) acumulado en el interior del ovocito?", "options": ["La red de microtúbulos del huso acromático encargada de separar las cromátidas hermanas en la mitosis.", "El fluido extracelular que rellena el blastocele durante la etapa de blástula hueca.", "El conjunto de sustancias de reserva nutritiva (proteínas, fosfolípidos, grasas neutras y glucógeno) destinadas a sostener metabólicamente al embrión durante su desarrollo.", "La capa externa de quitina que recubre el exoesqueleto de los artrópodos adultos."], "correct": 2, "explanation": "El vitelo constituye la despensa bioquímica del huevo, rica en lipoproteínas y fosfoproteínas, cuya abundancia y distribución condicionan toda la embriogénesis temprana."}, {"num": 77, "q": "¿En qué consiste la «vitelogénesis» durante el crecimiento del ovocito?", "options": ["En la transformación de los gránulos corticales en espermatozoides funcionales dentro del ovario.", "En la síntesis y acumulación progresiva de vitelo en el ovocito, incorporando frecuentemente precursores (como la vitelogenina) producidos en el hígado o el cuerpo graso.", "En la expulsión del núcleo diploide del cigoto hacia el espacio perivitelino.", "En la degradación completa de todas las reservas lipídicas del óvulo antes de iniciar la meiosis."], "correct": 1, "explanation": "Durante la vitelogénesis, el ovocito crece extraordinariamente al acumular reservas sintetizadas tanto endógenamente como por órganos somáticos (vitelogenina captada por endocitosis)."}, {"num": 78, "q": "¿Cómo se define el eje «animal–vegetal» en la organización primaria del huevo?", "options": ["Ambos polos poseen exactamente la misma composición citoplasmática y carecen de cualquier referencia espacial.", "El polo animal concentra el citoplasma activo y el núcleo (y marca el punto de expulsión de los cuerpos polares), mientras que el polo vegetal acumula la mayor proporción de vitelo.", "El polo animal está ocupado exclusivamente por cáscara calcárea y el polo vegetal contiene el flagelo espermático.", "El polo animal almacena todo el vitelo denso y el polo vegetal carece por completo de membranas celulares."], "correct": 1, "explanation": "La distribución asimétrica del citoplasma activo y del vitelo establece la polaridad primaria del huevo a lo largo del eje animal-vegetal."}, {"num": 79, "q": "¿Qué dos criterios principales se emplean en zoología para clasificar los distintos tipos de huevos animales?", "options": ["El tipo de simetría radial del adulto y la temperatura media del hábitat marino.", "La presencia o ausencia de mitocondrias y el tamaño de los cuerpos polares.", "La cantidad total de vitelo presente y su distribución espacial en el citoplasma del huevo.", "El número de cromosomas sexuales del macho y la velocidad de nado del espermatozoide."], "correct": 2, "explanation": "Los huevos se clasifican según cuánto vitelo contienen (oligolecitos, mesolecitos, polilecitos) y cómo se reparte en el citoplasma (isolecitos, heterolecitos, telolecitos, centrolecitos)."}, {"num": 80, "q": "¿Qué caracteriza a los huevos «isolecitos» (u oligolecitos) y en qué grupos animales son típicos?", "options": ["Contienen una enorme masa central de vitelo rodeada por una fina corteza citoplasmática; son exclusivos de insectos.", "Presentan un gran disco de vitelo que ocupa el 95 % del volumen celular; son propios de aves y reptiles.", "Carecen por completo de núcleo y de membrana plasmática hasta el momento de la gastrulación.", "Tienen escasa cantidad de vitelo distribuido de forma casi homogénea por todo el citoplasma; son típicos de equinodermos, anfioxo, tunicados, moluscos y mamíferos placentarios."], "correct": 3, "explanation": "En los huevos isolecitos el vitelo es escaso y está repartido de manera bastante uniforme, permitiendo divisiones completas de todo el huevo."}, {"num": 81, "q": "¿Qué consecuencia ecológica y del desarrollo suele asociarse a los huevos isolecitos (con escaso vitelo) en invertebrados marinos y procordados?", "options": ["El embrión permanece dentro de la cáscara del huevo durante varios años hasta alcanzar la madurez sexual.", "El desarrollo se detiene en estado de cigoto hasta que el vitelo se sintetiza por fotosíntesis.", "El huevo realiza siempre fecundación interna con formación de placenta corioalantoidea.", "Al agotarse pronto las escasas reservas nutritivas, el embrión suele originar rápidamente una larva de vida libre capaz de alimentarse por sí misma."], "correct": 3, "explanation": "Con poco vitelo disponible, el desarrollo embrionario es breve y desemboca en una fase larvaria libre que obtiene alimento del entorno."}, {"num": 82, "q": "¿Cómo se organiza el vitelo en los huevos «mesolecitos» (o heterolecitos), característicos de anfibios y peces pulmonados?", "options": ["El vitelo se concentra exclusivamente en el centro geométrico del huevo formando una esfera aislada del citoplasma.", "No existe ninguna diferencia de densidad de vitelo entre el hemisferio animal y el hemisferio vegetal.", "Poseen una cantidad moderada o abundante de vitelo concentrada mayoritariamente en el hemisferio vegetal, mientras el citoplasma activo y el núcleo se sitúan en el hemisferio animal.", "El vitelo forma una capa externa rígida por fuera de la membrana plasmática."], "correct": 2, "explanation": "En los huevos mesolecitos/heterolecitos existe un claro gradiente animal-vegetal con mayor acumulación de plaquetas vitelinas en el polo vegetal."}, {"num": 83, "q": "¿Cuál es la organización estructural característica de un huevo «telolecito» (polilecito)?", "options": ["Una enorme masa de vitelo denso ocupa casi todo el volumen celular, quedando el núcleo y el citoplasma activo restringidos a un pequeño disco germinativo (blastodisco) en el polo animal.", "El vitelo es prácticamente inexistente y se dispersa en pequeñas gotas iguales por todo el cigoto.", "El núcleo se ubica en el centro exacto de una masa vitelina central rodeada por citoplasma periférico.", "El citoplasma activo ocupa el polo vegetal y el vitelo se expulsa junto con los cuerpos polares."], "correct": 0, "explanation": "En los huevos telolecitos el vitelo es tan voluminoso que desplaza todo el citoplasma funcional y el núcleo a un pequeño casquete apical en el polo animal."}, {"num": 84, "q": "¿Qué grupos animales se caracterizan por producir huevos de tipo «telolecito»?", "options": ["Rotíferos, nematodos y planarias dulceacuícolas.", "Aves, reptiles, peces condrictios y teleósteos, cefalópodos y mamíferos monotremas.", "Insectos, miriápodos y la mayoría de los crustáceos.", "Equinodermos, esponjas, anfioxo y mamíferos placentarios."], "correct": 1, "explanation": "Los huevos telolecitos con abundante vitelo y disco germinativo apical son característicos de cefalópodos, peces, reptiles, aves y mamíferos ovíparos (monotremas)."}, {"num": 85, "q": "¿Cómo se distribuyen el vitelo, el citoplasma y el núcleo en los huevos «centrolecitos» típicos de los insectos?", "options": ["El núcleo se encuentra fuera de la membrana plasmática adherido a las chalazas de albúmina.", "El vitelo es muy escaso y está repartido homogéneamente entre todas las mitocondrias.", "El vitelo se concentra en un pequeño disco del polo animal mientras el resto del huevo está vacío.", "El abundante vitelo ocupa la región central del huevo, rodeado por una fina capa periférica de citoplasma activo, situándose el núcleo inicialmente en una isla citoplasmática central."], "correct": 3, "explanation": "Los huevos centrolecitos (propios de insectos y otros artrópodos) presentan un núcleo central rodeado por una gran masa de vitelo interno y un ribete periférico de citoplasma."}, {"num": 86, "q": "¿Qué son los «determinantes morfogenéticos citoplasmáticos» presentes en el huevo?", "options": ["Sales minerales depositadas en la cáscara externa para aumentar su resistencia mecánica.", "Cromosomas supernumerarios exclusivos de los espermatozoides que se eliminan antes de la fecundación.", "Enzimas digestivas secretadas por el tubo digestivo del adulto para degradar el vitelo sobrante.", "Moléculas reguladoras de origen materno (ARNm y proteínas) localizadas asimétricamente en regiones concretas del citoplasma que especifican el destino de las células que las heredan."], "correct": 3, "explanation": "Durante la ovogénesis se depositan factores maternos (ARNm y factores de transcripción) en zonas precisas del huevo, actuando como determinantes tempranos del destino celular."}, {"num": 87, "q": "¿Qué ocurre durante la «rotación cortical» desencadenada tras la fecundación en huevos como los de anfibios?", "options": ["El pronúcleo femenino abandona el polo animal y se fusiona con los gránulos corticales.", "Todo el vitelo del polo vegetal se desplaza hacia el exterior atravesando la membrana vitelina.", "La capa externa pigmentada del citoplasma (córtex) gira unos 30° respecto al citoplasma interno hacia el punto de entrada del espermatozoide, estableciendo la simetría bilateral.", "El huevo gira continuamente sobre sí mismo dentro del útero para impedir la implantación embrionaria."], "correct": 2, "explanation": "La entrada del espermatozoide reorganiza los microtúbulos corticales y provoca un desplazamiento del córtex hacia el sitio de penetración, rompiendo la simetría radial."}, {"num": 88, "q": "¿Qué representa la «media luna gris» (creciente gris) que aparece tras la rotación cortical en el huevo fecundado de anfibio?", "options": ["Una banda de citoplasma menos pigmentado situada en el lado opuesto al punto de entrada del espermatozoide, que señala la futura región dorsal y el lugar de inicio de la gastrulación.", "La zona donde se formará exclusivamente el extremo ventral posterior de la cola larvaria.", "La cicatriz dejada por la salida del segundo cuerpo polar en el polo vegetal.", "El conjunto de espermatozoides sobrantes acumulados bajo la membrana de fecundación."], "correct": 0, "explanation": "Al rotar el córtex oscuro hacia el punto de entrada espermática, queda expuesta en el lado opuesto una zona grisácea (media luna gris) que determina el eje dorso-ventral."}, {"num": 89, "q": "¿Qué es el «plasma germinal» (como el plasma polar en insectos o los gránulos P en nematodos) localizado en ciertos huevos?", "options": ["Una región citoplasmática específica rica en ARN y proteínas maternas cuya herencia determina qué células embrionarias se convertirán en células germinales primordiales.", "La reserva principal de triglicéridos utilizada exclusivamente para formar el tejido adiposo adulto.", "La envoltura gelatinosa externa que protege a los huevos de equinodermos frente a los depredadores.", "El líquido plasmático de la sangre materna que baña los huevos en los animales ovíparos terrestres."], "correct": 0, "explanation": "En muchos invertebrados y algunos vertebrados (como anfibios), determinantes citoplasmáticos concretos del huevo segregan tempranamente la línea germinal del soma."}, {"num": 90, "q": "¿Qué diferencia fundamental existe entre un huevo con desarrollo «en mosaico» (determinado) y un huevo con desarrollo «regulativo» (indeterminado)?", "options": ["El desarrollo en mosaico ocurre exclusivamente en mamíferos placentarios y el regulativo solo en insectos.", "Los huevos en mosaico carecen de núcleo diploide tras la fecundación, mientras que los regulativos son siempre triploides.", "En los huevos regulativos cada blastómero está aislado por una cáscara calcárea que impide la comunicación celular.", "En el desarrollo en mosaico los determinantes citoplasmáticos fijan tempranamente el destino de cada región del huevo, mientras que en el regulativo las células conservan plasticidad para compensar pérdidas."], "correct": 3, "explanation": "En embriones en mosaico (ej. ascidias, moluscos) la localización temprana de determinantes citoplasmáticos fija el destino celular; en los regulativos (ej. equinodermos, mamíferos) predomina la inducción celular flexible."}, {"num": 91, "q": "¿Cómo cambia habitualmente la simetría espacial del huevo al producirse la fecundación?", "options": ["Adquiere simetría pentarradial definitiva desde el instante en que se libera el primer cuerpo polar.", "Un huevo no fecundado que presenta simetría radial alrededor del eje animal-vegetal adquiere simetría bilateral tras la entrada del espermatozoide y la reorganización citoplasmática.", "Mantiene una simetría esférica perfecta sin diferencias entre polo animal y vegetal durante toda la embriogénesis.", "Pasa de tener simetría bilateral compleja a perder cualquier eje espacial tras la anfimixis."], "correct": 1, "explanation": "Mientras el eje animal-vegetal define una simetría radial primaria, el punto de entrada del espermatozoide y el movimiento citoplasmático subsiguiente fijan el segundo eje (dorso-ventral) y la simetría bilateral."}, {"num": 92, "q": "¿Qué características y funciones tiene el «córtex» (citoplasma cortical) del huevo?", "options": ["Es el núcleo haploide del espermatozoide antes de descondensar su cromatina en el cigoto.", "Es la cavidad central llena de vitelo fluido característica de los huevos oligolecitos.", "Es una envoltura externa acelular secretada por las glándulas del oviducto tras la fecundación.", "Es una capa externa más viscosa bajo el ovolema, rica en microfilamentos de actina y gránulos corticales, que participa en el bloqueo de la polispermia y en la reorganización citoplasmática."], "correct": 3, "explanation": "El córtex constituye el dominio submembranoso dinámico del huevo, esencial tanto en la exocitosis cortical como en los desplazamientos morfogenéticos tempranos."}, {"num": 93, "q": "¿Por qué los huevos de los mamíferos placentarios (euterios) son diminutos y casi desprovistos de vitelo (secundariamente oligolecitos o alecitos)?", "options": ["Porque el vitelo se almacena íntegramente en el interior de los espermatozoides antes de la cópula.", "Porque han perdido secundariamente las grandes reservas de vitelo de sus ancestros amniotas al adquirir nutrición directa desde la madre mediante la placenta.", "Porque los mamíferos euterios realizan fecundación externa en aguas marinas ricas en plancton.", "Porque sus embriones se desarrollan mediante partenogénesis ameiótica sin necesidad de energía metabólica."], "correct": 1, "explanation": "Evolutivamente, los euterios derivan de amniotas con huevos telolecitos, pero la aparición de la placenta hizo innecesario acumular vitelo, reduciendo el huevo a una estructura microscópica."}, {"num": 94, "q": "¿Qué innovaciones estructurales del huevo amniota (cleidoico) permitieron la reproducción en ambientes terrestres secos?", "options": ["Además de abundante vitelo nutritivo, incorpora reservas de agua y proteínas (albúmina), membranas protectores y una cáscara porosa que evita la desecación permitiendo el intercambio gaseoso.", "La presencia de un flagelo locomotor en el cigoto para desplazarse hacia charcas temporales.", "La reducción del tamaño del huevo a unas pocas micras y la fecundación externa en el aire.", "La eliminación completa de cualquier envuelta externa y del vitelo para absorber agua directamente del suelo."], "correct": 0, "explanation": "El huevo amniota funciona como un sistema autónomo cerrado (cleidoico) dotado de nutrientes, agua, amortiguación mecánica y una cáscara permeable a los gases pero resistente a la desecación."}, {"num": 95, "q": "¿Qué función desempeñan las «chalazas» en la organización del huevo de las aves?", "options": ["Son filamentos proteicos de la cabeza del espermatozoide que perforan la cáscara calcárea.", "Son glándulas secretoras situadas en el polo vegetal que producen los gránulos corticales.", "Son cordones densos de albúmina retorcida que mantienen suspendida la yema (óvulo) en el centro de la clara y permiten que el disco germinativo quede siempre orientado hacia arriba.", "Son conductos vasculares que conectan directamente el embrión del ave con el útero materno."], "correct": 2, "explanation": "Las chalazas actúan como tensores suspensores que centran el óvulo dentro de la albúmina y facilitan su rotación para que el blastodisco reciba el calor de incubación."}, {"num": 96, "q": "¿Cómo influye generalmente la cantidad de vitelo del huevo en la estrategia de desarrollo embrionario de una especie?", "options": ["La cantidad de vitelo no guarda ninguna relación con la duración del desarrollo ni con la existencia de larvas.", "Los huevos muy ricos en vitelo (polilecitos) permiten un desarrollo embrionario directo más largo y completo dentro del huevo, reduciendo o suprimiendo fases larvarias libres.", "Cuanto más vitelo contiene un huevo, más corta es la fase embrionaria y más primitiva es la larva que eclosiona.", "Los huevos sin vitelo (alecitos) originan siempre adultos completamente formados sin ayuda materna."], "correct": 1, "explanation": "Disponer de abundantes reservas de vitelo permite sostener un desarrollo prolongado hasta eclosionar como un juvenil semejante al adulto (desarrollo directo)."}, {"num": 97, "q": "¿Dónde se localiza el núcleo (vesícula germinal) en un huevo telolecito frente a un huevo centrolecito?", "options": ["En el telolecito está confinado al pequeño disco germinativo del polo animal, mientras que en el centrolecito se sitúa inicialmente en el centro del huevo rodeado por el vitelo.", "Ninguno de los dos tipos de huevo posee núcleo propio hasta que ocurre la anfimixis.", "En ambos tipos de huevo el núcleo se localiza exclusivamente en el extremo del polo vegetal.", "En el telolecito ocupa el centro geométrico del vitelo, mientras que en el centrolecito está fuera de la membrana plasmática."], "correct": 0, "explanation": "La ubicación del núcleo refleja la arquitectura citoplasmática: periférica y apical (en el blastodisco) en los telolecitos, y central en los centrolecitos."}, {"num": 98, "q": "¿De qué orgánulo celular derivan los gránulos corticales situados bajo la membrana plasmática del ovocito maduro?", "options": ["De las mitocondrias de la pieza intermedia tras penetrar en el citoplasma del óvulo.", "De la fragmentación de la envoltura nuclear durante la primera división meiótica.", "De los centriolos aportados por el espermatozoide durante la gametogénesis masculina.", "Del aparato de Golgi, que empaqueta enzimas hidrolíticas, mucopolisacáridos y proteínas estructurales en vesículas secretoras corticales."], "correct": 3, "explanation": "Los gránulos corticales son vesículas secretoras producidas por el aparato de Golgi durante la maduración del ovocito y ancladas en el córtex."}, {"num": 99, "q": "¿Cuál fue la trascendencia evolutiva de la aparición del huevo amniota con abundante vitelo y cubiertas protectoras en los vertebrados?", "options": ["Sustituyó la reproducción sexual cruzada por la gemación somática en todos los tetrápodos.", "Obligó a todos los reptiles, aves y mamíferos a regresar al océano para realizar la fecundación externa.", "Permitió independizar por completo la reproducción y el desarrollo embrionario del medio acuático, posibilitando la colonización definitiva de los ambientes terrestres secos.", "Eliminó la necesidad de diferenciación celular durante la etapa embrionaria."], "correct": 2, "explanation": "Al aportar nutrientes, reservas hídricas y protección mecánica dentro del propio huevo, los amniotas rompieron la dependencia reproductiva del agua propia de los anfibios."}, {"num": 100, "q": "Si comparamos oviparidad, ovoviviparidad y viviparidad matrotrófica, ¿en qué modalidades el embrión se nutre exclusivamente de las reservas acumuladas en el vitelo del huevo?", "options": ["En ninguna de ellas, ya que todos los embriones animales absorben nutrientes directamente del agua externa.", "Tanto en la oviparidad (puesta externa) como en la ovoviviparidad (retención interna sin transferencia placentaria de nutrientes).", "Únicamente en la viviparidad placentaria de los mamíferos euterios.", "Exclusivamente en las especies con fecundación externa y huevos completamente alecitos."], "correct": 1, "explanation": "Tanto ovíparos como ovovivíparos son lecitotróficos (el embrión vive del vitelo del huevo), diferenciándose en si el huevo se deposita al exterior o eclosiona dentro de la madre."}];
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + idx;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-num">${item.num}.</span> ${item.q}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.id = `opt-${idx}-${optIdx}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]})</span><span>${optText}</span>`;
+          btn.onclick = () => handleAnswer(idx, optIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.id = "fb-" + idx;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIdx, chosenIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = chosenIdx;
+
+      const item = QUESTIONS[qIdx];
+      const isCorrect = chosenIdx === item.correct;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${qIdx}-${i}`);
+        btn.disabled = true;
+        if (i === chosenIdx) {
+          btn.classList.add(isCorrect ? "correct-chosen" : "wrong-chosen");
+        } else if (!isCorrect && i === item.correct) {
+          btn.classList.add("correct-reveal");
+        }
+      }
+
+      const fb = document.getElementById("fb-" + qIdx);
+      if (isCorrect) {
+        fb.className = "feedback ok";
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.className = "feedback err";
+        fb.innerHTML = `<strong>Incorrecto.</strong> Has marcado la opción ${LETTERS[chosenIdx]}. ${item.explanation}<span class="correct-blue">Respuesta correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function getEvaluationMessage(notaNum) {
+      if (notaNum < 5.0) {
+        return {
+          cls: "grade-msg fail",
+          text: "SUSPENDIDO (nota inferior a 5). Debes repasar detenidamente el documento de la Unidad 3 (apartados de fecundación y organización del huevo) antes de volver a realizar el cuestionario."
+        };
+      } else if (notaNum < 6.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados."
+        };
+      } else if (notaNum < 7.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles."
+        };
+      } else if (notaNum < 9.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Notable. Demuestras un buen dominio de la materia."
+        };
+      } else {
+        return {
+          cls: "grade-msg pass",
+          text: "Sobresaliente. Dominas por completo el documento estudiado."
+        };
+      }
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const wrong = answered - correct;
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(notaStr);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-score").textContent = `Nota: ${notaStr} / 10`;
+      document.getElementById("progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      document.getElementById("final-score").textContent = `${notaStr} / 10`;
+      document.getElementById("final-detail").textContent = `Has respondido ${answered} de ${QUESTIONS.length} preguntas (${correct} aciertos, ${wrong} fallos).`;
+
+      const gradeBox = document.getElementById("grade-msg");
+      if (answered === 0) {
+        gradeBox.className = "grade-msg";
+        gradeBox.textContent = "Completa las 50 preguntas para obtener tu calificación final y valoración detallada.";
+      } else {
+        const evalRes = getEvaluationMessage(notaNum);
+        gradeBox.className = evalRes.cls;
+        if (answered < QUESTIONS.length) {
+          gradeBox.textContent = `Progreso actual (${answered}/50): ${evalRes.text}`;
+        } else {
+          gradeBox.textContent = evalRes.text;
+        }
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadTxtResults() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      let lines = [
+        "INFORME DE RESULTADOS - ZOOLOGIA UNIDAD 3: REPRODUCCION Y DESARROLLO (PARTE 2 DE 5 · PREGUNTAS 51-100)",
+        "===================================================================================================",
+        `Preguntas respondidas: ${answered} / ${QUESTIONS.length}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${answered - correct}`,
+        `Calificacion sobre 10: ${notaStr} / 10`,
+        `Valoracion: ${getEvaluationMessage(parseFloat(notaStr)).text}`,
+        "",
+        "DETALLE POR PREGUNTA:",
+        "---------------------"
+      ];
+      QUESTIONS.forEach((item, idx) => {
+        const ua = userAnswers[idx];
+        const status = ua === null ? "SIN RESPONDER" : (ua === item.correct ? "ACIERTO" : "FALLO");
+        const chosenTxt = ua === null ? "-" : `${LETTERS[ua]}) ${item.options[ua]}`;
+        lines.push(`${item.num}. [${status}] ${item.q}`);
+        lines.push(`   Tu respuesta: ${chosenTxt}`);
+        lines.push(`   Correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad3Parte2.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSelfHtml() {
+      const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad3Parte2.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
