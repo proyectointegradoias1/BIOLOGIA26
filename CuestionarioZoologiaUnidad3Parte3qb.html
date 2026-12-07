@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 3: Reproducción y desarrollo (Parte 3 de 5 · Preguntas 101-150)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --border: #d1d5db;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-top: 74px;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--primary);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .topbar-stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      max-width: 920px;
+      margin: 6px auto 0;
+      background: rgba(255,255,255,0.25);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+      margin-bottom: 22px;
+    }
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .header-card p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 14px;
+      color: #111827;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--primary);
+    }
+    .opt-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct-chosen .opt-letter {
+      color: var(--green);
+    }
+    .opt-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .opt-btn.wrong-chosen .opt-letter {
+      color: var(--orange);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .opt-btn.correct-reveal .opt-letter {
+      color: var(--blue);
+    }
+    .feedback {
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback.err {
+      display: block;
+      background: var(--orange-bg);
+      border-left: 4px solid var(--orange);
+      color: #7c2d12;
+    }
+    .correct-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 6px;
+    }
+    .summary-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+    }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .grade-msg {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px auto;
+      max-width: 720px;
+      background: var(--primary-light);
+      color: #102a43;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: #9a3412;
+      border: 1.5px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: #1b5e20;
+      border: 1.5px solid var(--green);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; }
+    .action-btn.secondary {
+      background: #374151;
+    }
+    .action-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Zoología · Unidad 3: Reproducción y desarrollo (Parte 3 de 5 · Preguntas 101–150)</div>
+      <div class="topbar-stats">
+        <span id="stat-answered">Respondidas: 0 / 50</span>
+        <span id="stat-correct">Aciertos: 0</span>
+        <span id="stat-score">Nota: 0.0 / 10</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <span class="badge">BATERÍA LARGA · BLOQUE 3 DE 5 (PREGUNTAS 101 A 150)</span>
+      <h1>Unidad 3: Reproducción y desarrollo animal — Segmentación y gastrulación</h1>
+      <p><strong>Instrucciones:</strong> Responde a las 50 preguntas tipo test de este tercer bloque. Al marcar una opción, la pregunta quedará bloqueada y se corregirá al instante: en <strong>verde</strong> si aciertas, o en <strong>naranja</strong> si fallas, mostrando la explicación y la <strong>respuesta correcta destacada en azul</strong>.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="summary-card" id="summary-card">
+      <h2>Resultado del Cuestionario (Parte 3 de 5)</h2>
+      <div class="score-big" id="final-score">0.0 / 10</div>
+      <p id="final-detail">Has respondido 0 de 50 preguntas (0 aciertos, 0 fallos).</p>
+      <div class="grade-msg" id="grade-msg">Completa las 50 preguntas para obtener tu calificación final y valoración detallada.</div>
+      <div class="actions">
+        <button class="action-btn" onclick="downloadTxtResults()">Descargar informe de resultados (.txt)</button>
+        <button class="action-btn secondary" onclick="downloadSelfHtml()">Descargar cuestionario (.html)</button>
+        <button class="action-btn outline" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"num": 101, "q": "¿Qué rasgo celular define fundamentalmente a la etapa de segmentación tras la fecundación?", "options": ["Una sucesión rápida de divisiones mitóticas del cigoto sin crecimiento celular previo, lo que divide el citoplasma en células cada vez más pequeñas (blastómeros) y eleva la relación núcleo/citoplasma.", "Una serie de divisiones meióticas reductoras que transforman los blastómeros diploides en células haploides.", "Un aumento exponencial del volumen total del embrión gracias a la absorción masiva de proteínas externas antes de cada mitosis.", "La diferenciación terminal inmediata de neuronas, fibras musculares estriadas y glándulas digestivas funcionales."], "correct": 0, "explanation": "Durante la segmentación el volumen total del embrión apenas varía; el citoplasma del cigoto se fracciona en blastómeros progresivamente menores hasta restablecer la proporción núcleo/citoplasma típica de las células somáticas."}, {"num": 102, "q": "¿Cómo son los ciclos celulares embrionarios tempranos durante las primeras divisiones de la segmentación?", "options": ["Se detienen en profase I durante semanas hasta que el embrión desarrolla un sistema circulatorio funcional.", "Dependen exclusivamente de la transcripción continua de los genes del núcleo paterno desde el instante de la anfimixis.", "Presentan fases G1 y G2 extraordinariamente largas para duplicar la masa de vitelo antes de cada división.", "Son ciclos muy breves en los que alternan directamente la fase S (replicación del ADN) y la fase M (mitosis), suprimiendo prácticamente las fases de crecimiento G1 y G2 y funcionando con ARNm y proteínas maternos."], "correct": 3, "explanation": "Al eliminar las fases G1 y G2 y utilizar reservas moleculares acumuladas durante la ovogénesis, las divisiones iniciales de la segmentación ocurren con gran rapidez y sincronía."}, {"num": 103, "q": "¿Qué acontecimientos caracterizan a la denominada «transición de blástula media» (MBT)?", "options": ["Desaparece por completo el núcleo de todos los blastómeros para formar un sincitio multinucleado permanente.", "Se expulsan todos los cromosomas paternos hacia el blastocele dejando un embrión partenogenético haploide.", "Se agotan los factores reguladores maternos, se activa masivamente la transcripción del genoma cigótico, aparecen las fases G1 y G2 (alargándose el ciclo celular) y los blastómeros adquieren movilidad.", "Finaliza por completo la organogénesis y el embrión eclosiona como adulto sexualmente maduro."], "correct": 2, "explanation": "La transición de blástula media marca el paso del control materno al control genómico del propio embrión, preparando el inicio de los movimientos morfogenéticos de la gastrulación."}, {"num": 104, "q": "¿De qué manera influye mecánicamente el vitelo sobre el desarrollo de la segmentación?", "options": ["El vitelo acelera la formación del anillo contráctil de actina y miosina en el polo vegetal respecto al polo animal.", "El vitelo disuelve los microtúbulos del huso acromático en el polo animal pero los estabiliza en el polo vegetal.", "Las plaquetas de vitelo denso frenan o bloquean físicamente el avance del surco de citocinesis, haciendo que las divisiones sean más lentas o incompletas en las regiones ricas en vitelo.", "La concentración de vitelo no ejerce ningún efecto físico ni temporal sobre los planos ni la velocidad de división."], "correct": 2, "explanation": "El vitelo actúa como un lastre mecánico para la citocinesis: donde abunda, las divisiones se retrasan (produciendo blastómeros mayores) o ni siquiera llegan a atravesar la masa vitelina."}, {"num": 105, "q": "¿Cuál es la diferencia esencial entre la segmentación «holoblástica» (total) y la segmentación «meroblástica» (parcial)?", "options": ["La holoblástica produce embriones triblásticos y la meroblástica origina únicamente organismos diblásticos.", "En la holoblástica los surcos de división atraviesan por completo todo el huevo separando blastómeros independientes, mientras que en la meroblástica solo se divide una fracción de citoplasma activo y el vitelo queda indiviso.", "En la holoblástica solo se dividen los núcleos sin citocinesis, mientras que en la meroblástica cada célula conserva su cáscara calcárea.", "La holoblástica ocurre exclusivamente en huevos telolecitos de aves, mientras que la meroblástica es propia de mamíferos placentarios."], "correct": 1, "explanation": "La segmentación holoblástica (completa) se da en huevos con poco o moderado vitelo (isolecitos y mesolecitos), mientras que la meroblástica (parcial) se impone cuando el vitelo es muy abundante (telolecitos y centrolecitos)."}, {"num": 106, "q": "¿Por qué en los huevos mesolecitos (como los de anfibios) la segmentación holoblástica es «desigual»?", "options": ["Porque el abundante vitelo del hemisferio vegetal retrasa allí las divisiones, originando pocos blastómeros grandes en el polo vegetal (macrómeros) frente a numerosos blastómeros pequeños en el polo animal (micrómeros).", "Porque el polo animal carece por completo de membrana plasmática hasta el estadio de gástrula tardía.", "Porque el primer plano de división corta el huevo oblicuamente dejando el núcleo fuera del cigoto.", "Porque los blastómeros del polo vegetal reciben el doble de cromosomas que los del polo animal."], "correct": 0, "explanation": "En los huevos heterolecitos/mesolecitos, el polo animal con menos vitelo se divide más deprisa que el polo vegetal, generando una asimetría de tamaño entre micrómeros animales y macrómeros vegetales."}, {"num": 107, "q": "¿Cómo se origina la cavidad interna de la blástula (blastocele) a partir del estadio macizo de mórula?", "options": ["Las células externas desarrollan uniones estrechas y bombean iones (como Na⁺) hacia los espacios intercelulares internos, atrayendo agua por ósmosis que confluye en una cavidad central llena de líquido.", "El espermatozoide inyecta una burbuja de aire en el centro del cigoto durante la anfimixis.", "Las plaquetas de vitelo se subliman directamente en gas expandiendo la membrana vitelina.", "Los blastómeros centrales sufren necrosis masiva y son digeridos por enzimas liberadas desde el acrosoma."], "correct": 0, "explanation": "La cavitación que transforma la mórula en blástula hueca depende del transporte activo de iones hacia el interior embrionario seguido de la entrada osmótica de agua."}, {"num": 108, "q": "¿Qué dos funciones biológicas fundamentales desempeña el blastocele durante el desarrollo embrionario temprano?", "options": ["Almacena los espermatozoides sobrantes para fecundar los cuerpos polares en etapas posteriores.", "Constituye el sistema excretor definitivo de los vertebrados amniotas tras la eclosión.", "Actúa como cavidad digestiva definitiva donde el embrión tritura partículas sólidas capturadas del exterior.", "Proporciona un espacio físico libre que permite la migración interna de células durante la gastrulación e impide el contacto e inducción prematura entre las células del polo animal y las del polo vegetal."], "correct": 3, "explanation": "El blastocele no solo facilita mecánicamente el desplazamiento celular en la gastrulación, sino que actúa como barrera espacial que regula el momento exacto de las señales inductivas entre tejidos."}, {"num": 109, "q": "¿Qué caracteriza a la «segmentación radial» y en qué grupos animales es típica?", "options": ["Los núcleos se dividen en el centro del vitelo sin formar membranas celulares; es propia de los insectos.", "Los planos de división son paralelos (meridionales) o perpendiculares (ecuatoriales) al eje animal-vegetal, apilando los blastómeros en niveles superpuestos con simetría radial; es típica de equinodermos y anfioxo.", "Los husos mitóticos se orientan oblicuamente alternando giros horarios y antihorarios; es exclusiva de moluscos y anélidos.", "Solo se divide un pequeño disco citoplasmático en el polo animal; es característica de aves y reptiles."], "correct": 1, "explanation": "En la segmentación radial, característica de muchos deuteróstomos (equinodermos, cefalocordados), cada blastómero de un nivel queda situado directamente encima o debajo del nivel adyacente."}, {"num": 110, "q": "¿Qué rasgo geométrico define a la «segmentación espiral» típica de anélidos, moluscos, platelmintos y nemertinos?", "options": ["El primer plano de división separa dos blastómeros de los cuales uno se divide meridionalmente y el otro ecuatorialmente.", "Los husos mitóticos se orientan oblicuamente respecto al eje animal-vegetal, de modo que los sucesivos cuartetos de micrómeros se desplazan en sentido dextrógiro o levógiro y encajan en los surcos entre los macrómeros subyacentes.", "Las divisiones celulares ocurren únicamente en la superficie externa dejando una masa central de vitelo indiviso.", "Todos los planos de segmentación pasan exactamente por el ecuador del huevo generando discos planos paralelos."], "correct": 1, "explanation": "La inclinación oblicua de los husos mitóticos produce un empaquetamiento compacto en espiral en el que cada blastómero superior descansa sobre el surco de unión de dos inferiores."}, {"num": 111, "q": "¿Qué diferencia experimental se observa al aislar los blastómeros tempranos en una segmentación «indeterminada» (regulativa) frente a una segmentación «determinada» (en mosaico)?", "options": ["No existe ninguna diferencia experimental entre ambos tipos de segmentación al separar blastómeros en fase de 2 o 4 células.", "En la segmentación determinada cada blastómero aislado origina cuatro adultos completos, mientras que en la indeterminada no se divide.", "En la segmentación indeterminada los blastómeros aislados mueren al instante por falta de mitocondrias, mientras que en la determinada forman colonias.", "En la segmentación indeterminada (ej. radial de equinodermos y mamíferos) cada blastómero aislado puede regular y originar un embrión completo, mientras que en la determinada (ej. espiral) origina solo una larva parcial defectuosa."], "correct": 3, "explanation": "La segmentación radial suele asociarse a desarrollo regulativo (capacidad de compensar células perdidas o formar gemelos), mientras que la espiral suele ser determinada por segregación temprana de determinantes citoplasmáticos."}, {"num": 112, "q": "¿Qué define a la «segmentación bilateral» observada en animales como los tunicados (ascidias)?", "options": ["El primer plano de segmentación establece directamente el plano sagital de simetría bilateral del embrión, separando dos blastómeros que originarán respectivamente la mitad derecha y la mitad izquierda.", "Las divisiones celulares afectan exclusivamente al hemisferio vegetal dejando el polo animal indiviso.", "Los blastómeros se disponen en cinco radios equivalentes alrededor del eje oral-aboral.", "El embrión mantiene una simetría esférica perfecta hasta la metamorfosis del adulto."], "correct": 0, "explanation": "En la segmentación bilateral de tunicados, los planos posteriores de división a ambos lados del primer surco son imágenes especulares entre sí."}, {"num": 113, "q": "¿En qué consiste la «segmentación rotacional» exclusiva de los mamíferos placentarios (euterios)?", "options": ["El huevo gira 360° dentro del oviducto en cada mitosis expulsando un cuerpo polar en cada vuelta.", "Los núcleos se multiplican miles de veces sin citocinesis antes de migrar a la periferia del huevo.", "Se forma un blastodisco plano sobre una enorme esfera de vitelo amarillo.", "La primera división es meridional, pero en la segunda división uno de los dos blastómeros se divide meridionalmente y el otro ecuatorialmente (rotado 90°), además de presentar divisiones muy lentas y asincrónicas."], "correct": 3, "explanation": "La segmentación rotacional de mamíferos combina una orientación perpendicular única en la segunda división con ciclos celulares lentos (12–24 h) y activación muy temprana del genoma cigótico."}, {"num": 114, "q": "¿Qué proceso ocurre en el embrión de mamífero en estadio de 8 células y qué dos poblaciones celulares origina posteriormente en el blastocisto?", "options": ["Se forma un arquénteron abierto al exterior mediante invaginación directa del polo vegetal.", "Se produce la fusión de todos los blastómeros en una única célula gigante llamada sincitiotrofoblasto.", "Ocurre la «compactación» (los blastómeros maximizan su contacto mediante E-cadherina y polarizan), originando el trofoblasto externo (que formará tejidos placentarios) y la masa celular interna o embrioblasto (que originará el embrión).", "Los blastómeros internos se transforman en cáscara calcárea y los externos en vitelo nutritivo."], "correct": 2, "explanation": "Tras la compactación y cavitación, el blastocisto de mamífero separa tempranamente el trofoblasto (nutrición e implantación) de la masa celular interna pluripotente (embrión propiamente dicho)."}, {"num": 115, "q": "¿Cómo se desarrolla la «segmentación meroblástica discoidal» en los huevos telolecitos de aves, reptiles y peces?", "options": ["El vitelo central se fragmenta en millones de pequeñas esferas mientras el citoplasma periférico permanece indiviso.", "Las divisiones celulares se restringen al pequeño disco germinativo de citoplasma activo situado en el polo animal, formando una lámina pluricelular (blastodermo) apoyada sobre la gran masa de vitelo indiviso.", "Los surcos de división cortan verticalmente de polo a polo atravesando toda la masa de yema.", "Las células se dividen únicamente en el polo vegetal y migran luego hacia el polo animal."], "correct": 1, "explanation": "Debido al volumen inmenso de vitelo en los huevos telolecitos, la citocinesis solo puede progresar en el casquete citoplasmático apical (blastodisco)."}, {"num": 116, "q": "¿Qué diferencia estructural existe entre el «área pelúcida» y el «área opaca» en el blastodermo de aves y reptiles?", "options": ["El área pelúcida es la región central translúcida del blastodermo situada sobre la cavidad subgerminal llena de líquido (donde se formará el embrión), mientras que el área opaca es el anillo periférico apoyado directamente sobre el vitelo.", "El área pelúcida está formada por células muertas y el área opaca por espermatozoides supernumerarios.", "El área pelúcida origina exclusivamente el aparato digestivo y el área opaca el sistema nervioso central.", "El área pelúcida corresponde a la cáscara calcárea externa y el área opaca a las chalazas de albúmina."], "correct": 0, "explanation": "La formación de la cavidad subgerminal bajo el centro del blastodermo aclara esa zona (área pelúcida), contrastando con el reborde oscuro (área opaca) en contacto con el vitelo."}, {"num": 117, "q": "¿Cómo transcurre la «segmentación meroblástica superficial» en los huevos centrolecitos de los insectos?", "options": ["Solo se divide una célula situada en el extremo del polo vegetal mientras el resto del huevo degenera.", "El núcleo cigótico central sufre sucesivas mitosis sin citocinesis (blastodermo sincitial); luego los núcleos migran hacia la corteza citoplasmática periférica y finalmente se rodean de membrana plasmática (blastodermo celular).", "El cigoto se divide completamente en dos, cuatro y ocho blastómeros iguales con un amplio blastocele central.", "Los núcleos abandonan el huevo atravesando el micrópilo para dividirse en el exterior."], "correct": 1, "explanation": "En los huevos centrolecitos de insectos ocurre primero una cariocinesis sincitial en el interior y, tras la migración de los núcleos al córtex periférico, la celularización simultánea."}, {"num": 118, "q": "¿Qué diferencia morfológica distingue a una «celoblástula» de una «estereoblástula»?", "options": ["La celoblástula es exclusiva de insectos y la estereoblástula solo aparece en mamíferos placentarios.", "La celoblástula se forma por segmentación discoidal y la estereoblástula por segmentación superficial.", "La celoblástula carece por completo de núcleo celular y la estereoblástula posee tres hojas embrionarias.", "La celoblástula es una blástula hueca dotada de una cavidad interna (blastocele) rodeada por una o varias capas de blastómeros, mientras que la estereoblástula es una blástula maciza carente de blastocele."], "correct": 3, "explanation": "Las celoblástulas presentan un blastocele evidente (ej. erizo de mar, anfioxo, anfibios), mientras que las estereoblástulas son esferas compactas de blastómeros sin cavidad interna (ej. muchos anélidos y moluscos)."}, {"num": 119, "q": "¿Qué tipos de blástula resultan respectivamente de la segmentación meroblástica discoidal y de la segmentación meroblástica superficial?", "options": ["La discoidal origina una anfiblástula flagelada y la superficial una estereoblástula maciza.", "La discoidal origina una celoblástula esférica y la superficial un blastocisto con trofoblasto.", "La segmentación discoidal origina una «discoblástula» (casquete celular apical sobre el vitelo), mientras que la segmentación superficial origina una «periblástula» (epitelio periférico rodeando una masa central de vitelo indiviso).", "Ambas modalidades originan exactamente la misma mórula sin vitelo."], "correct": 2, "explanation": "La arquitectura de la blástula refleja el patrón de segmentación: discoblástula en huevos telolecitos (peces, reptiles, aves) y periblástula en huevos centrolecitos (insectos)."}, {"num": 120, "q": "¿Qué caracteriza a la «anfiblástula» típica de muchas esponjas calcáreas?", "options": ["Es una periblástula sincitial exclusiva de los artrópodos terrestres.", "Es un blastocisto mamífero rodeado por una zona pelúcida acelular.", "Es una blástula discoidal apoyada sobre una gran yema de vitelo amarillo.", "Es una blástula hueca polarizada formada por pequeños micrómeros flagelados en el hemisferio animal y grandes macrómeros granulares no flagelados en el hemisferio vegetal."], "correct": 3, "explanation": "La anfiblástula de poríferos muestra una marcada dualidad entre micrómeros flagelados locomotores y macrómeros nutritivos que luego se invaginan."}, {"num": 121, "q": "¿Cuál de las siguientes correspondencias entre tipo de huevo y patrón de segmentación es correcta?", "options": ["Huevo isolecito → segmentación superficial; huevo centrolecito → segmentación holoblástica igual; huevo telolecito → segmentación radial completa.", "Huevo centrolecito → segmentación bilateral completa; huevo isolecito → segmentación meroblástica discoidal.", "Huevo isolecito → segmentación holoblástica; huevo mesolecito → segmentación holoblástica desigual; huevo telolecito → segmentación meroblástica discoidal; huevo centrolecito → segmentación meroblástica superficial.", "Huevo mesolecito → segmentación discoidal; huevo telolecito → segmentación rotacional; huevo isolecito → segmentación sincitial."], "correct": 2, "explanation": "La cantidad y distribución espacial del vitelo determinan directamente si la segmentación es total o parcial y qué geometría adopta."}, {"num": 122, "q": "¿Por qué es indispensable que el blastocisto de los mamíferos realice la «eclosión» (salida de la zona pelúcida) al llegar al útero?", "options": ["Porque la zona pelúcida se transforma en la notocorda dorsal del embrión.", "Porque la zona pelúcida impide que el espermatozoide fecunde al ovocito secundario.", "Porque mientras permanece encerrado en la zona pelúcida no puede adherirse ni implantarse en el endometrio uterino, evitando además implantaciones ectópicas prematuras en la trompa de Falopio.", "Porque al romper la zona pelúcida el embrión absorbe vitelo directamente del lumen uterino mediante flagelos."], "correct": 2, "explanation": "La zona pelúcida evita la adhesión precoz en el oviducto; al llegar al útero, enzimas proteolíticas abren la zona pelúcida para permitir la implantación."}, {"num": 123, "q": "¿Cómo se orientan un plano de segmentación «meridional» y uno «ecuatorial» respecto al eje animal–vegetal del huevo?", "options": ["Ambos planos se orientan siempre a 45° respecto al eje animal–vegetal.", "El plano meridional pasa longitudinalmente por ambos polos (animal y vegetal), mientras que el plano ecuatorial corta transversalmente el huevo de forma perpendicular al eje animal–vegetal.", "El plano meridional corta horizontalmente por el ecuador y el plano ecuatorial atraviesa ambos polos.", "El plano meridional afecta solo al núcleo y el plano ecuatorial solo a las mitocondrias."], "correct": 1, "explanation": "En la segmentación radial típica, las dos primeras divisiones son meridianas (perpendiculares entre sí) y la tercera es ecuatorial."}, {"num": 124, "q": "¿Qué representan los «mapas de destino» (fate maps) construidos en el estadio de blástula?", "options": ["La distribución de las glándulas sexuales en el individuo adulto tras la metamorfosis.", "El listado de las mutaciones letales que impiden la fecundación cruzada entre especies.", "Una cartografía experimental de las regiones de la blástula que indica qué tejidos u órganos originará normalmente cada grupo celular durante el desarrollo, sin que ello implique necesariamente determinación irreversible.", "La secuencia completa de nucleótidos del ADN mitocondrial heredado del espermatozoide."], "correct": 2, "explanation": "Los mapas de destino (elaborados mediante colorantes vitales o marcadores fluorescentes) muestran el destino normal de cada territorio de la blástula."}, {"num": 125, "q": "¿Qué diferencia conceptual existe entre una célula embrionaria «especificada» y una «determinada»?", "options": ["Una célula especificada es haploide y una célula determinada es siempre poliploide.", "No existe ninguna diferencia: ambos términos designan células completamente indiferenciadas sin compromiso alguno.", "Una célula especificada ya tiene orientado su destino si se cultiva en un medio neutro, pero aún puede cambiarlo si recibe señales de otro entorno; una célula determinada mantiene su destino de forma irreversible incluso al trasplantarse.", "Una célula especificada solo existe en animales diblásticos y una determinada en vegetales."], "correct": 2, "explanation": "El compromiso celular ocurre en dos fases: primero la especificación (lábil y reversible) y después la determinación (estable e irreversible)."}, {"num": 126, "q": "¿Por qué en la blástula de anfibios el blastocele aparece desplazado hacia el hemisferio animal (blástula excéntrica)?", "options": ["Porque los espermatozoides entran exclusivamente por el polo vegetal empujando el líquido hacia arriba.", "Porque el hemisferio vegetal está ocupado por grandes y voluminosos macrómeros cargados de vitelo que restringen la cavidad hacia la mitad animal.", "Porque en los anfibios no se forman macrómeros vegetales hasta después de la metamorfosis.", "Porque el hemisferio animal carece de células y está relleno únicamente de cáscara calcárea."], "correct": 1, "explanation": "A diferencia del anfioxo o el erizo de mar (donde el blastocele es central), en los anfibios la masa de macrómeros vitelinos vegetales desplaza el blastocele hacia el polo animal."}, {"num": 127, "q": "¿En qué consiste esencialmente el proceso de «gastrulación» en el desarrollo embrionario animal?", "options": ["Es una etapa de reorganización morfogenética masiva en la que grupos celulares de la blástula migran hacia el interior para formar las hojas embrionarias (ectodermo, endodermo y mesodermo) y establecer el plan corporal básico.", "Es la transformación final de una larva nadadora en un adulto sexualmente maduro mediante muda cuticular.", "Es la fusión de los pronúcleos haploide masculino y femenino para restaurar el genoma diploide.", "Es la fase de divisiones mitóticas ultrarrápidas sin movimiento celular que transforma el cigoto en mórula."], "correct": 0, "explanation": "La gastrulación reorganiza topológicamente el embrión: lo que estaba en la superficie de la blástula (endodermo y mesodermo presuntivos) pasa al interior, quedando el ectodermo en el exterior."}, {"num": 128, "q": "¿Qué cambios experimenta el comportamiento celular al iniciarse la gastrulación respecto a la fase previa de segmentación?", "options": ["Las mitosis se aceleran cien veces y se detiene por completo cualquier desplazamiento o cambio de forma celular.", "Se reduce drásticamente la tasa de divisiones mitóticas, se intensifican los desplazamientos celulares coordinados, cambia la expresión de moléculas de adhesión y comienzan nuevas interacciones inductivas.", "Se interrumpe definitivamente la transcripción del ADN cigótico hasta la etapa adulta.", "Todas las células del embrión pierden su núcleo y se fusionan en una masa acelular homogénea."], "correct": 1, "explanation": "La gastrulación prioriza la motilidad y reorganización tisular frente a la proliferación rápida de la segmentación."}, {"num": 129, "q": "¿Qué papel desempeñan las «moléculas de adhesión celular» (CAM, como las cadherinas) durante la gastrulación?", "options": ["Degradan el ADN de los cromosomas paternos para evitar el rechazo inmunológico del embrión.", "Regulan la afinidad selectiva entre células, permitiendo que ciertos grupos se desprendan y migren mientras otros se mantienen unidos o se segregan en capas embrionarias distintas.", "Impiden la entrada de iones sodio durante el bloqueo rápido de la polispermia.", "Sintetizan las reservas de vitelo dentro del blastocele durante la etapa de mórula."], "correct": 1, "explanation": "Los cambios cuantitativos y cualitativos en las cadherinas permiten la transición epitelio-mesénquima, la migración celular y la clasificación (sorting) de las hojas embrionarias."}, {"num": 130, "q": "¿Cómo se define el movimiento morfogenético de «invaginación» (o embolia) durante la gastrulación?", "options": ["La división paralela de una única hoja celular en dos láminas superpuestas sin plegamiento.", "El recubrimiento externo de todo el embrión por expansión superficial de las células del polo animal.", "El plegamiento o hundimiento hacia el interior del blastocele de una lámina epitelial continua (como ocurre en el polo vegetal del erizo de mar o del anfioxo para formar el arquénteron).", "La migración individual y aislada de células mesenquimáticas sueltas hacia el interior del blastocele."], "correct": 2, "explanation": "La invaginación (embolia) es el doblamiento hacia adentro de una región de la pared de la blástula, semejante a presionar con un dedo una pelota hueca."}, {"num": 131, "q": "¿En qué consiste el movimiento morfogenético de «involución»?", "options": ["Una capa epitelial se fragmenta en células aisladas que pierden toda polaridad apical-basal.", "Una lámina celular externa en expansión gira hacia el interior alrededor de un borde (como el labio dorsal del blastoporo en anfibios) y continúa deslizándose por la superficie interna de las células que permanecen fuera.", "El embrión retrocede metabólicamente al estado de cigoto unicelular antes de dividirse.", "Las células internas abandonan el embrión atravesando la membrana vitelina hacia el exterior."], "correct": 1, "explanation": "En la involución, una lámina continua rueda sobre un margen de entrada (blastoporo) para internalizarse sin perder su cohesión epitelial."}, {"num": 132, "q": "¿Qué caracteriza al movimiento morfogenético de «ingresión» durante la gastrulación?", "options": ["Células individuales de una capa superficial pierden sus uniones intercelulares (transición epitelio-mesénquima) y migran de forma aislada hacia el interior del blastocele (ej. células del mesénquima primario en erizos de mar).", "Las células externas se dividen horizontalmente formando dos epitelios paralelos.", "Los blastómeros animales se extienden pasivamente sobre la superficie externa sin penetrar al interior.", "Toda la placa vegetal se pliega en bloque como un tubo continuo sin que ninguna célula pierda sus uniones."], "correct": 0, "explanation": "La ingresión implica la individualización y migración ameboide de células que abandonan el epitelio superficial hacia la cavidad interna."}, {"num": 133, "q": "¿Qué define al movimiento morfogenético de «delaminación»?", "options": ["El enrollamiento de una lámina alrededor del labio dorsal del blastoporo.", "La formación de un tubo neural hueco por fusión de dos pliegues dorsales.", "La expulsión del vitelo sobrante a través del blastoporo posterior.", "La escisión o división de una lámina celular única en dos o más capas celulares paralelas superpuestas (como ocurre en la formación del hipoblasto en aves y mamíferos)."], "correct": 3, "explanation": "Mediante delaminación (ya sea por migración celular o por orientación paralela de los planos mitóticos), una monocapa se desdobla en dos estratos superpuestos."}, {"num": 134, "q": "¿En qué consiste el movimiento morfogenético de «epibolia»?", "options": ["En la expansión, adelgazamiento y extensión laminar de las células superficiales (generalmente del ectodermo presuntivo del polo animal) para recubrir y envolver externamente a las capas internas del embrión.", "En la fragmentación del cigoto en blastómeros sin síntesis de membrana plasmática.", "En el hundimiento profundo de las células vegetales hacia el centro del blastocele.", "En la formación de bolsas celómicas a partir de evaginaciones del arquénteron."], "correct": 0, "explanation": "La epibolia permite que el ectodermo cubra por fuera toda la superficie embrionaria envolviendo al endodermo y al mesodermo internalizados."}, {"num": 135, "q": "¿Qué son respectivamente el «arquénteron» y el «blastoporo» que aparecen durante la gastrulación?", "options": ["El arquénteron es el tubo nervioso dorsal y el blastoporo es el conducto por donde entra el espermatozoide.", "El arquénteron es la reserva central de vitelo y el blastoporo es la cámara de aire de los huevos de aves.", "El arquénteron es la nueva cavidad digestiva primitiva revestida por endodermo, y el blastoporo es la abertura externa por la que dicho arquénteron comunica con el exterior (y por donde se internalizan células).", "El arquénteron es la cavidad llena de líquido de la blástula y el blastoporo es el punto de salida de los cuerpos polares."], "correct": 2, "explanation": "La invaginación o internalización celular crea el intestino primitivo (arquénteron o gastrocele), cuya boca embrionaria de comunicación externa es el blastoporo."}, {"num": 136, "q": "¿Qué sucede con el «blastocele» a medida que avanza la gastrulación y se expande el arquénteron?", "options": ["El blastocele va reduciendo su volumen y queda progresivamente desplazado u obliterado por la expansión del arquénteron y del mesodermo interno.", "El blastocele se transforma directamente en el interior del tubo neural de los vertebrados.", "El blastocele se dilata enormemente hasta convertirse en la cavidad del tubo digestivo definitivo en todos los animales.", "El blastocele se llena de vitelo sólido sintetizado por el ectodermo superficial."], "correct": 0, "explanation": "El blastocele es una cavidad transitoria de la blástula que cede su espacio al arquénteron (intestino primitivo) durante la gastrulación."}, {"num": 137, "q": "¿Cuál es la diferencia fundamental entre animales «diblásticos» (diploblásticos) y «triblásticos» (triploblásticos)?", "options": ["Los diblásticos son exclusivamente vertebrados terrestres y los triblásticos son protozoos unicelulares.", "Los diblásticos poseen dos cavidades celómicas verdaderas y los triblásticos carecen de cualquier cavidad corporal.", "Los diblásticos presentan simetría bilateral y los triblásticos simetría exclusivamente radial.", "Los diblásticos desarrollan únicamente dos hojas embrionarias (ectodermo y endodermo), mientras que los triblásticos desarrollan tres hojas embrionarias (ectodermo, mesodermo y endodermo)."], "correct": 3, "explanation": "La aparición de una tercera hoja embrionaria intermedia (el mesodermo) distingue a todos los animales bilaterales (triblásticos) de los grupos diblásticos."}, {"num": 138, "q": "¿Qué filos animales presentan organización embrionaria «diblástica» (con ectodermo y endodermo separados por mesoglea)?", "options": ["Anélidos, moluscos y artrópodos.", "Cnidarios y ctenóforos.", "Platelmintos, nematodos y rotíferos.", "Equinodermos, hemicordados y cordados."], "correct": 1, "explanation": "Cnidarios y ctenóforos son los animales diblásticos típicos, con dos capas celulares verdaderas separadas por una matriz gelatinosa (mesoglea)."}, {"num": 139, "q": "¿Qué tejidos y estructuras principales derivan del «ectodermo» en los animales triblásticos?", "options": ["La epidermis y sus derivados tegumentarios, el sistema nervioso central y periférico, los epitelios sensoriales y el revestimiento de los extremos anterior (estomodeo) y posterior (proctodeo) del tubo digestivo.", "El epitelio del intestino medio, el hígado, el páncreas y el revestimiento interno de los pulmones.", "La musculatura esquelética y cardíaca, los huesos, los vasos sanguíneos, los riñones y las gónadas.", "Únicamente la notocorda dorsal y los somitos mesodérmicos."], "correct": 0, "explanation": "El ectodermo es la hoja externa que origina fundamentalmente los tejidos de revestimiento protector (epidermis) y de relación/integración (sistema nervioso y órganos de los sentidos)."}, {"num": 140, "q": "¿Qué tejidos y órganos derivan fundamentalmente del «endodermo»?", "options": ["El esqueleto axial, la musculatura lisa y estriada, el corazón y las gónadas.", "El esmalte dentario, las plumas, los pelos y los receptores olfativos.", "El epitelio de revestimiento del tubo digestivo medio, las glándulas digestivas anejas (como hígado y páncreas) y el epitelio del aparato respiratorio en vertebrados.", "El encéfalo, la médula espinal, la retina y la epidermis cutánea."], "correct": 2, "explanation": "El endodermo reviste el arquénteron y origina el epitelio funcional del tracto digestivo y sus evaginaciones glandulares y respiratorias."}, {"num": 141, "q": "¿Qué conjunto de sistemas y tejidos deriva del «mesodermo» en los animales triblásticos?", "options": ["Los cuerpos polares, la zona pelúcida y la vesícula acrosómica.", "Únicamente el epitelio absorbente del intestino delgado y los alvéolos pulmonares.", "La musculatura (esquelética, lisa y cardíaca), los tejidos conjuntivos y esqueléticos, el sistema circulatorio y la sangre, los órganos excretores, las gónadas y el peritoneo celómico.", "Exclusivamente la epidermis externa y las neuronas de la corteza cerebral."], "correct": 2, "explanation": "El mesodermo es la hoja intermedia responsable de los tejidos de sostén, locomoción, transporte interno, excreción y reproducción."}, {"num": 142, "q": "¿Qué función desempeña el «labio dorsal del blastoporo» (organizador de Spemann-Mangold) durante la gastrulación de los anfibios?", "options": ["Es el lugar donde se expulsan los cuerpos polares tras completarse la segunda división meiótica.", "Es la región que origina exclusivamente el extremo ventral posterior del tubo digestivo.", "Es una estructura que bloquea la entrada de espermatozoides impidiendo la polispermia.", "Es el punto donde comienza la involución del mesodermo cordal y actúa como centro organizador que induce al ectodermo suprayacente a diferenciarse en sistema nervioso central (placa neural)."], "correct": 3, "explanation": "El labio dorsal del blastoporo dirige los movimientos de involución e induce la dorsalización del mesodermo y la neurulación del ectodermo dorsal."}, {"num": 143, "q": "¿Qué es el «tapón vitelino» visible en un estadio intermedio de la gastrulación de los anfibios?", "options": ["Un grupo de grandes células endodérmicas cargadas de vitelo que queda temporalmente expuesto en el interior del blastoporo circular antes de ser recubierto totalmente por la epibolia del ectodermo.", "El conjunto de mitocondrias expulsadas hacia el exterior durante la compactación.", "Una masa de cartílago que cierra definitivamente la boca del adulto.", "Un coágulo de espermatozoides muertos que obstruye el micrópilo del huevo."], "correct": 0, "explanation": "Cuando los labios lateral y ventral del blastoporo se unen formando un anillo alrededor del endodermo vegetal, este asoma brevemente como el tapón vitelino hasta cerrarse el blastoporo."}, {"num": 144, "q": "¿Qué estructuras de la gastrulación en aves y reptiles (huevos telolecitos) son homólogas funcionales del blastoporo y del labio dorsal del blastoporo de anfibios?", "options": ["El micrópilo coriónico y la membrana vitelina externa.", "El trofoblasto sincitial y el cuerpo lúteo ovárico.", "Las chalazas de albúmina y la cámara de aire del polo romo del huevo.", "La «línea primitiva» (equivalente funcional al blastoporo alargado) y el «nodo de Hensen» o nodo primitivo en su extremo anterior (equivalente al labio dorsal organizador)."], "correct": 3, "explanation": "En los amniotas con discoblástula, las células del epiblasto convergen hacia la línea primitiva y el nodo de Hensen para ingresar y formar el endodermo y el mesodermo."}, {"num": 145, "q": "¿Cómo realizan la gastrulación los mamíferos placentarios a pesar de tener huevos casi desprovistos de vitelo?", "options": ["Realizan una simple invaginación radial idéntica a la del erizo de mar y el anfioxo.", "Conservan el patrón evolutivo ancestral de sus antepasados amniotas: el embrioblasto forma un disco bilaminar (epiblasto e hipoblasto) y las células del epiblasto migran a través de una línea primitiva y nodo primitivo para originar las tres hojas embrionarias.", "Gastrulan mediante segmentación superficial sincitial igual que los insectos.", "Carecen por completo de gastrulación y forman todos sus órganos directamente a partir del trofoblasto."], "correct": 1, "explanation": "Aunque perdieron secundariamente el vitelo al desarrollar la placenta, los mamíferos euterios mantienen el mecanismo gastrular de línea primitiva heredado de los amniotas telolecitos."}, {"num": 146, "q": "¿Qué diferencia estructural existe entre un «epitelio embrionario» y el «mesénquima» durante la gastrulación?", "options": ["El epitelio está formado por células estrechamente unidas y polarizadas en láminas continuas, mientras que el mesénquima consta de células sueltas no polarizadas inmersas en matriz extracelular con gran capacidad migratoria.", "El epitelio solo existe en invertebrados y el mesénquima solo en plantas vasculares.", "El epitelio se origina siempre del mesodermo y el mesénquima únicamente del endodermo.", "El epitelio carece de núcleo celular y el mesénquima está formado exclusivamente por plaquetas de vitelo."], "correct": 0, "explanation": "La interconversión reversible entre epitelio y mesénquima (TEM y TME) es uno de los motores celulares esenciales de la morfogénesis embrionaria."}, {"num": 147, "q": "¿En qué consiste el movimiento celular de «extensión convergente» durante la gastrulación?", "options": ["Las células del polo vegetal migran hacia el exterior para formar una cáscara protectora.", "Todas las células del embrión se contraen simultáneamente reduciendo el volumen del cigoto a la mitad.", "Los blastómeros se separan entre sí formando cinco brazos radiales independientes.", "Las células de un tejido se intercalan mediolateralmente (estrechando la anchura de la lámina) para provocar su elongación pronunciada a lo largo del eje anteroposterior del embrión."], "correct": 3, "explanation": "La extensión convergente remodela la forma del embrión (estrechándolo transversalmente y alargándolo longitudinalmente) mediante intercalación celular ordenada."}, {"num": 148, "q": "¿Qué distingue al «endomesodermo» del «ectomesodermo» en el desarrollo de los animales triblásticos?", "options": ["El endomesodermo es haploide y el ectomesodermo es triploide.", "El endomesodermo forma la epidermis externa y el ectomesodermo forma el tubo digestivo medio.", "El endomesodermo es exclusivo de los animales diblásticos y el ectomesodermo de las esponjas.", "El endomesodermo es el mesodermo verdadero originado en asociación con el endodermo/blastoporo, mientras que el ectomesodermo es tejido mesenquimático derivado del ectodermo (como las células de la cresta neural en vertebrados)."], "correct": 3, "explanation": "Aunque la mayor parte del mesodermo procede de regiones internas asociadas al endodermo (endomesodermo), ciertas poblaciones ectodérmicas (ectomesodermo) también generan tejidos mesenquimáticos."}, {"num": 149, "q": "¿Por qué los embriones procedentes de huevos con abundante vitelo (mesolecitos y telolecitos) no pueden gastrular mediante una simple invaginación simétrica como el anfioxo?", "options": ["Porque la masa voluminosa de vitelo o de grandes macrómeros vegetales ofrece resistencia mecánica e impide el plegamiento directo hacia adentro, exigiendo movimientos de involución, ingresión y epibolia.", "Porque en esos grupos la gastrulación ocurre antes de que el espermatozoide fecunde al óvulo.", "Porque los huevos ricos en vitelo carecen por completo de ectodermo y endodermo.", "Porque el blastocele ocupa el 99 % del volumen del huevo impidiendo el contacto entre células."], "correct": 0, "explanation": "La arquitectura del huevo condiciona tanto la segmentación como la gastrulación: a mayor acumulación de vitelo, más complejos y asimétricos son los movimientos gastrulares."}, {"num": 150, "q": "¿Qué logro organizativo fundamental culmina al completarse la gastrulación en un animal triblástico bilateral?", "options": ["Se produce la fusión de los gametos haploides para constituir el núcleo diploide del cigoto.", "Quedan establecidas las tres hojas embrionarias en su posición definitiva (ectodermo externo, mesodermo intermedio y endodermo interno) junto con los ejes principales del cuerpo (anteroposterior y dorsoventral).", "Desaparecen definitivamente las tres hojas embrionarias para dar paso a una mórula indiferenciada.", "Se completa la maduración sexual de las gónadas y el inicio de la gametogénesis en el individuo adulto."], "correct": 1, "explanation": "Al concluir la gastrulación, el embrión deja atrás su organización simple de blástula y adquiere el plano corporal triblástico básico sobre el que se desarrollará la organogénesis."}];
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + idx;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-num">${item.num}.</span> ${item.q}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.id = `opt-${idx}-${optIdx}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]})</span><span>${optText}</span>`;
+          btn.onclick = () => handleAnswer(idx, optIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.id = "fb-" + idx;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIdx, chosenIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = chosenIdx;
+
+      const item = QUESTIONS[qIdx];
+      const isCorrect = chosenIdx === item.correct;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${qIdx}-${i}`);
+        btn.disabled = true;
+        if (i === chosenIdx) {
+          btn.classList.add(isCorrect ? "correct-chosen" : "wrong-chosen");
+        } else if (!isCorrect && i === item.correct) {
+          btn.classList.add("correct-reveal");
+        }
+      }
+
+      const fb = document.getElementById("fb-" + qIdx);
+      if (isCorrect) {
+        fb.className = "feedback ok";
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.className = "feedback err";
+        fb.innerHTML = `<strong>Incorrecto.</strong> Has marcado la opción ${LETTERS[chosenIdx]}. ${item.explanation}<span class="correct-blue">Respuesta correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function getEvaluationMessage(notaNum) {
+      if (notaNum < 5.0) {
+        return {
+          cls: "grade-msg fail",
+          text: "SUSPENDIDO (nota inferior a 5). Debes repasar detenidamente el documento de la Unidad 3 (apartados de segmentación y gastrulación) antes de volver a realizar el cuestionario."
+        };
+      } else if (notaNum < 6.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados."
+        };
+      } else if (notaNum < 7.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles."
+        };
+      } else if (notaNum < 9.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Notable. Demuestras un buen dominio de la materia."
+        };
+      } else {
+        return {
+          cls: "grade-msg pass",
+          text: "Sobresaliente. Dominas por completo el documento estudiado."
+        };
+      }
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const wrong = answered - correct;
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(notaStr);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-score").textContent = `Nota: ${notaStr} / 10`;
+      document.getElementById("progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      document.getElementById("final-score").textContent = `${notaStr} / 10`;
+      document.getElementById("final-detail").textContent = `Has respondido ${answered} de ${QUESTIONS.length} preguntas (${correct} aciertos, ${wrong} fallos).`;
+
+      const gradeBox = document.getElementById("grade-msg");
+      if (answered === 0) {
+        gradeBox.className = "grade-msg";
+        gradeBox.textContent = "Completa las 50 preguntas para obtener tu calificación final y valoración detallada.";
+      } else {
+        const evalRes = getEvaluationMessage(notaNum);
+        gradeBox.className = evalRes.cls;
+        if (answered < QUESTIONS.length) {
+          gradeBox.textContent = `Progreso actual (${answered}/50): ${evalRes.text}`;
+        } else {
+          gradeBox.textContent = evalRes.text;
+        }
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadTxtResults() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      let lines = [
+        "INFORME DE RESULTADOS - ZOOLOGIA UNIDAD 3: REPRODUCCION Y DESARROLLO (PARTE 3 DE 5 · PREGUNTAS 101-150)",
+        "=====================================================================================================",
+        `Preguntas respondidas: ${answered} / ${QUESTIONS.length}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${answered - correct}`,
+        `Calificacion sobre 10: ${notaStr} / 10`,
+        `Valoracion: ${getEvaluationMessage(parseFloat(notaStr)).text}`,
+        "",
+        "DETALLE POR PREGUNTA:",
+        "---------------------"
+      ];
+      QUESTIONS.forEach((item, idx) => {
+        const ua = userAnswers[idx];
+        const status = ua === null ? "SIN RESPONDER" : (ua === item.correct ? "ACIERTO" : "FALLO");
+        const chosenTxt = ua === null ? "-" : `${LETTERS[ua]}) ${item.options[ua]}`;
+        lines.push(`${item.num}. [${status}] ${item.q}`);
+        lines.push(`   Tu respuesta: ${chosenTxt}`);
+        lines.push(`   Correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad3Parte3.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSelfHtml() {
+      const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad3Parte3.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
