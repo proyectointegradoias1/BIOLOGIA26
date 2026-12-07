@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario Bioquímica I - Tema 13: Membranas Biológicas I (50 preguntas)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8;
+            color: #1e293b;
+        }
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            color: #0f172a;
+            font-size: 1.65rem;
+            margin: 0 0 8px 0;
+        }
+        .subtitle {
+            color: #475569;
+            margin: 0;
+            font-size: 0.98rem;
+        }
+        .status-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #ffffff;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .status-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #1565c0;
+            transition: width 0.3s ease;
+        }
+        .question-card {
+            margin-bottom: 24px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #f8fafc;
+        }
+        .question-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin: 0 0 14px 0;
+            color: #0f172a;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-btn {
+            text-align: left;
+            padding: 12px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+            line-height: 1.45;
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #eff6ff;
+            border-color: #1565c0;
+        }
+        .option-btn:disabled {
+            cursor: default;
+        }
+        .option-btn.correct-choice {
+            background-color: #2e7d32 !important;
+            border-color: #1b5e20 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+        .option-btn.wrong-choice {
+            background-color: #e65100 !important;
+            border-color: #bf360c !important;
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+        .feedback-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+            line-height: 1.5;
+        }
+        .feedback-box.ok {
+            display: block;
+            background-color: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            color: #1b5e20;
+        }
+        .feedback-box.error {
+            display: block;
+            background-color: #fff3e0;
+            border-left: 5px solid #e65100;
+            color: #3e2723;
+        }
+        .blue-answer {
+            color: #1565c0;
+            font-weight: 700;
+        }
+        .actions-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+        .action-btn {
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .action-btn:hover {
+            opacity: 0.92;
+        }
+        .action-btn:active {
+            transform: scale(0.99);
+        }
+        .btn-primary {
+            background-color: #1565c0;
+            color: #ffffff;
+        }
+        .btn-secondary {
+            background-color: #2e7d32;
+            color: #ffffff;
+        }
+        .btn-reset {
+            background-color: #475569;
+            color: #ffffff;
+        }
+        .final-result {
+            display: none;
+            margin-top: 28px;
+            padding: 24px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #cbd5e1;
+        }
+        .final-grade {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+        .final-stats {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .final-message {
+            font-size: 1.08rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <header>
+        <h1>Bioquímica I &middot; Tema 13: Membranas biológicas I</h1>
+        <p class="subtitle">Cuestionario autoevaluable de 50 preguntas &middot; Basado estrictamente en los apuntes del tema</p>
+    </header>
+
+    <div class="status-bar">
+        <div class="status-info">
+            <span id="progress-text">Respondidas: 0 / 50</span>
+            <span id="score-text">Aciertos: 0 | Fallos: 0</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <div id="quiz-root"></div>
+
+    <div class="actions-panel">
+        <button type="button" class="action-btn btn-primary" onclick="calculateFinalGrade()">Calcular Calificación Final</button>
+        <button type="button" class="action-btn btn-secondary" onclick="downloadResults()">Descargar Resultados (.txt)</button>
+        <button type="button" class="action-btn btn-reset" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+    </div>
+
+    <div id="final-result" class="final-result"></div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. ¿Qué aspecto y grosor presenta una membrana biológica al observarla al microscopio electrónico según los apuntes?",
+            options: [
+                "A) Aspecto trilaminar (dos líneas oscuras separadas por una clara) de 5-8 nm de grosor.",
+                "B) Aspecto monolaminar uniforme de 15-20 nm de grosor.",
+                "C) Aspecto trilaminar (dos líneas claras separadas por una oscura) de 1-2 nm de grosor.",
+                "D) Aspecto reticular poroso de 30-40 nm de grosor."
+            ],
+            correct: 0,
+            explanation: "Al microscopio electrónico la membrana se observa con aspecto trilaminar, formado por dos líneas oscuras separadas por una clara, con un grosor total de 5-8 nm."
+        },
+        {
+            q: "2. ¿Cuál de las siguientes características corresponde a una PROPIEDAD física de las membranas biológicas y no a una función?",
+            options: [
+                "A) Alojar los sistemas de transporte que regulan el tráfico molecular.",
+                "B) Participar en la conservación de la energía mediante cadenas de transporte electrónico.",
+                "C) Ser autosellantes, permitiendo la reparación espontánea y la fusión en endocitosis y exocitosis.",
+                "D) Compartimentar el interior celular en orgánulos en células eucariotas."
+            ],
+            correct: 2,
+            explanation: "Ser autosellantes, flexibles y tener permeabilidad selectiva son propiedades de las membranas; las demás opciones son funciones."
+        },
+        {
+            q: "3. Según el apartado de componentes de las membranas, ¿qué relación existe entre la proporción de proteínas y la actividad de la membrana?",
+            options: [
+                "A) Cuantas más proteínas posee una membrana, menor es su actividad metabólica.",
+                "B) Cuantas más proteínas posee una membrana, más actividad tiene.",
+                "C) La proporción de proteínas es constante (50 %) en todas las membranas celulares.",
+                "D) La actividad de la membrana depende exclusivamente del porcentaje de glúcidos libres."
+            ],
+            correct: 1,
+            explanation: "La proporción entre lípidos (~25-75 %) y proteínas (~75-25 %) depende de la función: cuantas más proteínas tiene una membrana, mayor es su actividad."
+        },
+        {
+            q: "4. ¿Cuál de las siguientes membranas de la Tabla 11-1 presenta el porcentaje más bajo de proteínas (30 %) debido a su función aislante?",
+            options: [
+                "A) Membrana plasmática de Escherichia coli.",
+                "B) Membrana de hoja de maíz.",
+                "C) Vaina de mielina humana.",
+                "D) Membrana de levadura."
+            ],
+            correct: 2,
+            explanation: "La vaina de mielina humana actúa como aislante eléctrico y es pobre en proteínas (30 % proteínas, 30 % fosfolípidos y 19 % colesterol)."
+        },
+        {
+            q: "5. ¿Qué porcentaje de proteínas y de esteroles presenta la membrana de Escherichia coli en la Tabla 11-1?",
+            options: [
+                "A) 75 % de proteínas y 0 % de esteroles.",
+                "B) 30 % de proteínas y 19 % de colesterol.",
+                "C) 52 % de proteínas y 4 % de ergosterol.",
+                "D) 47 % de proteínas y 7 % de sitosterol."
+            ],
+            correct: 0,
+            explanation: "La membrana de E. coli realiza respiración y transporte, por lo que es muy rica en proteínas (75 %), y al ser una bacteria carece de esteroles (0 %)."
+        },
+        {
+            q: "6. ¿Qué esterol característico utilizan respectivamente los animales, las plantas y los hongos en sus membranas?",
+            options: [
+                "A) Animales: ergosterol; plantas: colesterol; hongos: sitosterol.",
+                "B) Animales: colesterol; plantas: sitosterol; hongos: ergosterol.",
+                "C) Animales: sitosterol; plantas: ergosterol; hongos: colesterol.",
+                "D) Animales: colesterol; plantas: ergosterol; hongos: ninguno."
+            ],
+            correct: 1,
+            explanation: "Cada reino eucariota emplea su propio esterol: colesterol en animales, sitosterol en plantas y ergosterol en hongos, mientras que las bacterias no tienen."
+        },
+        {
+            q: "7. En la estructura de las membranas biológicas, ¿cómo se encuentran siempre los glúcidos?",
+            options: [
+                "A) Formando una capa independiente de polisacáridos libres en el centro hidrófobo.",
+                "B) Unidos covalentemente a lípidos (glucolípidos) o a proteínas (glicoproteínas).",
+                "C) Unidos únicamente a moléculas de colesterol en la monocapa interna.",
+                "D) Disueltos libremente entre las cabezas polares de la cara citosólica."
+            ],
+            correct: 1,
+            explanation: "Los glúcidos están presentes en cantidad variable (2-10 % en eucariotas) y siempre se encuentran unidos a lípidos o proteínas."
+        },
+        {
+            q: "8. En la numeración de un ácido graso, ¿qué carbonos reciben las denominaciones Cα, Cβ y Cω?",
+            options: [
+                "A) C1 es Cα, C2 es Cβ y C3 es Cω.",
+                "B) C2 es Cα, C3 es Cβ y el último carbono metilo es Cω.",
+                "C) El último metilo es Cα, C2 es Cβ y C1 es Cω.",
+                "D) C3 es Cα, C4 es Cβ y C2 es Cω."
+            ],
+            correct: 1,
+            explanation: "El grupo carboxilo es el C1, el carbono adyacente C2 es el Cα, el C3 es el Cβ y el carbono metilo terminal es el Cω."
+        },
+        {
+            q: "9. ¿Cuál es la longitud habitual y la configuración de doble enlace más abundante en los ácidos grasos de membrana?",
+            options: [
+                "A) Entre 6 y 10 carbonos (número impar), con configuración trans exclusiva.",
+                "B) Entre 14 y 24 carbonos (casi siempre par, siendo 16-18 C los más abundantes), con configuración cis como la más abundante.",
+                "C) Entre 26 y 36 carbonos (siempre impar), con configuración cis exclusiva.",
+                "D) Exactamente 12 carbonos en todos los casos, con igual proporción cis y trans."
+            ],
+            correct: 1,
+            explanation: "Los ácidos grasos tienen casi siempre un número par de carbonos entre 14 y 24 (más abundantes los de 16-18 C) y la configuración más abundante de los dobles enlaces es cis (no 'siempre' cis)."
+        },
+        {
+            q: "10. ¿Qué indica exactamente la abreviatura 18:1cisΔ9 correspondiente al ácido oleico?",
+            options: [
+                "A) 18 carbonos, 1 doble enlace en configuración cis situado entre los carbonos 9 y 10.",
+                "B) 18 carbonos, 1 doble enlace en configuración cis situado entre los carbonos 9 y 19.",
+                "C) 18 dobles enlaces en configuración cis a partir del carbono 9.",
+                "D) 9 carbonos, 1 doble enlace en configuración trans en el carbono 18."
+            ],
+            correct: 0,
+            explanation: "18:1cisΔ9 significa 18 átomos de carbono y 1 doble enlace en configuración cis localizado entre el carbono 9 y el carbono 10."
+        },
+        {
+            q: "11. ¿De qué interacciones dependen principalmente el punto de fusión y el empaquetamiento de las cadenas hidrocarbonadas de los ácidos grasos?",
+            options: [
+                "A) Puentes disulfuro entre cadenas adyacentes.",
+                "B) Interacciones de van der Waals entre las cadenas apolares.",
+                "C) Enlaces glucosídicos entre los grupos metilo terminales.",
+                "D) Puentes salinos mediados por iones calcio entre las colas."
+            ],
+            correct: 1,
+            explanation: "Las cadenas hidrocarbonadas son apolares y se mantienen unidas mediante interacciones de van der Waals; a mayor superficie de contacto, más interacciones y mayor punto de fusión."
+        },
+        {
+            q: "12. ¿Por qué el ácido esteárico (18:0) funde a 69,6 °C mientras que el ácido oleico (18:1Δ9) funde a 16 °C?",
+            options: [
+                "A) Porque el ácido oleico tiene seis carbonos menos que el esteárico.",
+                "B) Porque el doble enlace cis del oleico introduce un codo rígido que separa las cadenas y reduce las interacciones de van der Waals.",
+                "C) Porque el ácido esteárico posee cuatro dobles enlaces trans que aumentan su empaquetamiento.",
+                "D) Porque el ácido oleico carece de grupo carboxilo ionizable."
+            ],
+            correct: 1,
+            explanation: "Un solo doble enlace cis produce un codo en la cadena hidrocarbonada que impide un buen empaquetamiento, disminuyendo las interacciones de van der Waals y bajando el punto de fusión en más de 50 °C."
+        },
+        {
+            q: "13. Si comparamos un ácido graso con un doble enlace en configuración trans frente a su isómero equivalente en configuración cis, ¿cómo son sus puntos de fusión?",
+            options: [
+                "A) El isómero trans funde a menor temperatura porque dobla mucho más la cadena.",
+                "B) Ambos tienen exactamente el mismo punto de fusión.",
+                "C) El isómero trans funde a mayor temperatura que el cis equivalente porque apenas dobla la cadena y permite mejor empaquetamiento.",
+                "D) El isómero trans es siempre líquido a cualquier temperatura por encima de -50 °C."
+            ],
+            correct: 2,
+            explanation: "La configuración trans apenas dobla la cadena hidrocarbonada, por lo que las moléculas se empaquetan mejor que en la forma cis y presentan un punto de fusión más alto."
+        },
+        {
+            q: "14. Respecto a las grasas comerciales y su punto de fusión, ¿qué aclaración importante señalan los apuntes sobre la margarina?",
+            options: [
+                "A) Es el mejor ejemplo natural de grasa rica en ácidos grasos poliinsaturados cis líquidos.",
+                "B) No es un buen ejemplo de grasa de bajo punto de fusión porque está hidrogenada artificialmente para que sea sólida.",
+                "C) Está compuesta exclusivamente por esfingomielina y colesterol vegetal.",
+                "D) Tiene un punto de fusión inferior al del ácido araquidónico (-50 °C)."
+            ],
+            correct: 1,
+            explanation: "Los apuntes advierten expresamente que la margarina no es un buen ejemplo de grasa de bajo punto de fusión, ya que ha sido sometida a hidrogenación para hacerla sólida."
+        },
+        {
+            q: "15. ¿Cómo está constituido el fosfoglicérido más sencillo, denominado ácido fosfatídico o fosfatidato?",
+            options: [
+                "A) Esfingosina unida a un ácido graso por enlace amida y a una glucosa.",
+                "B) Glicerol con dos ácidos grasos unidos por enlace éster en C1 y C2, y un grupo fosfato en C3.",
+                "C) Cuatro anillos esteroideos planos unidos a un grupo fosfato en C3.",
+                "D) Glicerol unido a tres ácidos grasos saturados sin grupo fosfato."
+            ],
+            correct: 1,
+            explanation: "El fosfatidato (diacilglicerol 3-fosfato) consta de un esqueleto de glicerol esterificado con dos ácidos grasos en C1 y C2 y un fosfato en C3, sin alcohol adicional."
+        },
+        {
+            q: "16. ¿Cuál de los siguientes fosfoglicéridos posee carga neta negativa a pH fisiológico según la tabla del apartado 3.2?",
+            options: [
+                "A) Fosfatidilcolina (PC).",
+                "B) Fosfatidiletanolamina (PE).",
+                "C) Fosfatidilserina (PS).",
+                "D) Esfingomielina."
+            ],
+            correct: 2,
+            explanation: "La tabla del apartado 3.2 destaca específicamente que la fosfatidilserina (PS), formada al unir el aminoácido alcohol serina al fosfatidato, tiene carga neta negativa (-)."
+        },
+        {
+            q: "17. ¿Qué diferencia estructural existe entre la cardiolipina y el fosfatidilglicerol?",
+            options: [
+                "A) La cardiolipina deriva de la esfingosina y el fosfatidilglicerol del colesterol.",
+                "B) La cardiolipina es difosfatidilglicerol (un glicerol une dos fosfatidatos, sumando cuatro ácidos grasos), mientras que el fosfatidilglicerol tiene un solo fosfatidato.",
+                "C) La cardiolipina carece de grupos fosfato y el fosfatidilglicerol tiene tres.",
+                "D) No existe ninguna diferencia; ambos nombres designan exactamente la misma molécula."
+            ],
+            correct: 1,
+            explanation: "La cardiolipina (difosfatidilglicerol) consiste en un glicerol central unido a dos fosfatidatos (4 cadenas acilo en total), mientras que el fosfatidilglicerol contiene un único fosfatidato."
+        },
+        {
+            q: "18. ¿Cómo se forma la ceramida, unidad estructural básica de todos los esfingolípidos?",
+            options: [
+                "A) Por la unión de un aminoácido al grupo hidroxilo del C1 de la esfingosina mediante enlace éster.",
+                "B) Por la unión de un ácido graso al grupo amino (-NH2) de la esfingosina mediante enlace amida.",
+                "C) Por la unión de dos moléculas de glicerol mediante un puente fosfodiéster.",
+                "D) Por la esterificación del colesterol con ácido palmítico en el carbono 3."
+            ],
+            correct: 1,
+            explanation: "La esfingosina es un aminoalcohol de 18 C; al unirse un ácido graso (no un aminoácido) a su grupo -NH2 por enlace amida se forma la ceramida."
+        },
+        {
+            q: "19. ¿Qué afirmación sobre los esfingolípidos es correcta según los apuntes?",
+            options: [
+                "A) Todos los esfingolípidos son fosfolípidos porque todos contienen fosfato.",
+                "B) La esfingomielina es un fosfolípido (lleva fosfocolina), mientras que cerebrósidos y gangliósidos son glucolípidos sin fosfato.",
+                "C) Los cerebrósidos contienen fosfocolina y abundan en la membrana mitocondrial interna.",
+                "D) La esfingosina es un triol de 3 carbonos idéntico al glicerol."
+            ],
+            correct: 1,
+            explanation: "No todos los esfingolípidos son fosfolípidos: la esfingomielina lleva fosfocolina (es fosfolípido), pero los cerebrósidos y gangliósidos llevan azúcares unidos al -OH del C1 y carecen de fosfato."
+        },
+        {
+            q: "20. ¿Qué estructura química caracteriza al colesterol?",
+            options: [
+                "A) Dos ácidos grasos saturados unidos a un anillo de inositol.",
+                "B) Cuatro anillos esteroideos planos y rígidos, una cola hidrocarbonada corta y un único grupo polar (-OH en C3), sin ácidos grasos.",
+                "C) Una cadena de esfingosina unida a un oligosacárido con ácido siálico.",
+                "D) Un polímero lineal de isopreno con tres grupos fosfato en un extremo."
+            ],
+            correct: 1,
+            explanation: "El colesterol es un esteroide sin ácidos grasos compuesto por cuatro anillos planos y rígidos, una cola hidrocarbonada corta y un solo punto polar (-OH en C3)."
+        },
+        {
+            q: "21. Respecto a la distribución celular del colesterol en eucariotas animales, ¿qué aclara la nota de corrección de los apuntes?",
+            options: [
+                "A) El colesterol se encuentra exclusivamente en la membrana plasmática y jamás en orgánulos.",
+                "B) Aunque es más abundante en la membrana plasmática (hasta el 25 %), también está presente en lisosomas, Golgi, retículo y mitocondria externa.",
+                "C) Su concentración máxima se alcanza en la membrana mitocondrial interna (40 %).",
+                "D) Solo aparece en las membranas de células procariotas termófilas."
+            ],
+            correct: 1,
+            explanation: "Aunque es más abundante en la membrana plasmática, la figura 11-2 demuestra que también hay colesterol (en menor cantidad) en lisosomas, Golgi, retículo y membrana mitocondrial externa."
+        },
+        {
+            q: "22. ¿Por qué los ácidos grasos libres o detergentes forman micelas en agua, mientras que los fosfolípidos forman bicapas?",
+            options: [
+                "A) Porque los ácidos grasos tienen forma de cilindro y los fosfolípidos de esfera.",
+                "B) Porque los ácidos grasos (una cola) tienen forma de cuña (cabeza más ancha que la cola) y los fosfolípidos (dos colas) tienen forma cilíndrica (sección de cabeza igual a la de las colas).",
+                "C) Porque los ácidos grasos son totalmente apolares y los fosfolípidos totalmente polares.",
+                "D) Porque las micelas requieren aporte continuo de ATP para mantenerse cerradas."
+            ],
+            correct: 1,
+            explanation: "La geometría molecular determina el ensamblaje: las moléculas en forma de cuña (1 cola) forman micelas, mientras que las cilíndricas (2 colas) se apilan formando bicapas."
+        },
+        {
+            q: "23. ¿Qué dimensiones aproximadas tiene una bicapa lipídica y por qué se cierra espontáneamente formando un liposoma?",
+            options: [
+                "A) Núcleo hidrófobo de ~3 nm y grosor total de ~6 nm; se cierra en liposoma para evitar que los bordes hidrófobos queden en contacto con el agua.",
+                "B) Núcleo hidrófobo de ~15 nm y grosor total de ~20 nm; se cierra únicamente mediante enzimas ligasas.",
+                "C) Núcleo hidrófobo de ~0,5 nm y grosor total de ~1 nm; se cierra por repulsión electrostática entre cabezas.",
+                "D) Núcleo hidrófobo de ~8 nm y grosor total de ~12 nm; solo se cierra si hay colesterol presente."
+            ],
+            correct: 0,
+            explanation: "La bicapa tiene un núcleo hidrófobo de ~3 nm y un grosor total de ~6 nm; como los bordes de una bicapa plana expondrían colas apolares al agua, se cierra espontáneamente en un liposoma con cavidad acuosa."
+        },
+        {
+            q: "24. ¿Qué lípido es especialmente abundante en la membrana mitocondrial interna, donde además apenas hay colesterol?",
+            options: [
+                "A) Esfingomielina.",
+                "B) Cardiolipina.",
+                "C) Cerebrósido.",
+                "D) Sitosterol."
+            ],
+            correct: 1,
+            explanation: "Según la figura 11-2, la membrana mitocondrial interna casi carece de colesterol y es muy rica en cardiolipina."
+        },
+        {
+            q: "25. En la membrana plasmática asimétrica, ¿qué fosfolípidos predominan en la monocapa externa y cuáles en la monocapa interna (citosólica)?",
+            options: [
+                "A) Externa: fosfatidilserina y fosfatidiletanolamina; Interna: esfingomielina y fosfatidilcolina.",
+                "B) Externa: fosfatidilcolina y esfingomielina; Interna: fosfatidiletanolamina, fosfatidilserina y fosfatidilinositoles fosfato.",
+                "C) Externa: cardiolipina y fosfatidilinositol; Interna: exclusivamente colesterol.",
+                "D) Ambas monocapas tienen exactamente la misma composición lipídica simétrica."
+            ],
+            correct: 1,
+            explanation: "En la membrana plasmática, la monocapa externa concentra fosfatidilcolina y esfingomielina (además de todos los glúcidos), mientras que la interna concentra PE, PS y fosfatidilinositoles fosfato."
+        },
+        {
+            q: "26. ¿Cuál es el orden correcto de mayor a menor coeficiente de permeabilidad (P) a través de una bicapa lipídica pura?",
+            options: [
+                "A) Na+ > Glucosa > Glicerol > Indol > H2O.",
+                "B) H2O > Indol > Glicerol > Glucosa > Na+.",
+                "C) Glucosa > H2O > Na+ > Indol > Glicerol.",
+                "D) Indol > Na+ > H2O > Glucosa > Glicerol."
+            ],
+            correct: 1,
+            explanation: "La permeabilidad sigue el orden H2O (~10^-2,5 cm/s) > Indol (~10^-4) > Urea/Glicerol (~10^-6) > Triptófano (~10^-7) > Glucosa (~10^-7,5) > iones cargados como Cl-, K+ y Na+ (10^-10 a 10^-12)."
+        },
+        {
+            q: "27. ¿Por qué el agua (H2O) atraviesa la bicapa lipídica con mayor permeabilidad (~10^-2,5 cm/s) que la glucosa (~10^-7,5 cm/s), siendo ambas moléculas polares?",
+            options: [
+                "A) Porque el agua tiene carga neta negativa y es atraída por el núcleo apolar.",
+                "B) Porque a igual naturaleza polar, el agua es muchísimo más pequeña que la glucosa (un polialcohol de 6 carbonos).",
+                "C) Porque el agua forma enlaces covalentes transitorios con los fosfolípidos.",
+                "D) Porque la glucosa tiene un anillo indol que bloquea su paso."
+            ],
+            correct: 1,
+            explanation: "La permeabilidad depende de la naturaleza (apolar > polar > cargada) y del tamaño: al ser ambas polares, el tamaño diminuto del agua le permite difundir mucho mejor que la glucosa."
+        },
+        {
+            q: "28. ¿Qué error conceptual corrigen los apuntes respecto al triptófano en el apartado de permeabilidad de la bicapa?",
+            options: [
+                "A) Que el triptófano tiene un anillo indol (no imidazol, que es de la histidina) y que es solo un ejemplo de molécula intermedia, no un 'factor de regulación de la impermeabilidad'.",
+                "B) Que el triptófano es un ion inorgánico más pequeño que el Na+.",
+                "C) Que el triptófano atraviesa la bicapa más rápido que el agua pura.",
+                "D) Que el triptófano es un fosfolípido exclusivo de la vaina de mielina."
+            ],
+            correct: 0,
+            explanation: "Los apuntes aclaran que el triptófano posee un anillo indol (no imidazol) y que en la gráfica aparece simplemente como un ejemplo de permeabilidad intermedia (~10^-7 cm/s)."
+        },
+        {
+            q: "29. ¿Cómo se unen las proteínas periféricas a la membrana y qué tratamientos permiten separarlas?",
+            options: [
+                "A) Se insertan en el núcleo hidrófobo y solo se extraen con detergentes fuertes o disolventes orgánicos.",
+                "B) Se unen mediante interacciones débiles (puentes de H y electrostáticas, a veces vía Ca2+) a cabezas polares u otras proteínas, y se separan con cambios de pH, quelantes, urea, carbonato o alta fuerza iónica.",
+                "C) Se unen covalentemente a anclas GPI y se liberan exclusivamente con fosfolipasa C.",
+                "D) Se unen mediante enlaces peptídicos a los ácidos grasos de la monocapa interna."
+            ],
+            correct: 1,
+            explanation: "Las proteínas periféricas establecen interacciones débiles no covalentes y se desprenden mediante tratamientos suaves (sales/alta fuerza iónica, cambio de pH, quelantes de Ca2+, urea o carbonato)."
+        },
+        {
+            q: "30. ¿Qué ocurre con una proteína integral de membrana si se extrae de la bicapa sin utilizar detergentes, disolventes orgánicos o desnaturalizantes?",
+            options: [
+                "A) No puede extraerse con tratamientos suaves; además, fuera de la membrana es muy inestable porque expone su zona hidrófoba.",
+                "B) Se disuelve espontáneamente en el citosol manteniendo intacta su conformación nativa.",
+                "C) Se convierte automáticamente en una proteína periférica soluble.",
+                "D) Forma micelas de ADN alrededor de su dominio transmembrana."
+            ],
+            correct: 0,
+            explanation: "Las proteínas integrales tienen dominios hidrófobos embebidos en la bicapa; requieren detergentes, disolventes orgánicos o desnaturalizantes para extraerse y son muy inestables fuera de la membrana."
+        },
+        {
+            q: "31. ¿Qué caracteriza a las proteínas anfitrópicas y cómo se liberan las proteínas ancladas a GPI?",
+            options: [
+                "A) Las anfitrópicas nunca tocan la membrana; las GPI se liberan con alta concentración de NaCl.",
+                "B) Las anfitrópicas pasan de forma reversible y regulada del citosol a la membrana; las ancladas a GPI se sitúan en la cara externa y se liberan con fosfolipasa C.",
+                "C) Las anfitrópicas son exclusivas de bacterias; las GPI se liberan con quelantes de calcio.",
+                "D) Ambos tipos cruzan siete veces la bicapa mediante hélices alfa."
+            ],
+            correct: 1,
+            explanation: "Las proteínas anfitrópicas alternan de forma reversible y regulada entre el citosol y la membrana, mientras que las ancladas a glucosil-fosfatidil-inositol (GPI) están en la cara externa y se escinden con fosfolipasa C."
+        },
+        {
+            q: "32. En la clasificación de los seis tipos de proteínas integrales con α-hélice (Figura 11-7), ¿qué orientación presenta una proteína de Tipo I frente a una de Tipo II?",
+            options: [
+                "A) Tipo I: N-terminal fuera (extracelular) y C-terminal en el citosol; Tipo II: C-terminal fuera y N-terminal en el citosol.",
+                "B) Tipo I: N-terminal en el citosol y C-terminal fuera; Tipo II: N-terminal fuera y C-terminal en el citosol.",
+                "C) Tipo I es multipaso de 7 hélices; Tipo II es un canal multimérico.",
+                "D) Ambas tienen tanto el N-terminal como el C-terminal en el exterior celular."
+            ],
+            correct: 0,
+            explanation: "En el Tipo I (como la glicoforina del eritrocito) el extremo N-terminal queda en el lado externo (Outside) y el C-terminal en el citosol; en el Tipo II la orientación es inversa."
+        },
+        {
+            q: "33. Según la clasificación de los tipos I a VI de proteínas integrales, ¿qué diferencia al Tipo III del Tipo IV, y al Tipo V del Tipo VI?",
+            options: [
+                "A) Tipo III: varias subunidades; Tipo IV: una cadena multipaso; Tipo V: mixta; Tipo VI: solo lípido.",
+                "B) Tipo III: una sola cadena multipaso; Tipo IV: varias subunidades asociadas (ej. un canal); Tipo V: sin parte transmembrana, anclada solo por lípido covalente; Tipo VI: mixta (hélice transmembrana + lípido anclado).",
+                "C) Tipo III y IV son barriles beta; Tipo V y VI son proteínas periféricas.",
+                "D) Tipo III tiene el N-terminal fuera; Tipo IV tiene el C-terminal fuera."
+            ],
+            correct: 1,
+            explanation: "Tipo III es una única cadena polipeptídica multipaso; Tipo IV consta de varias subunidades distintas asociadas; Tipo V está anclada únicamente por un lípido covalente; y Tipo VI combina hélice transmembrana y anclaje lipídico."
+        },
+        {
+            q: "34. En un perfil (índice) de hidrofobicidad, ¿qué significa observar un pico positivo (ΔG > 0) de unos 20 aminoácidos?",
+            options: [
+                "A) Un tramo hidrófilo situado en el citosol o en el espacio extracelular.",
+                "B) Un tramo hidrófobo que tiende a evitar el agua y corresponde a una α-hélice transmembrana (como los 7 picos de la bacteriorrodopsina).",
+                "C) Que la proteína completa es totalmente insoluble en agua en toda su longitud.",
+                "D) La presencia de un puente disulfuro entre dos residuos de cisteína."
+            ],
+            correct: 1,
+            explanation: "El índice calcula el ΔG de transferir una ventana de 7-20 aa de un medio apolar al agua: ΔG > 0 (pico arriba) indica un tramo hidrófobo dentro de la bicapa (~20 aa = 1 hélice transmembrana; 1 en glicoforina, 7 en bacteriorrodopsina)."
+        },
+        {
+            q: "35. ¿Cómo se disponen los aminoácidos en las proteínas transmembrana en barril β (como FepA, OmpLA o maltoporina) y dónde se localizan?",
+            options: [
+                "A) Todos los aminoácidos son polares y se localizan exclusivamente en la membrana plasmática de neuronas.",
+                "B) Alternan residuos polares y apolares: los apolares miran hacia los lípidos y los polares hacia el canal acuoso interno; son típicas de la membrana externa de bacterias gramnegativas, mitocondrias y cloroplastos.",
+                "C) Los aminoácidos apolares miran hacia el interior del poro y los polares hacia las colas lipídicas.",
+                "D) Están formadas por α-hélices paralelas exclusivas de arqueas."
+            ],
+            correct: 1,
+            explanation: "En los barriles β, las hojas β enrolladas alternan residuos polares (hacia el canal interno) y apolares (hacia la bicapa lipídica), siendo características de membranas externas de bacterias gramnegativas, mitocondrias y cloroplastos."
+        },
+        {
+            q: "36. ¿Qué papel desempeñan los residuos aromáticos (Tyr y Trp) y los aminoácidos cargados en la inserción de proteínas integrales?",
+            options: [
+                "A) Tyr y Trp forman un 'cinturón aromático' en la interfase polar-apolar; Lys y Arg (positivos) se sitúan hacia el interior celular (carga neta negativa), y Asp y Glu hacia el exterior.",
+                "B) Lys y Arg se sitúan hacia el exterior porque el interior celular tiene carga neta positiva.",
+                "C) Tyr y Trp se localizan exclusivamente en el centro más apolar de la bicapa.",
+                "D) Asp y Glu se orientan hacia el citosol para neutralizar la carga negativa de la membrana."
+            ],
+            correct: 0,
+            explanation: "Tyr y Trp se ubican en la interfase polar-apolar ('cinturón aromático'), mientras que los residuos positivos (Lys, Arg) miran hacia el interior celular porque el citosol tiene carga neta negativa ('regla del interior positivo')."
+        },
+        {
+            q: "37. ¿Cuál de los siguientes cuatro anclajes lipídicos covalentes fija proteínas solubles a la cara EXTERNA de la membrana plasmática en lugar de la citosólica?",
+            options: [
+                "A) Grupo palmitoilo (16:0) unido a Cys o Ser interna.",
+                "B) Grupo N-miristoilo (14:0) unido a Gly amino-terminal.",
+                "C) Grupo farnesilo o geranilgeranilo (prenilación) unido a Cys carboxilo-terminal.",
+                "D) Ancla GPI (glucosil-fosfatidil-inositol) unida al extremo carboxilo-terminal."
+            ],
+            correct: 3,
+            explanation: "Palmitoilo, N-miristoilo y grupos prenilo (farnesilo/geranilgeranilo) anclan proteínas a la cara citosólica, mientras que el ancla GPI fija la proteína a la cara externa."
+        },
+        {
+            q: "38. En las glicoproteínas de membrana, ¿a qué aminoácidos se unen los glúcidos en la unión N y en la unión O?",
+            options: [
+                "A) Unión N: GlcNAc al nitrógeno amida de Asn; Unión O: GalNAc al oxígeno de la cadena lateral de Ser o Thr.",
+                "B) Unión N: GalNAc al nitrógeno de Lys; Unión O: glucosa al grupo carboxilo de Asp.",
+                "C) Unión N: ácido siálico a Tyr; Unión O: GlcNAc a Cys.",
+                "D) Unión N: galactosa a Gln; Unión O: manosa a Trp."
+            ],
+            correct: 0,
+            explanation: "En la unión N, la N-acetilglucosamina (GlcNAc) se une al nitrógeno amida de la asparagina (Asn); en la unión O, la N-acetilgalactosamina (GalNAc) se une al oxígeno hidroxilo de serina (Ser) o treonina (Thr)."
+        },
+        {
+            q: "39. ¿Qué característica química distingue a un gangliósido de un cerebrósido, y qué glucolípidos predominan en vegetales y arqueas?",
+            options: [
+                "A) El cerebrósido lleva ácido siálico y el gangliósido un solo azúcar; en vegetales predominan los gangliósidos.",
+                "B) El cerebrósido lleva un solo azúcar (glucosa o galactosa) y el gangliósido un oligosacárido con ácido siálico; en vegetales y arqueas abundan los glucoglicerolípidos (derivados del glicerol).",
+                "C) Ambos llevan dos grupos fosfato unidos a glicerol en animales y vegetales.",
+                "D) El gangliósido carece de ceramida y deriva directamente del colesterol."
+            ],
+            correct: 1,
+            explanation: "En animales ambos son glucoesfingolípidos (ceramida + azúcar): cerebrósidos tienen 1 azúcar y gangliósidos tienen oligosacáridos con ácido siálico; en vegetales y arqueas predominan los glucoglicerolípidos."
+        },
+        {
+            q: "40. ¿Dónde se localizan prácticamente todos los glúcidos de membrana y qué estructura forman?",
+            options: [
+                "A) En la cara citosólica (interna), formando el citoesqueleto cortical.",
+                "B) En la cara externa de la membrana plasmática, formando el glucocáliz implicado en el reconocimiento celular y contribuyendo a la asimetría.",
+                "C) Repartidos al 50 % entre ambas monocapas para mantener la simetría de carga.",
+                "D) En el interior del canal acuoso de las porinas bacterianas."
+            ],
+            correct: 1,
+            explanation: "Todos los azúcares de membrana miran hacia el exterior celular formando el glucocáliz (reconocimiento celular), lo que constituye otra causa fundamental de asimetría."
+        },
+        {
+            q: "41. Según el modelo de mosaico fluido de Singer y Nicolson (1972), ¿qué tipo de interacciones mantienen unida la estructura de la membrana?",
+            options: [
+                "A) Exclusivamente enlaces covalentes cruzados entre lípidos y proteínas.",
+                "B) Únicamente interacciones débiles no covalentes (puentes de H, electrostáticas, van der Waals e hidrófobas), que al ser muy numerosas aportan estabilidad y flexibilidad.",
+                "C) Puentes disulfuro intermoleculares entre todas las cabezas de fosfolípidos.",
+                "D) Enlaces metálicos coordinados por hierro y magnesio."
+            ],
+            correct: 1,
+            explanation: "El modelo describe una disolución bidimensional sostenida solo por interacciones débiles no covalentes (hidrófobas, van der Waals, puentes de H y electrostáticas), cuya suma da estabilidad y flexibilidad."
+        },
+        {
+            q: "42. ¿Qué composición y propiedades físicas presentan las balsas lipídicas (rafts) respecto al resto de la bicapa?",
+            options: [
+                "A) Son zonas pobres en colesterol, más delgadas y mucho más fluidas.",
+                "B) Son microdominios enriquecidos en esfingolípidos y colesterol, más gruesos y menos fluidos (estado líquido-ordenado), que sobresalen en relieve.",
+                "C) Están formadas exclusivamente por ácidos grasos poliinsaturados cortos.",
+                "D) Solo existen en la membrana de Escherichia coli."
+            ],
+            correct: 1,
+            explanation: "Las balsas lipídicas están enriquecidas en esfingolípidos y colesterol, se encuentran en estado líquido-ordenado (menos fluidas y más gruesas) y se detectaron por microscopía de fuerza atómica al sobresalir de la bicapa."
+        },
+        {
+            q: "43. ¿Qué proteínas suelen asociarse de forma característica a las balsas lipídicas según la figura correspondiente?",
+            options: [
+                "A) Proteínas en barril β como la maltoporina y FepA.",
+                "B) Proteínas ancladas a GPI, proteínas doblemente aciladas (palmitoilo, miristoilo) y caveolina (que forma caveolas).",
+                "C) Únicamente proteínas periféricas unidas mediante Ca2+.",
+                "D) Exclusivamente proteínas preniladas con grupos farnesilo."
+            ],
+            correct: 1,
+            explanation: "Las balsas concentran proteínas ancladas a GPI (en la cara externa), proteínas doblemente aciladas con palmitoilo/miristoilo y caveolina (en la cara interna)."
+        },
+        {
+            q: "44. Cuando desciende la temperatura ambiente, ¿cómo ajustan su composición lipídica los procariotas (bacterias) para evitar que su membrana se vuelva demasiado rígida?",
+            options: [
+                "A) Aumentan la proporción de colesterol hasta el 25 %.",
+                "B) Sintetizan ácidos grasos más insaturados y de cadenas más cortas para bajar la temperatura de transición.",
+                "C) Sintetizan ácidos grasos más largos y totalmente saturados.",
+                "D) Sustituyen sus fosfolípidos por esfingomielina y cerebrósidos."
+            ],
+            correct: 1,
+            explanation: "Los procariotas carecen de colesterol; ante el frío aumentan los ácidos grasos insaturados y las cadenas más cortas (y ante el calor aumentan los saturados y cadenas más largas)."
+        },
+        {
+            q: "45. ¿Cuál es el verdadero papel del colesterol sobre la fluidez de las membranas en eucariotas animales?",
+            options: [
+                "A) Es estrictamente inversamente proporcional a la fluidez a cualquier temperatura.",
+                "B) Actúa como un amortiguador bidireccional: frena el movimiento de las colas a temperatura alta (reduciendo fluidez) e impide que se empaqueten y solidifiquen en frío.",
+                "C) Aumenta indefinidamente la fluidez tanto en frío como en calor.",
+                "D) No tiene ningún efecto sobre la transición de estado Lo a Ld."
+            ],
+            correct: 1,
+            explanation: "Los apuntes corrigen la idea simplista de que sea solo inversamente proporcional: el colesterol amortigua la fluidez en ambos sentidos gracias a su anillo rígido."
+        },
+        {
+            q: "46. ¿Qué demostró el experimento de Frye y Edidin al fusionar mediante un virus una célula humana y una de ratón con proteínas marcadas con anticuerpos fluorescentes de distinto color?",
+            options: [
+                "A) Que las proteínas de membrana permanecen fijas e inmóviles para siempre en su mitad original.",
+                "B) Que los componentes proteicos difunden lateralmente en el plano de la membrana (mezclándose con el tiempo) y que las membranas pueden fusionarse.",
+                "C) Que las proteínas transmembrana realizan flip-flop cada segundo.",
+                "D) Que las membranas animales carecen de proteínas integrales."
+            ],
+            correct: 1,
+            explanation: "Al principio cada mitad conserva su color fluorescente, pero con el tiempo se mezclan completamente, demostrando la difusión lateral de las proteínas y la capacidad de fusión de membranas."
+        },
+        {
+            q: "47. ¿Cómo es la movilidad lateral de los lípidos y de las proteínas en la membrana plasmática según los estudios de seguimiento individual?",
+            options: [
+                "A) Ilimitada y uniforme en todo momento tanto para lípidos como para todas las proteínas.",
+                "B) Los lípidos difunden muy rápido (~1 μm/s) dentro de sectores (~0,1 μm) saltando ocasionalmente a otros; las proteínas pequeñas difunden bien, pero los grandes complejos o las ancladas al citoesqueleto apenas se mueven.",
+                "C) Los lípidos no tienen difusión lateral y solo se mueven verticalmente.",
+                "D) Las proteínas difunden diez veces más rápido que los lípidos."
+            ],
+            correct: 1,
+            explanation: "La difusión lateral lipídica es muy rápida (~1 μm/s) pero confinada a corto plazo en sectores de ~0,1 μm (prueba de las balsas); en proteínas depende de su tamaño y de si están ancladas al citoesqueleto."
+        },
+        {
+            q: "48. ¿Por qué la difusión transversal no catalizada (flip-flop) de los fosfolípidos es extremadamente lenta (vida media de días) y qué ocurre con las proteínas transmembrana?",
+            options: [
+                "A) Porque obligaría a la cabeza polar del lípido a atravesar el núcleo apolar hidrófobo de la bicapa; las proteínas transmembrana no hacen flip-flop nunca.",
+                "B) Porque las cabezas polares son repelidas por el agua extracelular; las proteínas transmembrana hacen flip-flop constantemente.",
+                "C) Porque la bicapa es un sólido cristalino impermeable a cualquier movimiento.",
+                "D) Porque el flip-flop requiere romper enlaces covalentes entre los dos ácidos grasos."
+            ],
+            correct: 0,
+            explanation: "Pasar una cabeza polar a través del interior apolar de la bicapa es termodinámicamente muy desfavorable (t1/2 de días sin enzimas), y las proteínas transmembrana nunca experimentan flip-flop."
+        },
+        {
+            q: "49. ¿Qué función específica y qué requerimiento energético tienen la flipasa, la flopasa y la escramblasa?",
+            options: [
+                "A) Flipasa (ATPasa tipo P): mueve PE y PS de cara externa a citosólica con ATP; Flopasa (transportador ABC): mueve fosfolípidos de citosólica a externa con ATP; Escramblasa: mueve en ambos sentidos hacia el equilibrio sin ATP.",
+                "B) Todas se llaman flipasas y ninguna consume ATP.",
+                "C) Flipasa y flopasa destruyen la asimetría sin ATP; la escramblasa crea la asimetría gastando ATP.",
+                "D) Flipasa mueve colesterol al exterior; Flopasa mueve proteínas al citosol; Escramblasa transporta Na+."
+            ],
+            correct: 0,
+            explanation: "Flipasas (ATPasa P, externa -> citosólica) y flopasas (ABC, citosólica -> externa) mantienen la asimetría gastando ATP; la escramblasa la disipa moviendo lípidos en ambos sentidos sin gastar ATP (ej. exposición de PS en apoptosis)."
+        },
+        {
+            q: "50. ¿Cuál es la secuencia ordenada de las cuatro etapas necesarias para la fusión de dos membranas biológicas (como en endocitosis, exocitosis o división)?",
+            options: [
+                "A) Hemifusión -> apertura del poro -> expulsión de agua -> curvatura inicial.",
+                "B) (1) Curvar la zona de fusión (dirigido por proteínas) -> (2) reconocimiento y contacto estrecho expulsando el agua entre ambas membranas -> (3) hemifusión (mezcla de las monocapas en contacto) -> (4) redistribución lipídica y apertura del poro de fusión.",
+                "C) Disolución completa de ambas bicapas en micelas -> polimerización de aminoácidos -> cierre.",
+                "D) Activación de escramblasas -> hidrólisis de colesterol -> formación de barriles beta -> hemifusión."
+            ],
+            correct: 1,
+            explanation: "La fusión de membranas requiere: 1) curvar la zona de fusión, 2) reconocimiento y contacto estrecho guiado por proteínas que expulsa el agua intermembrana, 3) hemifusión de las monocapas en contacto y 4) redistribución lipídica con apertura del poro de fusión."
+        }
+    ];
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    const userResponses = new Array(questions.length).fill(null);
+
+    function renderQuiz() {
+        const root = document.getElementById("quiz-root");
+        root.innerHTML = "";
+
+        questions.forEach((item, qIdx) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.id = `card-${qIdx}`;
+
+            const title = document.createElement("p");
+            title.className = "question-title";
+            title.textContent = item.q;
+            card.appendChild(title);
+
+            const optionsList = document.createElement("div");
+            optionsList.className = "options-list";
+
+            item.options.forEach((optText, oIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-btn";
+                btn.textContent = optText;
+                btn.onclick = () => handleAnswer(qIdx, oIdx);
+                optionsList.appendChild(btn);
+            });
+
+            const feedback = document.createElement("div");
+            feedback.className = "feedback-box";
+            feedback.id = `feedback-${qIdx}`;
+
+            card.appendChild(optionsList);
+            card.appendChild(feedback);
+            root.appendChild(card);
+        });
+    }
+
+    function handleAnswer(qIdx, selectedIdx) {
+        if (userResponses[qIdx] !== null) return;
+
+        const item = questions[qIdx];
+        const card = document.getElementById(`card-${qIdx}`);
+        const buttons = card.querySelectorAll(".option-btn");
+        const feedback = document.getElementById(`feedback-${qIdx}`);
+
+        userResponses[qIdx] = selectedIdx;
+
+        buttons.forEach((btn) => {
+            btn.disabled = true;
+        });
+
+        if (selectedIdx === item.correct) {
+            buttons[selectedIdx].classList.add("correct-choice");
+            correctCount++;
+            feedback.className = "feedback-box ok";
+            feedback.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+        } else {
+            buttons[selectedIdx].classList.add("wrong-choice");
+            wrongCount++;
+            feedback.className = "feedback-box error";
+            feedback.innerHTML = `
+                <strong>Respuesta incorrecta.</strong> ${item.explanation}<br>
+                <span>Respuesta correcta: <span class="blue-answer">${item.options[item.correct]}</span></span>
+            `;
+        }
+
+        updateStatus();
+
+        if (correctCount + wrongCount === questions.length) {
+            calculateFinalGrade(true);
+        }
+    }
+
+    function updateStatus() {
+        const answered = correctCount + wrongCount;
+        const pct = (answered / questions.length) * 100;
+        document.getElementById("progress-text").textContent = `Respondidas: ${answered} / ${questions.length}`;
+        document.getElementById("score-text").textContent = `Aciertos: ${correctCount} | Fallos: ${wrongCount}`;
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function getEvaluationData() {
+        const total = questions.length;
+        const percentage = ((correctCount / total) * 100).toFixed(1);
+        const grade = ((correctCount / total) * 10).toFixed(1);
+        const numericGrade = parseFloat(grade);
+
+        let message = "";
+        let bgColor = "";
+        let textColor = "";
+
+        if (numericGrade < 5.0) {
+            message = "Suspendido. Has obtenido menos del 50 % de aciertos. Debes repasar el documento con detenimiento antes de volver a realizar el cuestionario.";
+            bgColor = "#ffebee";
+            textColor = "#b71c1c";
+        } else if (numericGrade < 6.0) {
+            message = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+            bgColor = "#fff8e1";
+            textColor = "#e65100";
+        } else if (numericGrade < 7.0) {
+            message = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+            bgColor = "#e3f2fd";
+            textColor = "#0d47a1";
+        } else if (numericGrade < 9.0) {
+            message = "Notable. Demuestras un buen dominio de la materia.";
+            bgColor = "#e8f5e9";
+            textColor = "#1b5e20";
+        } else {
+            message = "Sobresaliente. Dominas por completo el documento estudiado.";
+            bgColor = "#e8f5e9";
+            textColor = "#1b5e20";
+        }
+
+        return { total, percentage, grade, message, bgColor, textColor };
+    }
+
+    function calculateFinalGrade(autoTriggered = false) {
+        const answered = correctCount + wrongCount;
+        if (answered < questions.length && !autoTriggered) {
+            const missing = questions.length - answered;
+            alert(`Aún te faltan ${missing} pregunta(s) por responder antes de calcular la nota final.`);
+            return;
+        }
+
+        const evalData = getEvaluationData();
+        const resultBox = document.getElementById("final-result");
+        resultBox.style.display = "block";
+        resultBox.style.backgroundColor = evalData.bgColor;
+        resultBox.style.color = evalData.textColor;
+        resultBox.style.borderColor = evalData.textColor;
+
+        resultBox.innerHTML = `
+            <div>Resultado Final &middot; Tema 13: Membranas biológicas I</div>
+            <div class="final-grade">Nota: ${evalData.grade} / 10</div>
+            <div class="final-stats">Aciertos: ${correctCount} de ${evalData.total} (${evalData.percentage} %) &middot; Fallos: ${wrongCount}</div>
+            <p class="final-message">${evalData.message}</p>
+        `;
+
+        if (!autoTriggered) {
+            resultBox.scrollIntoView({ behavior: "smooth" });
+        }
+    }
+
+    function downloadResults() {
+        const answered = correctCount + wrongCount;
+        const evalData = getEvaluationData();
+        let report = "RESULTADOS DEL CUESTIONARIO - BIOQUÍMICA I (TEMA 13: MEMBRANAS BIOLÓGICAS I)\n";
+        report += "===========================================================================\n";
+        report += `Preguntas respondidas: ${answered} / ${questions.length}\n`;
+        report += `Aciertos: ${correctCount}\n`;
+        report += `Fallos: ${wrongCount}\n`;
+        report += `Porcentaje de acierto: ${evalData.percentage} %\n`;
+        report += `Calificación sobre 10: ${evalData.grade} / 10\n`;
+        report += `Valoración: ${evalData.message}\n\n`;
+        report += "DETALLE DE PREGUNTAS:\n";
+        report += "---------------------------------------------------------------------------\n";
+
+        questions.forEach((item, idx) => {
+            const resp = userResponses[idx];
+            const status = resp === null ? "SIN RESPONDER" : (resp === item.correct ? "ACIERTO" : "FALLO");
+            report += `${item.q}\n`;
+            report += `  Estado: ${status}\n`;
+            if (resp !== null) {
+                report += `  Tu respuesta: ${item.options[resp]}\n`;
+            }
+            if (resp !== item.correct) {
+                report += `  Respuesta correcta: ${item.options[item.correct]}\n`;
+                report += `  Explicación: ${item.explanation}\n`;
+            }
+            report += "\n";
+        });
+
+        const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ResultadosCuestionarioBioquimicaTema13.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function resetQuiz() {
+        correctCount = 0;
+        wrongCount = 0;
+        for (let i = 0; i < userResponses.length; i++) {
+            userResponses[i] = null;
+        }
+        document.getElementById("final-result").style.display = "none";
+        updateStatus();
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+</script>
+</body>
+</html>
