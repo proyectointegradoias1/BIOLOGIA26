@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 3: Reproducción y desarrollo (Parte 5 de 5 · Preguntas 201-250)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --border: #d1d5db;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-top: 74px;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--primary);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .topbar-stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      max-width: 920px;
+      margin: 6px auto 0;
+      background: rgba(255,255,255,0.25);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+      margin-bottom: 22px;
+    }
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .header-card p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 14px;
+      color: #111827;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--primary);
+    }
+    .opt-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct-chosen .opt-letter {
+      color: var(--green);
+    }
+    .opt-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .opt-btn.wrong-chosen .opt-letter {
+      color: var(--orange);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .opt-btn.correct-reveal .opt-letter {
+      color: var(--blue);
+    }
+    .feedback {
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback.err {
+      display: block;
+      background: var(--orange-bg);
+      border-left: 4px solid var(--orange);
+      color: #7c2d12;
+    }
+    .correct-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 6px;
+    }
+    .summary-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+    }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .grade-msg {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px auto;
+      max-width: 720px;
+      background: var(--primary-light);
+      color: #102a43;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: #9a3412;
+      border: 1.5px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: #1b5e20;
+      border: 1.5px solid var(--green);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; }
+    .action-btn.secondary {
+      background: #374151;
+    }
+    .action-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Zoología · Unidad 3: Reproducción y desarrollo (Parte 5 de 5 · Preguntas 201–250)</div>
+      <div class="topbar-stats">
+        <span id="stat-answered">Respondidas: 0 / 50</span>
+        <span id="stat-correct">Aciertos: 0</span>
+        <span id="stat-score">Nota: 0.0 / 10</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <span class="badge">BATERÍA LARGA · BLOQUE 5 DE 5 (PREGUNTAS 201 A 250)</span>
+      <h1>Unidad 3: Reproducción y desarrollo animal — Desarrollo postembrionario, larvas, metamorfosis y estrategias reproductivas</h1>
+      <p><strong>Instrucciones:</strong> Responde a las 50 preguntas tipo test de este quinto y último bloque. Al marcar una opción, la pregunta quedará bloqueada y se corregirá al instante: en <strong>verde</strong> si aciertas, o en <strong>naranja</strong> si fallas, mostrando la explicación y la <strong>respuesta correcta destacada en azul</strong>.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="summary-card" id="summary-card">
+      <h2>Resultado del Cuestionario (Parte 5 de 5)</h2>
+      <div class="score-big" id="final-score">0.0 / 10</div>
+      <p id="final-detail">Has respondido 0 de 50 preguntas (0 aciertos, 0 fallos).</p>
+      <div class="grade-msg" id="grade-msg">Completa las 50 preguntas para obtener tu calificación final y valoración detallada.</div>
+      <div class="actions">
+        <button class="action-btn" onclick="downloadTxtResults()">Descargar informe de resultados (.txt)</button>
+        <button class="action-btn secondary" onclick="downloadSelfHtml()">Descargar cuestionario (.html)</button>
+        <button class="action-btn outline" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"num": 201, "q": "¿Qué criterio biológico fundamental distingue el «desarrollo directo» del «desarrollo indirecto» tras la eclosión o el nacimiento?", "options": ["En el desarrollo directo el embrión carece por completo de hojas germinales, mientras que en el indirecto presenta cuatro hojas embrionarias.", "El desarrollo directo ocurre exclusivamente en animales acuáticos marinos y el desarrollo indirecto es exclusivo de los mamíferos placentarios.", "En el desarrollo directo no existe segmentación del cigoto y en el indirecto no se produce gastrulación.", "En el desarrollo directo el individuo recién eclosionado es un juvenil morfológica y ecológicamente semejante al adulto (salvo por el tamaño y la madurez sexual), mientras que en el indirecto aparece una fase larvaria con órganos transitorios y nicho distinto que sufre metamorfosis."], "correct": 3, "explanation": "El desarrollo indirecto intercala una fase larvaria funcionalmente independiente del adulto, separada de este por una reorganización metamórfica."}, {"num": 202, "q": "¿Cuál es una de las principales ventajas ecológicas y evolutivas de poseer una fase larvaria libre en el ciclo vital de animales bentónicos sésiles (como esponjas, corales o percebes)?", "options": ["Elimina el gasto energético asociado a la diferenciación de tejidos durante la organogénesis.", "Garantiza una tasa de supervivencia larvaria cercana al 100 % frente a los depredadores planctónicos.", "Evita por completo la necesidad de realizar fecundación cruzada entre individuos distintos.", "Permite la dispersión geográfica hacia nuevos hábitats y evita la competencia directa por el alimento y el espacio entre larvas y adultos."], "correct": 3, "explanation": "En organismos adultos sésiles o poco móviles, la larva móvil actúa como vehículo de dispersión y colonización, además de explotar recursos tróficos diferentes."}, {"num": 203, "q": "¿Qué coste biológico importante conlleva el desarrollo indirecto con fase larvaria planctónica libre?", "options": ["Conlleva una elevadísima mortalidad juvenil por depredación en el plancton, deriva por corrientes hacia ambientes desfavorables y el coste energético de la metamorfosis.", "Obliga a las hembras a producir únicamente un huevo de gran tamaño por temporada reproductiva.", "Impide que la especie pueda colonizar islas oceánicas o sustratos alejados.", "Bloquea la recombinación genética durante la meiosis de los gametos."], "correct": 0, "explanation": "Para compensar las enormes pérdidas en el plancton, las especies con larvas libres suelen invertir en una fecundidad muy elevada."}, {"num": 204, "q": "¿Qué diferencia define a una larva «planctotrófica» frente a una larva «lecitotrófica» en invertebrados marinos?", "options": ["La larva planctotrófica se alimenta activamente de microorganismos del plancton durante una fase pelágica prolongada, mientras que la lecitotrófica se nutre exclusivamente de las reservas de vitelo del huevo sin ingerir alimento externo.", "La larva planctotrófica es exclusiva de vertebrados terrestres y la lecitotrófica solo existe en insectos holometábolos.", "La larva planctotrófica carece de cilios o apéndices natatorios y la lecitotrófica realiza fotosíntesis mediante cloroplastos propios.", "La larva planctotrófica procede siempre de huevos telolecitos gigantes y la lecitotrófica procede de huevos alecitos sin vitelo."], "correct": 0, "explanation": "Las larvas planctotróficas nacen de huevos pequeños y numerosos y permanecen semanas en el plancton, mientras que las lecitotróficas dependen del vitelo materno y tienen vida libre breve."}, {"num": 205, "q": "Según el compromiso evolutivo clásico entre tamaño del huevo, fecundidad y modo de desarrollo en invertebrados marinos (regla de Thorson), ¿qué tendencia se observa con mayor frecuencia?", "options": ["A mayor latitud polar predominan las larvas planctotróficas de vida larga debido a la abundancia continua de fitoplancton todo el año.", "El tamaño del huevo no guarda ninguna relación con la cantidad de vitelo ni con la duración de la fase larvaria.", "Huevos microscópicos sin vitelo producen siempre adultos completamente formados sin fase larvaria.", "Huevos pequeños y muy numerosos originan larvas planctotróficas de larga dispersión, mientras que huevos grandes ricos en vitelo y menos numerosos originan larvas lecitotróficas o desarrollo directo."], "correct": 3, "explanation": "La energía reproductiva disponible se reparte entre producir muchos propágulos pequeños (planctotrofía) o pocos propágulos bien aprovisionados (lecitotrofía/desarrollo directo)."}, {"num": 206, "q": "¿En qué consiste el fenómeno reproductivo denominado «poecilogonía»?", "options": ["En la fusión de dos larvas de distinta especie para originar un organismo quimérico.", "En la capacidad de una misma especie (e incluso una misma hembra) de producir descendencia con distintos modos de desarrollo larvario (por ejemplo, planctotrófico y lecitotrófico/directo) según las condiciones ambientales.", "En la detención irreversible del desarrollo embrionario en fase de mórula durante diez años.", "En la reproducción asexual exclusiva por gemación interna en esponjas de agua dulce."], "correct": 1, "explanation": "La poecilogonía (observada en ciertos poliquetos y moluscos opistobranquios) representa un polimorfismo intraespecífico en la estrategia de desarrollo."}, {"num": 207, "q": "¿Qué significa que una larva marina pelágica haya alcanzado el estado de «competencia larvaria» (*competence*)?", "options": ["Que ha adquirido la madurez fisiológica y sensorial necesaria para responder a señales específicas del sustrato (químicas o físicas), asentarse e iniciar la metamorfosis.", "Que ha perdido definitivamente su capacidad de nadar y muere si no es ingerida por un pez.", "Que ha desarrollado gónadas funcionales capaces de liberar espermatozoides al agua sin llegar a adulto.", "Que compite agresivamente con los adultos de su misma especie devorando sus puestas."], "correct": 0, "explanation": "Antes de ser competente, la larva permanece en fase dispersiva; una vez competente, reconoce inductores del hábitat adulto (biopelículas, feromonas de conespecíficos) para fijarse."}, {"num": 208, "q": "¿Por qué el desarrollo directo ha evolucionado secundariamente de forma independiente en numerosos linajes que colonizaron las aguas dulces o el medio terrestre?", "options": ["Porque en el medio terrestre no existen factores de transcripción reguladores del ciclo celular.", "Porque las larvas planctónicas pequeñas sufren desecación inmediata en tierra firme o son arrastradas río abajo hacia el mar en corrientes fluviales, favoreciendo la retención embrionaria o huevos encapsulados.", "Porque en agua dulce el vitelo se disuelve instantáneamente a través de la membrana plasmática.", "Porque los animales terrestres carecen de hormonas capaces de controlar la metamorfosis."], "correct": 1, "explanation": "La transición del mar al agua dulce y al medio terrestre selecciona fuertemente la supresión de larvas planctónicas libres."}, {"num": 209, "q": "¿Qué distingue estructuralmente a una «larva» verdadera de un «juvenil» en desarrollo directo?", "options": ["La larva realiza meiosis en sus células epidérmicas y el juvenil solo se divide por bipartición.", "La larva posee estructuras, apéndices o sistemas transitorios propios de su modo de vida (como el velo de la velíger o las branquias del renacuajo) que desaparecen o se remodelan radicalmente en el adulto.", "El juvenil siempre tiene mayor tamaño corporal que el adulto reproductor.", "La larva carece por completo de ADN nuclear propio hasta que completa la metamorfosis."], "correct": 1, "explanation": "Los órganos larvarios especializados adaptan a la larva a su nicho particular y son destruidos o transformados durante la metamorfosis."}, {"num": 210, "q": "¿Qué es una «criptolarva» o desarrollo larvario encapsulado en ciertos moluscos y artrópodos?", "options": ["Un cigoto que se divide por mitosis sin formar membrana plasmática entre los núcleos.", "Una larva adulta gigante que habita exclusivamente en cuevas subterráneas sin luz.", "Una larva parásita que vive en el interior del núcleo de los eritrocitos de aves.", "Un embrión que atraviesa estadios morfológicos larvarios reconocibles (como trocófora o velíger) dentro de las cubiertas del huevo o cápsula ovígera, eclosionando directamente como juvenil reptante."], "correct": 3, "explanation": "En el desarrollo intracapsular (como en gasterópodos terrestres o ciertos cefalópodos/crustáceos), la fase larvaria queda confinada dentro del huevo."}, {"num": 211, "q": "¿Qué papel cumple el «saco vitelino externo» en los alevines recién eclosionados de muchos peces teleósteos?", "options": ["Almacena espermatozoides para autofecundar al alevín antes de alcanzar la madurez.", "Funciona como órgano respiratorio branquial definitivo durante toda la vida adulta del pez.", "Actúa como vejiga natatoria llena de gas nitrógeno que impide que el alevín toque el fondo.", "Proporciona nutrientes por vía vascular hasta que el aparato digestivo y la boca del alevín terminan de desarrollarse para iniciar la alimentación exógena."], "correct": 3, "explanation": "La reabsorción progresiva del saco vitelino marca la transición crítica de la nutrición endógena a la captura activa de presas."}, {"num": 212, "q": "¿Qué factor ambiental suele sincronizar la liberación masiva de larvas planctónicas en corales y muchos invertebrados marinos?", "options": ["La congelación total de los océanos ecuatoriales durante el solsticio de verano.", "Ciclos lunares, mareas, temperatura del agua y fotoperíodo, maximizando la probabilidad de fecundación y saturando a los depredadores.", "La desaparición temporal de la fuerza de la gravedad durante los eclipses.", "La ausencia absoluta de oxígeno disuelto en las aguas superficiales."], "correct": 1, "explanation": "La sincronización ambiental optimiza el éxito reproductivo en especies con desove y liberación larvaria en la columna de agua."}, {"num": 213, "q": "¿Qué dos tipos larvarios son característicos del filo Poríferos (esponjas)?", "options": ["Anfiblástula (hueca, con micrómeros flagelados anteriores y macrómeros granulosos posteriores, típica de esponjas calcáreas) y parenquímula (maciza, con cubierta externa ciliada, típica de demosponjas).", "Trocófora y gloquidio.", "Bipinnaria y auricularia.", "Nauplio y zoea."], "correct": 0, "explanation": "Tras nadar libremente, las larvas de esponjas se fijan al sustrato y reorganizan sus capas celulares para formar el sistema acuífero con coanocitos."}, {"num": 214, "q": "¿Qué características definen a la larva «plánula» de los cnidarios?", "options": ["Es una larva vertebrada con notocorda caudal y hendiduras faríngeas.", "Es una larva diblástica, ciliada, alargada y de natación libre que carece de abertura bucal inicial y al fijarse al sustrato origina un pólipo.", "Es una larva triblástica con exoesqueleto de quitina y tres pares de patas articuladas.", "Es una larva provista de concha bivalva calcárea que parasita las branquias de los peces."], "correct": 1, "explanation": "La larva plánula es el estadio larvario diagnóstico del filo Cnidaria; en escifozoos, el pólipo (escifistoma) produce además medusas juveniles llamadas éfiras."}, {"num": 215, "q": "¿Cuál es la secuencia típica de estadios larvarios en el ciclo biológico complejo de un platelminto trematodo digeneo (como *Fasciola hepatica*)?", "options": ["Oncosfera → cisticerco → plúteus → adulto.", "Trocófora → velíger → gloquidio → adulto.", "Miracidio → esporoquiste → redia → cercaria → metacercaria.", "Nauplio → zoea → megalopa → adulto."], "correct": 2, "explanation": "El miracidio ciliado infecta al primer hospedador intermediario (caracol), donde se multiplica asexualmente (esporoquiste, redia) liberando cercarias que se enquistan como metacercarias."}, {"num": 216, "q": "¿Cómo se denomina la larva hexacanta (provista de seis ganchos quitinosos) que eclosiona del huevo de los platelmintos cestodos (tenias)?", "options": ["Actinotroca.", "Leptocéfala.", "Oncosfera (que tras atravesar la pared intestinal del hospedador intermediario origina formas larvarias como cisticerco, cisticercoide o hidátide).", "Cifonauta."], "correct": 2, "explanation": "La oncosfera utiliza sus tres pares de ganchos para penetrar la mucosa digestiva y migrar hacia tejidos donde desarrolla el estadio juvenil infectivo."}, {"num": 217, "q": "¿Qué rasgo anatómico distingue a la larva «velíger» exclusiva de los moluscos frente a la larva «trocófora»?", "options": ["La presencia de una cola postanal con notocorda y tubo neural dorsal.", "La ausencia total de cilios y de aparato digestivo.", "La posesión de un esqueleto interno cartilaginoso articulado y cinco brazos radiales.", "La presencia de un órgano ciliado bilobulado llamado «velo» (utilizado para nadar y captar partículas alimenticias), además del esbozo del pie y de la concha larvaria (protoconcha)."], "correct": 3, "explanation": "En muchos moluscos marinos (gasterópodos y bivalvos), la trocófora evoluciona hacia una larva velíger antes de asentarse."}, {"num": 218, "q": "¿Qué peculiaridad presenta la larva «gloquidio» de los moluscos bivalvos dulceacuícolas (familia Unionidae)?", "options": ["Carece de valvas y se transforma en una medusa pelágica bioluminiscente.", "Es una larva terrestre que excava galerías en la madera de los árboles.", "Posee valvas con ganchos que se fijan temporalmente como ectoparásitos en las branquias o aletas de peces, asegurando así su dispersión río arriba.", "Realiza todo su desarrollo en el interior del sistema nervioso de insectos."], "correct": 2, "explanation": "El parasitismo temporal sobre peces permite a las náyades de agua dulce remontar corrientes fluviales sin ser arrastradas al mar."}, {"num": 219, "q": "¿Cómo se transforma la larva «trocófora» de un anélido poliqueto en un juvenil segmentado (larva nectoqueto)?", "options": ["Por fragmentación longitudinal de la banda ciliada apical en ocho segmentos cefálicos.", "Mediante la fusión de cinco larvas trocóforas independientes en sentido anteroposterior.", "Por proliferación de nuevos metámeros desde una zona de crecimiento teloblástica situada justo por delante del pigidio (región preanal).", "Por evaginación del estómago hacia el exterior formando tentáculos calcáreos."], "correct": 2, "explanation": "En los anélidos, los segmentos más antiguos son los anteriores y los más recientes se añaden secuencialmente delante del pigidio."}, {"num": 220, "q": "¿Qué rasgos diagnostican a la larva «nauplio» característica de los crustáceos?", "options": ["Cuerpo dividido en 20 segmentos torácicos con cinco pares de alas membranosas.", "Simetría pentarradial perfecta con pies ambulacrales calcificados.", "Cuerpo cilíndrico sin apéndices recubierto por una concha cónica de aragonito.", "Cuerpo no segmentado con un ojo mediano impar (ojo naupliano) y tres pares de apéndices cefálicos funcionales para la natación (anténulas, antenas y mandíbulas)."], "correct": 3, "explanation": "La larva nauplio constituye una sinapomorfía clásica del subfilo Crustacea, que posteriormente va añadiendo segmentos y apéndices en sucesivas mudas (zoea, megalopa, etc.)."}, {"num": 221, "q": "¿Qué relación existe entre las larvas de los equinodermos (bipinnaria, plúteus, auricularia) y el plan corporal del adulto?", "options": ["Las larvas son libre-nadadoras con simetría bilateral primaria y sufren una metamorfosis radical en la que reorganizan su cuerpo hacia la simetría pentarradial secundaria del adulto.", "Tanto la larva como el adulto presentan simetría pentarradial desde la primera división del cigoto.", "Las larvas son sésiles con simetría radial y los adultos son pelágicos con simetría bilateral.", "Los equinodermos carecen por completo de fase larvaria en todas sus clases."], "correct": 0, "explanation": "La simetría bilateral de sus larvas confirma que los equinodermos pertenecen al clado Bilateria y adquirieron su simetría radial secundariamente."}, {"num": 222, "q": "¿Por qué la larva «tornaria» de los hemicordados enteropneustos tuvo gran relevancia histórica en zoología evolutiva?", "options": ["Porque fue la primera larva en la que se descubrió la fotosíntesis oxigénica.", "Porque posee vértebras óseas idénticas a las de los mamíferos placentarios.", "Porque su extraordinaria similitud morfológica y disposición de bandas ciliadas con la larva auricularia de los equinodermos apoyó el parentesco entre ambos filos (clado Ambulacraria).", "Porque carece de blastoporo y se desarrolla por gemación asexual."], "correct": 2, "explanation": "Inicialmente descrita como una larva de estrella de mar, la tornaria evidenció la estrecha afinidad filogenética entre hemicordados y equinodermos."}, {"num": 223, "q": "¿Qué ocurre durante la metamorfosis de la larva «renacuajo» de los urocordados (ascidias)?", "options": ["Se fija al sustrato por sus papilas adhesivas anteriores, reabsorbe la cola con la notocorda y el cordón nervioso dorsal, y expande su faringe perforada transformándose en un adulto filtrador sésil.", "Conserva la notocorda y la cola musculosa para convertirse en un depredador pelágico veloz.", "Se divide transversalmente en cien pólipos idénticos que forman un arrecife calcáreo.", "La larva desarrolla alas quitinosas y abandona el medio marino para vivir en tierra firme."], "correct": 0, "explanation": "La larva de ascidia exhibe claramente los rasgos diagnósticos de los cordados, que luego sufren regresión al adoptar la vida sésil."}, {"num": 224, "q": "¿Qué importancia evolutiva tiene la larva «ammocetes» de las lampreas (ciclóstomos agnatos)?", "options": ["Es una larva filtradora bentónica dulceacuícola que posee un endostilo faríngeo productor de moco y proteínas yodadas, estructura que durante la metamorfosis se transforma en la glándula tiroides del adulto.", "Carece por completo de faringe, hígado y sistema nervioso central.", "Es una larva marina con mandíbulas articuladas y escamas placoideas.", "Representa el único caso de larva amniota con cáscara calcárea."], "correct": 0, "explanation": "La transformación del endostilo de la larva ammocetes en tiroides demuestra la homología entre el endostilo de protocordados y la tiroides de vertebrados."}, {"num": 225, "q": "¿Qué tipo de larva es característica de las anguilas, congrios y morenas (peces teleósteos elopomorfos)?", "options": ["Larva plánula diblástica ciliada.", "Larva nauplio con caparazón quitinoso.", "Larva trocófora con banda ciliada prototroca.", "Larva leptocéfala (transparente, gelatinosa y muy comprimida lateralmente, adaptada a la deriva oceánica de larga distancia)."], "correct": 3, "explanation": "Antes de remontar los ríos como angulas, las anguilas pasan por la fase de larva leptocéfala marina."}, {"num": 226, "q": "¿Cómo se denominan respectivamente las larvas características de los foronídeos y de los briozoos gimnolemados (dentro de Lofotrocozoos)?", "options": ["Larva actinotroca (en foronídeos) y larva cifonauta (en briozoos).", "Larva miracidio y larva cercaria.", "Larva megalopa y larva zoea.", "Larva plúteus y larva bipinnaria."], "correct": 0, "explanation": "Ambos grupos lofoforados presentan larvas planctónicas especializadas (actinotroca con corona de tentáculos y cifonauta triangular bivalva)."}, {"num": 227, "q": "¿En qué se diferencian los insectos «ametábolos», «hemimetábolos» y «holometábolos» respecto a su desarrollo postembrionario?", "options": ["Los ametábolos tienen fase de pupa inmóvil, los hemimetábolos carecen de mudas cuticulares y los holometábolos nacen ya con alas funcionales.", "Los ametábolos no sufren metamorfosis (juveniles iguales al adulto áptero); los hemimetábolos presentan metamorfosis gradual o incompleta (huevo → ninfa con esbozos alares externos → adulto); los holometábolos tienen metamorfosis completa (huevo → larva → pupa → imago).", "La única diferencia entre los tres grupos es el número de patas torácicas del adulto (dos, cuatro o seis).", "Los ametábolos son exclusivamente marinos, los hemimetábolos son parásitos internos y los holometábolos carecen de sistema endocrino."], "correct": 1, "explanation": "El holometabolismo (presente en escarabajos, mariposas, moscas, abejas) intercala un estadio pupal de profunda reconstrucción anatómica."}, {"num": 228, "q": "¿Por qué se considera que la evolución de la «metamorfosis completa» (holometabolismo) fue decisiva en el extraordinario éxito evolutivo de los insectos?", "options": ["Porque separa completamente la morfología y el nicho ecológico de la larva (especializada en alimentarse y crecer) respecto al adulto o imago (especializado en dispersarse y reproducirse), evitando la competencia intraespecífica.", "Porque permite que los insectos adultos sigan mudando y creciendo indefinidamente durante décadas.", "Porque suprime la fase embrionaria dentro del huevo.", "Porque eliminó la necesidad de oxígeno atmosférico durante la fase larvaria."], "correct": 0, "explanation": "Una oruga masticadora de hojas y una mariposa libadora de néctar ocupan nichos totalmente distintos, reduciendo la competencia dentro de la misma especie."}, {"num": 229, "q": "¿Qué función desempeñan los «discos imaginales» durante la metamorfosis de los insectos holometábolos?", "options": ["Son glándulas venenosas situadas en el extremo del abdomen de las crisálidas.", "Son estatocistos sensoriales que orientan el vuelo nocturno de los coleópteros.", "Son grupos de células epidérmicas indiferenciadas reservadas desde el embrión que, durante la fase de pupa, proliferan y se evaginan para originar las estructuras adultas (alas, patas, antenas, ojos) mientras se histolisan los tejidos larvarios.", "Son placas calcáreas del aparato digestivo encargadas de triturar granos de polen en la larva."], "correct": 2, "explanation": "Los discos imaginales permanecen latentes y determinados durante la vida larvaria y ejecutan su morfogénesis bajo el estímulo hormonal pupal."}, {"num": 230, "q": "¿Qué hormonas regulan directamente la muda y la metamorfosis en los insectos?", "options": ["La progesterona ovárica, la prolactina hipofisaria y la oxitocina.", "La insulina pancreática, el glucagón y la adrenalina medular.", "La hormona protoracicotropa (PTTH) cerebral, la ecdisona / 20-hidroxiecdisona (de las glándulas protorácicas, inductora de la muda) y la hormona juvenil (JH, de los corpora allata, que mantiene el carácter larvario).", "La auxina apical, las giberelinas y el ácido abscísico."], "correct": 2, "explanation": "La ecdisona dispara cada episodio de muda, mientras que la concentración de hormona juvenil determina el destino de dicha muda."}, {"num": 231, "q": "En un insecto holometábolo, ¿qué combinación hormonal desencadena el paso de larva a pupa y posteriormente de pupa a adulto (imago)?", "options": ["Un pulso de ecdisona con descenso marcado de hormona juvenil induce la muda larva → pupa, y un posterior pulso de ecdisona en ausencia total de hormona juvenil induce la muda pupa → adulto.", "Niveles máximos de hormona juvenil (JH) en ambas transiciones en ausencia total de ecdisona.", "La desaparición permanente tanto de la ecdisona como de la PTTH desde la primera muda larvaria.", "La secreción masiva de tiroxina por las glándulas salivales de la pupa."], "correct": 0, "explanation": "Mientras los niveles de JH son altos, cada pico de ecdisona produce otra muda larvaria; al caer la JH se permite la diferenciación pupal y adulta."}, {"num": 232, "q": "¿Cuál de las siguientes transformaciones anatómicas y fisiológicas ocurre durante la metamorfosis de un anfibio anuro (de renacuajo a rana adulta)?", "options": ["Pérdida completa de los ojos y transformación del esqueleto óseo en una concha calcárea.", "Desarrollo de extremidades, regresión de branquias y reabsorción de la cola por apoptosis, acortamiento del intestino para dieta carnívora y cambio de hemoglobina larvaria a adulta.", "Alargamiento extremo del intestino espiralado para pasar de una dieta carnívora a una dieta exclusivamente herbívora.", "Desaparición de los pulmones y aparición de branquias externas plumosas para respirar bajo el agua."], "correct": 1, "explanation": "La metamorfosis de los anuros adapta simultáneamente locomoción, respiración, digestión, excreción y transporte de oxígeno del medio acuático al terrestre."}, {"num": 233, "q": "¿Qué eje endocrino controla y coordina la metamorfosis de los anfibios?", "options": ["Los corpora allata y las glándulas protorácicas mediante ecdisona.", "El eje hipotálamo (TRH) – hipófisis (TSH) – glándula tiroides (hormonas tiroideas T4 y T3 activa).", "La glándula pineal mediante melatonina en ausencia de receptores nucleares.", "La corteza suprarrenal mediante aldosterona exclusivamente."], "correct": 1, "explanation": "El aumento progresivo de hormonas tiroideas (especialmente T3 generada en los tejidos diana por desyodasas) orquesta la metamorfosis de los anfibios."}, {"num": 234, "q": "¿Cómo explica la fisiología del desarrollo que una misma hormona (la triyodotironina, T3) provoque crecimiento de las patas y simultáneamente destrucción de la cola en un renacuajo?", "options": ["Porque en la cola la T3 se transforma espontáneamente en ecdisona de insectos.", "Porque la hormona T3 solo llega por la sangre a las patas y nunca penetra en los vasos de la cola.", "Porque cada tejido expresa distintas isoformas de receptores nucleares de hormonas tiroideas (TRα y TRβ) y programas génicos específicos (proliferación frente a apoptosis).", "Porque la cola carece de núcleos celulares y de ADN genómico."], "correct": 2, "explanation": "La especificidad de la respuesta hormonal reside en la competencia y los receptores del tejido diana."}, {"num": 235, "q": "¿Qué cambio metabólico fundamental experimenta la excreción nitrogenada durante la metamorfosis de los anfibios anuros?", "options": ["Pasan del amoniotelismo (excreción directa de amoníaco tóxico pero muy soluble en el renacuajo acuático) al ureotelismo (síntesis hepática de urea menos tóxica para conservar agua en el adulto terrestre).", "Dejan de catabolizar proteínas y aminoácidos una vez alcanzada la fase adulta.", "Pasan de excretar cristales sólidos de guanina en el agua a excretar ácido nítrico gaseoso.", "Pasan del ureotelismo al amoniotelismo al abandonar definitivamente el medio acuático."], "correct": 0, "explanation": "La inducción enzimática del ciclo de la urea en el hígado durante la metamorfosis es una adaptación clave a la vida terrestre."}, {"num": 236, "q": "¿A qué se denomina «metamorfosis regresiva» en zoología?", "options": ["Al retorno de un adulto reproductor al estado de cigoto unicelular tras la fecundación.", "A la aparición de alas funcionales en insectos que carecían de ellas en fase larvaria.", "A aquella metamorfosis en la que la larva posee estructuras complejas (notocorda, órganos sensoriales, apéndices locomotores) que se pierden o degeneran al transformarse en un adulto sésil o parásito (ej. ascidias o crustáceos cirrípedos/rizocéfalos).", "A la muerte del embrión antes de completar la gastrulación."], "correct": 2, "explanation": "En especies sésiles o parásitas extremas (como *Sacculina*), el adulto simplifica su organización respecto a la larva dispersiva."}, {"num": 237, "q": "¿Qué ocurre en especies de anfibios urodelos neoténicos como el ajolote (*Ambystoma mexicanum*)?", "options": ["Pierden las cuatro extremidades al salir a tierra firme y se transforman en peces pulmonados.", "Carecen por completo de gónadas y solo se reproducen por fragmentación transversal.", "Alcanzan la madurez sexual y se reproducen conservando rasgos larvarios acuáticos (branquias externas, aleta caudal) debido a una baja secreción de TSH/T4, aunque pueden metamorfosear si se les administra hormona tiroidea.", "Sufren tres metamorfosis completas consecutivas cada verano pasando por estadio de pupa."], "correct": 2, "explanation": "El ajolote es el ejemplo clásico de pedomorfosis por neotenia en vertebrados, inducida por retardo en el eje hipotálamo-hipófisis-tiroides."}, {"num": 238, "q": "¿Qué proceso cuticular marca el inicio de una muda en los artrópodos antes de que se desprenda el exoesqueleto antiguo?", "options": ["La fusión de los omatidios de los ojos compuestos en una única lente rígida.", "La «apólisis», es decir, la separación de la epidermis respecto a la cutícula vieja y la secreción del líquido exuvial que digiere la endocutícula antigua antes de la ecdisis.", "La transformación de la quitina en celulosa vegetal.", "La calcificación irreversible de la epicutícula externa."], "correct": 1, "explanation": "El ciclo de muda comprende la apólisis (despegamiento), la formación de la nueva procutícula, la ecdisis (emergencia) y la esclerotización/expansión."}, {"num": 239, "q": "¿Qué diferencia existe entre el «crecimiento indeterminado (continuo)» y el «crecimiento determinado (limitado)» en los animales?", "options": ["No existe ninguna diferencia: todos los animales detienen su crecimiento exactamente al nacer.", "El crecimiento indeterminado solo ocurre por aumento de agua intracelular y el determinado ocurre por división meiótica.", "El crecimiento indeterminado es exclusivo de los animales endotermos y el determinado es exclusivo de los ectotermos.", "En el crecimiento indeterminado el animal sigue creciendo durante toda su vida incluso tras alcanzar la madurez sexual (peces, anfibios, reptiles), mientras que en el determinado el crecimiento cesa al alcanzar la talla adulta (aves, mamíferos, insectos)."], "correct": 3, "explanation": "En animales con crecimiento indeterminado (como muchos peces y reptiles), las hembras de mayor edad y tamaño suelen producir puestas mucho más numerosas."}, {"num": 240, "q": "¿Por qué se dice que los artrópodos y nematodos (Ecdisozoos) presentan un «crecimiento discontinuo o escalonado»?", "options": ["Porque la presencia de una cutícula externa rígida o poco extensible limita el aumento lineal de tamaño a los breves intervalos posteriores a cada muda (ecdisis), antes de que la nueva cutícula se endurezca.", "Porque únicamente crecen durante los meses de invierno cuando desciende la temperatura.", "Porque sus células se dividen únicamente una vez cada diez años.", "Porque pierden la mitad de su masa corporal después de cada ingesta de alimento."], "correct": 0, "explanation": "Al representar la talla frente al tiempo en un artrópodo, se obtiene una curva en escalera con saltos bruscos tras cada ecdisis."}, {"num": 241, "q": "¿Qué diferencia al «crecimiento isométrico» del «crecimiento alométrico» durante el desarrollo postembrionario?", "options": ["En el crecimiento isométrico todas las partes del cuerpo crecen al mismo ritmo manteniendo constantes las proporciones, mientras que en el alométrico distintas regiones u órganos crecen a tasas diferentes modificando las proporciones con el tamaño.", "El crecimiento isométrico implica reducción progresiva del volumen corporal hasta alcanzar la madurez.", "El crecimiento isométrico ocurre únicamente en el eje dorsoventral y el alométrico ocurre únicamente en los órganos internos.", "El crecimiento isométrico es exclusivo de animales parásitos y el alométrico de animales sésiles."], "correct": 0, "explanation": "Ejemplos clásicos de alometría positiva son la pinza gigante de los machos del cangrejo violinista (*Uca*) o las astas de los cérvidos."}, {"num": 242, "q": "¿Qué fenómeno biológico se conoce como «eutelia» en grupos como nematodos (*Caenorhabditis elegans*), rotíferos y tardígrados?", "options": ["La transformación reversible de tejido muscular en tejido óseo calcificado.", "La presencia de varios miles de corazones contráctiles distribuidos a lo largo del tronco.", "La capacidad de regenerar el cuerpo entero a partir de una sola célula epidérmica.", "La constancia estricta en el número de células somáticas de todos los individuos adultos de la especie, de modo que el crecimiento postembrionario ocurre por aumento del tamaño celular (hipertrofia) y no por mitosis."], "correct": 3, "explanation": "En *C. elegans*, por ejemplo, el hermafrodita adulto posee exactamente 959 núcleos somáticos producto de un linaje celular invariable."}, {"num": 243, "q": "¿Qué diferencia mecanística existe entre la regeneración por «epimorfosis» y la regeneración por «morfalaxis»?", "options": ["Ambas consisten exclusivamente en el depósito de una cicatriz fibrosa de colágeno sin recuperar ningún tejido funcional.", "En la epimorfosis se forma un blastema de células desdiferenciadas en proliferación que reconstruye la estructura perdida (ej. extremidades de salamandras), mientras que en la morfalaxis se reorganizan los tejidos preexistentes sin gran proliferación celular (ej. *Hydra*).", "En la epimorfosis el animal muere antes de completar la cicatrización y en la morfalaxis se duplica su masa total.", "La epimorfosis ocurre únicamente en plantas vasculares y la morfalaxis ocurre únicamente en mamíferos adultos."], "correct": 1, "explanation": "La epimorfosis requiere desdiferenciación local y crecimiento de un blastema apical, mientras que la morfalaxis reestablece los ejes y proporciones a partir del fragmento remanente."}, {"num": 244, "q": "Desde la biología evolutiva de las historias de vida, ¿por qué se produce el deterioro fisiológico asociado al «envejecimiento o senescencia» en la mayoría de los animales?", "options": ["Porque el ADN pierde todos sus enlaces fosfodiéster al alcanzar exactamente los cinco años de edad.", "Porque todos los animales tienen un número máximo fijo de 1.000 latidos cardíacos en toda su vida.", "Porque las mitocondrias se transforman en lisosomas que digieren el núcleo celular.", "Porque la eficacia de la selección natural disminuye progresivamente con la edad tras el inicio de la reproducción, permitiendo la acumulación de mutaciones deletéreas de expresión tardía o efectos pleiotrópicos antagónicos."], "correct": 3, "explanation": "La teoría evolutiva de la senescencia explica que los alelos beneficiosos en edades tempranas se ven favorecidos aunque tengan costes degenerativos en edades avanzadas."}, {"num": 245, "q": "¿En qué consiste el «principio de asignación» (*trade-off* energético) en la ecología evolutiva de la reproducción?", "options": ["En que los machos y las hembras de todas las especies invierten exactamente la misma cantidad de energía en cada cigoto.", "En que todo animal destina el 100 % de su energía metabólica exclusivamente a producir gametos desde el nacimiento.", "En que la fecundidad de una hembra aumenta infinitamente a medida que disminuye su ingesta calórica.", "En que los recursos energéticos y temporales de un organismo son limitados, por lo que la inversión destinada a la reproducción reduce la energía disponible para el crecimiento somático, el mantenimiento y la supervivencia futura."], "correct": 3, "explanation": "Este compromiso explica por qué una reproducción temprana o muy intensa suele acarrear menor crecimiento o menor esperanza de vida."}, {"num": 246, "q": "¿Qué diferencia existe entre una especie «semélpara» y una especie «iterópara»?", "options": ["Las semélparas son exclusivamente vertebrados terrestres y las iteróparas son exclusivamente invertebrados marinos.", "Las semélparas se reproducen en un único episodio masivo a lo largo de su vida (seguido habitualmente de la muerte, como el salmón del Pacífico o muchos pulpos), mientras que las iteróparas se reproducen en múltiples ciclos sucesivos.", "Las semélparas tienen fecundación interna y las iteróparas tienen exclusivamente reproducción asexual.", "Las semélparas producen siempre una sola cría gigante y las iteróparas producen millones de huevos planctónicos en cada puesta."], "correct": 1, "explanation": "La semelparidad se ve favorecida cuando la probabilidad de supervivencia adulta hasta una segunda temporada es muy baja o el coste migratorio/reproductivo es extremo."}, {"num": 247, "q": "¿Qué conjunto de rasgos caracteriza a los organismos con estrategia de historia de vida tipo «selección r» frente a la «selección K»?", "options": ["Gestación placentaria de varios años y nacimiento de una única cría cada década.", "Ausencia de reproducción sexual, longevidad superior a un siglo y tamaño corporal gigante.", "Madurez sexual temprana, alta fecundidad con muchas crías pequeñas, escaso o nulo cuidado parental, alta mortalidad juvenil y adaptación a ambientes inestables o impredecibles.", "Madurez sexual tardía, baja fecundidad, crías de gran tamaño, cuidado parental prolongado y poblaciones estables cerca de la capacidad de carga."], "correct": 2, "explanation": "Los estrategas de la r maximizan la tasa intrínseca de crecimiento poblacional (r) en entornos fluctuantes, mientras que los de la K optimizan la eficiencia competitiva cerca de K."}, {"num": 248, "q": "¿Qué diferencia distingue a la «ovoviviparidad» de la «viviparidad» verdadera (matrotrófica)?", "options": ["En la ovoviviparidad el embrión carece de membrana plasmática y en la viviparidad carece de aparato circulatorio.", "La ovoviviparidad es exclusiva de las aves y la viviparidad es exclusiva de los insectos.", "En la ovoviviparidad los huevos se desarrollan dentro del tracto reproductor materno pero el embrión se nutre exclusivamente de su propio vitelo (lecitotrofía), mientras que en la viviparidad verdadera recibe nutrientes directamente de la madre (matrotrofía).", "En la ovoviviparidad la fecundación es siempre externa en el agua y en la viviparidad es siempre partenogenética."], "correct": 2, "explanation": "La retención interna de los huevos protege a los embriones frente a depredadores y extremos térmicos sin requerir necesariamente una placenta nutritiva."}, {"num": 249, "q": "¿Por qué en los vertebrados con fecundación externa (como muchos peces teleósteos y anfibios) el cuidado parental exclusivo del macho es mucho más frecuente que en los animales con fecundación interna?", "options": ["Porque los machos de peces y anfibios producen leche nutritiva en sus aletas pectorales.", "Porque la fecundación externa en un territorio o nido defendido proporciona al macho alta certeza de paternidad y la hembra abandona el lugar tras desovar, mientras que en fecundación interna la hembra queda vinculada físicamente al embrión.", "Porque las hembras de peces teleósteos mueren inmediatamente antes de liberar los óvulos.", "Porque los machos carecen de capacidad locomotora para abandonar el nido."], "correct": 1, "explanation": "La certeza de paternidad y el orden de liberación de gametos explican gran parte de la distribución evolutiva del cuidado paterno frente al materno."}, {"num": 250, "q": "¿Qué diferencia define a las crías «altriciales (nidícolas)» frente a las crías «precociales (nidífugas)» en aves y mamíferos?", "options": ["Las altriciales son exclusivas de especies ovíparas y las precociales son exclusivas de especies vivíparas.", "Las altriciales nacen muy inmaduras, ciegas, desnudas e incapaces de desplazarse (dependiendo de cuidado parental intenso, como paseriformes y roedores), mientras que las precociales nacen bien desarrolladas, con ojos abiertos y movilidad inmediata (como patos, gallináceas y ungulados).", "Las altriciales nacen ya con capacidad de vuelo activo y plumaje adulto definitivo, mientras que las precociales permanecen un año dentro del huevo.", "Las altriciales carecen de sistema nervioso central al nacer y lo desarrollan tras la primera muda."], "correct": 1, "explanation": "El espectro altricial-precocial refleja distintos compromisos entre la inversión energética prenatal (yema/gestación) y el esfuerzo de cuidado postnatal."}];
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + idx;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-num">${item.num}.</span> ${item.q}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.id = `opt-${idx}-${optIdx}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]})</span><span>${optText}</span>`;
+          btn.onclick = () => handleAnswer(idx, optIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.id = "fb-" + idx;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIdx, chosenIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = chosenIdx;
+
+      const item = QUESTIONS[qIdx];
+      const isCorrect = chosenIdx === item.correct;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${qIdx}-${i}`);
+        btn.disabled = true;
+        if (i === chosenIdx) {
+          btn.classList.add(isCorrect ? "correct-chosen" : "wrong-chosen");
+        } else if (!isCorrect && i === item.correct) {
+          btn.classList.add("correct-reveal");
+        }
+      }
+
+      const fb = document.getElementById("fb-" + qIdx);
+      if (isCorrect) {
+        fb.className = "feedback ok";
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.className = "feedback err";
+        fb.innerHTML = `<strong>Incorrecto.</strong> Has marcado la opción ${LETTERS[chosenIdx]}. ${item.explanation}<span class="correct-blue">Respuesta correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function getEvaluationMessage(notaNum) {
+      if (notaNum < 5.0) {
+        return {
+          cls: "grade-msg fail",
+          text: "SUSPENDIDO (nota inferior a 5). Debes repasar detenidamente el documento de la Unidad 3 (apartados de desarrollo postembrionario, tipos de larvas, metamorfosis, crecimiento y estrategias reproductivas) antes de volver a realizar el cuestionario."
+        };
+      } else if (notaNum < 6.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados."
+        };
+      } else if (notaNum < 7.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles."
+        };
+      } else if (notaNum < 9.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Notable. Demuestras un buen dominio de la materia."
+        };
+      } else {
+        return {
+          cls: "grade-msg pass",
+          text: "Sobresaliente. Dominas por completo el documento estudiado."
+        };
+      }
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const wrong = answered - correct;
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(notaStr);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-score").textContent = `Nota: ${notaStr} / 10`;
+      document.getElementById("progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      document.getElementById("final-score").textContent = `${notaStr} / 10`;
+      document.getElementById("final-detail").textContent = `Has respondido ${answered} de ${QUESTIONS.length} preguntas (${correct} aciertos, ${wrong} fallos).`;
+
+      const gradeBox = document.getElementById("grade-msg");
+      if (answered === 0) {
+        gradeBox.className = "grade-msg";
+        gradeBox.textContent = "Completa las 50 preguntas para obtener tu calificación final y valoración detallada.";
+      } else {
+        const evalRes = getEvaluationMessage(notaNum);
+        gradeBox.className = evalRes.cls;
+        if (answered < QUESTIONS.length) {
+          gradeBox.textContent = `Progreso actual (${answered}/50): ${evalRes.text}`;
+        } else {
+          gradeBox.textContent = evalRes.text;
+        }
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadTxtResults() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      let lines = [
+        "INFORME DE RESULTADOS - ZOOLOGIA UNIDAD 3: REPRODUCCION Y DESARROLLO (PARTE 5 DE 5 · PREGUNTAS 201-250)",
+        "=====================================================================================================",
+        `Preguntas respondidas: ${answered} / ${QUESTIONS.length}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${answered - correct}`,
+        `Calificacion sobre 10: ${notaStr} / 10`,
+        `Valoracion: ${getEvaluationMessage(parseFloat(notaStr)).text}`,
+        "",
+        "DETALLE POR PREGUNTA:",
+        "---------------------"
+      ];
+      QUESTIONS.forEach((item, idx) => {
+        const ua = userAnswers[idx];
+        const status = ua === null ? "SIN RESPONDER" : (ua === item.correct ? "ACIERTO" : "FALLO");
+        const chosenTxt = ua === null ? "-" : `${LETTERS[ua]}) ${item.options[ua]}`;
+        lines.push(`${item.num}. [${status}] ${item.q}`);
+        lines.push(` Tu respuesta: ${chosenTxt}`);
+        lines.push(` Correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad3Parte5.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSelfHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const qc = clone.querySelector("#quiz-container");
+      if (qc) qc.innerHTML = "";
+      const pb = clone.querySelector("#progress-bar");
+      if (pb) pb.style.width = "0%";
+      const sa = clone.querySelector("#stat-answered");
+      if (sa) sa.textContent = "Respondidas: 0 / 50";
+      const sc = clone.querySelector("#stat-correct");
+      if (sc) sc.textContent = "Aciertos: 0";
+      const ss = clone.querySelector("#stat-score");
+      if (ss) ss.textContent = "Nota: 0.0 / 10";
+      const fs = clone.querySelector("#final-score");
+      if (fs) fs.textContent = "0.0 / 10";
+      const fd = clone.querySelector("#final-detail");
+      if (fd) fd.textContent = "Has respondido 0 de 50 preguntas (0 aciertos, 0 fallos).";
+      const gm = clone.querySelector("#grade-msg");
+      if (gm) {
+        gm.className = "grade-msg";
+        gm.textContent = "Completa las 50 preguntas para obtener tu calificación final y valoración detallada.";
+      }
+      const docHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad3Parte5.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
