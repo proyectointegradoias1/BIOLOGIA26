@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 3: Reproducción y desarrollo (Parte 4 de 5 · Preguntas 151-200)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --border: #d1d5db;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-top: 74px;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--primary);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .topbar-stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      max-width: 920px;
+      margin: 6px auto 0;
+      background: rgba(255,255,255,0.25);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+      margin-bottom: 22px;
+    }
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .header-card p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 14px;
+      color: #111827;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--primary);
+    }
+    .opt-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct-chosen .opt-letter {
+      color: var(--green);
+    }
+    .opt-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .opt-btn.wrong-chosen .opt-letter {
+      color: var(--orange);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .opt-btn.correct-reveal .opt-letter {
+      color: var(--blue);
+    }
+    .feedback {
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback.err {
+      display: block;
+      background: var(--orange-bg);
+      border-left: 4px solid var(--orange);
+      color: #7c2d12;
+    }
+    .correct-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 6px;
+    }
+    .summary-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+    }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .grade-msg {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px auto;
+      max-width: 720px;
+      background: var(--primary-light);
+      color: #102a43;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: #9a3412;
+      border: 1.5px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: #1b5e20;
+      border: 1.5px solid var(--green);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; }
+    .action-btn.secondary {
+      background: #374151;
+    }
+    .action-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Zoología · Unidad 3: Reproducción y desarrollo (Parte 4 de 5 · Preguntas 151–200)</div>
+      <div class="topbar-stats">
+        <span id="stat-answered">Respondidas: 0 / 50</span>
+        <span id="stat-correct">Aciertos: 0</span>
+        <span id="stat-score">Nota: 0.0 / 10</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <span class="badge">BATERÍA LARGA · BLOQUE 4 DE 5 (PREGUNTAS 151 A 200)</span>
+      <h1>Unidad 3: Reproducción y desarrollo animal — Bilaterales, celoma y organogénesis</h1>
+      <p><strong>Instrucciones:</strong> Responde a las 50 preguntas tipo test de este cuarto bloque. Al marcar una opción, la pregunta quedará bloqueada y se corregirá al instante: en <strong>verde</strong> si aciertas, o en <strong>naranja</strong> si fallas, mostrando la explicación y la <strong>respuesta correcta destacada en azul</strong>.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="summary-card" id="summary-card">
+      <h2>Resultado del Cuestionario (Parte 4 de 5)</h2>
+      <div class="score-big" id="final-score">0.0 / 10</div>
+      <p id="final-detail">Has respondido 0 de 50 preguntas (0 aciertos, 0 fallos).</p>
+      <div class="grade-msg" id="grade-msg">Completa las 50 preguntas para obtener tu calificación final y valoración detallada.</div>
+      <div class="actions">
+        <button class="action-btn" onclick="downloadTxtResults()">Descargar informe de resultados (.txt)</button>
+        <button class="action-btn secondary" onclick="downloadSelfHtml()">Descargar cuestionario (.html)</button>
+        <button class="action-btn outline" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"num": 151, "q": "¿Cuál es el criterio embrionario clásico que diferencia originalmente a los animales «protóstomos» de los «deuteróstomos»?", "options": ["El tipo de fecundación: todos los protóstomos tienen fecundación externa y todos los deuteróstomos tienen fecundación interna.", "El destino del blastoporo embrionario: en los protóstomos origina la boca (o boca y ano por cierre alargado), mientras que en los deuteróstomos origina el ano y la boca se abre secundariamente en el extremo opuesto.", "El número de hojas embrionarias: los protóstomos son siempre diblásticos y los deuteróstomos son exclusivamente triblásticos.", "La presencia de tejido nervioso: los protóstomos carecen por completo de neuronas y los deuteróstomos poseen dos encéfalos dorsales."], "correct": 1, "explanation": "Etimológicamente, «protóstomo» significa 'primera boca' (blastoporo → boca) y «deuteróstomo» significa 'segunda boca' (blastoporo → ano, formándose la boca por neoformación)."}, {"num": 152, "q": "¿Qué combinación de caracteres embrionarios caracteriza típicamente al desarrollo de los «protóstomos» tradicionales?", "options": ["Segmentación superficial sincitial, ausencia de hojas embrionarias, esqueleto interno calcáreo y notocorda dorsal.", "Segmentación rotacional, ausencia de blastoporo, simetría pentarradial primaria y hendiduras faríngeas.", "Segmentación radial, desarrollo regulativo indeterminado, celoma por enterocelia y tubo nervioso dorsal hueco.", "Segmentación espiral, desarrollo determinado (en mosaico), formación del celoma por esquizocelia y sistema nervioso central con cordones longitudinales ventrales."], "correct": 3, "explanation": "Los protóstomos clásicos (como anélidos y moluscos) reúnen segmentación espiral determinada, esquizocelia a partir del blastómero 4d y cadena nerviosa ventral."}, {"num": 153, "q": "¿Qué conjunto de rasgos embrionarios define clásicamente a los «deuteróstomos» (equinodermos, hemicordados y cordados)?", "options": ["Segmentación radial, desarrollo indeterminado (regulativo), formación del celoma por enterocelia y origen secundario de la boca lejos del blastoporo.", "Segmentación discoidal obligatoria en todos sus grupos, celoma derivado del blastocele y muda cuticular por ecdisona.", "Ausencia total de mesodermo, simetría exclusivamente esférica y digestión exclusivamente intracelular.", "Segmentación espiral con cuartetos de micrómeros, desarrollo en mosaico, esquizocelia y larva trocófora."], "correct": 0, "explanation": "Los deuteróstomos comparten la apertura secundaria de la boca, segmentación radial regulativa y enterocelia como patrón ancestral."}, {"num": 154, "q": "¿Qué ocurre durante el desarrollo de muchos protóstomos cuando el blastoporo embrionario se alarga y se cierra parcialmente por su zona media?", "options": ["Los dos extremos abiertos restantes del blastoporo alargado originan simultáneamente la boca en el extremo anterior y el ano en el extremo posterior (anfistomía).", "El cierre medio divide el embrión en dos gemelos idénticos unidos por la región dorsal.", "Los dos extremos abiertos se transforman en las hendiduras branquiales de la faringe.", "El blastoporo se cierra herméticamente y el animal adulto carece de tubo digestivo con aberturas."], "correct": 0, "explanation": "En varios protóstomos (como poliquetos y onicóforos), el blastoporo en hendidura se fusiona en el centro dejando abierta la boca delante y el ano detrás."}, {"num": 155, "q": "¿Cómo se clasifican actualmente los grandes clados de animales protóstomos según la filogenia molecular y morfológica?", "options": ["En «Poríferos» (animales sin tejidos) y «Cnidarios» (animales diblásticos con simetría radial).", "En «Enterocelomados» (artrópodos y moluscos) y «Esquizocelomados» (equinodermos y vertebrados).", "En dos grandes superfilos: «Lofotrocozoos» (con larva trocófora o lofóforo, como moluscos, anélidos y platelmintos) y «Ecdisozoos» (animales con cutícula que crecen mediante mudas o ecdisis, como artrópodos y nematodos).", "En «Acelomados» (todos los invertebrados marinos) y «Amniotas» (todos los animales terrestres)."], "correct": 2, "explanation": "La clasificación moderna divide los protóstomos en Spiralia/Lophotrochozoa y Ecdysozoa (caracterizados por la muda periódica de su exoesqueleto cuticular)."}, {"num": 156, "q": "¿Qué distingue a las larvas ciliadas características de los protóstomos lofotrocozoos frente a las de los deuteróstomos marinos?", "options": ["Las larvas de los lofotrocozoos carecen por completo de aparato digestivo y las de los deuteróstomos poseen caparazón quitinoso articulado.", "No existe ninguna diferencia morfológica ni en la disposición de los cilios entre las larvas de ambos grupos.", "Los lofotrocozoos tienen larva nauplio con tres pares de apéndices y los deuteróstomos tienen larva plánula diblástica.", "Los lofotrocozoos presentan típicamente una larva «trocófora» con banda ciliada preoral (prototroca) y células monociliadas, mientras que los deuteróstomos presentan larvas tipo «dipleúrula» o «tornaria» con bandas ciliadas circumorales."], "correct": 3, "explanation": "La larva trocófora (típica de moluscos y anélidos) y la larva dipleúrula (ancestral de equinodermos y hemicordados) reflejan dos arquitecturas larvarias divergentes."}, {"num": 157, "q": "¿Qué define estructuralmente a un animal triblástico «acelomado» (como los platelmintos)?", "options": ["Posee una amplia cavidad celómica llena de líquido y revestida íntegramente por peritoneo mesodérmico.", "Presenta únicamente dos hojas embrionarias (ectodermo y endodermo) sin ningún derivado mesodérmico.", "Carece de cavidad corporal interna entre la pared del cuerpo (ectodermo y musculatura) y el tubo digestivo (endodermo), estando dicho espacio relleno por un tejido conjuntivo mesodérmico macizo denominado parénquima.", "Tiene una cavidad derivada del blastocele rodeada de ectodermo por fuera y endodermo por dentro."], "correct": 2, "explanation": "En los acelomados el mesodermo forma un relleno celular compacto (parénquima o mesénquima) sin dejar espacio hueco alrededor del intestino."}, {"num": 158, "q": "¿Cómo se organiza la cavidad corporal en un animal «pseudocelomado» (o blastocelomado, como los nematodos y rotíferos)?", "options": ["Presenta una cavidad llena de líquido derivada de la persistencia del blastocele embrionario, delimitada externamente por mesodermo muscular e internamente por el endodermo del tubo digestivo, sin revestimiento peritoneal completo.", "Posee una cavidad excavada íntegramente en el interior del mesodermo y suspendida por mesenterios dobles.", "Carece de cualquier cavidad interna porque el blastocele se oblitera por completo con células cartilaginosas.", "Su cavidad corporal deriva del interior del tubo neural dorsal dilatado a lo largo del tronco."], "correct": 0, "explanation": "El pseudoceloma (blastoceloma) no está rodeado por epitelio mesodérmico (peritoneo) por su cara interna, dejando los órganos internos bañados directamente en el líquido celómico."}, {"num": 159, "q": "¿Qué requisitos anatómicos y embrionarios definen a un «celoma verdadero» (euceloma)?", "options": ["Es una cavidad corporal secundaria formada en el seno del mesodermo, completamente revestida por un epitelio mesodérmico (peritoneo) y con los órganos internos suspendidos mediante repliegues llamados mesenterios.", "Es una cavidad exclusiva de los animales diblásticos que comunica siempre con el exterior por el ósculo.", "Es el blastocele persistente revestido por una capa externa de ectodermo y una interna de endodermo.", "Es cualquier espacio hueco del cuerpo, incluida la luz del tubo digestivo y las cámaras del corazón."], "correct": 0, "explanation": "El celoma verdadero está delimitado en todas sus caras por tejido mesodérmico (hojas parietal y visceral del peritoneo), lo que permite fijar y sostener los órganos mediante mesenterios."}, {"num": 160, "q": "¿En qué consiste el mecanismo de formación del celoma denominado «esquizocelia»?", "options": ["En la evaginación de bolsas laterales huecas desde la pared del arquénteron endodérmico que luego se estrangulan.", "En la aparición de una hendidura o ahondamiento interno dentro de bandas macizas de mesodermo (originadas típicamente a partir del blastómero 4d cerca del blastoporo) que se expande formando la cavidad celómica.", "En la invaginación directa del ectodermo dorsal para constituir un tubo hueco relleno de líquido.", "En la fusión de varios blastoceles pertenecientes a distintos embriones dentro de la misma cápsula ovígera."], "correct": 1, "explanation": "En la esquizocelia («división de cavidad»), el celoma surge por separación celular y cavitación en el interior de masas mesodérmicas inicialmente sólidas."}, {"num": 161, "q": "¿Cómo se forma el celoma mediante «enterocelia» en los deuteróstomos típicos?", "options": ["El ectodermo superficial se pliega hacia adentro formando vesículas independientes llenas de vitelo.", "Dos células teloblásticas situadas junto al labio ventral del blastoporo proliferan formando cordones macizos que luego se ahuecan.", "El blastocele se divide mediante tabiques quitinosos transversales sin intervención del arquénteron.", "La pared endodérmica del arquénteron emite evaginaciones o bolsas laterales hacia el blastocele que posteriormente se estrangulan y se independizan como sacos mesodérmicos huecos (bolsas celómicas)."], "correct": 3, "explanation": "En la enterocelia («cavidad a partir del intestino»), el mesodermo y la cavidad celómica nacen simultáneamente como evaginaciones saculares del arquénteron."}, {"num": 162, "q": "¿Cuál de las siguientes afirmaciones sobre las funciones biológicas del celoma en los animales bilaterales es correcta?", "options": ["Sustituye por completo al sistema nervioso central en la transmisión rápida de impulsos eléctricos.", "Su única función es almacenar reservas sólidas de almidón y celulosa durante la hibernación del adulto.", "Actúa como esqueleto hidrostático eficaz, proporciona espacio para el crecimiento y movimiento independiente de las vísceras respecto a la pared corporal y facilita el transporte interno de sustancias y gametos.", "Impide cualquier movimiento peristáltico del tubo digestivo al soldar el intestino directamente a la epidermis."], "correct": 2, "explanation": "La adquisición del celoma supuso una ventaja evolutiva decisiva: permitió independizar la motilidad visceral de la locomotora y proporcionó un hidrostato deformable."}, {"num": 163, "q": "¿Qué papel desempeña el blastómero «4d» (mesentoblasto) en la embriogénesis de los protóstomos con segmentación espiral?", "options": ["Origina exclusivamente la placa neural dorsal y las células pigmentarias de la epidermis.", "Forma el revestimiento ciliado del arquénteron en los equinodermos y vertebrados.", "Degenera por apoptosis antes de la primera división ecuatorial para nutrir al polo animal.", "Se internaliza durante la gastrulación y prolifera formando las dos bandas teloblásticas mesodérmicas que darán origen al mesodermo y al celoma por esquizocelia."], "correct": 3, "explanation": "En la segmentación espiral, el cuarto cuarteto de micrómeros contiene la célula 4d, fuente principal del endomesodermo esquizocélico."}, {"num": 164, "q": "¿Qué son los «mesenterios» en la anatomía de un animal eucelomado?", "options": ["Láminas dobles de peritoneo mesodérmico que conectan el peritoneo parietal con el peritoneo visceral, manteniendo suspendidos y vascularizados los órganos en el interior del celoma.", "Poros excretores ciliados que comunican directamente la luz del estómago con el exterior del cuerpo.", "Cordones nerviosos periféricos que inervan exclusivamente los receptores olfativos de las antenas.", "Placas calcáreas articuladas que recubren la superficie dorsal de los moluscos poliplacóforos."], "correct": 0, "explanation": "Al rodear el tubo digestivo desde ambos lados, las bolsas celómicas se adosan dorsal y ventralmente formando los mesenterios de sostén."}, {"num": 165, "q": "¿Qué diferencia existe entre el «peritoneo parietal» (somático) y el «peritoneo visceral» (esplácnico)?", "options": ["El peritoneo parietal forma el esmalte dentario y el peritoneo visceral constituye la médula espinal.", "El peritoneo parietal solo aparece en animales acelomados y el visceral en animales diblásticos.", "El peritoneo parietal es de origen endodérmico y el peritoneo visceral es de origen exclusivamente ectodérmico.", "El peritoneo parietal reviste la cara interna de la pared corporal muscular, mientras que el peritoneo visceral recubre la superficie externa del tubo digestivo y de los órganos celómicos."], "correct": 3, "explanation": "Ambos epitelios celómicos son continuos entre sí a través de los mesenterios y delimitan el espacio lleno de líquido celómico."}, {"num": 166, "q": "¿Qué es un «hemocele» y en qué grupos animales sustituye funcionalmente al celoma como cavidad principal del cuerpo?", "options": ["Es una cavidad llena de aire que permite flotar a los peces óseos y sustituye a los pulmones en anfibios.", "Es el interior hueco de la notocorda dorsal de los cefalocordados adultos.", "Es el parénquima macizo de los platelmintos cargado de células flameantes protonefridiales.", "Es una cavidad sanguínea derivada del blastocele persistente llena de hemolinfa, propia de animales con sistema circulatorio abierto como artrópodos y la mayoría de moluscos, donde el celoma queda reducido a pequeñas cavidades (gonadal, pericárdica o excretora)."], "correct": 3, "explanation": "Aunque artrópodos y moluscos son filogenéticamente eucelomados, su cavidad corporal amplia es un hemocele vinculado al sistema circulatorio abierto."}, {"num": 167, "q": "¿Qué relación evolutiva existe entre la «metamería» (segmentación corporal) y el celoma en grupos como los anélidos?", "options": ["Cada metámero posee un blastoporo independiente que actúa como boca individual para cada segmento.", "El celoma se divide mediante tabiques transversales (septos) en compartimentos seriados independientes que contienen órganos repetidos (nefridios, ganglios, vasos) y permiten ondas localizadas de contracción hidrostática.", "La metamería celómica es exclusiva de las esponjas calcáreas y los cnidarios sésiles.", "La metamería elimina por completo el celoma transformando todo el tronco en un tubo rígido de quitina sin articulaciones."], "correct": 1, "explanation": "La compartimentación del celoma mediante septos mejora enormemente la eficacia locomotora del esqueleto hidrostático en animales excavadores como los anélidos."}, {"num": 168, "q": "¿Cuál es la diferencia fundamental entre los órganos excretores denominados «protonefridios» y «metanefridios» en relación con la cavidad corporal?", "options": ["Los protonefridios son exclusivos de vertebrados amniotas y los metanefridios solo existen en cnidarios.", "Los protonefridios son túbulos cerrados internamente (con células flamígeras o solenocitos) típicos de acelomados y pseudocelomados, mientras que los metanefridios se abren al celoma mediante un embudo ciliado (nefrostoma) típico de eucelomados.", "Los protonefridios expulsan únicamente oxígeno gaseoso y los metanefridios digieren proteínas sólidas.", "Ambos tipos de órganos desembocan siempre en el interior del tubo neural dorsal."], "correct": 1, "explanation": "La presencia de un celoma verdadero permite que el líquido celómico sea recogido directamente por el nefrostoma abierto de un metanefridio."}, {"num": 169, "q": "¿Qué diferencia existe en la disposición arquitectónica del sistema nervioso central entre la mayoría de protóstomos y los cordados (deuteróstomos)?", "options": ["Los protóstomos presentan el encéfalo en el extremo posterior del ano y los cordados en la región ventral del abdomen.", "Ambos grupos carecen de sistema nervioso central y coordinan sus movimientos exclusivamente mediante hormonas.", "Los protóstomos tienen un tubo nervioso dorsal hueco con líquido cefalorraquídeo y los cordados tienen una red difusa sin ganglios.", "Los protóstomos poseen ganglios cerebroides dorsales conectados a uno o dos cordones nerviosos longitudinales ventrales y macizos, mientras que los cordados poseen un tubo nervioso dorsal y hueco."], "correct": 3, "explanation": "La inversión del eje dorsoventral entre protóstomos (cordón nervioso ventral macizo) y cordados (tubo neural dorsal hueco) es uno de los rasgos clave de la anatomía comparada."}, {"num": 170, "q": "¿Por qué los nematodos se consideran hoy ecdisozoos a pesar de poseer una cavidad corporal de tipo pseudoceloma?", "options": ["Porque poseen una larva trocófora ciliada idéntica a la de los moluscos gasterópodos.", "Porque desarrollan su celoma por enterocelia a partir de cinco pares de bolsas del arquénteron.", "Porque los datos moleculares y morfológicos demuestran que comparten con los artrópodos una cutícula externa trilaminar que mudan periódicamente (ecdisis) y la ausencia de cilios locomotores externos.", "Porque presentan segmentación radial indeterminada y hendiduras faríngeas branquiales."], "correct": 2, "explanation": "El tipo de cavidad corporal (acelomado, pseudocelomado, celomado) refleja grados de organización funcional, mientras que la muda cuticular define el clado monofilético Ecdysozoa."}, {"num": 171, "q": "¿Qué tres regiones celómicas seriadas (arquimería) caracterizan típicamente al plan corporal ancestral de los deuteróstomos (como hemicordados y larvas de equinodermos)?", "options": ["Procele (en el protosoma), mesocele (en el mesosoma) y metacele (en el metasoma), formados por enterocelia.", "Esclerotomo, miotomo y dermatomo, derivados exclusivamente del ectodermo superficial.", "Estomodeo, mesodeo y proctodeo, revestidos todos ellos por cutícula quitinosa.", "Epiblasto, hipoblasto y trofoblasto, originados por compactación en el útero."], "correct": 0, "explanation": "La organización trimérica o arquimérica del celoma (procele, mesocele, metacele) es un rasgo diagnóstico fundamental de los deuteróstomos basales."}, {"num": 172, "q": "¿Por qué en los animales acelomados de gran tamaño (como las tenias o planarias terrestres) el cuerpo suele ser muy aplanado dorsoventralmente?", "options": ["Porque el blastocele permanece lleno de gas comprimido que expande el cuerpo lateralmente.", "Porque al carecer de cavidad celómica y de sistema circulatorio que transporten oxígeno y nutrientes por convección, todas las células deben mantenerse cerca de la superficie o del intestino ramificado para permitir la difusión.", "Porque carecen por completo de fibras musculares dorsoventrales y transversales.", "Porque el peso de su esqueleto interno de fosfato cálcico aplasta los tejidos contra el sustrato."], "correct": 1, "explanation": "Las limitaciones físicas de la difusión condicionan la morfología aplanada de los acelomados de mayor tamaño."}, {"num": 173, "q": "¿Qué significa que un animal posea un «tubo digestivo completo» frente a un «tubo digestivo incompleto» (en saco ciego)?", "options": ["El tubo digestivo completo carece de enzimas hidrolíticas y realiza únicamente fotosíntesis.", "El tubo digestivo completo solo existe en animales diblásticos y el incompleto es exclusivo de los vertebrados.", "El tubo digestivo completo está revestido enteramente por ectodermo cuticular y el incompleto por tejido óseo.", "El tubo digestivo completo posee dos aberturas (boca y ano) que permiten el tránsito unidireccional y la especialización regional del alimento, mientras que el incompleto tiene una única abertura que funciona como boca y ano."], "correct": 3, "explanation": "La presencia de boca y ano independientes (consolidada en los bilaterales) permite procesar alimento de manera continua y secuencial."}, {"num": 174, "q": "¿Cuál es la diferencia en la composición del esqueleto entre protóstomos típicos y equinodermos (deuteróstomos)?", "options": ["El esqueleto de ambos grupos se forma siempre a partir del endodermo del tubo digestivo posterior.", "Los protóstomos suelen presentar exoesqueletos externos secretados por la epidermis (quitina, carbonato cálcico), mientras que los equinodermos poseen un endoesqueleto mesodérmico de osículos calcáreos recubierto por epidermis.", "Ningún protóstomo ni ningún deuteróstomo posee estructuras esqueléticas mineralizadas.", "Los protóstomos tienen endoesqueleto cartilaginoso interno y los equinodermos tienen exoesqueleto de quitina que mudan cada semana."], "correct": 1, "explanation": "La naturaleza mesodérmica interna del esqueleto (estereoma en equinodermos, cartílago/hueso en vertebrados) es un rasgo recurrente en deuteróstomos."}, {"num": 175, "q": "¿Qué papel evolutivo desempeña el «lofóforo» en grupos de lofotrocozoos como briozoos, braquiópodos y foronídeos?", "options": ["Es una vesícula sensorial llena de estatolitos situada dentro del tubo neural dorsal.", "Es una corona o pliegue de tentáculos ciliados que rodean la boca (pero no el ano) con extensión celómica interna, especializada en la alimentación suspensívora y el intercambio gaseoso.", "Es una glándula digestiva endodérmica homóloga al hígado de los mamíferos.", "Es un órgano copulador quitinoso situado en el extremo posterior del abdomen de los insectos."], "correct": 1, "explanation": "El lofóforo (junto con la larva trocófora) da nombre al superfilo Lophotrochozoa."}, {"num": 176, "q": "¿En qué consiste la etapa de «organogénesis» que sigue inmediatamente a la gastrulación?", "options": ["Es la fase de divisiones mitóticas rápidas sin crecimiento que transforma el cigoto en una mórula maciza.", "Es la etapa en la que las tres hojas embrionarias desaparecen para volver a formar un blastocisto indiferenciado.", "Es el proceso de fusión de los pronúcleos masculino y femenino antes de la primera división de segmentación.", "Es la fase en la que las tres hojas embrionarias (ectodermo, mesodermo y endodermo) interactúan, se pliegan, segregan y diferencian para formar los esbozos de los distintos tejidos, órganos y aparatos del embrión."], "correct": 3, "explanation": "Una vez situadas las tres hojas germinales mediante la gastrulación, la organogénesis modela los órganos funcionales mediante inducción y diferenciación celular."}, {"num": 177, "q": "¿Qué fenómeno embriológico se denomina «inducción embrionaria»?", "options": ["La ruptura enzimática de la zona pelúcida antes de la implantación en el útero.", "La expulsión mecánica de los cuerpos polares durante la maduración del ovocito primario.", "La duplicación semiconservativa del ADN durante la fase S del ciclo celular de la blástula.", "La comunicación intercelular mediante señales químicas o contacto directo por la cual un tejido embrionario (inductor) dirige o modifica el destino de diferenciación de un tejido vecino competente (inducido)."], "correct": 3, "explanation": "La organogénesis avanza mediante cascadas de inducción recíproca (como la notocorda induciendo al ectodermo a formar el tubo neural)."}, {"num": 178, "q": "¿Qué significa que un tejido embrionario sea «competente» durante un proceso de inducción?", "options": ["Que posee los receptores moleculares y la maquinaria intracelular necesarios para responder a una señal inductiva concreta dentro de una ventana temporal determinada.", "Que ya ha perdido por completo su núcleo y no puede transcribir ningún gen nuevo.", "Que se divide por meiosis reduccional para generar gametos funcionales en el embrión temprano.", "Que compite nutricionalmente con otros embriones dentro del útero hasta eliminarlos por fagocitosis."], "correct": 0, "explanation": "La inducción requiere tanto un tejido inductor activo como un tejido receptor competente capaz de interpretar la señal."}, {"num": 179, "q": "¿Cómo se desarrolla el proceso de «neurulación primaria» en los embriones de vertebrados?", "options": ["La notocorda induce al ectodermo dorsal suprayacente a engrosarse formando la placa neural; sus bordes se elevan (pliegues neurales) delimitando un surco neural que finalmente se cierra dorsalmente originando el tubo neural hueco.", "Las células del mesodermo lateral migran hacia la superficie externa para originar la epidermis y el encéfalo.", "El endodermo del arquénteron se evagina dorsalmente formando un cordón macizo que luego se calcifica.", "El blastocele se alarga longitudinalmente y se transforma directamente en la médula espinal."], "correct": 0, "explanation": "La neurulación primaria convierte una lámina plana de neuroectodermo dorsal (placa neural) en un cilindro hueco interno (tubo neural) cubierto por ectodermo epidérmico."}, {"num": 180, "q": "¿Qué estructuras del sistema nervioso adulto derivan respectivamente de la región anterior y de la región posterior del tubo neural?", "options": ["La región anterior origina los ganglios espinales periféricos y la región posterior origina la retina y el cristalino.", "La región anterior forma los riñones metanéfricos y la región posterior forma la musculatura cardíaca.", "La región anterior se dilata formando las vesículas encefálicas (encéfalo: prosencéfalo, mesencéfalo y rombencéfalo), mientras que la región posterior origina la médula espinal.", "La región anterior origina la notocorda definitiva y la región posterior origina el tubo digestivo."], "correct": 2, "explanation": "El tubo neural constituye el esbozo del sistema nervioso central: encéfalo cefálicamente y médula espinal caudalmente."}, {"num": 181, "q": "¿Qué son los «neuroporos anterior y posterior» durante el cierre del tubo neural de los vertebrados?", "options": ["Son las aberturas transitorias situadas en los extremos cefálico y caudal del tubo neural que comunican temporalmente su luz con la cavidad amniótica antes de cerrarse por completo.", "Son los dos orificios por donde entran los espermatozoides a través de la membrana vitelina.", "Son las hendiduras branquiales permanentes de los peces cartilaginosos adultos.", "Son los conductos excretores de los somitos mesodérmicos hacia el celoma."], "correct": 0, "explanation": "El cierre del tubo neural comienza en la región cervical y progresa hacia ambos extremos hasta sellar los neuroporos anterior y posterior; su fallo produce defectos como anencefalia o espina bífida."}, {"num": 182, "q": "¿Por qué se considera a la «cresta neural» de los vertebrados como una «cuarta hoja embrionaria»?", "options": ["Porque origina exclusivamente el epitelio absorbente del intestino delgado y los alvéolos pulmonares.", "Porque permanece inmóvil en el polo vegetal formando las reservas de vitelo del huevo.", "Porque aparece únicamente en animales diblásticos como cnidarios y ctenóforos antes de formarse el endodermo.", "Porque sus células, originadas en el borde entre el neuroectodermo y el ectodermo epidérmico, experimentan transición epitelio-mesénquima, migran ampliamente por todo el embrión y originan una extraordinaria diversidad de tejidos (neuronas periféricas, glía, melanocitos, médula suprarrenal, cartílago y hueso craneofacial)."], "correct": 3, "explanation": "La cresta neural es una innovación exclusiva de los vertebrados con pluripotencialidad y capacidad migratoria excepcionales."}, {"num": 183, "q": "¿Qué funciones embrionarias y evolutivas cumple la «notocorda» (derivada del cordomesodermo) en los cordados?", "options": ["Actúa como eje esquelético longitudinal flexible del embrión, induce la formación del tubo neural en el ectodermo dorsal y en los mamíferos adultos persiste como el núcleo pulposo de los discos intervertebrales.", "Origina el epitelio del estómago y las glándulas salivales mediante evaginación del endodermo.", "Constituye la cavidad pericárdica donde late el corazón embrionario.", "Forma la epidermis cornificada y las plumas o pelos de los vertebrados amniotas."], "correct": 0, "explanation": "La notocorda es el carácter diagnóstico que da nombre al filo Chordata, sirviendo tanto de soporte mecánico como de centro señalizador dorsal."}, {"num": 184, "q": "¿En qué grandes regiones se organiza el mesodermo de un embrión de vertebrado a ambos lados de la notocorda?", "options": ["En trofoblasto, embrioblasto y zona pelúcida.", "En placa neural, surco neural y cresta neural.", "En mesodermo paraxial (que forma los somitos), mesodermo intermedio (sistema urogenital) y mesodermo lateral (hojas somática y esplácnica que delimitan el celoma).", "En estomodeo, arquénteron y proctodeo."], "correct": 2, "explanation": "De medial a lateral, el mesodermo de vertebrados se regionaliza en cordomesodermo (central), mesodermo paraxial, mesodermo intermedio y mesodermo lateral."}, {"num": 185, "q": "¿Qué son los «somitos» y en qué tres compartimentos tisulares se diferencian?", "options": ["Son células germinales primordiales que migran desde el saco vitelino hasta los ovarios o testículos.", "Son vesículas encefálicas del tubo neural anterior que originan el telencéfalo, el cerebelo y el bulbo raquídeo.", "Son bolsas endodérmicas de la faringe que originan los pulmones, el hígado y el páncreas.", "Son bloques segmentados (metaméricos) de mesodermo paraxial situados a ambos lados del tubo neural que se subdividen en «esclerotomo» (vértebras y costillas), «miotomo» (musculatura esquelética) y «dermatomo» (dermis dorsal)."], "correct": 3, "explanation": "Los somitos establecen la organización metamérica del tronco de los vertebrados, originando el esqueleto axial, los músculos esqueléticos y la dermis dorsal."}, {"num": 186, "q": "¿Qué estructuras anatómicas derivan específicamente del «esclerotomo» de los somitos?", "options": ["La epidermis superficial y los receptores táctiles de la piel.", "Las vértebras de la columna vertebral y las costillas.", "Los alvéolos pulmonares y los conductos pancreáticos.", "La retina neural y el nervio óptico."], "correct": 1, "explanation": "Las células mesenquimáticas del esclerotomo migran alrededor de la notocorda y del tubo neural para condensarse y formar el esqueleto axial."}, {"num": 187, "q": "¿Qué sistemas orgánicos derivan principalmente del «mesodermo intermedio» en los vertebrados?", "options": ["El revestimiento epitelial de la tráquea, los bronquios y el intestino delgado.", "Los huesos del cráneo facial y los melanocitos de la epidermis.", "El sistema excretor (los riñones embrionarios y definitivos: pronefros, mesonefros y metanefros) y gran parte del aparato reproductor (conductos genitales y componentes somáticos de las gónadas).", "El encéfalo, la médula espinal y los ganglios sensitivos craneales."], "correct": 2, "explanation": "El mesodermo intermedio (cresta urogenital) conecta los somitos con la placa lateral y origina los órganos urinarios y genitales."}, {"num": 188, "q": "¿Cómo se divide el «mesodermo lateral» y qué estructuras origina cada una de sus dos hojas?", "options": ["Se divide en placa neural (que origina el encéfalo) y notocorda (que origina el tubo digestivo).", "Se fragmenta en cuerpos polares que son expulsados fuera de la membrana de fecundación.", "Se escinde en «hoja somática» (junto al ectodermo forma la somatopleura: pared lateral/ventral del cuerpo y extremidades) y «hoja esplácnica» (junto al endodermo forma la esplacnopleura: corazón, vasos sanguíneos y musculatura lisa visceral).", "Se separa en micrómeros animales (flagelados) y macrómeros vegetales (cargados de vitelo)."], "correct": 2, "explanation": "La cavitación del mesodermo lateral crea el celoma embrionario entre la somatopleura externa y la esplacnopleura interna."}, {"num": 189, "q": "¿Cuál es el origen embrionario del corazón y de los principales vasos sanguíneos en los vertebrados?", "options": ["Derivan del mesodermo esplácnico (esplacnopleura) del mesodermo lateral.", "Derivan del neuroectodermo de la placa neural dorsal.", "Derivan exclusivamente del trofoblasto placentario.", "Derivan del endodermo que reviste la luz del intestino posterior."], "correct": 0, "explanation": "El sistema cardiovascular (corazón, endotelio vascular y células sanguíneas) tiene origen mesodérmico esplácnico."}, {"num": 190, "q": "¿De qué hoja embrionaria se originan las «placodas ectodérmicas» (ótica, óptica/cristaliniana y olfativa) de la cabeza de los vertebrados?", "options": ["Del mesodermo intermedio de la región renal.", "Del ectodermo superficial cefálico, mediante engrosamientos inducidos por el tubo neural y el mesénquima subyacente para formar el oído interno, el cristalino y el epitelio olfativo.", "Del esclerotomo de los somitos caudales.", "Del endodermo de las bolsas faríngeas posteriores."], "correct": 1, "explanation": "Las placodas neurogénicas y sensoriales son engrosamientos especializados del ectodermo cefálico que colaboran con la cresta neural en la formación de los órganos de los sentidos."}, {"num": 191, "q": "¿Qué estructuras del adulto derivan del «endodermo» durante la organogénesis de los vertebrados?", "options": ["El epitelio de revestimiento del tubo digestivo medio, el parénquima secretor del hígado y el páncreas, el revestimiento interno de las vías respiratorias (tráquea, bronquios, pulmones) y el epitelio de las bolsas faríngeas (tiroides, paratiroides, timo).", "La musculatura estriada de las extremidades, las vértebras, los riñones y el corazón.", "La epidermis cutánea, el pelo, las plumas, las uñas y el sistema nervioso central.", "La notocorda dorsal y las células de Schwann de los nervios periféricos."], "correct": 0, "explanation": "El tubo endodérmico primitivo emite yemas y evaginaciones que forman tanto las glándulas digestivas anejas como el aparato respiratorio y glándulas faríngeas."}, {"num": 192, "q": "¿Cuál es la diferencia en el origen embrionario entre la «epidermis» y la «dermis» de la piel de los vertebrados?", "options": ["Ambas capas derivan íntegramente del endodermo del intestino anterior.", "La epidermis es de origen paterno y la dermis es exclusivamente de origen materno.", "La epidermis deriva del ectodermo superficial, mientras que la dermis (tejido conjuntivo vascularizado subyacente) deriva del mesodermo (dermatomo de los somitos, mesodermo lateral y cresta neural en la cara).", "La epidermis deriva del mesodermo intermedio y la dermis deriva del tubo neural."], "correct": 2, "explanation": "La piel es un órgano compuesto en el que el epitelio protector (epidermis) es ectodérmico y el soporte conjuntivo-vascular (dermis) es mesodérmico."}, {"num": 193, "q": "¿Qué papel desempeña la «apoptosis» (muerte celular programada) durante la organogénesis?", "options": ["Provoca la explosión necrótica descontrolada de todo el embrión impidiendo la formación de órganos.", "Impide la fusión de los pliegues neurales dejando abierto el tubo neural en todos los vertebrados.", "Esculpe estructuras anatómicas eliminando tejidos transitorios (como las membranas interdigitales para separar los dedos, la cola larvaria en la metamorfosis de anuros o neuronas sobrantes).", "Sustituye a la mitosis como mecanismo principal para aumentar el número de células durante la segmentación."], "correct": 2, "explanation": "La apoptosis es un mecanismo morfogenético esencial y genéticamente regulado para modelar cavidades, conductos y extremidades."}, {"num": 194, "q": "¿Cuál es la función de los «genes Hox» (genes homeóticos) durante la organogénesis de los animales bilaterales?", "options": ["Regulan exclusivamente la apertura y cierre de los estomas en las plantas terrestres.", "Codifican factores de transcripción con homeodominio que especifican la identidad posicional de los distintos segmentos o regiones a lo largo del eje anteroposterior del cuerpo.", "Degradan la cubierta vitelina del huevo durante la reacción acrosómica del espermatozoide.", "Sintetizan las proteínas estructurales del vitelo dentro de los ovocitos primarios."], "correct": 1, "explanation": "Los genes Hox presentan colinealidad espacial y temporal, determinando qué estructuras se desarrollarán en cada nivel anteroposterior."}, {"num": 195, "q": "¿Qué son los «anexos embrionarios» (membranas extraembrionarias) y qué grupo de vertebrados los desarrolló como adaptación clave a la vida terrestre?", "options": ["Son glándulas venenosas ectodérmicas presentes únicamente en los anfibios urodelos.", "Son estructuras membranosas derivadas del embrión pero externas a su cuerpo (amnios, corion, saco vitelino y alantoides) que le proporcionan nutrición, respiración, excreción y protección hídrica, características de los «amniotas» (reptiles, aves y mamíferos).", "Son las cubiertas calcáreas inorgánicas secretadas por el ovario de los equinodermos.", "Son apéndices locomotores articulados exclusivos de las larvas acuáticas de los peces cartilaginosos."], "correct": 1, "explanation": "La aparición del huevo amniótico con sus cuatro membranas extraembrionarias independizó la reproducción de los vertebrados del medio acuático."}, {"num": 196, "q": "¿Qué función cumple el «amnios» en el desarrollo de reptiles, aves y mamíferos?", "options": ["Digiere enzimáticamente la cáscara calcárea externa para liberar calcio hacia el tubo neural.", "Almacena los desechos nitrogenados insolubles en forma de cristales de ácido úrico.", "Rodea directamente al embrión formando la cavidad amniótica llena de líquido amniótico, que lo protege frente a la desecación, los traumatismos mecánicos y las adherencias.", "Constituye el revestimiento epitelial interno del estómago y del intestino delgado."], "correct": 2, "explanation": "El amnios crea un «estanque acuático privado» alrededor del embrión terrestre."}, {"num": 197, "q": "¿Qué función desempeña el «alantoides» en los embriones de aves y reptiles frente a los mamíferos placentarios?", "options": ["En ambos grupos actúa exclusivamente como cámara de aire aislante en el polo romo del huevo.", "En aves y reptiles almacena desechos nitrogenados (ácido úrico) y se fusiona con el corion (membrana corioalantoidea) para el intercambio respiratorio; en mamíferos euterios forma los vasos sanguíneos del cordón umbilical y la placenta.", "En aves y reptiles origina el sistema nervioso central y en mamíferos forma los huesos del cráneo.", "En aves y reptiles produce leche materna y en mamíferos sintetiza la cáscara calcárea."], "correct": 1, "explanation": "El alantoides surge como una evaginación del intestino posterior endodérmico revestida de mesodermo esplácnico vascularizado."}, {"num": 198, "q": "¿Qué función cumple el «corion» en el huevo cleidoico de aves/reptiles y en los mamíferos euterios?", "options": ["Es la membrana extraembrionaria más externa que rodea al conjunto del embrión y demás anexos; en aves/reptiles media el intercambio gaseoso bajo la cáscara, y en mamíferos forma las vellosidades coriónicas de la placenta.", "Es el esbozo mesodérmico del riñón pronefrótico en los peces agnatos.", "Es la cavidad interna del blastocisto antes de que ocurra la compactación.", "Es el cordón proteico helicoidal que mantiene centrada la yema dentro de la clara del huevo."], "correct": 0, "explanation": "El corion (formado por ectodermo extraembrionario y mesodermo somático) constituye la interfaz externa del sistema embrionario con el ambiente o con el endometrio materno."}, {"num": 199, "q": "¿Qué función conserva el «saco vitelino» en los mamíferos placentarios a pesar de que sus huevos carecen casi por completo de vitelo?", "options": ["Secreta la cáscara calcárea rígida que rodea al feto en el interior del útero.", "Se transforma directamente en el encéfalo anterior y en los nervios ópticos.", "Es el primer lugar donde se originan las células sanguíneas y los vasos primitivos (hematopoyesis embrionaria temprana) y alberga temporalmente a las células germinales primordiales antes de que migren a las gónadas.", "Almacena varios litros de vitelo sólido que alimentan al feto hasta después del destete."], "correct": 2, "explanation": "Aunque perdió su papel nutritivo primario al evolucionar la placenta, el saco vitelino sigue siendo indispensable en mamíferos para la hematopoyesis inicial y la línea germinal."}, {"num": 200, "q": "¿Cómo se forma la «placenta corioalantoidea» de los mamíferos euterios?", "options": ["Por la calcificación de la zona pelúcida alrededor del blastocisto en el interior de la trompa de Falopio.", "Mediante la aposición e interdigitación íntima entre tejidos extraembrionarios fetales (trofoblasto/corion vascularizado por el alantoides) y el endometrio uterino materno, permitiendo el intercambio de gases, nutrientes y desechos sin mezclar directamente ambas sangres.", "Por la fusión directa de los núcleos de las neuronas maternas con los blastómeros del embrioblasto.", "Por la invaginación del intestino posterior materno hacia el interior de la cavidad amniótica."], "correct": 1, "explanation": "La placenta es un órgano mixto (materno-fetal) altamente vascularizado que sustituye las funciones nutritiva, respiratoria y excretora del huevo telolecito."}];
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + idx;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-num">${item.num}.</span> ${item.q}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.id = `opt-${idx}-${optIdx}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]})</span><span>${optText}</span>`;
+          btn.onclick = () => handleAnswer(idx, optIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.id = "fb-" + idx;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIdx, chosenIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = chosenIdx;
+
+      const item = QUESTIONS[qIdx];
+      const isCorrect = chosenIdx === item.correct;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${qIdx}-${i}`);
+        btn.disabled = true;
+        if (i === chosenIdx) {
+          btn.classList.add(isCorrect ? "correct-chosen" : "wrong-chosen");
+        } else if (!isCorrect && i === item.correct) {
+          btn.classList.add("correct-reveal");
+        }
+      }
+
+      const fb = document.getElementById("fb-" + qIdx);
+      if (isCorrect) {
+        fb.className = "feedback ok";
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.className = "feedback err";
+        fb.innerHTML = `<strong>Incorrecto.</strong> Has marcado la opción ${LETTERS[chosenIdx]}. ${item.explanation}<span class="correct-blue">Respuesta correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function getEvaluationMessage(notaNum) {
+      if (notaNum < 5.0) {
+        return {
+          cls: "grade-msg fail",
+          text: "SUSPENDIDO (nota inferior a 5). Debes repasar detenidamente el documento de la Unidad 3 (apartados de celoma, protóstomos/deuteróstomos y organogénesis) antes de volver a realizar el cuestionario."
+        };
+      } else if (notaNum < 6.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados."
+        };
+      } else if (notaNum < 7.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles."
+        };
+      } else if (notaNum < 9.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Notable. Demuestras un buen dominio de la materia."
+        };
+      } else {
+        return {
+          cls: "grade-msg pass",
+          text: "Sobresaliente. Dominas por completo el documento estudiado."
+        };
+      }
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const wrong = answered - correct;
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(notaStr);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-score").textContent = `Nota: ${notaStr} / 10`;
+      document.getElementById("progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      document.getElementById("final-score").textContent = `${notaStr} / 10`;
+      document.getElementById("final-detail").textContent = `Has respondido ${answered} de ${QUESTIONS.length} preguntas (${correct} aciertos, ${wrong} fallos).`;
+
+      const gradeBox = document.getElementById("grade-msg");
+      if (answered === 0) {
+        gradeBox.className = "grade-msg";
+        gradeBox.textContent = "Completa las 50 preguntas para obtener tu calificación final y valoración detallada.";
+      } else {
+        const evalRes = getEvaluationMessage(notaNum);
+        gradeBox.className = evalRes.cls;
+        if (answered < QUESTIONS.length) {
+          gradeBox.textContent = `Progreso actual (${answered}/50): ${evalRes.text}`;
+        } else {
+          gradeBox.textContent = evalRes.text;
+        }
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadTxtResults() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      let lines = [
+        "INFORME DE RESULTADOS - ZOOLOGIA UNIDAD 3: REPRODUCCION Y DESARROLLO (PARTE 4 DE 5 · PREGUNTAS 151-200)",
+        "=====================================================================================================",
+        `Preguntas respondidas: ${answered} / ${QUESTIONS.length}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${answered - correct}`,
+        `Calificacion sobre 10: ${notaStr} / 10`,
+        `Valoracion: ${getEvaluationMessage(parseFloat(notaStr)).text}`,
+        "",
+        "DETALLE POR PREGUNTA:",
+        "---------------------"
+      ];
+      QUESTIONS.forEach((item, idx) => {
+        const ua = userAnswers[idx];
+        const status = ua === null ? "SIN RESPONDER" : (ua === item.correct ? "ACIERTO" : "FALLO");
+        const chosenTxt = ua === null ? "-" : `${LETTERS[ua]}) ${item.options[ua]}`;
+        lines.push(`${item.num}. [${status}] ${item.q}`);
+        lines.push(`   Tu respuesta: ${chosenTxt}`);
+        lines.push(`   Correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad3Parte4.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSelfHtml() {
+      const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad3Parte4.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
