@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Zoología · Unidad 3: Reproducción y desarrollo (Parte 1 de 5 · Preguntas 1-50)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --border: #d1d5db;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-top: 74px;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--primary);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .topbar-stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      max-width: 920px;
+      margin: 6px auto 0;
+      background: rgba(255,255,255,0.25);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+      margin-bottom: 22px;
+    }
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .header-card p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 14px;
+      color: #111827;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--primary);
+    }
+    .opt-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct-chosen .opt-letter {
+      color: var(--green);
+    }
+    .opt-btn.wrong-chosen {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .opt-btn.wrong-chosen .opt-letter {
+      color: var(--orange);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .opt-btn.correct-reveal .opt-letter {
+      color: var(--blue);
+    }
+    .feedback {
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #1b5e20;
+    }
+    .feedback.err {
+      display: block;
+      background: var(--orange-bg);
+      border-left: 4px solid var(--orange);
+      color: #7c2d12;
+    }
+    .correct-blue {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-top: 6px;
+    }
+    .summary-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+    }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .grade-msg {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px auto;
+      max-width: 720px;
+      background: var(--primary-light);
+      color: #102a43;
+    }
+    .grade-msg.fail {
+      background: var(--orange-bg);
+      color: #9a3412;
+      border: 1.5px solid var(--orange);
+    }
+    .grade-msg.pass {
+      background: var(--green-bg);
+      color: #1b5e20;
+      border: 1.5px solid var(--green);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; }
+    .action-btn.secondary {
+      background: #374151;
+    }
+    .action-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">Zoología · Unidad 3: Reproducción y desarrollo (Parte 1 de 5 · Preguntas 1–50)</div>
+      <div class="topbar-stats">
+        <span id="stat-answered">Respondidas: 0 / 50</span>
+        <span id="stat-correct">Aciertos: 0</span>
+        <span id="stat-score">Nota: 0.0 / 10</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <span class="badge">BATERÍA LARGA · BLOQUE 1 DE 5 (PREGUNTAS 1 A 50)</span>
+      <h1>Unidad 3: Reproducción y desarrollo animal — Soma y germen, y Tipos de reproducción</h1>
+      <p><strong>Instrucciones:</strong> Responde a las 50 preguntas tipo test de este primer bloque. Al marcar una opción, la pregunta quedará bloqueada y se corregirá al instante: en <strong>verde</strong> si aciertas, o en <strong>naranja</strong> si fallas, mostrando la explicación y la <strong>respuesta correcta destacada en azul</strong>.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="summary-card" id="summary-card">
+      <h2>Resultado del Cuestionario (Parte 1 de 5)</h2>
+      <div class="score-big" id="final-score">0.0 / 10</div>
+      <p id="final-detail">Has respondido 0 de 50 preguntas (0 aciertos, 0 fallos).</p>
+      <div class="grade-msg" id="grade-msg">Completa las 50 preguntas para obtener tu calificación final y valoración detallada.</div>
+      <div class="actions">
+        <button class="action-btn" onclick="downloadTxtResults()">Descargar informe de resultados (.txt)</button>
+        <button class="action-btn secondary" onclick="downloadSelfHtml()">Descargar cuestionario (.html)</button>
+        <button class="action-btn outline" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"num": 1, "q": "¿Qué biólogo estableció a finales del siglo XIX la separación entre las líneas celulares del soma y del germen?", "options": ["Ernst Haeckel.", "Gregor Mendel.", "Charles Darwin.", "August Weismann."], "correct": 3, "explanation": "A finales del siglo XIX, Weismann distinguió entre las células somáticas (soma) y las células germinales (germen)."}, {"num": 2, "q": "¿Qué importante consecuencia teórica tuvo la separación entre soma y germen propuesta por Weismann?", "options": ["Confirmó que los cambios adquiridos por el soma se transmiten directamente a los gametos.", "Probó que la meiosis ocurre exclusivamente en las células epiteliales del soma.", "Demostró que todos los animales adultos carecen de células germinales.", "Llevó a rechazar la herencia de los caracteres adquiridos."], "correct": 3, "explanation": "Al quedar aislada la línea germinal respecto a las modificaciones sufridas por el soma durante la vida del individuo, se rechazó la herencia de los caracteres adquiridos."}, {"num": 3, "q": "¿Qué papel desempeñan las células somáticas (soma) en el organismo animal?", "options": ["Forman exclusivamente los cuerpos polares durante la fecundación.", "Realizan todas las funciones del organismo salvo la reproducción.", "Se encargan únicamente de producir óvulos y espermatozoides mediante meiosis.", "Transmiten intacto el genoma de una generación a la siguiente sin envejecer."], "correct": 1, "explanation": "Según los apuntes, las células somáticas (soma) llevan a cabo todas las funciones corporales excepto la reproducción."}, {"num": 4, "q": "¿Qué les sucede a las células somáticas cuando se diferencian a lo largo de la vida del animal?", "options": ["Recuperan siempre la totipotencia completa y originan embriones por meiosis.", "Adquieren inmortalidad biológica y se transforman en gametos.", "Se mantienen indiferenciadas y conservan intacto el material genético sin envejecer.", "Pierden, al menos en parte, la totipotencia, y envejecen y mueren."], "correct": 3, "explanation": "Al diferenciarse, las células del soma pierden al menos parcialmente su totipotencia y acaban envejeciendo y muriendo."}, {"num": 5, "q": "¿Qué células integran el «germen» (o línea germinal) según la clasificación de Weismann?", "options": ["Únicamente las células somáticas diferenciadas del individuo adulto.", "Los gametos y sus células precursoras.", "Exclusivamente los cuerpos polares degenerados.", "Todas las células musculares y nerviosas del embrión."], "correct": 1, "explanation": "El germen está constituido por los gametos (óvulos y espermatozoides) y por las células precursoras que los originan."}, {"num": 6, "q": "¿Qué rasgos caracterizan el origen y el genoma de las células germinales durante el desarrollo?", "options": ["Pierden la mitad de sus cromosomas antes de la etapa embrionaria.", "Surgen al final de la vejez a partir de células musculares diferenciadas.", "Se separan pronto en el desarrollo y conservan intacto el material genético.", "Se originan continuamente por fusión de células epiteliales adultas."], "correct": 2, "explanation": "Las células de la línea germinal se separan tempranamente en el desarrollo embrionario y mantienen intacto su material genético."}, {"num": 7, "q": "¿Cómo se describe la longevidad de la línea germinal en comparación con el soma?", "options": ["La línea germinal muere antes de la madurez sexual y el soma es inmortal.", "La línea germinal es virtualmente inmortal, mientras que el soma envejece y muere.", "Tanto el soma como la línea germinal son igualmente inmortales en todos los animales.", "La línea germinal solo sobrevive unos pocos minutos tras formarse el cigoto."], "correct": 1, "explanation": "Mientras las células somáticas envejecen y mueren con el individuo, la línea germinal se transmite de generación en generación y es virtualmente inmortal."}, {"num": 8, "q": "¿Mediante qué proceso de división celular se forman los gametos en la gametogénesis?", "options": ["Mediante gemación somática.", "Mediante fisión binaria.", "Mediante meiosis.", "Mediante endorreplicación sin división."], "correct": 2, "explanation": "Los gametos se originan por gametogénesis a través de la meiosis."}, {"num": 9, "q": "¿Qué células resultan de la gametogénesis femenina a partir de cada ovocito?", "options": ["4 óvulos funcionales de igual tamaño.", "1 cigoto y 4 cuerpos polares.", "1 óvulo y 2–3 cuerpos polares.", "2 óvulos diploides y 2 espermatozoides."], "correct": 2, "explanation": "En la ovogénesis, de cada ovocito se obtiene 1 óvulo funcional y entre 2 y 3 cuerpos polares."}, {"num": 10, "q": "¿Cuántos gametos funcionales se obtienen de cada espermatocito durante la gametogénesis masculina?", "options": ["8 espermatozoides haploides.", "4 espermatozoides.", "2 espermatozoides diploides.", "1 espermatozoide y 3 cuerpos polares."], "correct": 1, "explanation": "A diferencia del ovocito, de cada espermatocito se forman 4 espermatozoides funcionales."}, {"num": 11, "q": "¿Qué define a la reproducción asexual somática (o agamética)?", "options": ["Requiere siempre la fusión de un óvulo y un espermatozoide de progenitores distintos.", "Se produce a partir de un óvulo haploide no fecundado tras la meiosis.", "Solo tiene lugar en hermafroditas que intercambian espermatóforos.", "Ocurre sin células germinales y produce descendientes genéticamente idénticos (clones)."], "correct": 3, "explanation": "La reproducción asexual somática o agamética prescinde de células germinales y origina clones del progenitor."}, {"num": 12, "q": "¿Qué requisito celular es indispensable para que un animal pueda realizar reproducción asexual somática?", "options": ["Poseer exclusivamente células nerviosas muy diferenciadas.", "Realizar gametogénesis meiótica en las gónadas.", "Disponer de células totipotentes.", "Formar cuerpos polares diploides en el ovario."], "correct": 2, "explanation": "La reproducción asexual somática necesita células totipotentes capaces de regenerar o formar un individuo completo."}, {"num": 13, "q": "¿En qué consiste la «poliembrionía» como modalidad de reproducción asexual somática?", "options": ["En que el embrión temprano se divide originando varios individuos clónicos.", "En que dos individuos hermafroditas se fecundan mutuamente.", "En que un adulto se rompe en múltiples fragmentos tras una herida.", "En que un óvulo sin fecundar duplica sus cromosomas antes de la meiosis."], "correct": 0, "explanation": "En la poliembrionía, un embrión temprano procedente de reproducción sexual se divide asexualmente en dos o más embriones genéticamente idénticos."}, {"num": 14, "q": "¿Qué ejemplos de poliembrionía se citan expresamente en los apuntes de la Unidad 3?", "options": ["El besugo, el pez payaso y el mero.", "Los pulgones y las pulgas de agua (Daphnia).", "Los gemelos idénticos y los armadillos.", "La tenia (Taenia solium) y las lombrices de tierra."], "correct": 2, "explanation": "Los apuntes señalan como ejemplos de poliembrionía los gemelos idénticos humanos y los armadillos."}, {"num": 15, "q": "¿Qué diferencia existe entre la «fisión» y la «fragmentación» en la reproducción asexual somática?", "options": ["En la fisión el individuo se divide en dos, mientras que en la fragmentación se rompe y cada trozo se regenera.", "En la fisión intervienen gametos masculinos y en la fragmentación solo óvulos.", "No existe ninguna diferencia: ambos términos designan la autofecundación.", "En la fisión nace una yema lateral y en la fragmentación se divide el cigoto."], "correct": 0, "explanation": "La fisión consiste en la división ordenada del individuo en dos, mientras que en la fragmentación el cuerpo se rompe y cada fragmento regenera un individuo completo."}, {"num": 16, "q": "¿Cómo se produce un nuevo individuo mediante «gemación»?", "options": ["Por la división de un embrión temprano dentro del útero materno.", "Mediante el intercambio mutuo de espermatozoides entre dos caracoles.", "Por la unión de un óvulo con un cuerpo polar tras la segunda división meiótica.", "A partir de una yema formada por células totipotentes del progenitor."], "correct": 3, "explanation": "En la gemación, el nuevo individuo surge a partir de una yema de células totipotentes del organismo progenitor."}, {"num": 17, "q": "¿Qué ejemplos de animales se mencionan para ilustrar la fisión, la fragmentación y la gemación?", "options": ["Caracoles, lombrices de tierra y tenias.", "Planarias, anémonas e hidras.", "Dragones de Komodo, lagartos Aspidoscelis y abejas.", "Esponjas, ascidias y peces óseos."], "correct": 1, "explanation": "Los apuntes citan a las planarias, anémonas e hidras como ejemplos de reproducción asexual por fisión, fragmentación o gemación."}, {"num": 18, "q": "¿Cómo se define la «partenogénesis» en zoología?", "options": ["El desarrollo de un huevo a partir de la línea germinal femenina sin ser fecundado.", "La liberación simultánea de óvulos y espermatozoides en el agua marina.", "La fusión de dos gametos producidos por el mismo individuo hermafrodita.", "La regeneración de un animal adulto a partir de un fragmento de tejido somático."], "correct": 0, "explanation": "En la partenogénesis interviene la línea germinal femenina, pero el huevo se desarrolla sin fecundación por parte de un espermatozoide."}, {"num": 19, "q": "¿Cómo se denominan los individuos que se originan mediante partenogénesis?", "options": ["Micrómeros.", "Partenotes.", "Espermatóforos.", "Zooides."], "correct": 1, "explanation": "El desarrollo de un huevo sin fecundar da lugar a descendientes denominados «partenotes»."}, {"num": 20, "q": "¿Qué relación suele mantener la partenogénesis con la reproducción sexual en los ciclos biológicos animales?", "options": ["Ocurre únicamente después de la fecundación interna con apareamiento.", "Suele alternar con la reproducción sexual.", "Impide de forma absoluta que la especie vuelva a realizar meiosis jamás.", "Sustituye siempre a la gametogénesis masculina en todos los vertebrados."], "correct": 1, "explanation": "En muchas especies animales la partenogénesis no es exclusiva, sino que suele alternar con fases de reproducción sexual."}, {"num": 21, "q": "¿En qué momento del ciclo celular se forma el huevo en la «partenogénesis ameiótica»?", "options": ["Tras la fusión de un óvulo con un espermatozoide inactivo.", "Durante la etapa de blástula por división de los macrómeros.", "Después de completarse las dos divisiones de la meiosis, a partir de un óvulo haploide.", "Antes de la meiosis, a partir del ovocito primario."], "correct": 3, "explanation": "En la partenogénesis ameiótica no se realiza meiosis: el huevo se forma antes de la meiosis a partir del ovocito primario."}, {"num": 22, "q": "¿Qué tipo de descendencia genera la partenogénesis ameiótica y a qué modo reproductivo equivale genéticamente?", "options": ["Produce hembras clónicas y equivale genéticamente a una reproducción asexual.", "Produce exclusivamente machos haploides con gran recombinación genética.", "Produce descendientes estériles incapaces de formar línea germinal.", "Produce machos y hembras diploides con elevada variabilidad por entrecruzamiento."], "correct": 0, "explanation": "Al formarse el huevo antes de la meiosis sin recombinación ni reducción cromosómica, la partenogénesis ameiótica origina hembras clónicas idénticas a la madre."}, {"num": 23, "q": "¿Qué dos ejemplos de animales con partenogénesis ameiótica aparecen en los apuntes?", "options": ["El besugo y el mero.", "Los zánganos de abeja y el dragón de Komodo.", "Los pulgones y las pulgas de agua (Daphnia).", "Los armadillos y las planarias."], "correct": 2, "explanation": "Los pulgones y las pulgas de agua (Daphnia) son los ejemplos típicos de partenogénesis ameiótica recogidos en la tabla."}, {"num": 24, "q": "¿A partir de qué células se desarrolla el embrión en la «partenogénesis meiótica»?", "options": ["A partir de células somáticas epidérmicas totipotentes.", "A partir de ovocitos primarios que nunca inician la meiosis.", "A partir de ovocitos secundarios u óvulos que han pasado por meiosis.", "A partir de espermatocitos primarios sin fecundar."], "correct": 2, "explanation": "En la partenogénesis meiótica sí ocurre meiosis y el desarrollo parte de ovocitos secundarios o de óvulos."}, {"num": 25, "q": "¿Por qué los descendientes originados por partenogénesis meiótica NO son clones exactos de su madre?", "options": ["Porque durante la meiosis se produce entrecruzamiento genético.", "Porque carecen por completo de cromosomas sexuales.", "Porque reciben la mitad de sus cromosomas de un macho vecino.", "Porque sus células somáticas sufren poliembrionía tardía."], "correct": 0, "explanation": "Al haber meiosis con entrecruzamiento (recombinación), las combinaciones alélicas se redistribuyen y los hijos no son clones exactos de la progenitora."}, {"num": 26, "q": "¿Qué dotación cromosómica pueden presentar los individuos generados por partenogénesis meiótica?", "options": ["Son siempre haploides y nunca pueden restaurar la diploidía.", "Carecen de dotación cromosómica definida hasta la edad adulta.", "Pueden ser haploides o diploides.", "Son obligatoriamente triploides en todas las especies."], "correct": 2, "explanation": "Según la especie y el mecanismo de desarrollo, la partenogénesis meiótica puede originar individuos haploides o diploides."}, {"num": 27, "q": "¿Cómo puede restaurarse la condición diploide en la partenogénesis meiótica?", "options": ["Fecundando el óvulo con dos espermatozoides simultáneamente.", "Fusionando dos células somáticas de la epidermis materna.", "Evitando la duplicación del ADN antes de la mitosis embrionaria.", "Duplicando el material genético del óvulo o uniéndose el óvulo con un cuerpo polar."], "correct": 3, "explanation": "En la partenogénesis meiótica diploide, la diploidía se recupera por duplicación del material genético o por fusión del óvulo con un cuerpo polar."}, {"num": 28, "q": "¿Qué ejemplo de individuos haploides originados por partenogénesis meiótica figura en los apuntes?", "options": ["Los zánganos de abeja.", "Las pulgas de agua (Daphnia).", "Los gemelos idénticos.", "Los lagartos del género Aspidoscelis."], "correct": 0, "explanation": "Los zánganos de abeja se desarrollan a partir de óvulos sin fecundar mediante partenogénesis meiótica y son haploides."}, {"num": 29, "q": "En el dragón de Komodo (donde las hembras son ZW y los machos ZZ), ¿por qué todas las crías nacidas por partenogénesis son machos?", "options": ["Porque el cromosoma W se transforma químicamente en Z al incubarse el huevo.", "Porque al duplicarse un óvulo con cromosoma Z se forma un cigoto ZZ (macho), mientras que los WW no son viables.", "Porque las hembras producen únicamente óvulos con dos cromosomas Z.", "Porque los embriones ZZ mueren antes de la eclosión y solo sobreviven los ZW."], "correct": 1, "explanation": "En el sistema ZW del dragón de Komodo, la duplicación de un óvulo Z produce machos ZZ, mientras que la duplicación de un óvulo W da individuos WW inviables."}, {"num": 30, "q": "¿Qué ocurre con los embriones partenogenéticos que reciben dotación cromosómica WW en el dragón de Komodo?", "options": ["Se convierten en hermafroditas simultáneos.", "No son viables y no llegan a desarrollarse.", "Originan zánganos haploides.", "Originan hembras fértiles idénticas a la madre."], "correct": 1, "explanation": "La nota aclaratoria de los apuntes especifica que en el dragón de Komodo los individuos WW no son viables."}, {"num": 31, "q": "¿De qué sexo son todas las crías obtenidas por partenogénesis meiótica en los lagartos del género «Aspidoscelis»?", "options": ["Nacen exactamente un 50 % de machos y un 50 % de hembras.", "Son individuos estériles sin gónadas diferenciadas.", "Todas las crías son machos ZZ.", "Todas las crías son hembras."], "correct": 3, "explanation": "En los lagartos Aspidoscelis, todas las crías nacidas por partenogénesis son hembras."}, {"num": 32, "q": "¿Cómo logran los lagartos «Aspidoscelis» conservar la heterocigosis pese a reproducirse por partenogénesis meiótica?", "options": ["Cada óvulo se fusiona con un espermatozoide de otra especie cercana.", "Los cromosomas se duplican antes de la meiosis (endorreplicación) y luego se emparejan copias idénticas.", "Las hembras intercambian cuerpos polares entre sí mediante apareamiento.", "Los óvulos omiten por completo la replicación del ADN antes de dividirse."], "correct": 1, "explanation": "En Aspidoscelis ocurre una endorreplicación previa a la meiosis tras la cual se emparejan cromosomas hermanos idénticos, manteniendo intacta la heterocigosis."}, {"num": 33, "q": "¿Qué caracteriza a la reproducción sexual «cruzada» (o anfigonia)?", "options": ["La división de una célula somática totipotente sin intervención de gametos.", "La unión de un óvulo y un espermatozoide de genotipos distintos, mezclando la información genética de dos progenitores.", "La fecundación de un óvulo por un espermatozoide producido por el mismo individuo.", "El desarrollo de un óvulo sin participación de ningún gameto masculino."], "correct": 1, "explanation": "En la anfigonia o reproducción sexual cruzada intervienen gametos de genotipos distintos, combinando el material hereditario de ambos padres."}, {"num": 34, "q": "¿Qué importancia relativa tiene la reproducción sexual cruzada dentro del reino animal?", "options": ["Es menos frecuente que la poliembrionía y la autofecundación.", "Es una rareza restringida exclusivamente a las esponjas marinas.", "Es la modalidad de reproducción más habitual en los animales.", "Solo aparece en parásitos internos que viven aislados."], "correct": 2, "explanation": "La reproducción sexual cruzada (anfigonia) es la forma de reproducción más habitual entre los animales."}, {"num": 35, "q": "¿A qué se denomina «gonocorismo» o «dioecia» en la reproducción sexual?", "options": ["A la existencia de sexos separados en individuos distintos (machos y hembras), lo más frecuente y asociado a posible dimorfismo sexual.", "A la ausencia total de gónadas en las colonias modulares.", "A la presencia simultánea de ovarios y testículos funcionales en el mismo individuo.", "Al cambio obligado de sexo de hembra a macho durante la edad adulta."], "correct": 0, "explanation": "El gonocorismo o dioecia implica individuos con sexos separados (machos y hembras), siendo la condición más frecuente y permitiendo el dimorfismo sexual."}, {"num": 36, "q": "¿Cómo funciona el «hermafroditismo simultáneo» en los animales que lo presentan?", "options": ["Cada individuo actúa primero como macho en su juventud y después como hembra en la madurez.", "Un mismo individuo se autofecunda siempre sin contactar jamás con otro ejemplar.", "Los machos producen óvulos y las hembras espermatozoides en estaciones alternas.", "Los individuos tienen ambos sexos activos al mismo tiempo y normalmente se fecundan mutuamente."], "correct": 3, "explanation": "En el hermafroditismo simultáneo ambos aparatos reproductores están activos a la vez, y durante el apareamiento los individuos suelen fecundarse recíprocamente."}, {"num": 37, "q": "¿Qué ejemplos de animales con hermafroditismo simultáneo se indican en los apuntes?", "options": ["Besugos, peces payaso y meros.", "Hidras, anémonas y corales.", "Caracoles y lombrices de tierra.", "Armadillos y pulgones."], "correct": 2, "explanation": "Los caracoles y las lombrices de tierra son los dos ejemplos clásicos de hermafroditismo simultáneo citados en el documento."}, {"num": 38, "q": "¿Qué diferencia a la «protandria» de la «protoginia» dentro del hermafroditismo sucesivo?", "options": ["La protandria solo ocurre en insectos terrestres y la protoginia en mamíferos placentarios.", "En la protandria el individuo es primero macho y luego hembra; en la protoginia es primero hembra y luego macho.", "La protandria es reproducción asexual por gemación y la protoginia es partenogénesis.", "En la protandria el individuo es primero hembra y luego macho; en la protoginia es primero macho y luego hembra."], "correct": 1, "explanation": "En el hermafroditismo sucesivo, protandria significa madurar primero como macho y cambiar después a hembra, mientras que protoginia es el cambio inverso (primero hembra, luego macho)."}, {"num": 39, "q": "¿Qué peces se citan como ejemplos de hermafroditismo sucesivo con «protandria»?", "options": ["El besugo y el pez payaso.", "La lamprea y el esturión.", "El mero y la tenia.", "El tiburón blanco y el salmón."], "correct": 0, "explanation": "El besugo y el pez payaso son los ejemplos de protandria (primero machos y luego hembras) mencionados en la tabla."}, {"num": 40, "q": "¿Qué pez se cita en los apuntes como ejemplo de hermafroditismo sucesivo con «protoginia»?", "options": ["El mero.", "El besugo.", "La anchoa.", "El pez payaso."], "correct": 0, "explanation": "El mero es el ejemplo indicado en los apuntes para la protoginia (primero hembra y luego macho)."}, {"num": 41, "q": "¿En qué consiste la «autofecundación» y qué condición requiere?", "options": ["Ocurre exclusivamente en organismos hermafroditas cuando ambos gametos proceden del mismo individuo.", "Se da en especies dioicas cuando la hembra se divide por fisión binaria.", "Consiste en el desarrollo de un óvulo sin intervención de ningún espermatozoide.", "Tiene lugar cuando dos machos intercambian espermatóforos en el agua."], "correct": 0, "explanation": "La autofecundación solo es posible en animales hermafroditas y consiste en la fusión de un óvulo y un espermatozoide producidos por el mismo individuo."}, {"num": 42, "q": "¿Cuándo resulta especialmente útil la autofecundación y qué parásito se pone como ejemplo?", "options": ["Cuando existe una altísima densidad de población en arrecifes; un ejemplo es el coral naranja.", "Cuando se requiere máxima variabilidad genética; un ejemplo es el pez payaso.", "Cuando es difícil encontrar pareja; un ejemplo es la tenia (Taenia solium).", "Cuando los adultos viven en grandes bancos pelágicos; un ejemplo es el besugo."], "correct": 2, "explanation": "La autofecundación resulta ventajosa cuando resulta muy improbable encontrar pareja (como ocurre en parásitos solitarios del intestino como la tenia, Taenia solium)."}, {"num": 43, "q": "¿Qué ventajas ofrece la reproducción no cruzada (asexual o autofecundación) frente a la sexual cruzada?", "options": ["Es rápida, sencilla, produce muchos descendientes y permite colonizar rápido un ambiente.", "Garantiza la mezcla de genotipos de dos progenitores distintos.", "Evita cualquier riesgo de homogeneidad genética ante cambios ambientales.", "Genera la máxima variabilidad genética posible en cada generación."], "correct": 0, "explanation": "La reproducción no cruzada destaca por su rapidez, sencillez, elevada tasa de descendientes y gran capacidad para colonizar rápidamente nuevos hábitats."}, {"num": 44, "q": "¿Cuál es la principal desventaja de la reproducción no cruzada (asexual o autofecundación)?", "options": ["Solo puede llevarse a cabo en ambientes terrestres áridos.", "Requiere invertir mucha energía en el cortejo y la búsqueda de pareja.", "Origina descendencia sin variabilidad genética.", "Produce un número extremadamente bajo de descendientes."], "correct": 2, "explanation": "Al no combinar material genético de dos progenitores distintos, la reproducción no cruzada produce descendencia sin variabilidad genética."}, {"num": 45, "q": "¿Cuál es la ventaja fundamental de la reproducción sexual cruzada?", "options": ["Genera descendencia con variabilidad genética.", "No requiere gasto energético alguno en buscar pareja.", "Permite multiplicar la población más rápido que cualquier mecanismo asexual.", "Produce clones idénticos perfectamente adaptados a un entorno invariable."], "correct": 0, "explanation": "La gran ventaja evolutiva de la reproducción sexual cruzada es la generación de descendencia con variabilidad genética."}, {"num": 46, "q": "¿Qué desventajas presenta la reproducción sexual cruzada en comparación con la no cruzada?", "options": ["Impide la existencia de sexos separados o dimorfismo sexual.", "Elimina toda variabilidad genética entre hermanos.", "Solo funciona en organismos unicelulares.", "Conlleva más gasto en buscar pareja, es más lenta y produce menos descendientes."], "correct": 3, "explanation": "Frente a la reproducción asexual o la autofecundación, la sexual cruzada implica mayor coste en encontrar pareja, menor velocidad y menor número de descendientes."}, {"num": 47, "q": "¿Cómo se originan y estructuran las colonias en la «colonialidad modular»?", "options": ["Se forman únicamente por fragmentación accidental de vertebrados terrestres.", "Están formadas por individuos no emparentados que se agrupan temporalmente para migrar.", "Se originan por la fusión de miles de cigotos distintos en una sola masa sincitial.", "Están formadas por zooides que surgen unos de otros por gemación (salvo el fundador) y permanecen unidos."], "correct": 3, "explanation": "En la colonialidad modular, a partir de un individuo fundador van surgiendo nuevos zooides por gemación que permanecen físicamente unidos formando la colonia."}, {"num": 48, "q": "¿Qué significa que una colonia modular sea «polimórfica» y qué ejemplo se da en los apuntes?", "options": ["Que presenta zooides especializados en distintas funciones, como los alimentadores y reproductores del cnidario Obelia.", "Que alterna fases terrestres y aéreas, como las mariposas.", "Que todos sus zooides son idénticos y carecen de cualquier especialización funcional.", "Que cambia de forma según la estación del año, como las planarias de río."], "correct": 0, "explanation": "Una colonia modular polimórfica posee zooides especializados en tareas diferentes, como ocurre en el cnidario Obelia con sus zooides alimentadores y reproductores."}, {"num": 49, "q": "¿En qué medio existen exclusivamente las colonias modulares según el documento?", "options": ["Exclusivamente en el medio terrestre subterráneo.", "Solo existen en el medio acuático.", "Únicamente en el interior del tubo digestivo de los mamíferos.", "Tanto en desiertos continentales como en bosques templados."], "correct": 1, "explanation": "Los apuntes indican explícitamente que las colonias modulares solo existen en el medio acuático."}, {"num": 50, "q": "¿Qué relación existe entre la duración de una colonia modular y la de sus zooides individuales, y qué coral se cita como ejemplo?", "options": ["La colonia muere exactamente cuando muere el primer zooide fundador, como en las hidras.", "La colonia vive menos de 24 horas aunque sus zooides viven siglos, como en Daphnia.", "Todos los zooides son inmortales pero la colonia se disuelve cada año, como en Taenia solium.", "La colonia sobrevive a sus zooides y puede no tener límite de edad, como el coral naranja (Astroides calycularis)."], "correct": 3, "explanation": "En la colonialidad modular la colonia sobrevive al recambio de sus zooides individuales y puede carecer de límite de edad, citándose como ejemplo el coral naranja (Astroides calycularis)."}];
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + idx;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-num">${item.num}.</span> ${item.q}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.id = `opt-${idx}-${optIdx}`;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]})</span><span>${optText}</span>`;
+          btn.onclick = () => handleAnswer(idx, optIdx);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.id = "fb-" + idx;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function handleAnswer(qIdx, chosenIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = chosenIdx;
+
+      const item = QUESTIONS[qIdx];
+      const isCorrect = chosenIdx === item.correct;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${qIdx}-${i}`);
+        btn.disabled = true;
+        if (i === chosenIdx) {
+          btn.classList.add(isCorrect ? "correct-chosen" : "wrong-chosen");
+        } else if (!isCorrect && i === item.correct) {
+          btn.classList.add("correct-reveal");
+        }
+      }
+
+      const fb = document.getElementById("fb-" + qIdx);
+      if (isCorrect) {
+        fb.className = "feedback ok";
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.className = "feedback err";
+        fb.innerHTML = `<strong>Incorrecto.</strong> Has marcado la opción ${LETTERS[chosenIdx]}. ${item.explanation}<span class="correct-blue">Respuesta correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}</span>`;
+      }
+
+      updateStats();
+    }
+
+    function getEvaluationMessage(notaNum) {
+      if (notaNum < 5.0) {
+        return {
+          cls: "grade-msg fail",
+          text: "SUSPENDIDO (nota inferior a 5). Debes repasar detenidamente el documento de la Unidad 3 (apartados de soma y germen, y tipos de reproducción) antes de volver a realizar el cuestionario."
+        };
+      } else if (notaNum < 6.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados."
+        };
+      } else if (notaNum < 7.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles."
+        };
+      } else if (notaNum < 9.0) {
+        return {
+          cls: "grade-msg pass",
+          text: "Notable. Demuestras un buen dominio de la materia."
+        };
+      } else {
+        return {
+          cls: "grade-msg pass",
+          text: "Sobresaliente. Dominas por completo el documento estudiado."
+        };
+      }
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const wrong = answered - correct;
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(notaStr);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-score").textContent = `Nota: ${notaStr} / 10`;
+      document.getElementById("progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      document.getElementById("final-score").textContent = `${notaStr} / 10`;
+      document.getElementById("final-detail").textContent = `Has respondido ${answered} de ${QUESTIONS.length} preguntas (${correct} aciertos, ${wrong} fallos).`;
+
+      const gradeBox = document.getElementById("grade-msg");
+      if (answered === 0) {
+        gradeBox.className = "grade-msg";
+        gradeBox.textContent = "Completa las 50 preguntas para obtener tu calificación final y valoración detallada.";
+      } else {
+        const evalRes = getEvaluationMessage(notaNum);
+        gradeBox.className = evalRes.cls;
+        if (answered < QUESTIONS.length) {
+          gradeBox.textContent = `Progreso actual (${answered}/50): ${evalRes.text}`;
+        } else {
+          gradeBox.textContent = evalRes.text;
+        }
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadTxtResults() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.reduce((acc, a, i) => acc + (a === QUESTIONS[i].correct ? 1 : 0), 0);
+      const notaStr = ((correct / QUESTIONS.length) * 10).toFixed(1);
+      let lines = [
+        "INFORME DE RESULTADOS - ZOOLOGIA UNIDAD 3: REPRODUCCION Y DESARROLLO (PARTE 1 DE 5 · PREGUNTAS 1-50)",
+        "==================================================================================================",
+        `Preguntas respondidas: ${answered} / ${QUESTIONS.length}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${answered - correct}`,
+        `Calificacion sobre 10: ${notaStr} / 10`,
+        `Valoracion: ${getEvaluationMessage(parseFloat(notaStr)).text}`,
+        "",
+        "DETALLE POR PREGUNTA:",
+        "---------------------"
+      ];
+      QUESTIONS.forEach((item, idx) => {
+        const ua = userAnswers[idx];
+        const status = ua === null ? "SIN RESPONDER" : (ua === item.correct ? "ACIERTO" : "FALLO");
+        const chosenTxt = ua === null ? "-" : `${LETTERS[ua]}) ${item.options[ua]}`;
+        lines.push(`${item.num}. [${status}] ${item.q}`);
+        lines.push(`   Tu respuesta: ${chosenTxt}`);
+        lines.push(`   Correcta: ${LETTERS[item.correct]}) ${item.options[item.correct]}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosZoologiaUnidad3Parte1.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSelfHtml() {
+      const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CuestionarioZoologiaUnidad3Parte1.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
