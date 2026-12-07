@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario 50 Preguntas: Bioquímica Tema 14 - Transporte en Membranas</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #122440;
+      --gold: #d4af37;
+      --gold-light: #f9f3db;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6676;
+      --border: #dce2ec;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(27, 54, 93, 0.16);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(212, 175, 55, 0.18);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: #dbe4f0;
+      font-size: 0.95rem;
+    }
+
+    .status-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .score-pill {
+      background: var(--gold-light);
+      color: var(--navy-dark);
+      border: 1px solid var(--gold);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e5e9f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 14px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #f9fbfd;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #eef3fa;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      font-weight: 800;
+      color: var(--navy);
+      background: #e6ecf5;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+    }
+
+    .option-btn.correct {
+      background-color: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .option-btn.correct .opt-letter {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background-color: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong .opt-letter {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      border-left: 4px solid var(--navy);
+      background: #f1f5fb;
+      color: #1e293b;
+    }
+
+    .explanation.visible {
+      display: block;
+    }
+
+    .explanation.ok {
+      background: var(--green-bg);
+      border-left-color: var(--green);
+    }
+
+    .explanation.fail {
+      background: var(--orange-bg);
+      border-left-color: var(--orange);
+    }
+
+    .correct-blue {
+      display: block;
+      margin-top: 8px;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .final-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 26px 22px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(27, 54, 93, 0.12);
+    }
+
+    .final-panel.visible {
+      display: block;
+    }
+
+    .final-panel h2 {
+      color: var(--navy);
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .stat-box {
+      background: #f6f8fc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .final-message {
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      color: var(--navy-dark);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .btn-secondary {
+      background: #eef3fa;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Bioquímica · Tema 14 (50 Preguntas)</div>
+      <h1>Cuestionario: Membranas Biológicas II — Transporte</h1>
+      <p>Evaluación completa sobre barrera de permeabilidad, cinética, energética (ΔG químico y eléctrico), ATPasas P/V/F, transporte activo secundario, acuaporinas y canales iónicos.</p>
+    </header>
+
+    <div class="status-bar">
+      <div class="status-top">
+        <span id="progress-text">Respondidas: 0 de 50</span>
+        <span class="score-pill" id="score-text">Aciertos: 0 · Nota provisional: 0.0/10</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <main id="quiz-container"></main>
+
+    <section class="final-panel" id="final-panel">
+      <h2>Resultado Final del Cuestionario</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="final-hits">0/50</div>
+          <div class="stat-label">Aciertos</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="final-percent">0 %</div>
+          <div class="stat-label">Porcentaje</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="final-grade">0.0 / 10</div>
+          <div class="stat-label">Nota Final</div>
+        </div>
+      </div>
+      <div class="final-message" id="final-message"></div>
+      <div class="actions-row">
+        <button class="btn-primary" id="restart-btn" type="button">Reiniciar Cuestionario</button>
+        <button class="btn-secondary" id="download-btn" type="button">Descargar Resultados (.txt)</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+  {
+    "q": "1. ¿Por qué la bicapa lipídica constituye una barrera de permeabilidad para los solutos polares o cargados?",
+    "options": [
+      "Porque en el agua están solvatados (rodeados de una capa de hidratación) y perderla para cruzar la zona apolar supone una energía de activación ΔG‡ muy positiva.",
+      "Porque los fosfolípidos forman enlaces covalentes irreversibles con cualquier ion que intente entrar en la célula.",
+      "Porque el interior de la bicapa lipídica tiene una carga positiva neta que repele por igual a aniones y cationes.",
+      "Porque las moléculas polares reaccionan químicamente con los ácidos grasos degradando la membrana."
+    ],
+    "answer": 0,
+    "explanation": "Los solutos polares o cargados están rodeados de una capa de hidratación en medio acuoso; perder esa capa de agua para atravesar el núcleo apolar de la membrana está muy desfavorecido energéticamente (ΔG‡ muy positiva)."
+  },
+  {
+    "q": "2. Según el grado de permeabilidad de la bicapa lipídica pura, ¿cuál es el orden correcto de menor a mayor barrera energética (ΔG‡)?",
+    "options": [
+      "Ion < molécula polar grande < molécula pequeña apolar.",
+      "Molécula pequeña apolar < molécula polar grande < ion.",
+      "Molécula polar grande < ion < molécula pequeña apolar.",
+      "Molécula pequeña apolar < ion < molécula polar grande."
+    ],
+    "answer": 1,
+    "explanation": "Cuanto más polar o más cargado es el soluto, mayor es la barrera energética para cruzar la bicapa: molécula pequeña apolar < molécula polar grande < ion."
+  },
+  {
+    "q": "3. ¿De qué manera aceleran el paso de solutos las permeasas o proteínas transportadoras?",
+    "options": [
+      "Invierten el signo de ΔG' del transporte convirtiendo procesos endergónicos en exergónicos sin aporte externo.",
+      "Modifican químicamente la estructura covalente del soluto para hacerlo apolar durante el cruce.",
+      "Disminuyen la energía de activación (ΔG‡transporte < ΔG‡difusión simple) sustituyendo la capa de hidratación por interacciones con la proteína, actuando como un catalizador.",
+      "Aumentan la temperatura local de la bicapa lipídica para fundir los ácidos grasos saturados."
+    ],
+    "answer": 2,
+    "explanation": "Las permeasas no alteran el soluto ni el sentido termodinámico del proceso: rebajan la barrera de activación sustituyendo las interacciones con el agua por interacciones favorables con la proteína."
+  },
+  {
+    "q": "4. ¿Por qué se afirma en los apuntes que el transporte a través de membranas es un proceso vectorial?",
+    "options": [
+      "Porque siempre requiere la hidrólisis directa de nucleótidos trifosfato en una dirección fija.",
+      "Porque solo afecta a macromoléculas con estructura fibrilar orientada.",
+      "Porque su velocidad depende exclusivamente del vector velocidad del flujo sanguíneo.",
+      "Porque lo relevante es el sentido espacial del desplazamiento (de un compartimento a otro), y no una transformación química del soluto."
+    ],
+    "answer": 3,
+    "explanation": "El transporte es un proceso vectorial porque traslada el soluto de un compartimento a otro con un sentido determinado, sin transformarlo químicamente."
+  },
+  {
+    "q": "5. ¿Qué característica define la cinética de la difusión simple frente al transporte mediado por transportador (permeasa)?",
+    "options": [
+      "La difusión simple muestra una cinética lineal que no se satura al aumentar el gradiente de concentración, mientras que el transportador presenta cinética hiperbólica de saturación.",
+      "La difusión simple se satura rápidamente a bajas concentraciones y presenta una constante Kt característica.",
+      "El transportador tiene cinética lineal infinita y la difusión simple sigue la ecuación de Michaelis-Menten.",
+      "Ambos mecanismos son insensibles a la diferencia de concentración entre ambos lados de la membrana."
+    ],
+    "answer": 0,
+    "explanation": "En difusión simple la velocidad aumenta linealmente con el gradiente sin saturarse; en el transporte mediado por permeasa la cinética es hiperbólica (tipo Michaelis-Menten, con Kt y Vmax)."
+  },
+  {
+    "q": "6. ¿Cuál es la peculiaridad cinética del transporte mediado por un canal iónico mientras permanece abierto?",
+    "options": [
+      "Presenta saturación inmediata con un solo ion por segundo debido al cambio conformacional.",
+      "Es un transporte mediado (específico e inhibible), pero muestra cinética lineal mientras el poro está abierto porque los iones pasan libremente.",
+      "Carece totalmente de especificidad y deja pasar cualquier molécula polar grande sin restricción.",
+      "Requiere un análogo competitivo de la glucosa para mantener el poro abierto."
+    ],
+    "answer": 1,
+    "explanation": "Aunque los canales son mediados (específicos y regulables/inhibibles), su cinética es lineal mientras están abiertos porque los iones atraviesan libremente el poro sin un ciclo de unión y cambio conformacional por cada ion."
+  },
+  {
+    "q": "7. ¿Por qué la constante de equilibrio aparente (K'eq) vale 1 en un proceso de transporte de un soluto sin carga?",
+    "options": [
+      "Porque la temperatura fisiológica a 37 °C anula el término logarítmico de la ecuación.",
+      "Porque los transportadores tienen la misma afinidad por todos los solutos celulares.",
+      "Porque el equilibrio se alcanza cuando las concentraciones a ambos lados de la membrana se igualan ([C2]/[C1] = 1), haciendo que RT ln K'eq = 0.",
+      "Porque en el equilibrio el potencial de membrana siempre vale exactamente +60 mV."
+    ],
+    "answer": 2,
+    "explanation": "En el transporte no hay cambio químico; el equilibrio se alcanza al igualarse las concentraciones en origen y destino (C2 = C1), por lo que K'eq = 1 y ln(1) = 0."
+  },
+  {
+    "q": "8. Para un soluto sin carga que se desplaza desde el lado 1 (C1) al lado 2 (C2), ¿qué ocurre cuando C2 > C1?",
+    "options": [
+      "El término ln(C2/C1) es negativo, ΔG' < 0 y el transporte ocurre espontáneamente.",
+      "El proceso es exergónico y libera energía utilizable para sintetizar ATP.",
+      "El transporte se detiene porque la constante de Faraday se vuelve cero.",
+      "El término ln(C2/C1) es positivo, ΔG' > 0 y el proceso es endergónico (en contra de gradiente), por lo que requiere aporte de energía."
+    ],
+    "answer": 3,
+    "explanation": "Si C2 > C1, el soluto va de menor a mayor concentración (en contra de gradiente); el cociente C2/C1 > 1 hace que ΔG' > 0 (endergónico)."
+  },
+  {
+    "q": "9. En la ecuación energética del transporte de un soluto cargado, ΔG' = RT ln(C2/C1) + z F Δψ, ¿cómo se define Δψ?",
+    "options": [
+      "Como la diferencia de potencial en voltios entre el compartimento destino y el compartimento origen (ψdestino − ψorigen).",
+      "Como el producto de la carga del ion por la concentración extracelular en milimolar.",
+      "Como la suma del potencial de membrana más la energía libre de hidrólisis del ATP.",
+      "Como la diferencia de concentración de protones expresada en unidades de pH."
+    ],
+    "answer": 0,
+    "explanation": "Δψ es la diferencia de potencial eléctrico en voltios medida como ψdestino − ψorigen; en la célula el interior es negativo respecto al exterior (unos −50 a −70 mV)."
+  },
+  {
+    "q": "10. Respecto a la entrada de Na+ o H+ desde el exterior celular hacia el citosol negativo, ¿qué signo tienen los componentes químico y eléctrico de ΔG'?",
+    "options": [
+      "El químico es negativo y el eléctrico es positivo porque repele al catión.",
+      "Tanto el componente químico como el eléctrico son negativos, resultando un ΔG' total muy negativo.",
+      "Ambos componentes son positivos y requieren hidrólisis directa de ATP.",
+      "El componente químico es cero y el eléctrico es positivo."
+    ],
+    "answer": 1,
+    "explanation": "Hay mayor concentración fuera (C2 < C1, componente químico negativo) y un catión (z = +1) entra hacia el interior negativo (Δψ < 0, componente eléctrico negativo), dando un ΔG' muy negativo."
+  },
+  {
+    "q": "11. ¿Qué error frecuente de unos apuntes de clase se corrige explícitamente en el apartado 3.2 del documento?",
+    "options": [
+      "Afirmar que el valor de RT a 37 °C es de 96,48 kJ/mol.",
+      "Confundir la constante de Faraday con el potencial de equilibrio del potasio.",
+      "Atribuir al componente químico el ser negativo por la carga negativa del interior (eso es el componente eléctrico) y decir que todo transporte es endergónico (el pasivo tiene ΔG < 0 y sigue gradiente de concentración, no osmótico).",
+      "Sostener que los aniones tienen valencia z = +1."
+    ],
+    "answer": 2,
+    "explanation": "Los apuntes aclaran que el potencial negativo interior afecta al componente eléctrico (no al químico), que solo el transporte activo es endergónico y que la difusión sigue el gradiente de concentración (osmótico se refiere al agua)."
+  },
+  {
+    "q": "12. En el cálculo energético de la bomba Na+/K+ (potencial −60 mV, 37 °C), ¿por qué el componente eléctrico de la entrada de K+ (z = +1) es −5,8 kJ/mol mientras que el químico es +9,2 kJ/mol?",
+    "options": [
+      "Porque el K+ tiene carga negativa dentro del citosol y positiva en el plasma.",
+      "Porque la concentración extracelular de K+ (140 mM) es mucho mayor que la citosólica (4 mM).",
+      "Porque la constante de Faraday cambia de signo cuando el ion entra en la célula.",
+      "Porque el K+ entra en contra de su gradiente químico (de 4 a 140 mM, +9,2 kJ/mol), pero al ser un catión que entra hacia el interior negativo se ve favorecido eléctricamente (−5,8 kJ/mol), quedando un balance neto de +3,4 kJ/mol."
+    ],
+    "answer": 3,
+    "explanation": "El K+ entra contra gradiente de concentración (+9,2 kJ/mol), pero a favor del potencial eléctrico negativo interior (−5,8 kJ/mol); la suma sigue siendo endergónica (+3,4 kJ/mol por mol de K+)."
+  },
+  {
+    "q": "13. ¿Cuál es el coste energético total aproximado por ciclo de la bomba Na+/K+ (3 Na+ fuera y 2 K+ dentro) y cómo se hace termodinámicamente favorable?",
+    "options": [
+      "Unos +43 kJ/mol por ciclo, que se acoplan a la hidrólisis de 1 ATP (que libera unos 50–60 kJ/mol en la célula), logrando un balance global negativo.",
+      "Unos −43 kJ/mol por ciclo, por lo que funciona como difusión facilitada sin gasto de ATP.",
+      "Unos +120 kJ/mol por ciclo, requiriendo la hidrólisis simultánea de 3 moléculas de ATP.",
+      "Exactamente 0 kJ/mol al ser un intercambio electroneutro de cationes monovalentes."
+    ],
+    "answer": 0,
+    "explanation": "3 × (+12,2 kJ/mol del Na+) + 2 × (+3,4 kJ/mol del K+) ≈ +43 kJ/mol; la hidrólisis acoplada de 1 ATP aporta 50–60 kJ/mol, haciendo que el proceso global sea exergónico."
+  },
+  {
+    "q": "14. ¿Qué criterio termodinámico determina si un sistema de transporte es pasivo o activo?",
+    "options": [
+      "La presencia o ausencia de una proteína integral de membrana.",
+      "El signo de ΔG': si ΔG' < 0 (a favor de gradiente) es pasivo; si ΔG' > 0 (en contra de gradiente) es activo.",
+      "El número de hélices alfa transmembrana que posea el transportador.",
+      "El tamaño molecular del soluto transportado."
+    ],
+    "answer": 1,
+    "explanation": "La clasificación entre pasivo y activo depende exclusivamente del signo de ΔG' (a favor o en contra de gradiente electroquímico), no de si interviene o no una proteína."
+  },
+  {
+    "q": "15. ¿En qué se diferencian el simporte y el antiporte dentro del cotransporte?",
+    "options": [
+      "El simporte es siempre transporte pasivo y el antiporte siempre hidroliza ATP.",
+      "El simporte transporta un único soluto y el antiporte transporta dos solutos idénticos.",
+      "En el simporte los dos solutos se desplazan en el mismo sentido a través de la membrana, mientras que en el antiporte lo hacen en sentidos opuestos.",
+      "El simporte solo ocurre en procariotas y el antiporte exclusivamente en células vegetales."
+    ],
+    "answer": 2,
+    "explanation": "Ambos son cotransportes acoplados: en el simporte ambos solutos cruzan en la misma dirección, y en el antiporte cruzan en direcciones opuestas."
+  },
+  {
+    "q": "16. ¿Cómo funciona el transportador de glucosa del eritrocito (GLUT1) en condiciones fisiológicas?",
+    "options": [
+      "Como un transporte activo primario que gasta 1 ATP por cada glucosa importada.",
+      "Como un simporte acoplado a la salida de protones hacia el plasma sanguíneo.",
+      "Como un canal iónico regulado por voltaje que deja pasar glucosa hidratada.",
+      "Como un uniporte pasivo (difusión facilitada) donde la glucosa siempre entra porque en sangre está a ~5 mM y dentro se consume rápidamente por glucólisis."
+    ],
+    "answer": 3,
+    "explanation": "GLUT1 es un uniporte pasivo reversible; en condiciones fisiológicas el gradiente apunta siempre hacia el interior del eritrocito porque la glucólisis mantiene baja la glucosa intracelular."
+  },
+  {
+    "q": "17. ¿Qué característica estructural permite a GLUT1 formar un conducto hidrófilo para la glucosa dentro de la bicapa lipídica?",
+    "options": [
+      "Posee 12 hélices α transmembrana, varias de ellas anfipáticas, cuyas caras polares se enfrentan hacia el interior formando puentes de hidrógeno con la glucosa mientras las caras apolares miran a los lípidos.",
+      "Está formado por un barril beta de 16 láminas relleno de fosfolípidos invertidos.",
+      "Es un monómero periférico unido solo a la monocapa externa por anclaje GPI.",
+      "Contiene un núcleo central de colesterol esterificado que solubiliza la glucosa."
+    ],
+    "answer": 0,
+    "explanation": "GLUT1 es una proteína integral multipaso con 12 hélices α transmembrana; las caras polares de sus hélices anfipáticas se orientan hacia el centro del canal para interaccionar con la glucosa."
+  },
+  {
+    "q": "18. Conociendo que GLUT1 tiene una Kt ≈ 1,5 mM y que la glucemia en sangre ronda los 5 mM, ¿en qué régimen cinético trabaja este transportador?",
+    "options": [
+      "Muy lejos de la saturación, con una velocidad prácticamente nula.",
+      "Cerca de la saturación (al ser [S] > Kt), y puede ser inhibido competitivamente por análogos de la glucosa.",
+      "Con cinética sigmoidea cooperativa independiente de la concentración de glucosa.",
+      "En régimen lineal no saturable idéntico a la difusión simple del O2."
+    ],
+    "answer": 1,
+    "explanation": "Al ser la concentración sanguínea (~5 mM) superior a su Kt (~1,5 mM), GLUT1 opera cerca de su velocidad máxima y es susceptible de inhibición competitiva por análogos de glucosa."
+  },
+  {
+    "q": "19. En el modelo de dos conformaciones (T1 y T2) de GLUT1, ¿qué ocurre inmediatamente tras unirse la D-glucosa al sitio expuesto al exterior en T1?",
+    "options": [
+      "Se fosforila un residuo de aspartato mediante hidrólisis de ATP.",
+      "La proteína se disocia en dos subunidades independientes que difunden por la membrana.",
+      "La unión de la glucosa induce el cambio conformacional reversible a T2 (abierta hacia el interior), donde se libera la glucosa antes de que el transportador vacío regrese a T1.",
+      "Se abre un poro continuo que permite el paso simultáneo de iones Na+ y K+."
+    ],
+    "answer": 2,
+    "explanation": "El ciclo consta de 4 pasos reversibles: unión en T1 (abierta al exterior) → cambio a T2 (abierta al interior) → liberación de glucosa → retorno de T2 vacía a T1."
+  },
+  {
+    "q": "20. ¿Qué función fisiológica y eléctrica cumple el intercambiador cloruro-bicarbonato (proteína banda 3) en los eritrocitos?",
+    "options": [
+      "Bombea activamente Cl− fuera del eritrocito gastando ATP para hiperpolarizar la membrana.",
+      "Es un simporte que introduce H+ y HCO3− juntos en los tejidos periféricos.",
+      "Transporta CO2 gaseoso mediante transporte activo secundario acoplado a Na+.",
+      "Es un antiporte pasivo electroneutro (intercambia 1 HCO3− por 1 Cl− en sentidos opuestos) que mantiene constante el Δψ y se invierte entre tejidos y pulmones."
+    ],
+    "answer": 3,
+    "explanation": "La proteína banda 3 es un antiporte pasivo (no simporte) electroneutro: saca HCO3− e introduce Cl− en los tejidos, y realiza el intercambio inverso en los pulmones sin alterar Δψ."
+  },
+  {
+    "q": "21. ¿Qué ocurre con los protones (H+) generados por la anhidrasa carbónica dentro del eritrocito en los tejidos respiratorios?",
+    "options": [
+      "Se unen a la hemoglobina (efecto Bohr) mientras el HCO3− sale al plasma intercambiado por Cl−.",
+      "Salen por la proteína banda 3 acompañando al ion bicarbonato.",
+      "Se utilizan directamente para sintetizar ATP mediante una ATPasa tipo F eritrocitaria.",
+      "Se combinan con el Cl− para formar ácido clorhídrico libre en el citoplasma."
+    ],
+    "answer": 0,
+    "explanation": "La anhidrasa carbónica hidrata el CO2 dando HCO3− + H+; el HCO3− sale por banda 3 y los H+ se unen a la hemoglobina (efecto Bohr)."
+  },
+  {
+    "q": "22. ¿Qué rasgo bioquímico distingue a las ATPasas de tipo P respecto a las de tipo V y F?",
+    "options": [
+      "Poseen un motor rotatorio con subunidades F0 y F1.",
+      "Forman un intermediario covalente fosforilado en un residuo de aspartato durante su ciclo catalítico y se inhiben por vanadato (análogo del fosfato).",
+      "No sufren ningún cambio conformacional durante el transporte de iones.",
+      "Solo transportan protones en la membrana tilacoidal de los cloroplastos."
+    ],
+    "answer": 1,
+    "explanation": "Las ATPasas tipo P reciben su nombre porque se fosforilan reversiblemente en un Asp y son inhibidas específicamente por vanadato."
+  },
+  {
+    "q": "23. ¿Cuál es la función de la ATPasa H+/K+ de tipo P presente en la membrana plasmática de las células secretoras de ácido de mamíferos?",
+    "options": [
+      "Mantener elevada la concentración citosólica de calcio en las fibras musculares.",
+      "Sintetizar ATP a partir del gradiente de protones mitocondrial.",
+      "Acidificar la luz del estómago bombeando protones en contra de gradiente.",
+      "Crear el gradiente de protones utilizado por la lactosa permeasa en E. coli."
+    ],
+    "answer": 2,
+    "explanation": "La ATPasa H+/K+ de tipo P de la mucosa gástrica bombea H+ hacia el estómago para acidificar el jugo gástrico."
+  },
+  {
+    "q": "24. ¿Qué aclaración importante hacen los apuntes respecto a la ATPasa de H+ de tipo P de plantas y hongos frente a las ATPasas de tipo V?",
+    "options": [
+      "Que ambas se inhiben fuertemente por vanadato y sintetizan ATP en el citosol.",
+      "Que las ATPasas tipo V se encuentran exclusivamente en la membrana plasmática de bacterias.",
+      "Que las plantas carecen de ATPasas tipo V en sus vacuolas.",
+      "Que la bomba H+ tipo P de membrana plasmática en plantas y hongos genera el gradiente de H+ para sus simportes, mientras que las que acidifican compartimentos activando proteasas (lisosomas y vacuolas) son las de tipo V."
+    ],
+    "answer": 3,
+    "explanation": "Los apuntes corrigen una tabla del profesor: la bomba plasmática tipo P crea el gradiente de H+ de membrana en plantas/hongos, mientras que lisosomas y vacuolas se acidifican mediante ATPasas tipo V (insensibles a vanadato)."
+  },
+  {
+    "q": "25. ¿Cómo funcionan fisiológicamente las ATPasas de tipo F (ATP sintasas) en mitocondrias, cloroplastos y bacterias?",
+    "options": [
+      "Trabajan al revés que una bomba: aprovechan el flujo de H+ a favor de su gradiente electroquímico para sintetizar ATP.",
+      "Hidrolizan ATP para acidificar el interior de los endosomas.",
+      "Se fosforilan en un residuo de aspartato del dominio F1 para expulsar Na+.",
+      "Transportan glucosa acoplada a protones en el epitelio intestinal."
+    ],
+    "answer": 0,
+    "explanation": "Las ATPasas tipo F (complejos F0F1) funcionan en la célula como ATP sintasas impulsadas por el gradiente de protones."
+  },
+  {
+    "q": "26. ¿Por qué se dice que la bomba Na+/K+ es electrogénica?",
+    "options": [
+      "Porque introduce 3 cargas positivas y expulsa 2 cargas positivas en cada ciclo.",
+      "Porque expulsa una carga positiva neta por ciclo (3 Na+ salen y 2 K+ entran), contribuyendo al potencial de membrana negativo interior (−50 a −70 mV).",
+      "Porque genera corriente eléctrica únicamente cuando se inhibe con vanadato.",
+      "Porque transporta electrones directamente desde el ATP hasta el potasio extracelular."
+    ],
+    "answer": 1,
+    "explanation": "Al sacar 3 Na+ e introducir 2 K+ por ciclo, exporta una carga positiva neta, generando una diferencia de potencial eléctrico (es electrogénica)."
+  },
+  {
+    "q": "27. En el ciclo E1/E2 de la bomba Na+/K+, ¿qué ion favorece la fosforilación de la enzima y cuál favorece su desfosforilación?",
+    "options": [
+      "El K+ favorece la fosforilación en E1 y el Na+ favorece la desfosforilación en E2.",
+      "Ambos iones favorecen simultáneamente la fosforilación en la conformación E2.",
+      "La unión de 3 Na+ intracelulares favorece la fosforilación (paso de E1 a E2), mientras que la unión de 2 K+ extracelulares favorece la desfosforilación (retorno de E2 a E1).",
+      "Ningún ion influye en el estado de fosforilación; depende solo del gradiente de Cl−."
+    ],
+    "answer": 2,
+    "explanation": "En E1 (abierta dentro) se unen 3 Na+ que promueven la fosforilación y el cambio a E2; en E2 (abierta fuera) se libera Na+ y se unen 2 K+ que promueven la desfosforilación y vuelta a E1."
+  },
+  {
+    "q": "28. En la estructura tridimensional de la subunidad α de la bomba Na+/K+, ¿cuáles son sus tres grandes dominios citosólicos y qué función cumple cada uno?",
+    "options": [
+      "Dominio regulador FXYD, subunidad β y dominio de canal de agua.",
+      "Dominio de unión a glucosa, dominio NPA y filtro de carbonilos.",
+      "Dominio F0, dominio F1 y tallo periférico delta.",
+      "Dominio de unión del ATP (azul), dominio de fosforilación (naranja, con el Asp que se fosforila) y dominio de acción o actuador (morado, que ayuda a desfosforilar)."
+    ],
+    "answer": 3,
+    "explanation": "Además del dominio transmembrana (verde), la subunidad α posee tres dominios citosólicos mayores: unión de ATP, fosforilación (no 'zona regulatoria') y acción/actuador; fuera está la subunidad β y en membrana la reguladora FXYD."
+  },
+  {
+    "q": "29. En la absorción intestinal de glucosa a través de las células epiteliales, ¿cómo cruza la glucosa la cara apical y cómo pasa después a la sangre por la cara basal?",
+    "options": [
+      "Entra por la cara apical mediante un simporte activo secundario (2 Na+ + 1 glucosa) en contra de gradiente y sale a la sangre por la cara basal mediante el uniporte pasivo GLUT2 a favor de gradiente.",
+      "Entra por GLUT2 en la cara apical y es bombeada a la sangre mediante una ATPasa de glucosa basal.",
+      "Cruza ambas membranas por difusión simple sin necesidad de transportadores.",
+      "Entra por antiporte con K+ en la membrana apical y sale por endocitosis en la basal."
+    ],
+    "answer": 0,
+    "explanation": "En la membrana apical el simporte Na+-glucosa acumula glucosa en la célula usando el gradiente de Na+ mantenido por la bomba Na+/K+ basal; luego la glucosa sale pasivamente a la sangre por GLUT2."
+  },
+  {
+    "q": "30. ¿Qué ocurriría con la absorción de glucosa en el epitelio intestinal si se inhibiera la bomba Na+/K+ de la membrana basal?",
+    "options": [
+      "Aumentaría al doble porque quedaría más ATP disponible para el simporte.",
+      "Se disiparía el gradiente electroquímico de Na+ y el simporte apical Na+-glucosa dejaría de acumular glucosa, disminuyendo su absorción.",
+      "El transportador GLUT2 invertiría su sentido para bombear glucosa hacia la luz intestinal con gasto de GTP.",
+      "No tendría ningún efecto porque el simporte Na+-glucosa es un transporte activo primario independiente."
+    ],
+    "answer": 1,
+    "explanation": "El simporte apical es activo secundario: depende del gradiente de Na+ creado por la bomba Na+/K+ basal. Si se inhibe la bomba, se pierde el gradiente de Na+ y cesa la acumulación de glucosa."
+  },
+  {
+    "q": "31. ¿Cómo funciona la lactosa permeasa (LacY) de Escherichia coli y qué efecto tiene el cianuro (CN−) sobre ella?",
+    "options": [
+      "Es un transporte activo primario que se inhibe directamente al unirse CN− al sitio de la lactosa.",
+      "Es un antiporte que expulsa H+ para importar lactosa a favor de gradiente.",
+      "Es un simporte activo secundario (1 H+ + 1 lactosa) impulsado por el gradiente de protones de la respiración; si CN− bloquea la cadena respiratoria, desaparece el gradiente de H+ y la lactosa deja de acumularse.",
+      "Es un canal pasivo que solo se abre en presencia de cianuro."
+    ],
+    "answer": 2,
+    "explanation": "LacY acopla la entrada exergónica de 1 H+ a la acumulación endergónica de 1 lactosa. Al inhibir la respiración con CN−, cae el gradiente de H+ y se detiene el transporte activo de lactosa."
+  },
+  {
+    "q": "32. ¿Qué rasgo estructural y mecanístico caracteriza a la lactosa permeasa (LacY)?",
+    "options": [
+      "Es un tetrámero de 4 subunidades con motivos NPA en el centro.",
+      "Posee 6 hélices alfa que forman un barril hueco siempre abierto al periplasma.",
+      "Carece de residuos ionizables en el interior de la membrana.",
+      "Tiene 12 hélices α transmembrana con simetría binaria (6 N-terminales y 6 C-terminales); el paso de H+ protona cadenas laterales (Glu, Arg), alterando pares iónicos y provocando el cambio conformacional."
+    ],
+    "answer": 3,
+    "explanation": "LacY consta de dos mitades simétricas de 6 hélices α cada una; la protonación de residuos en su interior cambia los pares iónicos y alterna su apertura entre el periplasma y el citoplasma."
+  },
+  {
+    "q": "33. ¿Qué aclaración hacen los apuntes sobre el ion impulsor en el transporte activo secundario?",
+    "options": [
+      "Que el transporte activo secundario puede usar cualquier gradiente iónico (Na+ en el intestino animal, H+ en E. coli), mientras que el gradiente de H+ de mitocondrias y tilacoides se destina principalmente a sintetizar ATP (ATPasa tipo F).",
+      "Que el transporte activo secundario únicamente puede impulsarse por gradientes de Ca2+.",
+      "Que en las mitocondrias la glucosa entra siempre acoplada a un simporte de Na+.",
+      "Que las bacterias utilizan exclusivamente la bomba Na+/K+ para alimentar a LacY."
+    ],
+    "answer": 0,
+    "explanation": "Unos apuntes restringían erróneamente el transporte secundario a protones mitocondriales/tilacoidales; el documento aclara que usa diversos gradientes iónicos según el organismo."
+  },
+  {
+    "q": "34. ¿Cuál es la arquitectura molecular de las acuaporinas?",
+    "options": [
+      "Son monómeros con 12 hélices transmembrana y un único poro central compartido.",
+      "Son tetrámeros donde cada monómero posee su propio poro formado por 6 hélices transmembrana y 2 hélices cortas con la secuencia conservada Asn-Pro-Ala (NPA).",
+      "Son dímeros periféricos que facilitan la difusión simple disolviendo la bicapa.",
+      "Son canales de 24 láminas beta exclusivos de los eritrocitos."
+    ],
+    "answer": 1,
+    "explanation": "Las acuaporinas son homotetrámeros con un canal independiente por monómero (6 hélices largas + 2 hélices cortas con motivos NPA que convergen en el centro del poro)."
+  },
+  {
+    "q": "35. ¿Por qué es vital que las acuaporinas bloqueen el paso de protones (H+ o H3O+) mientras dejan pasar ~5×10^8 moléculas de agua por segundo?",
+    "options": [
+      "Porque los protones hidrolizarían los enlaces peptídicos de la acuaporina.",
+      "Porque el paso de H+ impediría la entrada de glucosa por GLUT1.",
+      "Porque el paso libre de protones descargaría el potencial electroquímico de membrana de la célula.",
+      "Porque el ion hidronio tiene un diámetro menor que el átomo de hidrógeno."
+    ],
+    "answer": 2,
+    "explanation": "Si los protones atravesaran las acuaporinas a esa velocidad, colapsarían el gradiente de H+ y descargarían el potencial eléctrico de la membrana."
+  },
+  {
+    "q": "36. ¿Cuáles son los tres mecanismos moleculares con los que la acuaporina impide el paso de protones (H+ / H3O+)?",
+    "options": [
+      "Hidrólisis de ATP, fosforilación de un Asp y cierre por vanadato.",
+      "Unión covalente del agua a la hemoglobina, quelación de Mg2+ y repulsión por glutamato.",
+      "Filtro de carbonilos de 1,33 Å, vestíbulo hidrofóbico y anclaje por cianuro.",
+      "Restricción de tamaño (His180 estrecha el poro a 0,28 nm obligando al agua a pasar de una en una sin cadena de puentes de H), repulsión electrostática (extremos N-terminales positivos de las 2 hélices cortas + Arg195) y reorientación del dipolo del agua por las Asn de los motivos NPA."
+    ],
+    "answer": 3,
+    "explanation": "Estos tres mecanismos coordinados impiden tanto el paso directo de H3O+ como el salto de protones ('wire' de puentes de hidrógeno) entre moléculas de agua."
+  },
+  {
+    "q": "37. ¿En qué proporción selecciona el canal de potasio KcsA de Streptomyces lividans al ion K+ frente al ion Na+?",
+    "options": [
+      "Deja pasar el K+ unas 10 000 veces más rápido que el Na+, a pesar de que el Na+ tiene menor radio iónico (0,95 Å frente a 1,33 Å) e idéntica carga.",
+      "Deja pasar ambos iones exactamente a la misma velocidad por tener carga +1.",
+      "Deja pasar el Na+ 10 000 veces más rápido por ser más pequeño.",
+      "Solo deja pasar K+ cuando se acopla a la salida simultánea de Cl−."
+    ],
+    "answer": 0,
+    "explanation": "KcsA discrimina extraordinariamente a favor del K+ (10 000 veces más rápido que el Na+) aun cuando el Na+ es físicamente más pequeño."
+  },
+  {
+    "q": "38. ¿Cuál es la explicación energética de que el canal de K+ (KcsA) excluya al Na+ siendo este más pequeño?",
+    "options": [
+      "El Na+ posee una carga +2 en disolución acuosa que es repelida por el vestíbulo.",
+      "El filtro de selectividad (oxígenos carbonílicos del esqueleto peptídico) tiene la medida exacta para sustituir sin coste energético la capa de hidratación del K+; el Na+ es demasiado pequeño para contactar con todos los oxígenos a la vez, por lo que deshidratarlo cuesta una energía que no se compensa.",
+      "El Na+ queda unido covalentemente a la histidina del vestíbulo.",
+      "Las hélices cortas del canal apuntan su extremo positivo hacia el centro repeliendo solo al Na+."
+    ],
+    "answer": 1,
+    "explanation": "La selectividad no es por tamiz mecánico sino por termodinámica de solvatación: solo el K+ (1,33 Å) encaja exactamente con los oxígenos carbonílicos para compensar el coste de perder su esfera de hidratación."
+  },
+  {
+    "q": "39. ¿Cómo se ocupan los 4 sitios de unión de K+ en el filtro de selectividad del canal KcsA durante la conducción?",
+    "options": [
+      "Los 4 sitios están ocupados simultáneamente por 4 iones K+ en contacto directo.",
+      "Solo se ocupa un único sitio central mientras los otros tres permanecen vacíos.",
+      "Se ocupan dos sitios a la vez de forma alterna (1 y 3, o 2 y 4) separados por moléculas de agua; la repulsión electrostática entre ambos cationes impulsa su rápido avance.",
+      "Se ocupan alternativamente por un K+ y un Na+ en fila."
+    ],
+    "answer": 2,
+    "explanation": "En el filtro de 4 posiciones hay 2 iones K+ simultáneamente en posiciones alternas (1-3 o 2-4) con agua entre ellos; su repulsión mutua acelera el flujo."
+  },
+  {
+    "q": "40. En el canal de K+ (KcsA), ¿qué papel desempeñan las hélices cortas del poro y el vestíbulo ancho?",
+    "options": [
+      "El vestíbulo deshidrata el K+ mediante hidrólisis de ATP y las hélices cierran el poro.",
+      "Las hélices cortas orientan su extremo N-terminal positivo para expulsar al K+ hacia el citosol.",
+      "El vestíbulo impide el paso del agua y las hélices cortas forman enlaces disulfuro.",
+      "El vestíbulo ancho lleno de agua permite que el K+ entre aún hidratado, y los dipolos de las hélices cortas orientan su extremo C-terminal (carga parcial negativa) hacia el centro estabilizando el catión."
+    ],
+    "answer": 3,
+    "explanation": "El vestíbulo acuoso estabiliza el K+ hidratado gracias a la carga parcial negativa del extremo C-terminal de las hélices del poro antes de entrar al filtro de selectividad."
+  },
+  {
+    "q": "41. ¿Qué sistemas biológicos generan gradientes de protones (fuerza protón-motriz) según el resumen del apartado 9?",
+    "options": [
+      "La cadena respiratoria (mitocondrias y bacterias), la fotosíntesis (tilacoides), la bacteriorrodopsina (impulsada por luz) y las ATPasas de tipo P y V.",
+      "Exclusivamente la proteína banda 3 y los canales de potasio KcsA.",
+      "Únicamente el transportador GLUT1 de los eritrocitos y GLUT2 del intestino.",
+      "Las acuaporinas renales mediante la hidrólisis de agua en H+ y OH−."
+    ],
+    "answer": 0,
+    "explanation": "Generan gradientes de H+ la cadena respiratoria, la cadena fotosintética tilacoidal, la bacteriorrodopsina y las bombas de protones ATPasas de tipo P y V."
+  },
+  {
+    "q": "42. ¿Cómo se expresa la fuerza protón-motriz (ΔG por mol de H+) en función de sus componentes químico y eléctrico?",
+    "options": [
+      "ΔG = RT ln(Kt) − z F Δψ.",
+      "ΔG = 2,3 RT ΔpH + F Δψ.",
+      "ΔG = 50 kJ/mol − 2,3 ΔpH.",
+      "ΔG = (3 Na+ − 2 K+) · F Δψ."
+    ],
+    "answer": 1,
+    "explanation": "El gradiente de protones suma el componente químico (2,3 RT ΔpH) y el componente eléctrico (F Δψ), constituyendo la fuerza protón-motriz."
+  },
+  {
+    "q": "43. ¿Cómo actúa un ionóforo como la valinomicina sobre las membranas biológicas?",
+    "options": [
+      "Bloquea irreversiblemente el dominio de fosforilación de la bomba Na+/K+.",
+      "Es un ácido débil que transporta protones disipando el ΔpH sin afectar al potencial eléctrico.",
+      "Es una molécula liposoluble que envuelve un ion (como K+), enmascara su carga y lo transporta a favor de gradiente a través de la bicapa, anulando el componente eléctrico (despolariza la membrana).",
+      "Forma un tetrámero proteico que impide el paso de agua en el riñón."
+    ],
+    "answer": 2,
+    "explanation": "Los ionóforos como la valinomicina transportan iones a favor de gradiente electroquímico disipando el potencial eléctrico de la membrana."
+  },
+  {
+    "q": "44. ¿En qué se diferencia el mecanismo de acción de un agente desacoplante (como el 2,4-dinitrofenol) respecto al de un ionóforo?",
+    "options": [
+      "El desacoplante estimula la síntesis de ATP aumentando el gradiente de H+.",
+      "El desacoplante inhibe específicamente las ATPasas tipo P igual que el vanadato.",
+      "El desacoplante transporta exclusivamente Na+ y Cl− en antiporte.",
+      "El desacoplante es un ácido débil liposoluble que se protona donde abundan los H+, cruza la bicapa y los libera al otro lado, disipando el gradiente de protones y haciendo que la energía se pierda como calor en vez de sintetizar ATP."
+    ],
+    "answer": 3,
+    "explanation": "Los desacoplantes actúan como transportadores cíclicos de H+ a través de la bicapa, colapsando la fuerza protón-motriz y disipando la energía en forma de calor."
+  },
+  {
+    "q": "45. ¿Cuál es el valor de ΔG para la entrada de glucosa (sin carga) en una célula a 37 °C (RT ≈ 2,58 kJ/mol) si fuera hay 5 mM y dentro 0,5 mM?",
+    "options": [
+      "ΔG = 2,58 · ln(0,5 / 5) ≈ −5,9 kJ/mol (exergónico, transporte pasivo).",
+      "ΔG = 2,58 · ln(5 / 0,5) ≈ +5,9 kJ/mol (endergónico, transporte activo).",
+      "ΔG = −96,48 · 0,060 ≈ −5,8 kJ/mol (impulsado por el potencial eléctrico).",
+      "ΔG = 0 kJ/mol porque la glucosa carece de carga eléctrica."
+    ],
+    "answer": 0,
+    "explanation": "Al no tener carga (z = 0), ΔG = RT ln(C2/C1) = 2,58 · ln(0,5/5) = 2,58 · (−2,30) ≈ −5,9 kJ/mol; al ser negativo, es transporte pasivo."
+  },
+  {
+    "q": "46. Para un ion cloruro (Cl−, z = −1) que sale desde el interior celular (negativo) hacia el exterior (positivo), ¿qué signo tiene el componente eléctrico (z F Δψ) y por qué?",
+    "options": [
+      "Positivo, porque el exterior celular atrae únicamente a los cationes.",
+      "Negativo, porque va de dentro (negativo) a fuera (positivo), de modo que Δψ = ψfuera − ψdentro > 0 y al multiplicar por z = −1 resulta z F Δψ < 0 (el potencial favorece su salida).",
+      "Cero, porque los aniones monovalentes no sienten el campo eléctrico de la membrana.",
+      "Positivo, porque Δψ siempre es negativo independientemente del sentido del transporte."
+    ],
+    "answer": 1,
+    "explanation": "Al salir de dentro (−) hacia fuera (+), Δψ > 0; multiplicado por la carga negativa del anión (z = −1), el término z F Δψ es negativo y favorece espontáneamente la salida del Cl−."
+  },
+  {
+    "q": "47. ¿Dónde se localizan y qué función cumplen las ATPasas de Ca2+ de tipo P?",
+    "options": [
+      "En la membrana mitocondrial interna para sintetizar ATP.",
+      "En los lisosomas para activar las hidrolasas ácidas.",
+      "En la membrana plasmática de eucariotas superiores (mantienen baja la [Ca2+] citosólica) y en el retículo sarcoplásmico de células musculares (secuestran Ca2+ intracelular).",
+      "En la membrana externa de E. coli para importar lactosa."
+    ],
+    "answer": 2,
+    "explanation": "Las bombas de Ca2+ de tipo P expulsan Ca2+ fuera de la célula o lo secuestran en el retículo sarcoplásmico muscular para mantener muy baja su concentración citosólica."
+  },
+  {
+    "q": "48. ¿Qué característica estructural comparten GLUT1 y la lactosa permeasa (LacY) a pesar de que uno es transporte pasivo y el otro activo secundario?",
+    "options": [
+      "Ambos son tetrámeros con motivos NPA en el centro.",
+      "Ambos poseen un dominio citosólico de fosforilación sensible a vanadato.",
+      "Ambos están formados por subunidades F0 y F1 rotatorias.",
+      "Ambos son transportadores integrales con 12 hélices α transmembrana que alternan entre dos conformaciones abiertas hacia uno u otro lado de la membrana."
+    ],
+    "answer": 3,
+    "explanation": "Tanto GLUT1 como LacY pertenecen a transportadores de 12 hélices α transmembrana que operan mediante acceso alternante entre dos conformaciones."
+  },
+  {
+    "q": "49. Si se hidrolizara ATP en una ATPasa transportadora sin que estuviera acoplada al cambio conformacional de transporte, ¿qué ocurriría con la energía liberada?",
+    "options": [
+      "Se disiparía únicamente en forma de calor sin producir trabajo de transporte.",
+      "Se almacenaría como gradiente eléctrico de cloruro en el citosol.",
+      "Aumentaría automáticamente la velocidad de difusión simple de los gases.",
+      "Se transferiría intacta a la hemoglobina mediante el efecto Bohr."
+    ],
+    "answer": 0,
+    "explanation": "Como destacan los apuntes, la clave de las bombas es el acoplamiento mecánico-conformacional: sin acoplamiento, la hidrólisis del ATP solo genera calor."
+  },
+  {
+    "q": "50. ¿Por qué el gradiente de Na+ generado por la bomba Na+/K+ se considera una reserva energética central en las células animales?",
+    "options": [
+      "Porque el Na+ se oxida en la cadena respiratoria sustituyendo al NADH.",
+      "Porque su gradiente electroquímico (químico + eléctrico) tiene un ΔG muy negativo y se aprovecha para impulsar múltiples sistemas de transporte activo secundario (como el simporte Na+-glucosa).",
+      "Porque bloquea las acuaporinas evitando la pérdida osmótica de agua.",
+      "Porque convierte directamente el bicarbonato en CO2 sin necesidad de anhidrasa carbónica."
+    ],
+    "answer": 1,
+    "explanation": "El gradiente electroquímico de Na+ creado por la bomba Na+/K+ almacena energía libre que los cotransportadores secundarios emplean para arrastrar otros solutos en contra de gradiente."
+  }
+];
+    const letters = ["A", "B", "C", "D"];
+    let answeredCount = 0;
+    let score = 0;
+    const userAnswers = new Array(questions.length).fill(null);
+
+    const quizContainer = document.getElementById("quiz-container");
+    const progressText = document.getElementById("progress-text");
+    const scoreText = document.getElementById("score-text");
+    const progressFill = document.getElementById("progress-fill");
+    const finalPanel = document.getElementById("final-panel");
+    const finalHits = document.getElementById("final-hits");
+    const finalPercent = document.getElementById("final-percent");
+    const finalGrade = document.getElementById("final-grade");
+    const finalMessage = document.getElementById("final-message");
+    const restartBtn = document.getElementById("restart-btn");
+    const downloadBtn = document.getElementById("download-btn");
+
+    function renderQuiz() {
+      answeredCount = 0;
+      score = 0;
+      userAnswers.fill(null);
+      quizContainer.innerHTML = "";
+      finalPanel.classList.remove("visible");
+      updateStatus();
+
+      questions.forEach((item, qIndex) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+
+        const title = document.createElement("div");
+        title.className = "q-text";
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const optionsWrap = document.createElement("div");
+        optionsWrap.className = "options";
+
+        const expBox = document.createElement("div");
+        expBox.className = "explanation";
+
+        item.options.forEach((optText, optIndex) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+
+          const badge = document.createElement("span");
+          badge.className = "opt-letter";
+          badge.textContent = letters[optIndex];
+
+          const spanText = document.createElement("span");
+          spanText.textContent = optText;
+
+          btn.appendChild(badge);
+          btn.appendChild(spanText);
+
+          btn.addEventListener("click", () => {
+            const allBtns = optionsWrap.querySelectorAll(".option-btn");
+            allBtns.forEach(b => (b.disabled = true));
+
+            answeredCount++;
+            userAnswers[qIndex] = optIndex;
+
+            if (optIndex === item.answer) {
+              score++;
+              btn.classList.add("correct");
+              expBox.textContent = item.explanation;
+              expBox.classList.add("visible", "ok");
+            } else {
+              btn.classList.add("wrong");
+              expBox.innerHTML = `${item.explanation}<span class="correct-blue">Respuesta correcta (${letters[item.answer]}): ${item.options[item.answer]}</span>`;
+              expBox.classList.add("visible", "fail");
+            }
+
+            updateStatus();
+
+            if (answeredCount === questions.length) {
+              showFinalResult();
+            }
+          });
+
+          optionsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optionsWrap);
+        card.appendChild(expBox);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    function updateStatus() {
+      const grade = ((score / questions.length) * 10).toFixed(1);
+      progressText.textContent = `Respondidas: ${answeredCount} de ${questions.length}`;
+      scoreText.textContent = `Aciertos: ${score} · Nota: ${grade}/10`;
+      const pct = Math.round((answeredCount / questions.length) * 100);
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function getEvaluationMessage(gradeNum) {
+      if (gradeNum < 5.0) {
+        return "Suspendido. Debes repasar el documento y los apuntes del Tema 14 antes de volver a realizar el cuestionario.";
+      } else if (gradeNum < 6.0) {
+        return "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+      } else if (gradeNum < 7.0) {
+        return "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+      } else if (gradeNum < 9.0) {
+        return "Notable. Demuestras un buen dominio de la materia.";
+      } else {
+        return "Sobresaliente. Dominas por completo el documento estudiado.";
+      }
+    }
+
+    function showFinalResult() {
+      const pct = Math.round((score / questions.length) * 100);
+      const gradeNum = (score / questions.length) * 10;
+      const gradeStr = gradeNum.toFixed(1);
+
+      finalHits.textContent = `${score}/${questions.length}`;
+      finalPercent.textContent = `${pct} %`;
+      finalGrade.textContent = `${gradeStr} / 10`;
+      finalMessage.textContent = getEvaluationMessage(gradeNum);
+
+      finalPanel.classList.add("visible");
+      finalPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    restartBtn.addEventListener("click", () => {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const pct = Math.round((score / questions.length) * 100);
+      const gradeNum = (score / questions.length) * 10;
+      let report = `RESULTADOS - BIOQUÍMICA TEMA 14: TRANSPORTE EN MEMBRANAS\n`;
+      report += `Aciertos: ${score}/${questions.length} (${pct} %) | Nota: ${gradeNum.toFixed(1)}/10\n`;
+      report += `Valoración: ${getEvaluationMessage(gradeNum)}\n\n`;
+      questions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const status = chosen === q.answer ? "CORRECTA" : "INCORRECTA";
+        report += `${q.q}\n  Tu respuesta: ${chosen !== null ? letters[chosen] + ") " + q.options[chosen] : "Sin responder"} [${status}]\n  Correcta: ${letters[q.answer]}) ${q.options[q.answer]}\n\n`;
+      });
+      const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosBioquimicaTema14Transporte.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
