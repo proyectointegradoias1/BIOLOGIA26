@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario - Tema 11.2. Cáncer</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --primary: #1a4b84;
+      --primary-light: #e8f0fa;
+      --border: #d7dee8;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-header {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: #fafbfd;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 0.97rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--primary);
+    }
+
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #143d17;
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-letter {
+      color: var(--green);
+    }
+
+    .option-btn.wrong {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: #6b2500;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong .option-letter {
+      color: var(--orange);
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      font-size: 0.93rem;
+      color: #1e293b;
+    }
+
+    .explanation.visible {
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .reset-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #143a68;
+    }
+
+    .secondary-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 9px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .result-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 22px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .result-panel.visible {
+      display: block;
+    }
+
+    .result-score {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .result-msg {
+      font-size: 1.05rem;
+      margin: 10px 0 0;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cuestionario: Tema 11.2. Cáncer</h1>
+      <p class="subtitle">12 preguntas basadas estrictamente en los apuntes del Tema 11.2 (reparto uniforme: 25 % A, 25 % B, 25 % C, 25 % D).</p>
+      <div class="status-bar">
+        <span id="progress-text">Respondidas: 0 de 12</span>
+        <span class="badge" id="score-text">Aciertos: 0 / 12</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="quiz-container"></main>
+
+    <section class="result-panel" id="result-panel">
+      <div>Resultado final</div>
+      <div class="result-score" id="final-score">0 / 12 (0 %)</div>
+      <p class="result-msg" id="final-msg"></p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="reset-btn" id="reset-btn">Reiniciar cuestionario</button>
+      <button type="button" class="secondary-btn" id="download-btn">Descargar resultados (.txt)</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+  {
+    "q": "1. ¿Cuáles son las dos propiedades heredables (que pasan a sus células hijas) que caracterizan a una célula cancerosa?",
+    "options": [
+      "Se reproducen saltándose los mecanismos de control del ciclo celular y colonizan e invaden otros tejidos normalmente reservados a otros tipos celulares.",
+      "Mantienen la inhibición por contacto y realizan exclusivamente fosforilación oxidativa.",
+      "Aumentan el número de orgánulos ordenados y detienen la división ante cualquier daño en el DNA.",
+      "Permanecen confinadas en su sitio de origen sin atravesar nunca la lámina basal."
+    ],
+    "answer": 0,
+    "explanation": "Según los apuntes (Apartado 1), las células cancerosas poseen dos propiedades heredables: se reproducen saltándose los controles del ciclo celular y colonizan e invaden otros tejidos."
+  },
+  {
+    "q": "2. ¿Qué diferencia fundamental existe entre un tumor benigno y un tumor maligno?",
+    "options": [
+      "El tumor benigno es incapaz de dividirse y el maligno nunca invade otros tejidos.",
+      "El tumor benigno permanece en su sitio de origen sin diseminarse y se elimina fácilmente por cirugía (como una verruga), mientras que el maligno invade otros tejidos (metástasis) y solo a este se le llama propiamente cáncer.",
+      "El tumor benigno atraviesa los vasos sanguíneos formando micrometástasis y el maligno crece en monocapa ordenada.",
+      "Ambos se denominan cáncer, pero el benigno solo aparece en el tejido conectivo."
+    ],
+    "answer": 1,
+    "explanation": "En el cuadro del Apartado 2 se indica que el tumor benigno no se disemina (ej. una verruga) y se extirpa fácilmente, mientras que solo el tumor maligno (capaz de producir metástasis) recibe propiamente el nombre de cáncer."
+  },
+  {
+    "q": "3. En el proceso de metástasis descrito en los apuntes, ¿qué proporción de células tumorales que viajan por el torrente sanguíneo sobrevive para formar metástasis?",
+    "options": [
+      "Más del 50 % de las células que entran en el capilar.",
+      "Exactamente 1 de cada 10 células circulantes.",
+      "Menos de 1 de cada 1000 células sobrevive para formar metástasis.",
+      "Todas las células que atraviesan la lámina basal forman metástasis completas."
+    ],
+    "answer": 2,
+    "explanation": "La figura y el texto del Apartado 2 señalan explícitamente que menos de 1 de cada 1000 células que viajan por la sangre sobrevive para formar metástasis."
+  },
+  {
+    "q": "4. En la progresión histológica de un epitelio, ¿qué marca la diferencia entre una neoplasia intraepitelial de alto grado y un carcinoma invasivo?",
+    "options": [
+      "En la neoplasia de alto grado las células ya han colonizado el hígado y en el carcinoma invasivo aún no.",
+      "En el carcinoma invasivo las células vuelven a formar una monocapa con uniones estrechas.",
+      "La neoplasia intraepitelial presenta escala inferior a 50 µm y el carcinoma invasivo no tiene núcleo.",
+      "En el carcinoma invasivo las células ya atraviesan la lámina basal y penetran en el tejido conectivo."
+    ],
+    "answer": 3,
+    "explanation": "En los cortes histológicos del Apartado 2, el carcinoma invasivo (D) se distingue porque las células tumorales rompen y atraviesan la lámina basal invadiendo el tejido conectivo."
+  },
+  {
+    "q": "5. ¿Cómo puede originarse un tumor incluso cuando la velocidad de división celular es normal?",
+    "options": [
+      "Cuando disminuye o falla la apoptosis (muerte celular programada), de modo que las células no mueren cuando deberían y el número total de células aumenta.",
+      "Porque aumenta la expresión de cadherinas y uniones estrechas entre células vecinas.",
+      "Porque se inhibe completamente la actividad de la telomerasa en todas las divisiones.",
+      "Porque la célula entra en estado quiescente nada más completar la monocapa."
+    ],
+    "answer": 0,
+    "explanation": "El Apartado 3 muestra que la homeostasis depende del equilibrio entre división y apoptosis: con división normal y apoptosis disminuida también se origina un tumor."
+  },
+  {
+    "q": "6. ¿En qué consiste el «efecto Warburg» característico del metabolismo de las células tumorales?",
+    "options": [
+      "En utilizar exclusivamente la fosforilación oxidativa mitocondrial cuando hay falta de oxígeno.",
+      "En realizar glucólisis incluso en presencia de oxígeno (glucólisis aerobia), produciendo lactato.",
+      "En degradar la lámina basal mediante metaloproteasas para obtener glucosa.",
+      "En detener la síntesis de DNA en el punto de restricción G1/S."
+    ],
+    "answer": 1,
+    "explanation": "La tabla del Apartado 4 define el efecto Warburg de la célula tumoral como realizar glucólisis aunque haya O₂ (glucólisis aerobia) con producción de lactato."
+  },
+  {
+    "q": "7. ¿Qué papel desempeñan la secreción de metaloproteasas (MMPs) y la expresión activa de telomerasa en la célula tumoral?",
+    "options": [
+      "Las MMPs alargan los telómeros y la telomerasa degrada la matriz extracelular.",
+      "Ambas proteínas mantienen intacta la lámina basal y conducen a la célula a la senescencia.",
+      "Las MMPs degradan la matriz extracelular (lámina basal) permitiendo invadir otros tejidos, mientras que la telomerasa mantiene la longitud de los telómeros permitiendo la inmortalización celular.",
+      "Las MMPs activan la apoptosis ante daño en el DNA y la telomerasa bloquea la glucólisis."
+    ],
+    "answer": 2,
+    "explanation": "Según el Apartado 4 y las preguntas de repaso, las MMPs degradan la matriz extracelular facilitando la invasión/metástasis y la telomerasa evita el acortamiento telomérico inmortalizando la célula."
+  },
+  {
+    "q": "8. ¿Cómo se describe la morfología del núcleo y los orgánulos de una célula tumoral frente a una célula normal?",
+    "options": [
+      "Núcleo pequeño y regular, cromatina uniforme, citoplasma abundante y orgánulos ordenados.",
+      "Ausencia total de nucléolos y relación núcleo/citoplasma muy baja.",
+      "Citoesqueleto reforzado con numerosas uniones estrechas y elevada diferenciación.",
+      "Núcleo grande e irregular con relación núcleo/citoplasma alta, orgánulos escasos o desordenados y pérdida de diferenciación (anaplasia)."
+    ],
+    "answer": 3,
+    "explanation": "La tabla comparativa del Apartado 4 indica que la célula tumoral presenta núcleo grande e irregular, relación N/C alta, orgánulos escasos/desordenados y anaplasia."
+  },
+  {
+    "q": "9. ¿Qué es la «cromotripsis» dentro de los fenómenos de inestabilidad genética descritos en los apuntes?",
+    "options": [
+      "La pulverización de un cromosoma rezagado en la mitosis que queda aislado en un micronúcleo.",
+      "El reparto normal de 22 pares de autosomas más XY en dos células hijas idénticas.",
+      "La inhibición por contacto que sufren las células normales al cubrir una placa de cultivo.",
+      "La unión del factor de transcripción E2F a la proteína pRB no fosforilada."
+    ],
+    "answer": 0,
+    "explanation": "En el Apartado 6 (Fig. 20-11), un cromosoma rezagado (lagging chromosome) puede quedar encerrado en un micronúcleo y acabar fragmentado o «pulverizado» (cromotripsis)."
+  },
+  {
+    "q": "10. En el cultivo in vitro de células normales frente a células tumorales, ¿qué ocurre cuando las células normales cubren toda la superficie de la placa?",
+    "options": [
+      "Continúan dividiéndose indefinidamente apilándose unas sobre otras.",
+      "La división celular se detiene por inhibición por contacto y las células se vuelven quiescentes formando una monocapa ordenada.",
+      "Secretan VEGF para formar capilares tortuosos sobre el plástico de la placa.",
+      "Sufren aneuploidía (n+1 y n−1) y degradan el soporte."
+    ],
+    "answer": 1,
+    "explanation": "El Apartado 7 (corrigiendo la errata de la diapositiva) aclara que son las células normales las que forman una monocapa y detienen su división por inhibición por contacto volviéndose quiescentes."
+  },
+  {
+    "q": "11. ¿Cómo actúan los factores VEGF y FGF producidos por las células tumorales sobre sí mismas y sobre el endotelio vascular vecino?",
+    "options": [
+      "Actúan de forma paracrina sobre el propio tumor y de forma autocrina sobre los hepatocitos.",
+      "Inhiben la vía PI3K/AKT y bloquean la formación de nuevos vasos sanguíneos.",
+      "Estimulan su propio crecimiento de forma autocrina y promueven la angiogénesis (formación de nuevos vasos) actuando de forma paracrina sobre las células endoteliales vecinas (receptor VEGFR-2).",
+      "Activan directamente a p53 para detener el ciclo celular en fase G1."
+    ],
+    "answer": 2,
+    "explanation": "En el Apartado 8 se explica que la señalización es autocrina sobre la propia célula tumoral (que fabrica el factor y estimula su receptor) y paracrina sobre el endotelio cercano (vía HIF-1α → VEGF → VEGFR-2 → PI3K/AKT y MAPK)."
+  },
+  {
+    "q": "12. ¿Por qué las mutaciones en los protooncogenes (oncogenes) suelen ser dominantes mientras que en los genes supresores de tumores son recesivas?",
+    "options": [
+      "Porque los protooncogenes solo existen en una copia por célula y los supresores en cuatro.",
+      "Porque los genes supresores de tumores actúan como un acelerador atascado con un solo alelo mutado.",
+      "Porque los protooncogenes reparan el DNA y los supresores estimulan la angiogénesis.",
+      "Porque el oncogén produce una ganancia de función (basta 1 alelo mutado hiperactivo), mientras que el supresor sufre pérdida de función y mientras quede 1 alelo sano sigue frenando (hacen falta perder los 2 alelos)."
+    ],
+    "answer": 3,
+    "explanation": "Según el Apartado 9 y las soluciones de repaso, en un protooncogén basta 1 alelo mutado (ganancia de función, dominante), mientras que en un gen supresor (como Rb o p53) hay que inactivar ambos alelos (recesivo)."
+  }
+];
+    const letters = ["A", "B", "C", "D"];
+    let answered = 0;
+    let score = 0;
+    const chosenAnswers = new Array(questions.length).fill(null);
+
+    const quizContainer = document.getElementById("quiz-container");
+    const progressText = document.getElementById("progress-text");
+    const scoreText = document.getElementById("score-text");
+    const progressFill = document.getElementById("progress-fill");
+    const resultPanel = document.getElementById("result-panel");
+    const finalScore = document.getElementById("final-score");
+    const finalMsg = document.getElementById("final-msg");
+    const resetBtn = document.getElementById("reset-btn");
+    const downloadBtn = document.getElementById("download-btn");
+
+    function getFinalFeedback(hits) {
+      if (hits < 6) {
+        return "Necesitas mejorar. Lo ideal seria volver a ver el video o repasar el documento con tranquilidad e intentarlo de nuevo.";
+      } else if (hits <= 7) {
+        return "¡Bien! Has captado las ideas basicas, aunque te convendria repasar para afianzar conceptos.";
+      } else if (hits <= 11) {
+        return "¡Bastante bien! Tienes un buen dominio de la leccion.";
+      } else {
+        return "¡Estupendo! Has estado pendiente del contenido y has respondido todas las preguntas correctamente.";
+      }
+    }
+
+    function updateHeader() {
+      progressText.textContent = `Respondidas: ${answered} de ${questions.length}`;
+      scoreText.textContent = `Aciertos: ${score} / ${questions.length}`;
+      progressFill.style.width = `${(answered / questions.length) * 100}%`;
+    }
+
+    function renderQuiz() {
+      answered = 0;
+      score = 0;
+      chosenAnswers.fill(null);
+      quizContainer.innerHTML = "";
+      resultPanel.classList.remove("visible");
+      updateHeader();
+
+      questions.forEach((item, qIdx) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.textContent = `Pregunta ${qIdx + 1} de ${questions.length}`;
+
+        const title = document.createElement("p");
+        title.className = "q-text";
+        title.textContent = item.q;
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        const explanationDiv = document.createElement("div");
+        explanationDiv.className = "explanation";
+        explanationDiv.textContent = item.explanation;
+
+        item.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = `${letters[optIdx]})`;
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = opt;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+
+          btn.addEventListener("click", () => {
+            const buttons = optionsDiv.querySelectorAll(".option-btn");
+            buttons.forEach(b => (b.disabled = true));
+
+            answered++;
+            chosenAnswers[qIdx] = optIdx;
+
+            if (optIdx === item.answer) {
+              score++;
+              btn.classList.add("correct");
+            } else {
+              btn.classList.add("wrong");
+              buttons[item.answer].classList.add("correct");
+              explanationDiv.classList.add("visible");
+            }
+
+            updateHeader();
+
+            if (answered === questions.length) {
+              const pct = Math.round((score / questions.length) * 100);
+              finalScore.textContent = `${score} / ${questions.length} (${pct} %)`;
+              finalMsg.textContent = getFinalFeedback(score);
+              resultPanel.classList.add("visible");
+              resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          });
+
+          optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(title);
+        card.appendChild(optionsDiv);
+        card.appendChild(explanationDiv);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    resetBtn.addEventListener("click", () => {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const pct = Math.round((score / questions.length) * 100);
+      let text = `RESULTADOS - CUESTIONARIO TEMA 11.2. CÁNCER\n`;
+      text += `Aciertos: ${score}/${questions.length} (${pct} %)\n`;
+      text += `Valoración: ${getFinalFeedback(score)}\n\n`;
+      questions.forEach((q, idx) => {
+        const c = chosenAnswers[idx];
+        const status = c === q.answer ? "CORRECTA" : "INCORRECTA";
+        text += `${q.q}\n  Tu respuesta: ${c !== null ? letters[c] + ") " + q.options[c] : "Sin responder"} [${status}]\n  Correcta: ${letters[q.answer]}) ${q.options[q.answer]}\n\n`;
+      });
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosCuestionarioTema112Cancer.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
