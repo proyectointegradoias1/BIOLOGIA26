@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario Tema 11.2 Cáncer - Parte 3 (Preguntas 101-150)</title>
+<style>
+  :root {
+    --primary: #1a237e;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #212121;
+    --border: #d0d7de;
+    --green: #2e7d32;
+    --green-bg: #e8f5e9;
+    --orange: #e65100;
+    --orange-bg: #fff3e0;
+    --blue: #1565c0;
+    --blue-bg: #e3f2fd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 18px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.35rem;
+  }
+  .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 10px;
+  }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #66bb6a;
+    transition: width 0.3s ease;
+  }
+  main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .q-header {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    color: #0d1117;
+  }
+  .q-num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    margin-right: 8px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 0.97rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: var(--primary);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-letter {
+    font-weight: 700;
+    min-width: 22px;
+  }
+  .opt-btn.correct {
+    background: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--orange) !important;
+    border-color: var(--orange) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue);
+    font-size: 0.94rem;
+  }
+  .explanation.show {
+    display: block;
+  }
+  .correct-blue {
+    color: var(--blue);
+    font-weight: 700;
+    display: block;
+    margin-top: 6px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .action-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .action-btn.secondary {
+    background: #455a64;
+  }
+  .action-btn:hover {
+    opacity: 0.92;
+  }
+  #result-panel {
+    display: none;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 28px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  #result-panel.show {
+    display: block;
+  }
+  .grade-box {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 10px 0;
+  }
+  .feedback-msg {
+    font-size: 1.08rem;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+  }
+  .fail-msg { background: #ffebee; color: #b71c1c; }
+  .pass-msg { background: #e8f5e9; color: #1b5e20; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Tema 11.2. Cáncer — Batería Larga (Parte 3 de 5: Preguntas 101–150)</h1>
+    <div class="subtitle">Basado estrictamente en los apuntes del Tema 11.2 (Apartados 7, 8, 9 y 10)</div>
+    <div class="stats-bar">
+      <span>Respondidas: <span id="answered-count">0</span> / 50</span>
+      <span>Aciertos: <span id="correct-count">0</span></span>
+      <span>Fallos: <span id="wrong-count">0</span></span>
+      <span>Nota provisional: <span id="live-grade">0.0</span> / 10</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="quiz-container"></div>
+
+  <div id="result-panel">
+    <h2>Resultado Final — Parte 3 de 5</h2>
+    <div class="grade-box" id="final-grade">0.0 / 10</div>
+    <div id="final-stats"></div>
+    <div class="feedback-msg" id="final-feedback"></div>
+  </div>
+
+  <div class="controls">
+    <button class="action-btn" onclick="showFinalResult()">Calcular Nota Final</button>
+    <button class="action-btn secondary" onclick="downloadResults()">Descargar Resultados (.txt)</button>
+    <button class="action-btn secondary" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+  </div>
+</main>
+
+<script>
+const questions = [
+  {
+    q: "Según el apartado 7 (página 6), ¿cómo se caracteriza la proliferación celular en el cáncer respecto al anclaje y a la densidad?",
+    opts: ["Es independiente de anclaje e insensible a la densidad de población", "Es estrictamente dependiente de anclaje y muy sensible a la densidad", "Solo ocurre cuando las células forman una monocapa ordenada", "Se detiene automáticamente cuando la densidad celular aumenta"],
+    ans: 0,
+    exp: "El apartado 7 establece textualmente: 'La proliferación celular en el cáncer es independiente de anclaje e insensible a la densidad de población'."
+  },
+  {
+    q: "¿Qué significa que las células tumorales sean 'independientes de anclaje' según los apuntes (apartado 7 y solución 4)?",
+    opts: ["Que necesitan adherirse firmemente a la lámina basal para dividirse", "Que pueden dividirse sin estar adheridas a un soporte", "Que forman uniones estrechas más fuertes con las células vecinas", "Que entran en quiescencia cuando pierden contacto con el sustrato"],
+    ans: 1,
+    exp: "La solución 4 explica que ser independiente de anclaje significa que se dividen sin estar adheridas a un soporte."
+  },
+  {
+    q: "En la Figure 19.7 (página 7), ¿qué ocurre con las células normales ('normal cells') cuando proliferan y cubren por completo la superficie de la placa?",
+    opts: ["Se apilan unas sobre otras formando varias capas", "Forman una monocapa ordenada y se vuelven quiescentes ('become quiescent') por inhibición por contacto", "Secretan VEGF para crecer en suspensión", "Sufren cromotripsis inmediatamente"],
+    ans: 1,
+    exp: "Las células normales se dividen hasta que toda la superficie está cubierta por una monocapa de células; entonces la división celular se inhibe por contacto y se vuelven quiescentes."
+  },
+  {
+    q: "¿Qué sucede con las células tumorales ('tumor cells') en la Figure 19.7 una vez que toda la superficie de la placa está cubierta?",
+    opts: ["Se detienen en fase G0", "La proliferación continúa ('cell proliferation continues') y se apilan unas sobre otras", "Forman una monocapa perfectamente ordenada", "Mueren por apoptosis debido al contacto celular"],
+    ans: 1,
+    exp: "Las células tumorales siguen dividiéndose incluso cuando toda la superficie está cubierta por células y se apilan unas sobre otras."
+  },
+  {
+    q: "¿Qué errata de la diapositiva advierten expresamente los apuntes en la página 7?",
+    opts: ["Que las células tumorales nunca se dividen en cultivo", "Que la diapositiva dice 'las células tumorales se dividen hasta que...' en el primer punto, cuando son las células normales las que forman la monocapa y se detienen por contacto", "Que VEGF significa factor de crecimiento de fibroblastos", "Que p53 es un protooncogén dominante"],
+    ans: 1,
+    exp: "La nota de la página 7 advierte: '¡Ojo! En la diapositiva el primer punto dice "las células tumorales se dividen hasta que..."; es una errata: son las células normales las que forman la monocapa y se detienen por contacto, como muestra la figura'."
+  },
+  {
+    q: "¿Qué muestran las imágenes de microscopía electrónica de la página 7?",
+    opts: ["Arriba, monocapa ordenada (células normales); abajo, células apiladas (células tumorales)", "Arriba, células apiladas (normales); abajo, monocapa ordenada (tumorales)", "El interior de un vaso sanguíneo hepático", "Un micronúcleo con cromosomas pulverizados"],
+    ans: 0,
+    exp: "El pie de la microscopía electrónica en la página 7 indica: 'arriba, monocapa ordenada (normales); abajo, células apiladas (tumorales)'."
+  },
+  {
+    q: "¿Cómo se titula el apartado 8 de los apuntes (página 8)?",
+    opts: ["Clases de genes implicados en el cáncer", "Mantenimiento de la señalización proliferativa y angiogénesis", "Las tres rutas celulares principales de la tumorigénesis", "Protooncogenes: familia génica Ras"],
+    ans: 1,
+    exp: "El apartado 8 se titula 'Mantenimiento de la señalización proliferativa y angiogénesis'."
+  },
+  {
+    q: "¿En qué consiste la estimulación de crecimiento autocrina en las células tumorales según el apartado 8?",
+    opts: ["En que la célula tumoral fabrica sus propios factores de crecimiento (como VEGF o FGF) y estimula su propio receptor sin depender de señales de otras células", "En recibir factores de crecimiento exclusivamente desde el hígado por la sangre", "En inhibir todos sus receptores de membrana", "En enviar señales de muerte programada a las células vecinas"],
+    ans: 0,
+    exp: "En la señalización autocrina, las células tumorales producen sus propios factores de crecimiento (VEGF, FGF) y estimulan su propio receptor, por lo que no dependen de las señales de otras células para dividirse."
+  },
+  {
+    q: "¿Qué significan las siglas VEGF y FGF según la página 8?",
+    opts: ["VEGF = factor de crecimiento del endotelio vascular; FGF = factor de crecimiento de fibroblastos", "VEGF = vía enzimática de glucólisis fermentativa; FGF = factor genético funcional", "VEGF = vector epidérmico de fusión génica; FGF = factor de fisión celular", "VEGF = proteína supresora de tumores; FGF = enzima reparadora del ADN"],
+    ans: 0,
+    exp: "Los apuntes definen explícitamente: 'VEGF = factor de crecimiento del endotelio vascular. FGF = factor de crecimiento de fibroblastos'."
+  },
+  {
+    q: "¿De qué manera actúan VEGF y FGF cuando promueven la generación de vasos sanguíneos a alrededor del tumor (angiogénesis)?",
+    opts: ["De manera paracrina, actuando sobre las células vecinas del endotelio", "De manera exclusivamente intranuclear sobre los telómeros", "Mediante inhibición por contacto", "Bloqueando el receptor VEGFR-2"],
+    ans: 0,
+    exp: "El apartado 8 explica que VEGF y FGF promueven la angiogénesis de manera paracrina, actuando sobre las células cercanas (el endotelio de los vasos)."
+  },
+  {
+    q: "¿Cuál es la diferencia fundamental entre señalización autocrina y paracrina resumida al final de la página 8?",
+    opts: ["Autocrina: la célula responde a la señal que ella misma fabrica; Paracrina: la señal actúa sobre células cercanas (aquí, el endotelio de los vasos)", "Autocrina: actúa sobre órganos distantes por vía sanguínea; Paracrina: ocurre dentro del núcleo", "Autocrina: inhibe la mitosis; Paracrina: detiene la angiogénesis", "No existe diferencia entre ambos tipos de señalización"],
+    ans: 0,
+    exp: "Al pie de la página 8 se define: 'Autocrina: la célula responde a la señal que ella misma fabrica. Paracrina: la señal actúa sobre células cercanas (aquí, el endotelio de los vasos)'."
+  },
+  {
+    q: "¿Cuál es la secuencia correcta de las 4 etapas de la inducción de la angiogénesis tumoral en la figura de la página 8?",
+    opts: ["1) Tumor avascular temprano con hipoxia → 2) Inducción y liberación de factores angiogénicos (VEGF, FGF) → 3) Activación y brote vascular → 4) Red vascular tumoral", "1) Red vascular tumoral → 2) Tumor avascular temprano → 3) Apoptosis endotelial → 4) Hipoxia", "1) Brote capilar → 2) Eliminación de desechos → 3) Tumor avascular → 4) Inhibición por contacto", "1) Activación de VEGFR-2 → 2) Hipoxia inicial → 3) Pérdida de vasos → 4) Senescencia"],
+    ans: 0,
+    exp: "El esquema de inducción de la angiogénesis tumoral muestra: 1. Tumor avascular temprano (hipoxia) → 2. Inducción y liberación de factores (VEGF, FGF) → 3. Activación y brote vascular → 4. Red vascular tumoral."
+  },
+  {
+    q: "¿Qué estímulo inicial desencadena en las células tumorales del tumor avascular temprano la liberación de factores angiogénicos (VEGF, FGF)?",
+    opts: ["La hipoxia (falta de oxígeno)", "El exceso de flujo sanguíneo", "La activación de la proteína Rb", "La formación de uniones estrechas"],
+    ans: 0,
+    exp: "En el paso 1 y 2 del esquema, el tumor avascular temprano sufre hipoxia y las células tumorales hipóxicas liberan factores angiogénicos (VEGF, FGF)."
+  },
+  {
+    q: "En el mecanismo molecular de la angiogénesis tumoral (página 8), ¿qué factor de transcripción se activa en la célula tumoral hipóxica para inducir la liberación de VEGF?",
+    opts: ["HIF-1α", "E2F", "p21", "Rb"],
+    ans: 0,
+    exp: "El diagrama del mecanismo molecular muestra a 'HIF-1α' dentro de la célula tumoral hipóxica induciendo la liberación de VEGF."
+  },
+  {
+    q: "¿A qué receptor de la célula endotelial se une el VEGF liberado por la célula tumoral hipóxica según el esquema molecular de la página 8?",
+    opts: ["VEGF Receptor-2 (VEGFR-2)", "Receptor de insulina", "Proteína G Ras", "Receptor de apoptosis Fas"],
+    ans: 0,
+    exp: "El VEGF se une al 'VEGF Receptor-2' (VEGFR-2) en la membrana de la célula endotelial."
+  },
+  {
+    q: "¿Qué vías de señalización intracelular se activan en la célula endotelial tras la unión de VEGF a VEGFR-2 según la página 8?",
+    opts: ["PI3K, AKT y MAPK", "Glucólisis aerobia y ciclo de la urea", "Ciclina B y CDK1", "ATM y ATR"],
+    ans: 0,
+    exp: "El esquema molecular muestra que la activación de VEGFR-2 activa las vías de señalización PI3K, AKT y MAPK en la célula endotelial."
+  },
+  {
+    q: "¿Qué enzimas degradan la matriz extracelular (MEC) durante la etapa 3 (activación y brote vascular) para permitir la migración endotelial?",
+    opts: ["MMPs (metaloproteasas)", "Telomerasas", "Ciclinas D", "ADN ligasas"],
+    ans: 0,
+    exp: "Tanto el esquema de la etapa 3 como el mecanismo molecular (MAPK → MMPs) muestran la degradación de la MEC por MMPs para permitir la proliferación y migración endotelial."
+  },
+  {
+    q: "¿Qué características presentan los vasos de la 'red vascular tumoral' formada en la etapa 4 de la angiogénesis (página 8)?",
+    opts: ["Forman una red vascular tortuosa y permeable que aporta nutrientes y O2, elimina desechos y acelera el crecimiento tumoral", "Son vasos perfectamente rectos, impermeables y sin flujo sanguíneo", "Impiden la llegada de oxígeno al tumor", "Detienen por completo la división de las células cancerosas"],
+    ans: 0,
+    exp: "La etapa 4 describe una 'Red Vascular Tortuosa y Permeable' con flujo sanguíneo hacia el tumor que aporta nutrientes y oxígeno O2, elimina desechos y produce crecimiento tumoral acelerado."
+  },
+  {
+    q: "¿Cuáles son las tres clases principales de genes implicados en el cáncer según el cuadro del apartado 9 (página 9)?",
+    opts: ["Protooncogenes, genes supresores de tumores y genes cuidadores", "Genes estructurales, genes ribosómicos y genes mitocondriales", "Genes dominantes, genes silenciosos y genes virales", "Genes metabólicos, genes vasculares y genes epiteliales"],
+    ans: 0,
+    exp: "El Cuadro 24-1 del apartado 9 clasifica los genes implicados en el cáncer en: Protooncogenes, Genes supresores de tumores y Genes cuidadores."
+  },
+  {
+    q: "¿Cuál es la función normal de los protooncogenes según el cuadro del apartado 9?",
+    opts: ["Promueven la supervivencia de las células o la proliferación", "Inhiben la supervivencia de la célula o la proliferación", "Reparan o previenen el daño en el DNA", "Degradan la lámina basal durante la mitosis"],
+    ans: 0,
+    exp: "Según la fila 'Función normal' del Cuadro 24-1, los protooncogenes promueven la supervivencia de las células o la proliferación."
+  },
+  {
+    q: "¿Cuál es la función normal de los genes supresores de tumores según el apartado 9?",
+    opts: ["Inhiben la supervivencia de la célula o la proliferación", "Promueven la proliferación descontrolada", "Sintetizan factores angiogénicos como VEGF", "Activan la telomerasa en células somáticas"],
+    ans: 0,
+    exp: "El cuadro indica que los genes supresores de tumores inhiben la supervivencia de la célula o la proliferación."
+  },
+  {
+    q: "¿Cuál es la función normal de los genes cuidadores ('caretaker genes') según el apartado 9?",
+    opts: ["Reparan o previenen el daño en el DNA", "Estimulan la entrada directa en fase S", "Inhiben la apoptosis en células dañadas", "Producen lactato a partir de glucosa"],
+    ans: 0,
+    exp: "La tercera columna del Cuadro 24-1 indica que los genes cuidadores reparan o previenen el daño en el DNA (mediante enzimas de reparación del DNA)."
+  },
+  {
+    q: "¿Qué tipo de mutaciones transforman a los protooncogenes en oncogenes y cuál es su efecto?",
+    opts: ["Mutaciones de ganancia de función, que producen proliferación y supervivencia no reguladas", "Mutaciones de pérdida de función, que detienen el ciclo celular", "Mutaciones silenciosas sin efecto fenotípico", "Deleciones que eliminan ambos alelos"],
+    ans: 0,
+    exp: "En los protooncogenes ocurren mutaciones de ganancia de función que provocan proliferación y supervivencia no reguladas."
+  },
+  {
+    q: "¿Qué tipo de mutaciones afectan a los genes supresores de tumores y a los genes cuidadores en el cáncer?",
+    opts: ["Mutaciones de pérdida de función", "Mutaciones de ganancia de función", "Amplificaciones génicas dominantes", "Translocaciones activadoras de ciclinas"],
+    ans: 0,
+    exp: "Tanto en los genes supresores de tumores como en los genes cuidadores, el cáncer se asocia a mutaciones de pérdida de función."
+  },
+  {
+    q: "¿Qué efecto tiene la pérdida de función de los genes cuidadores según el Cuadro 24-1 (página 9)?",
+    opts: ["Permite que las mutaciones se acumulen", "Frena la proliferación celular", "Activa la inhibición por contacto", "Aumenta la adhesión celular"],
+    ans: 0,
+    exp: "El cuadro señala para los genes cuidadores: 'Mutaciones de pérdida de función: permiten que las mutaciones se acumulen'."
+  },
+  {
+    q: "¿Por qué las mutaciones en protooncogenes son genéticamente dominantes según la idea clave de la página 9 y la solución 7?",
+    opts: ["Porque el oncogén gana función y basta con que 1 solo alelo esté mutado (hiperactivo) para acelerar la célula", "Porque es necesario perder los dos alelos para que aparezca el fenotipo", "Porque siempre se heredan en el cromosoma Y", "Porque inactivan las enzimas de reparación del ADN"],
+    ans: 0,
+    exp: "Un protooncogén mutado (oncogén) gana función: como un acelerador atascado, con un solo alelo mutado basta (mutación dominante)."
+  },
+  {
+    q: "¿Por qué las mutaciones en genes supresores de tumores son generalmente recesivas?",
+    opts: ["Porque son mutaciones de pérdida de función: mientras quede un alelo sano sigue frenando, por lo que hacen falta perder los 2 alelos para que falle", "Porque basta con que un solo alelo mute para inactivar toda la célula", "Porque siempre se producen por amplificación génica", "Porque solo actúan durante el desarrollo embrionario"],
+    ans: 0,
+    exp: "Un gen supresor es como el freno: sufre pérdida de función, de modo que mientras quede un alelo sano sigue frenando y hay que perder los dos alelos para que falle (mutación recesiva)."
+  },
+  {
+    q: "¿Qué propiedades genéticas tienen las mutaciones en los genes cuidadores según el Cuadro 24-1?",
+    opts: ["Son mutaciones recesivas", "Son mutaciones dominantes (basta 1 alelo)", "Son siempre mutaciones mitocondriales", "No tienen herencia genética"],
+    ans: 0,
+    exp: "En la fila 'Propiedades genéticas' del Cuadro 24-1, los genes cuidadores aparecen como 'Mutaciones recesivas'."
+  },
+  {
+    q: "¿Cuáles son los orígenes de las mutaciones en los protooncogenes según el Cuadro 24-1 (página 9)?",
+    opts: ["Mutación puntual, translocación cromosómica y amplificación", "Deleción, metilación e inhibición por contacto", "Apoptosis, senescencia y quiescencia", "Fosforilación oxidativa y glucólisis"],
+    ans: 0,
+    exp: "El Cuadro 24-1 enumera como origen de las mutaciones en protooncogenes: mutación puntual, translocación cromosómica y amplificación."
+  },
+  {
+    q: "¿Cuáles son los orígenes de las mutaciones en los genes supresores de tumores y en los genes cuidadores según el Cuadro 24-1?",
+    opts: ["Deleción, mutación puntual y metilación", "Amplificación y translocación cromosómica únicamente", "Expresión activa de telomerasa", "Secreción de metaloproteasas"],
+    ans: 0,
+    exp: "Para ambos grupos (supresores de tumores y cuidadores), el cuadro indica: 'Deleción, mutación puntual, metilación'."
+  },
+  {
+    q: "¿Cuál de los siguientes grupos de ejemplos corresponde exclusivamente a protooncogenes en el Cuadro 24-1 (página 9)?",
+    opts: ["Ras; Bcl-2, Bcl-xL (antiapoptóticas); ciclinas D, E", "Rb; p53, p21; Bad, Bax, Bak (proapoptóticas)", "ATM, ATR (detectan daño en el DNA)", "VEGF, FGF y HIF-1α"],
+    ans: 0,
+    exp: "Los ejemplos de protooncogenes en el Cuadro 24-1 son: Ras; Bcl-2, Bcl-xL (antiapoptóticas); ciclinas D, E."
+  },
+  {
+    q: "¿Qué papel tienen Bcl-2 y Bcl-xL y en qué columna del Cuadro 24-1 se clasifican?",
+    opts: ["Son proteínas antiapoptóticas y se clasifican como protooncogenes", "Son proteínas proapoptóticas y se clasifican como genes supresores de tumores", "Son enzimas reparadoras del ADN y se clasifican como genes cuidadores", "Son factores angiogénicos secretados en hipoxia"],
+    ans: 0,
+    exp: "En el Cuadro 24-1, Bcl-2 y Bcl-xL aparecen entre los ejemplos de protooncogenes con la aclaración '(antiapoptóticas)'."
+  },
+  {
+    q: "¿Qué proteínas proapoptóticas se citan como ejemplos de genes supresores de tumores en el Cuadro 24-1?",
+    opts: ["Bad, Bax, Bak", "Bcl-2, Bcl-xL", "Ciclinas D, E", "ATM, ATR"],
+    ans: 0,
+    exp: "La columna de genes supresores de tumores incluye: 'Rb; p53, p21; Bad, Bax, Bak (proapoptóticas)'."
+  },
+  {
+    q: "¿Qué ejemplos de genes cuidadores menciona el Cuadro 24-1 de la página 9?",
+    opts: ["ATM, ATR (detectan daño en el DNA)", "Ras y ciclina D", "Rb y p21", "Bcl-2 y Bax"],
+    ans: 0,
+    exp: "Los ejemplos de genes cuidadores en el Cuadro 24-1 son 'ATM, ATR (detectan daño en el DNA)'."
+  },
+  {
+    q: "¿Qué nota aclaratoria aparece debajo del Cuadro 24-1 en la página 9?",
+    opts: ["Que la fila 'Origen de las mutaciones' queda tapada en la diapositiva por la columna de ejemplos", "Que los protooncogenes son siempre recesivos", "Que ATM y ATR degradan la matriz extracelular", "Que p53 es un protooncogén"],
+    ans: 0,
+    exp: "El pie de tabla indica: '(Cuadro 24-1, W.H. Freeman / Ed. Médica Panamericana; la fila "Origen de las mutaciones" queda tapada en la diapositiva por la columna de ejemplos.)'."
+  },
+  {
+    q: "¿Cuáles son las tres rutas celulares principales de la tumorigénesis presentadas en el apartado 10 (página 10)?",
+    opts: ["Ciclo celular (Rb), supervivencia celular (p53) y señalización de crecimiento/proliferación (Ras)", "Glucólisis (Warburg), angiogénesis (VEGF) e invasión (MMPs)", "Meiosis (ATM), telómeros (telomerasa) y adhesión (uniones estrechas)", "Aneuploidía, translocaciones y cromotripsis"],
+    ans: 0,
+    exp: "El apartado 10 resume las tres rutas celulares principales de la tumorigénesis: Ciclo celular (Rb), Supervivencia celular (p53) y Señalización de crecimiento (Ras)."
+  },
+  {
+    q: "Según la tabla del apartado 10 (página 10), ¿qué proceso controla el gen clave Rb en la ruta del ciclo celular?",
+    opts: ["La entrada en el ciclo (paso G1 → S)", "La tolerancia al estrés y al daño en el DNA", "La cascada de señales extracelulares del endotelio", "La síntesis de lactato en anaerobiosis"],
+    ans: 0,
+    exp: "La tabla del apartado 10 indica para Rb: Ruta 'Ciclo celular', Qué controla 'Entrada en el ciclo (paso G1 → S)'."
+  },
+  {
+    q: "Según el apartado 10 (página 10), ¿qué gen clave regula la ruta de la supervivencia celular y qué controla?",
+    opts: ["p53; controla la tolerancia al estrés y al daño en el DNA", "Ras; controla la entrada en mitosis", "Rb; controla la secreción de VEGF", "Bcl-2; controla la degradación de la lámina basal"],
+    ans: 0,
+    exp: "En la tabla del apartado 10, p53 es el gen clave de la 'Supervivencia celular' y controla la 'Tolerancia al estrés y al daño en el DNA'."
+  },
+  {
+    q: "Según el apartado 10 (página 10), ¿qué función desempeña el gen clave Ras en la ruta de señalización de crecimiento ('cell proliferation')?",
+    opts: ["Participa en la cascada de señales que impulsa el crecimiento celular", "Reprime el paso de G1 a S", "Detecta roturas de doble cadena en el ADN", "Induce la apoptosis ante la hipoxia"],
+    ans: 0,
+    exp: "La tabla y la figura del apartado 10 indican para Ras: 'Cascada de señales que impulsa el crecimiento' ('signaling cascade that drives cell growth')."
+  },
+  {
+    q: "¿Qué tipo de productos génicos corresponden a los protooncogenes en el Cuadro 24-1 además de proteínas antiapoptóticas?",
+    opts: ["Componentes de vías de señalización y de transducción de señales que resultan en la proliferación, y factores de transcripción", "Inhibidores de la progresión del ciclo celular y proteínas proapoptóticas", "Únicamente enzimas de reparación por escisión de nucleótidos", "Proteínas estructurales de la lámina basal"],
+    ans: 0,
+    exp: "El Cuadro 24-1 especifica como productos génicos de los protooncogenes: 'Proteínas antiapoptóticas, componentes de vías de señalización y de transducción de señales que resultan en la proliferación, factores de transcripción'."
+  },
+  {
+    q: "¿Qué productos génicos corresponden a los genes supresores de tumores en el Cuadro 24-1?",
+    opts: ["Proteínas que promueven la apoptosis, inhibidores de la progresión del ciclo celular, proteínas de los puntos de control que evalúan daño en el DNA/cromosómico y componentes de vías que limitan la proliferación", "Proteínas antiapoptóticas como Bcl-2 y factores de crecimiento autocrinos", "Ciclinas D y E que activan las CDK", "Proteínas G hiperactivas unidas a GTP"],
+    ans: 0,
+    exp: "Así se detallan exactamente en la fila 'Ejemplos de productos génicos' de la columna 'Genes supresores de tumores' del Cuadro 24-1."
+  },
+  {
+    q: "En la metáfora de la idea clave del apartado 9 (página 9), ¿a qué se compara un protooncogén mutado (oncogén) frente a un gen supresor de tumores?",
+    opts: ["El oncogén es como un acelerador atascado (dominante) y el gen supresor es el freno (recesivo)", "El oncogén es el freno (recesivo) y el gen supresor es el acelerador (dominante)", "Ambos funcionan como el volante de la célula", "Ninguno afecta a la velocidad de proliferación celular"],
+    ans: 0,
+    exp: "La idea clave de la página 9 indica: 'un protooncogén mutado (oncogén) es como un acelerador atascado: con un solo alelo mutado basta (dominante). Un gen supresor es el freno: hay que perder los dos alelos para que falle (recesivo)'."
+  },
+  {
+    q: "¿Qué ocurre en la fase 2 de la angiogénesis tumoral (página 8) tras liberarse VEGF y FGF desde las células tumorales hipóxicas?",
+    opts: ["Los factores angiogénicos difunden hacia los capilares normales cercanos", "Se destruyen todos los vasos sanguíneos existentes", "Las células tumorales entran en quiescencia permanente", "Se inhibe la vía PI3K/AKT"],
+    ans: 0,
+    exp: "La ilustración de la etapa 2 muestra 'Liberación de Factores Angiogénicos (VEGF, FGF)' y 'Difusión de Factores' hacia los capilares normales."
+  },
+  {
+    q: "En la etapa 3 de la inducción de la angiogénesis tumoral (página 8), ¿qué estructuras vasculares comienzan a formarse hacia el tumor?",
+    opts: ["Un brote capilar y la formación del tallo vascular mediante proliferación y migración endotelial", "Una cápsula fibrosa avascular que aísla el tumor", "Uniones estrechas impermeables sin células endoteliales", "Una monocapa ordenada en fase G0"],
+    ans: 0,
+    exp: "La etapa 3 muestra 'Activación del Endotelio (VEGFR-2)', 'Degradación de la MEC (MMPs)', 'Proliferación y Migración Endotelial', 'Brote Capilar' y 'Formación del Tallo Vascular'."
+  },
+  {
+    q: "¿Qué consecuencia tiene para el tumor la llegada de flujo sanguíneo en la etapa 4 de la angiogénesis (página 8)?",
+    opts: ["Aporte de nutrientes y oxígeno (O2), eliminación de desechos y crecimiento tumoral acelerado", "Muerte masiva del tumor por exceso de oxígeno", "Reversión del tumor a epitelio sano", "Pérdida de la capacidad de metástasis"],
+    ans: 0,
+    exp: "La etapa 4 indica que la red vascular tumoral permite el flujo sanguíneo hacia el tumor, aportando nutrientes y oxígeno O2, eliminando desechos y provocando un crecimiento tumoral acelerado."
+  },
+  {
+    q: "¿Qué ocurre en la Figure 19.9 (página 8) cuando una célula tumoral produce factores de crecimiento ('growth factor production')?",
+    opts: ["Se produce la estimulación del receptor ('receptor stimulation') en la propia célula y en células tumorales hijas/adyacentes", "Se bloquea la transcripción en el núcleo", "La célula pierde todos sus receptores de superficie", "Se detiene la división celular por inhibición por contacto"],
+    ans: 0,
+    exp: "La Figure 19.9 ilustra cómo cada célula fabrica el factor de crecimiento ('growth factor production') y estimula su propio receptor ('receptor stimulation'), manteniendo la división."
+  },
+  {
+    q: "¿Qué diferencia de comportamiento presentan las células normales frente a las tumorales en cuanto a la densidad de población (apartado 7)?",
+    opts: ["Las normales son sensibles a la densidad (inhibición por contacto al formar una monocapa); las tumorales son insensibles a la densidad y siguen dividiéndose apiladas", "Las normales son insensibles a la densidad y las tumorales son muy sensibles", "Ambas dejan de dividirse al alcanzar la misma densidad", "Las normales se apilan en múltiples capas y las tumorales forman monocapas"],
+    ans: 0,
+    exp: "Las células normales dejan de dividirse cuando cubren la superficie en una monocapa (inhibición por contacto), mientras que las tumorales son insensibles a la densidad de población y se apilan unas sobre otras."
+  },
+  {
+    q: "¿Cuál de estas proteínas es una ciclina incluida como ejemplo de protooncogén en el Cuadro 24-1 (página 9)?",
+    opts: ["Ciclinas D y E", "Ciclina B exclusivamente", "p21", "Rb"],
+    ans: 0,
+    exp: "En el Cuadro 24-1 figuran 'ciclinas D, E' dentro de los ejemplos de protooncogenes."
+  },
+  {
+    q: "¿Cuál de estas proteínas es un inhibidor incluido como ejemplo de gen supresor de tumores en el Cuadro 24-1 (página 9)?",
+    opts: ["p21", "Ras", "Bcl-2", "Bcl-xL"],
+    ans: 0,
+    exp: "El Cuadro 24-1 incluye 'Rb; p53, p21; Bad, Bax, Bak (proapoptóticas)' como ejemplos de genes supresores de tumores."
+  },
+  {
+    q: "¿Qué dos efectos celulares regulan conjuntamente los protooncogenes (activándolos) y los genes supresores de tumores (inhibiéndolos) según el Cuadro 24-1?",
+    opts: ["La supervivencia de las células y la proliferación", "Únicamente la reparación del ADN mitocondrial", "La síntesis de hemoglobina y la contracción muscular", "La formación de uniones estrechas y la glucólisis"],
+    ans: 0,
+    exp: "El Cuadro 24-1 señala que los protooncogenes promueven la supervivencia de las células o la proliferación, mientras que los genes supresores de tumores inhiben la supervivencia de la célula o la proliferación."
+  }
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  questions.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = `q-card-${idx}`;
+
+    let optsHtml = "";
+    item.opts.forEach((optText, oIdx) => {
+      optsHtml += `
+        <button class="opt-btn" id="opt-${idx}-${oIdx}" onclick="selectOption(${idx}, ${oIdx})">
+          <span class="opt-letter">${letters[oIdx]})</span>
+          <span>${optText}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header"><span class="q-num">Pregunta ${idx + 101}</span>${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${idx}">
+        <div><strong>Explicación:</strong> ${item.exp}</div>
+        <span class="correct-blue">Respuesta correcta: ${letters[item.ans]}) ${item.opts[item.ans]}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  if (userAnswers[qIdx] !== null) return;
+  userAnswers[qIdx] = oIdx;
+
+  const item = questions[qIdx];
+  const buttons = document.querySelectorAll(`#q-card-${qIdx} .opt-btn`);
+  buttons.forEach(btn => btn.disabled = true);
+
+  if (oIdx === item.ans) {
+    document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("correct");
+  } else {
+    document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("wrong");
+    document.getElementById(`exp-${qIdx}`).classList.add("show");
+  }
+
+  updateStats();
+}
+
+function updateStats() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  let correct = 0;
+  let wrong = 0;
+  userAnswers.forEach((a, i) => {
+    if (a !== null) {
+      if (a === questions[i].ans) correct++;
+      else wrong++;
+    }
+  });
+
+  document.getElementById("answered-count").textContent = answered;
+  document.getElementById("correct-count").textContent = correct;
+  document.getElementById("wrong-count").textContent = wrong;
+
+  const grade = ((correct / questions.length) * 10).toFixed(1);
+  document.getElementById("live-grade").textContent = grade;
+  document.getElementById("progress-fill").style.width = `${(answered / questions.length) * 100}%`;
+
+  if (answered === questions.length) {
+    showFinalResult();
+  }
+}
+
+function showFinalResult() {
+  let correct = 0;
+  let answered = 0;
+  userAnswers.forEach((a, i) => {
+    if (a !== null) {
+      answered++;
+      if (a === questions[i].ans) correct++;
+    }
+  });
+
+  const pct = (correct / questions.length) * 100;
+  const grade = ((correct / questions.length) * 10).toFixed(1);
+
+  const panel = document.getElementById("result-panel");
+  panel.classList.add("show");
+  document.getElementById("final-grade").textContent = `${grade} / 10`;
+  document.getElementById("final-stats").textContent = `Aciertos: ${correct} de ${questions.length} (${pct.toFixed(0)}%) | Respondidas: ${answered}/50`;
+
+  const fb = document.getElementById("final-feedback");
+  if (pct < 50) {
+    fb.className = "feedback-msg fail-msg";
+    fb.textContent = "Suspendido. Debes repasar el documento antes de volver a realizar el cuestionario.";
+  } else if (pct < 60) {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+  } else if (pct < 70) {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+  } else if (pct < 90) {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Notable. Demuestras un buen dominio de la materia.";
+  } else {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Sobresaliente. Dominas por completo el documento estudiado.";
+  }
+  panel.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  userAnswers = new Array(questions.length).fill(null);
+  document.getElementById("result-panel").classList.remove("show");
+  renderQuiz();
+  updateStats();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function downloadResults() {
+  const letters = ["A", "B", "C", "D"];
+  let correct = 0;
+  let lines = ["RESULTADOS CUESTIONARIO TEMA 11.2 CÁNCER - PARTE 3 (PREGUNTAS 101-150)", "=====================================================================", ""];
+  questions.forEach((item, i) => {
+    const u = userAnswers[i];
+    const isOk = u === item.ans;
+    if (isOk) correct++;
+    lines.push(`Pregunta ${i + 101}: ${item.q}`);
+    lines.push(`Tu respuesta: ${u !== null ? letters[u] + ") " + item.opts[u] : "Sin responder"} -> ${isOk ? "CORRECTA" : "INCORRECTA"}`);
+    if (!isOk) {
+      lines.push(`Respuesta correcta: ${letters[item.ans]}) ${item.opts[item.ans]}`);
+    }
+    lines.push("");
+  });
+  const grade = ((correct / questions.length) * 10).toFixed(1);
+  lines.unshift(`Nota final: ${grade} / 10 (${correct}/50 aciertos)
+`);
+
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ResultadosCuestionarioTema112CancerParte3.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
