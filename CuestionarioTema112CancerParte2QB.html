@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario Tema 11.2 Cáncer - Parte 2 (Preguntas 51-100)</title>
+<style>
+  :root {
+    --primary: #1a237e;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #212121;
+    --border: #d0d7de;
+    --green: #2e7d32;
+    --green-bg: #e8f5e9;
+    --orange: #e65100;
+    --orange-bg: #fff3e0;
+    --blue: #1565c0;
+    --blue-bg: #e3f2fd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 18px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.35rem;
+  }
+  .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 10px;
+  }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #66bb6a;
+    transition: width 0.3s ease;
+  }
+  main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .q-header {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    color: #0d1117;
+  }
+  .q-num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    margin-right: 8px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 0.97rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: var(--primary);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-letter {
+    font-weight: 700;
+    min-width: 22px;
+  }
+  .opt-btn.correct {
+    background: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--orange) !important;
+    border-color: var(--orange) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue);
+    font-size: 0.94rem;
+  }
+  .explanation.show {
+    display: block;
+  }
+  .correct-blue {
+    color: var(--blue);
+    font-weight: 700;
+    display: block;
+    margin-top: 6px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .action-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .action-btn.secondary {
+    background: #455a64;
+  }
+  .action-btn:hover {
+    opacity: 0.92;
+  }
+  #result-panel {
+    display: none;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 28px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  #result-panel.show {
+    display: block;
+  }
+  .grade-box {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 10px 0;
+  }
+  .feedback-msg {
+    font-size: 1.08rem;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+  }
+  .fail-msg { background: #ffebee; color: #b71c1c; }
+  .pass-msg { background: #e8f5e9; color: #1b5e20; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Tema 11.2. Cáncer — Batería Larga (Parte 2 de 5: Preguntas 51–100)</h1>
+    <div class="subtitle">Basado estrictamente en los apuntes del Tema 11.2 (Apartados 4, 5 y 6)</div>
+    <div class="stats-bar">
+      <span>Respondidas: <span id="answered-count">0</span> / 50</span>
+      <span>Aciertos: <span id="correct-count">0</span></span>
+      <span>Fallos: <span id="wrong-count">0</span></span>
+      <span>Nota provisional: <span id="live-grade">0.0</span> / 10</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="quiz-container"></div>
+
+  <div id="result-panel">
+    <h2>Resultado Final — Parte 2 de 5</h2>
+    <div class="grade-box" id="final-grade">0.0 / 10</div>
+    <div id="final-stats"></div>
+    <div class="feedback-msg" id="final-feedback"></div>
+  </div>
+
+  <div class="controls">
+    <button class="action-btn" onclick="showFinalResult()">Calcular Nota Final</button>
+    <button class="action-btn secondary" onclick="downloadResults()">Descargar Resultados (.txt)</button>
+    <button class="action-btn secondary" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+  </div>
+</main>
+
+<script>
+const questions = [
+  {
+    q: "¿Cómo se describe el tamaño celular de una célula normal (tejido sano) frente a una célula tumoral en el apartado 4?",
+    opts: ["Pequeño y uniforme en la normal; grande y variable en la tumoral", "Grande e irregular en la normal; pequeño y uniforme en la tumoral", "Idéntico en tamaño y forma en ambos tipos celulares", "Microscópico en la normal y siempre gigante multinucleado en la tumoral"],
+    ans: 0,
+    exp: "La tabla comparativa del apartado 4 indica que la célula normal tiene tamaño celular pequeño y uniforme, mientras que la célula tumoral es grande y variable."
+  },
+  {
+    q: "¿Qué características presentan el núcleo y la relación núcleo/citoplasma (N/C) en una célula tumoral según el apartado 4?",
+    opts: ["Núcleo pequeño, regular y relación N/C baja", "Núcleo grande e irregular y relación núcleo/citoplasma alta", "Ausencia total de núcleo y cromatina dispersa", "Núcleo regular con nucléolos siempre ausentes"],
+    ans: 1,
+    exp: "En la célula tumoral el núcleo es grande e irregular y la relación núcleo/citoplasma (N/C) es alta, frente al núcleo pequeño y regular de la célula normal."
+  },
+  {
+    q: "¿Cómo son la cromatina y los nucléolos en el núcleo de una célula normal según la tabla del apartado 4?",
+    opts: ["Cromatina fragmentada y nucléolos gigantes", "Cromatina uniforme y nucléolos pequeños", "Cromatina condensada en micronúcleos y nucléolos múltiples", "Ausencia de cromatina visible"],
+    ans: 1,
+    exp: "La tabla de la página 4 especifica para la célula normal: 'Núcleo pequeño, regular; cromatina uniforme, nucléolos pequeños'."
+  },
+  {
+    q: "¿Qué diferencia existe en cuanto a orgánulos y citoplasma entre la célula normal y la célula tumoral?",
+    opts: ["La célula normal tiene citoplasma abundante y orgánulos ordenados; en la tumoral los orgánulos son escasos o desordenados", "La célula tumoral tiene más orgánulos y mucho más ordenados que la normal", "La célula normal carece de orgánulos citoplasmáticos", "En ambas los orgánulos están igualmente ordenados"],
+    ans: 0,
+    exp: "La célula normal presenta citoplasma abundante y orgánulos ordenados, mientras que la célula tumoral tiene orgánulos escasos o desordenados."
+  },
+  {
+    q: "¿Cómo se encuentra el citoesqueleto en una célula tumoral comparado con una célula normal?",
+    opts: ["Con uniones estrechas muy reforzadas", "Alterado, escaso y desordenado", "Completamente rígido e inmóvil", "Sin ninguna diferencia respecto al tejido sano"],
+    ans: 1,
+    exp: "Según la tabla del apartado 4, la célula normal tiene citoesqueleto normal y uniones estrechas, mientras que la célula tumoral lo tiene alterado, escaso o desordenado."
+  },
+  {
+    q: "¿Qué término emplean los apuntes del apartado 4 para designar la pérdida de diferenciación de las células tumorales?",
+    opts: ["Homeostasis", "Anaplasia", "Quiescencia", "Aneuploidía"],
+    ans: 1,
+    exp: "En el rasgo 'Diferenciación', la tabla indica para la célula tumoral: 'Pérdida de diferenciación (anaplasia)'."
+  },
+  {
+    q: "¿Qué consecuencia directa tiene la pérdida de adhesión celular en la célula tumoral según el apartado 4?",
+    opts: ["Facilita la invasión local", "Impide el paso de nutrientes por difusión", "Aumenta las uniones estrechas", "Detiene la división celular por contacto"],
+    ans: 0,
+    exp: "La tabla indica en 'Adhesión celular' que la célula tumoral sufre pérdida de adhesión, lo que facilita la invasión local."
+  },
+  {
+    q: "¿Qué vía metabólica emplea de forma eficiente la célula normal según la tabla comparativa del apartado 4?",
+    opts: ["Fermentación láctica exclusivamente", "Fosforilación oxidativa", "Glucólisis aerobia con producción masiva de lactato", "Fotosíntesis anoxigénica"],
+    ans: 1,
+    exp: "Para la célula normal, el metabolismo se describe como 'Eficiente: fosforilación oxidativa'."
+  },
+  {
+    q: "¿En qué consiste el 'efecto Warburg' mencionado en el apartado 4 para las células tumorales?",
+    opts: ["En realizar fosforilación oxidativa solo en ausencia de glucosa", "En realizar glucólisis aunque haya O2 (glucólisis aerobia), produciendo lactato", "En detener todo consumo de glucosa al dividirse", "En degradar la lámina basal mediante ATP mitocondrial"],
+    ans: 1,
+    exp: "La tabla define el efecto Warburg en la célula tumoral como: 'Glucólisis aunque haya O2: efecto Warburg (glucólisis aerobia, produce lactato)'."
+  },
+  {
+    q: "¿Cómo es la proliferación de la célula normal frente a la de la célula tumoral según el apartado 4?",
+    opts: ["Controlada y con inhibición por contacto en la normal; descontrolada, rápida, con evasión de apoptosis y sin inhibición por contacto en la tumoral", "Rápida y sin inhibición por contacto en la normal; lenta y controlada en la tumoral", "Ambos tipos presentan inhibición por contacto estricta", "La célula normal nunca realiza mitosis"],
+    ans: 0,
+    exp: "La célula normal tiene proliferación controlada con inhibición por contacto; la tumoral presenta proliferación descontrolada y rápida, con evasión de apoptosis y sin inhibición por contacto."
+  },
+  {
+    q: "¿Qué enzimas secreta la célula tumoral que degradan la matriz extracelular y le permiten colonizar y moverse a otros tejidos?",
+    opts: ["Telomerasas nucleares", "Proteasas (MMPs, metaloproteasas)", "ADN polimerasas de reparación", "Ciclinas D y E"],
+    ans: 1,
+    exp: "La tabla y la figura de la página 5 explican que la célula tumoral secreta proteasas (MMPs, metaloproteasas) que degradan la matriz extracelular, permitiéndole colonizar y movilizarse en otros tejidos."
+  },
+  {
+    q: "¿Qué sucede con la matriz extracelular (lámina basal) en un tejido sano donde las células no secretan proteasas destructivas?",
+    opts: ["Se disuelve continuamente", "Permanece intacta y las células se quedan confinadas en su tejido", "Se convierte en vasos sanguíneos", "Se acorta en cada división celular"],
+    ans: 1,
+    exp: "En la célula normal no se secretan proteasas destructivas, por lo que la matriz extracelular (lámina basal) permanece intacta y las células quedan confinadas en su tejido."
+  },
+  {
+    q: "¿Qué ocurre con los telómeros en una célula normal donde la expresión de telomerasa es ausente o muy baja?",
+    opts: ["Se alargan indefinidamente en cada mitosis", "Se acortan en cada división, llevando a la senescencia y límite de vida", "Se fusionan formando micronúcleos", "Se duplican mediante cromotripsis"],
+    ans: 1,
+    exp: "En la célula normal la telomerasa está ausente o muy baja, por lo que los telómeros se acortan en cada división, llevando a la senescencia y límite de vida."
+  },
+  {
+    q: "¿Qué efecto produce la expresión activa y continua de telomerasa en la célula tumoral?",
+    opts: ["Induce la muerte celular programada inmediata", "Mantiene la longitud de los telómeros permitiendo la inmortalización celular", "Degrada la matriz extracelular", "Bloquea la glucólisis aerobia"],
+    ans: 1,
+    exp: "La expresión activa y continua de telomerasa mantiene la longitud de los telómeros, permitiendo la inmortalización celular."
+  },
+  {
+    q: "¿Ante qué estímulos actúa la apoptosis funcional en una célula normal según la página 5?",
+    opts: ["Ante daño en el ADN, estrés o anomalías", "Únicamente cuando hay exceso de oxígeno", "Solo cuando se activa la telomerasa", "Cuando se forman uniones estrechas"],
+    ans: 0,
+    exp: "El esquema de la página 5 indica: 'Apoptosis funcional; muerte celular programada activa ante daño en el ADN, estrés o anomalías'."
+  },
+  {
+    q: "¿Qué le permite a la célula tumoral tener defecto o evasión de la apoptosis?",
+    opts: ["Resistir la muerte celular programada y sobrevivir con daño genético", "Mantener intacta la lámina basal", "Recuperar la inhibición por contacto", "Acortar sus telómeros hasta la senescencia"],
+    ans: 0,
+    exp: "El defecto o evasión de la apoptosis permite a la célula tumoral resistir la muerte programada y sobrevivir con daño genético."
+  },
+  {
+    q: "¿Cómo se titula el apartado 5 de los apuntes (página 5)?",
+    opts: ["Inestabilidad genética", "El cáncer se origina por acumulación de mutaciones", "Clases de genes implicados en el cáncer", "Mantenimiento de la señalización proliferativa"],
+    ans: 1,
+    exp: "El apartado 5 se titula 'El cáncer se origina por acumulación de mutaciones'."
+  },
+  {
+    q: "En la figura del apartado 5 (Fig. 20-9, Molecular Biology of the Cell 7e), ¿cómo comienza el proceso tumoral en el epitelio?",
+    opts: ["Por la llegada de un virus desde la sangre", "Por la aparición accidental de una célula mutante en el epitelio ('accidental production of mutant cell')", "Por la desaparición de toda la lámina basal antes de cualquier mutación", "Por una única mutación que provoca metástasis inmediata sin proliferación previa"],
+    ans: 1,
+    exp: "El primer paso de la Fig. 20-9 muestra la producción accidental de una célula mutante en el epitelio que crece sobre la lámina basal."
+  },
+  {
+    q: "Según la Fig. 20-9 del apartado 5, ¿qué ocurre a medida que una célula epitelial acumula 2 y luego 3 mutaciones sucesivas?",
+    opts: ["Deja de dividirse y entra en quiescencia", "Prolifera cada vez más hasta que finalmente aparece una proliferación celular invasiva", "Recupera el fenotipo epitelial normal", "Muere por apoptosis en la segunda mutación"],
+    ans: 1,
+    exp: "El pie de figura indica: 'Una célula mutante aparece por accidente en el epitelio. Con 2 mutaciones prolifera más; con 3 mutaciones prolifera aún más; finalmente aparece una proliferación celular invasiva'."
+  },
+  {
+    q: "¿Qué concepto evolutivo resume el proceso por el cual el cáncer necesita varias mutaciones sucesivas según el apartado 5?",
+    opts: ["Evolución clonal", "Inhibición por contacto", "Fosforilación oxidativa", "Homeostasis epitelial"],
+    ans: 0,
+    exp: "El pie de la Fig. 20-9 concluye señalando entre paréntesis: 'El cáncer necesita varias mutaciones sucesivas (evolución clonal)'."
+  },
+  {
+    q: "En la Fig. 20-34 (A) de la página 5, ¿qué procedimiento experimental se realiza con células sueltas aisladas de un tumor?",
+    opts: ["Se cultivan como organoides y se secuencian para reconstruir su árbol de linajes (mutaciones)", "Se inyectan en un epitelio sano para curarlo", "Se tiñen para observar solo la lámina basal", "Se someten a hipoxia para eliminar la telomerasa"],
+    ans: 0,
+    exp: "La explicación de la Fig. 20-34 (A) indica: 'Se aíslan células sueltas de un tumor, se cultivan como organoides y se secuencian para reconstruir su árbol de linajes (mutaciones)'."
+  },
+  {
+    q: "¿Qué muestra el esquema de la Fig. 20-34 (B) sobre la historia evolutiva de un cáncer de mama?",
+    opts: ["Que todas las mutaciones ocurren el mismo día del diagnóstico", "Que la primera mutación conductora ('driver') ocurre pronto (incluso en el desarrollo embrionario), luego se suman otras y aparecen clones (algunos se extinguen) hasta la mutación final y el diagnóstico años después", "Que no existen clones extintos durante el desarrollo tumoral", "Que el número de células disminuye hasta el diagnóstico"],
+    ans: 1,
+    exp: "El pie de la Fig. 20-34 (B) describe que la primera mutación conductora (driver) ocurre pronto (incluso en el embrión), después se suman otras y aparecen clones (algunos se extinguen) hasta la mutación final limitante y el diagnóstico años después."
+  },
+  {
+    q: "¿Cómo se denominan en la Fig. 20-34 (B) las mutaciones que impulsan la progresión del tumor?",
+    opts: ["Mutaciones conductoras ('driver mutations')", "Mutaciones silenciosas", "Mutaciones neutras", "Mutaciones de anclaje"],
+    ans: 0,
+    exp: "La figura y el texto las denominan mutaciones conductoras ('first driver mutation', 'further driver mutations', 'final rate-limiting driver mutation')."
+  },
+  {
+    q: "¿Qué ocurre con algunos clones proliferativos durante la evolución temporal de un cáncer de mama según la Fig. 20-34 (B)?",
+    opts: ["Todos sobreviven exactamente en la misma proporción", "Algunos clones proliferativos se extinguen ('proliferative clones that have become extinct')", "Se transforman en tejido conectivo sano", "Regresan al estado embrionario"],
+    ans: 1,
+    exp: "La etiqueta 'proliferative clones that have become extinct' y el pie de figura señalan que aparecen clones y algunos se extinguen."
+  },
+  {
+    q: "¿Cómo se titula el apartado 6 de los apuntes (página 6)?",
+    opts: ["Características de crecimiento de las células cancerosas", "Inestabilidad genética", "Genes supresores de tumores", "Señalización autocrina"],
+    ans: 1,
+    exp: "El apartado 6 lleva por título 'Inestabilidad genética'."
+  },
+  {
+    q: "En la Fig. 20-10 de la página 6, ¿qué diferencia se observa entre el cariotipo de cáncer (A) y el cariotipo estable normal (B)?",
+    opts: ["El cariotipo de cáncer (A) tiene muchos cromosomas de más o de menos y cromosomas reorganizados (translocaciones), mientras el normal (B) tiene 22 pares + XY", "El cariotipo normal (B) presenta múltiples translocaciones de colores y el de cáncer (A) tiene 22 pares + XY", "Ambos cariotipos tienen exactamente 46 cromosomas sin reorganizaciones", "El cariotipo de cáncer (A) carece por completo de autosomas"],
+    ans: 0,
+    exp: "La Fig. 20-10 muestra en (A) un cariotipo de cáncer con muchos cromosomas de más o de menos y cromosomas reorganizados (trozos de varios colores = translocaciones), frente a (B), el cariotipo estable normal con 22 pares + XY."
+  },
+  {
+    q: "¿Qué representan los cromosomas con trozos de varios colores en el cariotipo tumoral (A) de la Fig. 20-10?",
+    opts: ["Telómeros alargados por telomerasa", "Translocaciones (cromosomas reorganizados)", "Cromosomas normales en metafase", "Micronúcleos citoplasmáticos"],
+    ans: 1,
+    exp: "El texto explicativo de la Fig. 20-10 indica entre paréntesis: '(trozos de varios colores = translocaciones)'."
+  },
+  {
+    q: "¿Qué se produce cuando hay un cromosoma rezagado en la mitosis ('lagging chromosome') según la Fig. 20-11 (A)?",
+    opts: ["Dos células hijas idénticas diploides", "Células hijas con n + 1 y n - 1 cromosomas, lo que se denomina aneuploidía", "La división inmediata por meiosis", "La activación de la inhibición por contacto"],
+    ans: 1,
+    exp: "En la Fig. 20-11 (A), un cromosoma rezagado en la mitosis ('lagging chromosome') produce células hijas con n + 1 y n - 1: aneuploidía."
+  },
+  {
+    q: "¿Qué es la aneuploidía según los apuntes del apartado 6 y la pregunta de repaso 10?",
+    opts: ["La presencia de dos núcleos idénticos en la célula normal", "Un número anormal de cromosomas (como n + 1, n - 1) causado por errores en la mitosis (cromosomas rezagados)", "La pérdida de la membrana plasmática", "La síntesis acelerada de lactato"],
+    ans: 1,
+    exp: "La solución 10 y la Fig. 20-11 definen la aneuploidía como un número anormal de cromosomas (n + 1, n - 1) por errores en la mitosis (cromosomas rezagados)."
+  },
+  {
+    q: "¿Qué destino puede sufrir el cromosoma rezagado en la Fig. 20-11 (B)?",
+    opts: ["Quedar en un micronúcleo y acabar 'pulverizado' (cromotripsis)", "Integrarse intacto en la mitocondria", "Convertirse en una metaloproteasa (MMP)", "Transformarse en ciclina D"],
+    ans: 0,
+    exp: "La Fig. 20-11 (B) muestra que el cromosoma rezagado puede quedar en un micronúcleo ('micronucleus') y acabar 'pulverizado' ('pulverized' chromosome = chromothripsis)."
+  },
+  {
+    q: "¿Qué nombre recibe el fenómeno por el cual un cromosoma encerrado en un micronúcleo acaba 'pulverizado' en numerosos fragmentos?",
+    opts: ["Anaplasia", "Cromotripsis ('chromothripsis')", "Quiescencia", "Angiogénesis"],
+    ans: 1,
+    exp: "El esquema y el pie de la Fig. 20-11 (B) denominan cromotripsis ('chromothripsis') a la pulverización del cromosoma en el micronúcleo."
+  },
+  {
+    q: "¿Qué escala muestra la microfotografía (C) de un micronúcleo al microscopio en la página 6?",
+    opts: ["50 µm", "10 µm", "100 µm", "1 µm"],
+    ans: 1,
+    exp: "Debajo del panel (C) de la Fig. 20-11 figura la escala '10 µm'."
+  },
+  {
+    q: "¿Cuál es la 'Idea clave' del apartado 6 sobre la inestabilidad genética?",
+    opts: ["Las células cancerosas mutan más despacio que las normales", "Las células cancerosas son genéticamente inestables: acumulan mutaciones y alteraciones cromosómicas a mucha más velocidad que las normales, acelerando la aparición de nuevas mutaciones que favorecen el tumor", "La inestabilidad genética impide que aparezcan nuevas mutaciones", "Las translocaciones solo ocurren en células sanas"],
+    ans: 1,
+    exp: "La idea clave del apartado 6 afirma que las células cancerosas son genéticamente inestables: acumulan mutaciones y alteraciones cromosómicas (aneuploidía, translocaciones, cromotripsis) a mucha más velocidad que las normales, acelerando la aparición de nuevas mutaciones que favorecen el tumor."
+  },
+  {
+    q: "¿Cuál de las siguientes alteraciones cromosómicas NO se menciona en la idea clave del apartado 6?",
+    opts: ["Aneuploidía", "Translocaciones", "Cromotripsis", "Poliploidía inducida por cloroplastos"],
+    ans: 3,
+    exp: "La idea clave cita expresamente aneuploidía, translocaciones y cromotripsis como alteraciones cromosómicas acumuladas por las células cancerosas."
+  },
+  {
+    q: "Según el apartado 4, ¿qué característica distingue a la célula normal frente a la tumoral en el grado de diferenciación?",
+    opts: ["La célula normal está diferenciada y la tumoral sufre pérdida de diferenciación (anaplasia)", "La célula normal presenta anaplasia y la tumoral está totalmente diferenciada", "Ninguna de las dos tiene diferenciación celular", "La anaplasia es exclusiva de tejidos sanos"],
+    ans: 0,
+    exp: "En la tabla comparativa de la página 4, la célula normal figura como 'Diferenciada' y la célula tumoral como 'Pérdida de diferenciación (anaplasia)'."
+  },
+  {
+    q: "¿Qué ocurre con los telómeros en cada división de una célula normal sin telomerasa?",
+    opts: ["Se alargan", "Se acortan", "Permanecen exactamente iguales", "Se duplican en el citoplasma"],
+    ans: 1,
+    exp: "Los apuntes señalan que al ser ausente o muy baja la telomerasa en la célula normal, los telómeros se acortan en cada división."
+  },
+  {
+    q: "¿Qué consecuencia tiene el acortamiento progresivo de los telómeros en la célula normal?",
+    opts: ["La inmortalización celular", "La senescencia y el límite de vida", "La secreción de metaloproteasas", "La formación de un tumor maligno"],
+    ans: 1,
+    exp: "El acortamiento de los telómeros en cada división lleva a la senescencia y límite de vida de la célula normal."
+  },
+  {
+    q: "¿Qué producto metabólico genera la glucólisis aerobia (efecto Warburg) en la célula tumoral según la tabla de la página 4?",
+    opts: ["Lactato", "Etanol", "Glucógeno mitocondrial", "Oxígeno molecular"],
+    ans: 0,
+    exp: "La tabla indica que el efecto Warburg consiste en realizar glucólisis aunque haya O2 (glucólisis aerobia) y produce lactato."
+  },
+  {
+    q: "¿En qué se diferencia el metabolismo de la célula tumoral respecto a la presencia de oxígeno (O2)?",
+    opts: ["Realiza glucólisis aunque haya O2 presente", "Solo puede vivir en ausencia total de glucosa", "Realiza fosforilación oxidativa más eficiente que la célula sana", "No consume glucosa en presencia de oxígeno"],
+    ans: 0,
+    exp: "La célula tumoral realiza glucólisis aunque haya O2 (efecto Warburg), mientras que la célula normal emplea fosforilación oxidativa eficiente."
+  },
+  {
+    q: "¿Qué papel desempeñan las metaloproteasas (MMPs) en la célula tumoral según el apartado 4 y la pregunta de repaso 5?",
+    opts: ["Mantiene la longitud de los telómeros", "Degradan la matriz extracelular y permiten invadir y metastatizar", "Reparan los daños en el ADN nuclear", "Inhiben la progresión del ciclo celular"],
+    ans: 1,
+    exp: "Las MMPs son proteasas secretadas por la célula tumoral que degradan la matriz extracelular (lámina basal) y permiten invadir y colonizar otros tejidos."
+  },
+  {
+    q: "¿Qué papel desempeña la telomerasa en la célula tumoral según la pregunta de repaso 5?",
+    opts: ["Degrada la matriz extracelular", "Mantiene los telómeros y hace la célula inmortal", "Detiene el ciclo celular en G1", "Induce apoptosis ante daño en el ADN"],
+    ans: 1,
+    exp: "La solución de la pregunta de repaso 5 indica: 'La telomerasa mantiene los telómeros y hace la célula inmortal'."
+  },
+  {
+    q: "En el diagrama comparativo de la página 4, ¿qué característica de la célula normal mantiene unidas y ordenadas a las células epiteliales?",
+    opts: ["Uniones estrechas y adhesión celular presente", "Ausencia de citoesqueleto", "Secreción continua de MMPs", "Relación núcleo/citoplasma muy alta"],
+    ans: 0,
+    exp: "En el esquema y tabla de la página 4 se destaca para la célula normal: 'Normal, uniones estrechas' en citoesqueleto y 'Presente' en adhesión celular."
+  },
+  {
+    q: "¿Cuántos pares de autosomas más cromosomas sexuales muestra el cariotipo estable normal (B) de la Fig. 20-10?",
+    opts: ["22 pares + XY", "23 pares + XY", "21 pares + XXY", "20 pares + X0"],
+    ans: 0,
+    exp: "El pie de la Fig. 20-10 especifica: '(B) Cariotipo estable normal: 22 pares + XY'."
+  },
+  {
+    q: "En la Fig. 20-10 (A), además de cromosomas reorganizados (translocaciones), ¿qué otra anomalía numérica se observa en el cariotipo de cáncer?",
+    opts: ["Muchos cromosomas de más o de menos", "Exactamente un cromosoma de cada par", "Ausencia de cromosomas 1 al 10", "Solo cromosomas circulares bacterianos"],
+    ans: 0,
+    exp: "El pie de la Fig. 20-10 describe el cariotipo de cáncer (A) con 'muchos cromosomas de más o de menos y cromosomas reorganizados'."
+  },
+  {
+    q: "¿Qué ocurre en la Fig. 20-9 cuando una célula epitelial acumula su tercera mutación ('cell with 3 mutations')?",
+    opts: ["Prolifera aún más antes de pasar a la proliferación celular invasiva", "Vuelve a tener 1 sola mutación", "Muere inmediatamente por apoptosis", "Se convierte en una célula muscular"],
+    ans: 0,
+    exp: "Según la Fig. 20-9, con 2 mutaciones prolifera más; con 3 mutaciones prolifera aún más; finalmente aparece una proliferación celular invasiva."
+  },
+  {
+    q: "¿En qué momento del desarrollo humano puede ocurrir ya la primera mutación conductora ('first driver mutation') según la Fig. 20-34 (B)?",
+    opts: ["Incluso en el desarrollo embrionario", "Únicamente después de los 80 años", "Solo tras el diagnóstico del tumor", "Exclusivamente durante la mitosis final"],
+    ans: 0,
+    exp: "El texto de la Fig. 20-34 (B) indica: 'la primera mutación conductora (driver) ocurre pronto (incluso en el desarrollo embrionario)'."
+  },
+  {
+    q: "¿Qué se reconstruye al secuenciar los organoides cultivados a partir de células aisladas de un tumor en la Fig. 20-34 (A)?",
+    opts: ["Su árbol de linajes (mutaciones)", "La secuencia de aminoácidos de la lámina basal", "El espectro de absorción de la hemoglobina", "La estructura de las uniones estrechas"],
+    ans: 0,
+    exp: "En la Fig. 20-34 (A) se aíslan células sueltas, se cultivan como organoides y se secuencian para reconstruir su árbol de linajes ('lineage reconstructed from mutational analysis')."
+  },
+  {
+    q: "¿Qué relación existe entre la inestabilidad genética y la velocidad de evolución del tumor según el apartado 6?",
+    opts: ["La inestabilidad genética frena el crecimiento tumoral", "Acumular mutaciones y alteraciones cromosómicas a mucha velocidad acelera la aparición de nuevas mutaciones que favorecen el tumor", "La inestabilidad genética repara los cromosomas rezagados", "No tiene ningún efecto sobre las mutaciones tumorales"],
+    ans: 1,
+    exp: "La idea clave del apartado 6 explica que la inestabilidad genética hace que acumulen mutaciones y alteraciones cromosómicas a mucha más velocidad, lo que acelera la aparición de nuevas mutaciones que favorecen el tumor."
+  },
+  {
+    q: "¿Qué causa directamente la formación de un micronúcleo en la Fig. 20-11 (B)?",
+    opts: ["Un cromosoma rezagado durante la mitosis ('lagging chromosome') que queda separado del núcleo principal", "La fusión de dos células normales", "La acción de la telomerasa sobre la membrana plasmática", "La secreción de factores de crecimiento"],
+    ans: 0,
+    exp: "En la Fig. 20-11 (B), el cromosoma rezagado en la mitosis ('lagging chromosome') queda aislado en un micronúcleo."
+  },
+  {
+    q: "¿Cómo es la relación núcleo/citoplasma (N/C) en una célula sana comparada con una célula cancerosa según la página 4?",
+    opts: ["Baja (núcleo pequeño en citoplasma abundante) en la sana; alta (núcleo grande e irregular) en la cancerosa", "Alta en la sana y baja en la cancerosa", "Igual en ambas células", "Inexistente porque las células tumorales no tienen citoplasma"],
+    ans: 0,
+    exp: "La célula sana posee un núcleo pequeño y regular con citoplasma abundante (relación N/C baja), mientras que la célula tumoral presenta un núcleo grande e irregular con relación N/C alta."
+  }
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  questions.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = `q-card-${idx}`;
+
+    let optsHtml = "";
+    item.opts.forEach((optText, oIdx) => {
+      optsHtml += `
+        <button class="opt-btn" id="opt-${idx}-${oIdx}" onclick="selectOption(${idx}, ${oIdx})">
+          <span class="opt-letter">${letters[oIdx]})</span>
+          <span>${optText}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header"><span class="q-num">Pregunta ${idx + 51}</span>${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${idx}">
+        <div><strong>Explicación:</strong> ${item.exp}</div>
+        <span class="correct-blue">Respuesta correcta: ${letters[item.ans]}) ${item.opts[item.ans]}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  if (userAnswers[qIdx] !== null) return;
+  userAnswers[qIdx] = oIdx;
+
+  const item = questions[qIdx];
+  const buttons = document.querySelectorAll(`#q-card-${qIdx} .opt-btn`);
+  buttons.forEach(btn => btn.disabled = true);
+
+  if (oIdx === item.ans) {
+    document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("correct");
+  } else {
+    document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("wrong");
+    document.getElementById(`exp-${qIdx}`).classList.add("show");
+  }
+
+  updateStats();
+}
+
+function updateStats() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  let correct = 0;
+  let wrong = 0;
+  userAnswers.forEach((a, i) => {
+    if (a !== null) {
+      if (a === questions[i].ans) correct++;
+      else wrong++;
+    }
+  });
+
+  document.getElementById("answered-count").textContent = answered;
+  document.getElementById("correct-count").textContent = correct;
+  document.getElementById("wrong-count").textContent = wrong;
+
+  const grade = ((correct / questions.length) * 10).toFixed(1);
+  document.getElementById("live-grade").textContent = grade;
+  document.getElementById("progress-fill").style.width = `${(answered / questions.length) * 100}%`;
+
+  if (answered === questions.length) {
+    showFinalResult();
+  }
+}
+
+function showFinalResult() {
+  let correct = 0;
+  let answered = 0;
+  userAnswers.forEach((a, i) => {
+    if (a !== null) {
+      answered++;
+      if (a === questions[i].ans) correct++;
+    }
+  });
+
+  const pct = (correct / questions.length) * 100;
+  const grade = ((correct / questions.length) * 10).toFixed(1);
+
+  const panel = document.getElementById("result-panel");
+  panel.classList.add("show");
+  document.getElementById("final-grade").textContent = `${grade} / 10`;
+  document.getElementById("final-stats").textContent = `Aciertos: ${correct} de ${questions.length} (${pct.toFixed(0)}%) | Respondidas: ${answered}/50`;
+
+  const fb = document.getElementById("final-feedback");
+  if (pct < 50) {
+    fb.className = "feedback-msg fail-msg";
+    fb.textContent = "Suspendido. Debes repasar el documento antes de volver a realizar el cuestionario.";
+  } else if (pct < 60) {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+  } else if (pct < 70) {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+  } else if (pct < 90) {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Notable. Demuestras un buen dominio de la materia.";
+  } else {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Sobresaliente. Dominas por completo el documento estudiado.";
+  }
+  panel.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  userAnswers = new Array(questions.length).fill(null);
+  document.getElementById("result-panel").classList.remove("show");
+  renderQuiz();
+  updateStats();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function downloadResults() {
+  const letters = ["A", "B", "C", "D"];
+  let correct = 0;
+  let lines = ["RESULTADOS CUESTIONARIO TEMA 11.2 CÁNCER - PARTE 2 (PREGUNTAS 51-100)", "===================================================================", ""];
+  questions.forEach((item, i) => {
+    const u = userAnswers[i];
+    const isOk = u === item.ans;
+    if (isOk) correct++;
+    lines.push(`Pregunta ${i + 51}: ${item.q}`);
+    lines.push(`Tu respuesta: ${u !== null ? letters[u] + ") " + item.opts[u] : "Sin responder"} -> ${isOk ? "CORRECTA" : "INCORRECTA"}`);
+    if (!isOk) {
+      lines.push(`Respuesta correcta: ${letters[item.ans]}) ${item.opts[item.ans]}`);
+    }
+    lines.push("");
+  });
+  const grade = ((correct / questions.length) * 10).toFixed(1);
+  lines.unshift(`Nota final: ${grade} / 10 (${correct}/50 aciertos)
+`);
+
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ResultadosCuestionarioTema112CancerParte2.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
