@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario Tema 11.2 Cáncer - Parte 1 (Preguntas 1-50)</title>
+<style>
+  :root {
+    --primary: #1a237e;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #212121;
+    --border: #d0d7de;
+    --green: #2e7d32;
+    --green-bg: #e8f5e9;
+    --orange: #e65100;
+    --orange-bg: #fff3e0;
+    --blue: #1565c0;
+    --blue-bg: #e3f2fd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 18px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.35rem;
+  }
+  .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 10px;
+  }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #66bb6a;
+    transition: width 0.3s ease;
+  }
+  main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .q-header {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    color: #0d1117;
+  }
+  .q-num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    margin-right: 8px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 0.97rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: var(--primary);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-letter {
+    font-weight: 700;
+    min-width: 22px;
+  }
+  .opt-btn.correct {
+    background: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--orange) !important;
+    border-color: var(--orange) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue);
+    font-size: 0.94rem;
+  }
+  .explanation.show {
+    display: block;
+  }
+  .correct-blue {
+    color: var(--blue);
+    font-weight: 700;
+    display: block;
+    margin-top: 6px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .action-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .action-btn.secondary {
+    background: #455a64;
+  }
+  .action-btn:hover {
+    opacity: 0.92;
+  }
+  #result-panel {
+    display: none;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 28px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  #result-panel.show {
+    display: block;
+  }
+  .grade-box {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 10px 0;
+  }
+  .feedback-msg {
+    font-size: 1.08rem;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+  }
+  .fail-msg { background: #ffebee; color: #b71c1c; }
+  .pass-msg { background: #e8f5e9; color: #1b5e20; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Tema 11.2. Cáncer — Batería Larga (Parte 1 de 5: Preguntas 1–50)</h1>
+    <div class="subtitle">Basado estrictamente en los apuntes del Tema 11.2 (Apartados 1, 2 y 3)</div>
+    <div class="stats-bar">
+      <span>Respondidas: <span id="answered-count">0</span> / 50</span>
+      <span>Aciertos: <span id="correct-count">0</span></span>
+      <span>Fallos: <span id="wrong-count">0</span></span>
+      <span>Nota provisional: <span id="live-grade">0.0</span> / 10</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="quiz-container"></div>
+
+  <div id="result-panel">
+    <h2>Resultado Final — Parte 1 de 5</h2>
+    <div class="grade-box" id="final-grade">0.0 / 10</div>
+    <div id="final-stats"></div>
+    <div class="feedback-msg" id="final-feedback"></div>
+  </div>
+
+  <div class="controls">
+    <button class="action-btn" onclick="showFinalResult()">Calcular Nota Final</button>
+    <button class="action-btn secondary" onclick="downloadResults()">Descargar Resultados (.txt)</button>
+    <button class="action-btn secondary" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+  </div>
+</main>
+
+<script>
+const questions = [
+  {
+    q: "¿En cuántas diapositivas del tema están basados los apuntes del Tema 11.2. Cáncer?",
+    opts: ["En 14 diapositivas", "En 18 diapositivas", "En 20 diapositivas", "En 12 diapositivas"],
+    ans: 1,
+    exp: "En la cabecera de la página 1 se indica explícitamente que son apuntes basados en las 18 diapositivas del tema."
+  },
+  {
+    q: "¿Cómo se presentan las figuras de las diapositivas en los apuntes del Tema 11.2?",
+    opts: ["Con las etiquetas originales en inglés y traducidas debajo", "Únicamente con etiquetas en español sin texto en inglés", "Solo en inglés sin traducción", "Con etiquetas en latín y español"],
+    ans: 0,
+    exp: "El encabezado del documento especifica que las figuras son las de las diapositivas con las etiquetas en inglés traducidas debajo."
+  },
+  {
+    q: "¿Cuántas propiedades heredables fundamentales caracterizan a las células cancerosas según el apartado 1?",
+    opts: ["Tres propiedades heredables", "Cuatro propiedades heredables", "Dos propiedades heredables", "Cinco propiedades heredables"],
+    ans: 2,
+    exp: "El apartado 1 establece que las células cancerosas se caracterizan por poseer dos propiedades heredables."
+  },
+  {
+    q: "¿Qué significa que las dos propiedades fundamentales de una célula cancerosa sean 'heredables'?",
+    opts: ["Que se transmiten únicamente por vía sexual de padres a hijos", "Que las pasan a sus células hijas al dividirse", "Que desaparecen tras la primera mitosis", "Que solo se manifiestan en células germinales"],
+    ans: 1,
+    exp: "Los apuntes aclaran entre paréntesis que heredables significa que las pasan a sus células hijas."
+  },
+  {
+    q: "¿Cuál es la primera propiedad heredable que define a una célula cancerosa?",
+    opts: ["Secretan hormonas que inhiben el crecimiento vecino", "Se reproducen saltándose los mecanismos de control del ciclo celular", "Pierden completamente su núcleo antes de dividirse", "Se dividen únicamente cuando reciben señales externas"],
+    ans: 1,
+    exp: "La primera propiedad heredable indicada es que se reproducen saltándose los mecanismos de control del ciclo celular."
+  },
+  {
+    q: "¿Cuál es la segunda propiedad heredable que define a una célula cancerosa?",
+    opts: ["Realizan meiosis en lugar de mitosis", "Colonizan e invaden otros tejidos, normalmente reservados a otros tipos celulares", "Aumentan la adhesión entre células vecinas del mismo tejido", "Entran en fase G0 de forma irreversible"],
+    ans: 1,
+    exp: "La segunda propiedad heredable es que colonizan e invaden otros tejidos, normalmente reservados a otros tipos celulares."
+  },
+  {
+    q: "En el esquema de 'Normal Cell Division', ¿cómo se divide una célula sana ('healthy cell')?",
+    opts: ["De forma descontrolada y continua", "De forma controlada", "Sin pasar por fases del ciclo celular", "Formando siempre tumores benignos"],
+    ans: 1,
+    exp: "En la división celular normal, la célula sana (healthy cell) se divide de forma controlada."
+  },
+  {
+    q: "Según la figura de división celular normal, ¿qué ocurre cuando una célula sana se daña ('injured cell')?",
+    opts: ["Se convierte inmediatamente en metastásica", "Muere por apoptosis", "Se acumula formando una neoplasia de alto grado", "Detiene la apoptosis y sigue dividiéndose"],
+    ans: 1,
+    exp: "La figura y su pie indican que si una célula sana se daña (injured cell), muere por apoptosis."
+  },
+  {
+    q: "En la figura de 'Cancer Cell Division', ¿qué fallo ocurre en el proceso de muerte celular?",
+    opts: ["Se acelera excesivamente la apoptosis", "Falla la apoptosis ('apoptosis malfunction')", "La célula sana entra en senescencia", "Se destruye la célula dañada antes de dividirse"],
+    ans: 1,
+    exp: "En la división de células cancerosas falla la apoptosis ('apoptosis malfunction')."
+  },
+  {
+    q: "¿Qué consecuencia directa muestra la figura 'Cancer Cell Division' tras el fallo de la apoptosis?",
+    opts: ["La restauración de la homeostasis tisular", "La aparición de un crecimiento celular descontrolado ('uncontrolled cellular growth')", "La formación de una monocapa quiescente", "La eliminación quirúrgica espontánea"],
+    ans: 1,
+    exp: "Tras el fallo de la apoptosis aparece un crecimiento celular descontrolado ('uncontrolled cellular growth')."
+  },
+  {
+    q: "¿Cómo se titula el apartado 2 de los apuntes?",
+    opts: ["El cáncer como enfermedad genética", "Metástasis: invasión de otros tejidos", "Inestabilidad genética", "Características celulares"],
+    ans: 1,
+    exp: "El apartado 2 lleva por título 'Metástasis: invasión de otros tejidos'."
+  },
+  {
+    q: "¿Cuál es el primer paso representado en la secuencia de la metástasis (página 2)?",
+    opts: ["Entrada directa de células en un capilar sanguíneo", "Epitelio normal sobre la lámina basal ('basal lamina')", "Adhesión a la pared de un vaso del hígado", "Formación de una micrometástasis hepática"],
+    ans: 1,
+    exp: "El paso 1 de la metástasis muestra el epitelio normal ('normal epithelium') sobre la lámina basal ('basal lamina')."
+  },
+  {
+    q: "¿Qué estructura separa inicialmente al epitelio normal del tejido subyacente donde se encuentra el capilar en el esquema de metástasis?",
+    opts: ["La membrana nuclear", "La lámina basal ('basal lamina')", "El citoesqueleto", "La cápsula tumoral"],
+    ans: 1,
+    exp: "En el esquema del apartado 2, la lámina basal ('basal lamina') se sitúa justo debajo del epitelio normal."
+  },
+  {
+    q: "¿Cuál es el segundo paso en la secuencia de la metástasis?",
+    opts: ["Las células crecen como tumor benigno dentro del epitelio", "Las células viajan por el torrente sanguíneo", "Las células colonizan el hígado", "Las células atraviesan inmediatamente la pared del vaso hepático"],
+    ans: 0,
+    exp: "En el paso 2, las células crecen como tumor benigno dentro del epitelio ('cells grow as benign tumor in epithelium')."
+  },
+  {
+    q: "En el paso 2 de la secuencia de metástasis, ¿han atravesado ya las células la lámina basal?",
+    opts: ["Sí, ya están dentro del capilar", "No, crecen como tumor benigno dentro del epitelio", "Sí, ya están en el hígado", "No, porque ya han muerto por apoptosis"],
+    ans: 1,
+    exp: "En el paso 2 las células crecen como tumor benigno dentro del epitelio, sin atravesar aún la lámina basal."
+  },
+  {
+    q: "¿Qué sucede en el paso 3 de la secuencia de la metástasis?",
+    opts: ["Las células se vuelven invasivas, atraviesan la lámina basal y entran en un capilar", "Las células vuelven a comportarse como epitelio normal", "Las células forman una micrometástasis en el epitelio de origen", "Todas las células tumorales mueren al tocar la sangre"],
+    ans: 0,
+    exp: "En el paso 3 las células se vuelven invasivas, atraviesan la lámina basal y entran en un capilar."
+  },
+  {
+    q: "Durante el paso 4 de la metástasis, cuando las células tumorales viajan por la sangre, ¿qué proporción sobrevive para formar metástasis?",
+    opts: ["Más de 900 de cada 1000 células", "Exactamente la mitad de las células", "Menos de 1 de cada 1000 células", "Todas las que entran en el capilar"],
+    ans: 2,
+    exp: "Tanto la figura ('fewer than 1 in 1000 cells will survive to form metastases') como el texto indican que sobrevive menos de 1 de cada 1000 células."
+  },
+  {
+    q: "¿Cuál es el quinto paso de la secuencia de metástasis ilustrada en los apuntes?",
+    opts: ["Se adhieren a la pared de un vaso del hígado", "Salen del epitelio primario hacia la luz intestinal", "Se eliminan mediante cirugía", "Forman un tumor benigno en el capilar"],
+    ans: 0,
+    exp: "El paso 5 consiste en que las células se adhieren a la pared de un vaso del hígado ('adhere to blood vessel wall in liver')."
+  },
+  {
+    q: "¿Qué ocurre en el sexto paso de la secuencia de la metástasis?",
+    opts: ["Salen del vaso y forman micrometástasis", "Regresan por la sangre al epitelio original", "Quedan confinadas dentro del capilar para siempre", "Se diferencian en hepatocitos sanos"],
+    ans: 0,
+    exp: "En el paso 6 las células salen del vaso sanguíneo y forman una micrometástasis ('escape from blood vessel to form micrometastasis')."
+  },
+  {
+    q: "¿Cuál es el séptimo y último paso representado en la secuencia de la metástasis?",
+    opts: ["Muerte por apoptosis en el vaso hepático", "Colonizan el hígado formando una metástasis completa ('full-blown metastasis')", "Formación de una neoplasia intraepitelial de bajo grado", "Regresión a tumor benigno"],
+    ans: 1,
+    exp: "En el paso 7 colonizan el hígado formando una metástasis completa ('colonize liver forming full-blown metastasis')."
+  },
+  {
+    q: "¿Qué ocurre con las células de un tumor benigno según la tabla de tipos de tumor (página 2)?",
+    opts: ["Invaden otros tejidos por vía sanguínea", "Permanecen en su sitio de origen y no se diseminan a otros tejidos", "Son imposibles de eliminar mediante cirugía", "Se denominan propiamente cáncer"],
+    ans: 1,
+    exp: "La tabla indica que en un tumor benigno las células permanecen en su sitio de origen y no se diseminan a otros tejidos."
+  },
+  {
+    q: "¿Cómo se eliminan los tumores benignos según los apuntes?",
+    opts: ["Únicamente mediante quimioterapia intensiva", "Fácilmente por cirugía", "No pueden eliminarse de ninguna forma", "Solo mediante radioterapia hepática"],
+    ans: 1,
+    exp: "Los apuntes señalan que los tumores benignos se eliminan fácilmente por cirugía."
+  },
+  {
+    q: "¿Qué ejemplo concreto de tumor benigno aparece en la tabla de la página 2?",
+    opts: ["Un carcinoma invasivo", "Una verruga", "Una micrometástasis hepática", "Una leucemia"],
+    ans: 1,
+    exp: "El ejemplo que figura en la tabla para un tumor benigno es una verruga."
+  },
+  {
+    q: "¿Qué capacidad define al tumor maligno frente al benigno según la tabla de la página 2?",
+    opts: ["Permanecer siempre en su sitio de origen", "Ser capaz de invadir otros tejidos (metástasis)", "Eliminarse fácilmente por cirugía", "No presentar alteraciones genéticas"],
+    ans: 1,
+    exp: "El tumor maligno se caracteriza por ser capaz de invadir otros tejidos (metástasis)."
+  },
+  {
+    q: "¿Cómo describe la tabla de la página 2 el tratamiento de un tumor maligno?",
+    opts: ["Muy sencillo y siempre curativo con cirugía local", "Muy complicado", "Innecesario porque no se disemina", "Idéntico al de una verruga"],
+    ans: 1,
+    exp: "La tabla señala literalmente que el tratamiento de un tumor maligno es muy complicado."
+  },
+  {
+    q: "¿A qué tipo de tumores se les llama propiamente 'cáncer' según los apuntes?",
+    opts: ["A cualquier tumor benigno o maligno", "Solo a los tumores malignos", "Únicamente a las verrugas epiteliales", "Solo a las neoplasias intraepiteliales de bajo grado"],
+    ans: 1,
+    exp: "Los apuntes indican expresamente: 'Solo a los tumores malignos se les llama propiamente cáncer'."
+  },
+  {
+    q: "En los cortes histológicos de progresión en un epitelio (página 2), ¿qué tejidos aparecen rotulados en el panel (A) 'NORMAL EPITHELIUM'?",
+    opts: ["Epitelio ('epithelium'), lámina basal ('basal lamina') y tejido conectivo ('connective tissue')", "Solo tejido muscular y sangre", "Únicamente lámina basal y tejido nervioso", "Epitelio, hueso y cartílago"],
+    ans: 0,
+    exp: "En el panel (A) se señalan el epitelio ('epithelium'), la lámina basal ('basal lamina') y el tejido conectivo ('connective tissue')."
+  },
+  {
+    q: "¿Qué estadio corresponde al panel (B) de los cortes histológicos de progresión epitelial?",
+    opts: ["Epitelio normal", "Neoplasia intraepitelial de bajo grado ('low-grade intraepithelial neoplasia')", "Neoplasia intraepitelial de alto grado", "Carcinoma invasivo"],
+    ans: 1,
+    exp: "El panel (B) corresponde a 'LOW-GRADE INTRAEPITHELIAL NEOPLASIA' (neoplasia intraepitelial de bajo grado)."
+  },
+  {
+    q: "¿Qué estadio corresponde al panel (C) de los cortes histológicos de progresión epitelial?",
+    opts: ["Neoplasia intraepitelial de alto grado ('high-grade intraepithelial neoplasia')", "Epitelio normal", "Carcinoma invasivo", "Metástasis hepática"],
+    ans: 0,
+    exp: "El panel (C) corresponde a 'HIGH-GRADE INTRAEPITHELIAL NEOPLASIA' (neoplasia intraepitelial de alto grado)."
+  },
+  {
+    q: "¿Qué ocurre en el panel (D), correspondiente al carcinoma invasivo ('invasive carcinoma')?",
+    opts: ["Las células respetan intacta la lámina basal", "Las células ya atraviesan la lámina basal y entran en el tejido conectivo", "El epitelio recupera su estructura normal", "Las células entran en quiescencia"],
+    ans: 1,
+    exp: "En el panel (D) de carcinoma invasivo, las células ya atraviesan la lámina basal y entran en el tejido conectivo."
+  },
+  {
+    q: "¿Qué escala aparece indicada debajo de los cortes histológicos de la página 2?",
+    opts: ["10 µm", "50 µm", "100 µm", "1 mm"],
+    ans: 1,
+    exp: "La barra de escala en la esquina inferior derecha de los cortes histológicos indica 50 µm."
+  },
+  {
+    q: "En los estadios (B) y (C) (neoplasia intraepitelial de bajo y alto grado), ¿han invadido ya las células el tejido conectivo?",
+    opts: ["Sí, desde el estadio (B)", "No, siguen siendo intraepiteliales; es en (D) cuando atraviesan la lámina basal hacia el tejido conectivo", "Sí, pero solo en el estadio (C)", "No existe lámina basal en ninguno de los cuatro paneles"],
+    ans: 1,
+    exp: "Las fases (B) y (C) son neoplasias intraepiteliales; es en (D) (carcinoma invasivo) donde las células atraviesan la lámina basal y entran en el tejido conectivo."
+  },
+  {
+    q: "¿Cómo se define el cáncer al inicio del apartado 3?",
+    opts: ["Como una enfermedad exclusivamente infecciosa", "Como una enfermedad genética que resulta de diferentes anomalías en la función celular", "Como una alteración metabólica sin mutaciones", "Como una enfermedad autoinmune sin base genética"],
+    ans: 1,
+    exp: "El apartado 3 comienza definiendo el cáncer como una enfermedad genética que resulta de diferentes anomalías en la función celular."
+  },
+  {
+    q: "¿A qué dos tipos de controles escapan las células cancerosas según el apartado 3?",
+    opts: ["De fotosíntesis y respiración", "De proliferación (dividirse) y de supervivencia (morir por apoptosis cuando toca)", "De transporte activo y ósmosis", "De transcripción inversa y traducción"],
+    ans: 1,
+    exp: "Los apuntes especifican que las células escapan a los controles de proliferación (dividirse) y de supervivencia (morir por apoptosis cuando toca)."
+  },
+  {
+    q: "¿Qué regulan los genes afectados por las mutaciones en el cáncer según el apartado 3?",
+    opts: ["Únicamente la síntesis de lípidos de membrana", "Los procesos de proliferación y supervivencia celular", "Solo la contracción muscular", "Exclusivamente el transporte de oxígeno"],
+    ans: 1,
+    exp: "Diferentes mutaciones afectan a genes que regulan los procesos de proliferación y supervivencia."
+  },
+  {
+    q: "¿De qué equilibrio depende el tamaño de un tejido según la figura del apartado 3 (Molecular Biology of the Cell)?",
+    opts: ["Del equilibrio entre división celular y apoptosis", "Del equilibrio entre mitosis y meiosis", "Del equilibrio entre glucólisis y fermentación alcohólica", "Del equilibrio entre transcripción y splicing"],
+    ans: 0,
+    exp: "El pie de figura indica literalmente que el tamaño de un tejido depende del equilibrio entre división y apoptosis."
+  },
+  {
+    q: "Según la figura del apartado 3, ¿qué resultado se obtiene cuando hay división celular normal ('normal cell division') y apoptosis normal ('normal apoptosis')?",
+    opts: ["Tumor", "Homeostasis", "Metástasis", "Anaplasia"],
+    ans: 1,
+    exp: "División normal + apoptosis normal = homeostasis."
+  },
+  {
+    q: "Según la figura del apartado 3, ¿qué ocurre cuando hay división celular aumentada ('increased cell division') aunque la apoptosis sea normal ('normal apoptosis')?",
+    opts: ["Se mantiene la homeostasis", "Se forma un tumor", "Disminuye el tamaño del tejido", "Las células entran en senescencia"],
+    ans: 1,
+    exp: "Más división con apoptosis normal da lugar a un tumor."
+  },
+  {
+    q: "Según la figura del apartado 3, ¿qué ocurre cuando la división celular es normal ('normal cell division') pero disminuye la apoptosis ('decreased apoptosis')?",
+    opts: ["Se mantiene la homeostasis", "Se forma un tumor", "El tejido desaparece por completo", "No cambia el número de células"],
+    ans: 1,
+    exp: "División normal con menos apoptosis también produce un tumor."
+  },
+  {
+    q: "¿Cuál es la 'Idea clave' destacada al final del apartado 3?",
+    opts: ["Un tumor solo aparece si las células se dividen más rápido", "Un tumor puede aparecer porque las células se dividen de más o porque no mueren cuando deberían", "La apoptosis nunca influye en el tamaño de un tejido", "Los genes implicados en el cáncer solo controlan la adhesión"],
+    ans: 1,
+    exp: "La idea clave explica que un tumor puede aparecer porque las células se dividen de más o porque no mueren cuando deberían, por lo que los genes implicados controlan proliferación y supervivencia."
+  },
+  {
+    q: "En el diagrama de la figura del apartado 3, ¿cómo se representan las células que entran en apoptosis?",
+    opts: ["Como células grises fragmentadas que desaparecen en el paso final", "Como células verdes que invaden capilares", "Como células amarillas con dos núcleos", "No aparecen células en apoptosis en la figura"],
+    ans: 0,
+    exp: "En las tres filas de la figura (Molecular Biology of the Cell), las células que sufren apoptosis aparecen en gris con núcleos condensados/fragmentados y desaparecen en la población final."
+  },
+  {
+    q: "¿Por qué puede formarse un tumor aunque la velocidad de división celular sea completamente normal (Pregunta de repaso 3)?",
+    opts: ["Porque las células aumentan su tamaño al doble sin dividirse", "Porque puede fallar la apoptosis: si las células no mueren, el número aumenta igual", "Porque la lámina basal se engrosa", "Porque las células importan células vecinas"],
+    ans: 1,
+    exp: "La solución de la pregunta de repaso 3 indica: 'Porque puede fallar la apoptosis: si las células no mueren, el número aumenta igual'."
+  },
+  {
+    q: "¿Qué ocurre con la lámina basal cuando un tumor benigno epitelial pasa a ser invasivo?",
+    opts: ["Se duplica y encierra el tumor", "Las células invasivas la atraviesan y entran en un capilar", "Se transforma en tejido nervioso", "Impide el paso de cualquier proteasa"],
+    ans: 1,
+    exp: "En el paso 3 de la metástasis (página 2), las células se vuelven invasivas, atraviesan la lámina basal y entran en un capilar."
+  },
+  {
+    q: "En la tabla de tipos de tumor de la página 2, ¿qué característica distingue al tumor benigno respecto a la diseminación?",
+    opts: ["Se disemina rápidamente por la linfa", "No se disemina a otros tejidos y permanece en su sitio de origen", "Forma micrometástasis en el hígado", "Atraviesa siempre la lámina basal"],
+    ans: 1,
+    exp: "En el tumor benigno las células permanecen en su sitio de origen y no se diseminan a otros tejidos."
+  },
+  {
+    q: "¿Qué ocurre en la mayoría de las células tumorales que logran entrar en el torrente sanguíneo durante la metástasis?",
+    opts: ["Casi todas sobreviven y colonizan órganos", "La inmensa mayoría muere, ya que menos de 1 de cada 1000 sobrevive para formar metástasis", "Se convierten en glóbulos rojos", "Se dividen más rápido dentro de la sangre que en los tejidos"],
+    ans: 1,
+    exp: "Según los apuntes, menos de 1 de cada 1000 células que viajan por la sangre sobrevive para formar metástasis."
+  },
+  {
+    q: "¿Qué nombre recibe el pequeño foco tumoral que se forma justo después de que las células tumorales escapen del vaso sanguíneo en el hígado?",
+    opts: ["Epitelio normal", "Micrometástasis", "Neoplasia intraepitelial de bajo grado", "Tumor benigno"],
+    ans: 1,
+    exp: "En el paso 6 de la metástasis, al salir del vaso sanguíneo forman una micrometástasis antes de colonizar el hígado como metástasis completa."
+  },
+  {
+    q: "Comparando el panel (A) y el panel (D) de los cortes histológicos (página 2), ¿qué diferencia estructural clave se observa en la frontera entre epitelio y tejido conectivo?",
+    opts: ["En (A) la lámina basal separa ordenadamente epitelio y tejido conectivo, mientras en (D) las células invaden el tejido conectivo atravesándola", "En (A) no hay tejido conectivo y en (D) sí", "En (D) las células epiteliales son menos numerosas y más ordenadas que en (A)", "No hay ninguna diferencia visible entre (A) y (D)"],
+    ans: 0,
+    exp: "En (A) el epitelio normal está separado del tejido conectivo por la lámina basal; en (D) (carcinoma invasivo) las células atraviesan la lámina basal y penetran en el tejido conectivo."
+  },
+  {
+    q: "¿Por qué las alteraciones en células cancerosas se mantienen en toda la estirpe tumoral en crecimiento?",
+    opts: ["Porque son propiedades heredables que las células cancerosas pasan a sus células hijas", "Porque contagian el cáncer por virus a las células vecinas", "Porque la lámina basal las obliga a mutar", "Porque no se dividen nunca"],
+    ans: 0,
+    exp: "El apartado 1 indica que las células cancerosas poseen dos propiedades heredables (las pasan a sus células hijas)."
+  },
+  {
+    q: "En el esquema de 'Normal Cell Division' (página 1), ¿qué destino tienen las células hijas no dañadas de una célula sana?",
+    opts: ["Sufren apoptosis automáticamente", "Continúan dividiéndose de forma controlada", "Se transforman en células tumorales", "Pierden su núcleo"],
+    ans: 1,
+    exp: "La célula sana se divide de forma controlada en células hijas sanas, y solo la célula dañada ('injured cell') entra en apoptosis."
+  },
+  {
+    q: "¿Qué dos procesos celulares aparecen contrastados en las flechas de cada fila de la figura del apartado 3 ('Molecular Biology of the Cell')?",
+    opts: ["División celular ('cell division') y apoptosis", "Transcripción y traducción", "Endocitosis y exocitosis", "Glucólisis y ciclo de Krebs"],
+    ans: 0,
+    exp: "Cada fila de la figura compara el nivel de división celular ('NORMAL' o 'INCREASED CELL DIVISION') frente al nivel de apoptosis ('NORMAL' o 'DECREASED APOPTOSIS')."
+  }
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  questions.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = `q-card-${idx}`;
+
+    let optsHtml = "";
+    item.opts.forEach((optText, oIdx) => {
+      optsHtml += `
+        <button class="opt-btn" id="opt-${idx}-${oIdx}" onclick="selectOption(${idx}, ${oIdx})">
+          <span class="opt-letter">${letters[oIdx]})</span>
+          <span>${optText}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header"><span class="q-num">Pregunta ${idx + 1}</span>${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${idx}">
+        <div><strong>Explicación:</strong> ${item.exp}</div>
+        <span class="correct-blue">Respuesta correcta: ${letters[item.ans]}) ${item.opts[item.ans]}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  if (userAnswers[qIdx] !== null) return;
+  userAnswers[qIdx] = oIdx;
+
+  const item = questions[qIdx];
+  const buttons = document.querySelectorAll(`#q-card-${qIdx} .opt-btn`);
+  buttons.forEach(btn => btn.disabled = true);
+
+  if (oIdx === item.ans) {
+    document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("correct");
+  } else {
+    document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("wrong");
+    document.getElementById(`exp-${qIdx}`).classList.add("show");
+  }
+
+  updateStats();
+}
+
+function updateStats() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  let correct = 0;
+  let wrong = 0;
+  userAnswers.forEach((a, i) => {
+    if (a !== null) {
+      if (a === questions[i].ans) correct++;
+      else wrong++;
+    }
+  });
+
+  document.getElementById("answered-count").textContent = answered;
+  document.getElementById("correct-count").textContent = correct;
+  document.getElementById("wrong-count").textContent = wrong;
+
+  const grade = ((correct / questions.length) * 10).toFixed(1);
+  document.getElementById("live-grade").textContent = grade;
+  document.getElementById("progress-fill").style.width = `${(answered / questions.length) * 100}%`;
+
+  if (answered === questions.length) {
+    showFinalResult();
+  }
+}
+
+function showFinalResult() {
+  let correct = 0;
+  let answered = 0;
+  userAnswers.forEach((a, i) => {
+    if (a !== null) {
+      answered++;
+      if (a === questions[i].ans) correct++;
+    }
+  });
+
+  const pct = (correct / questions.length) * 100;
+  const grade = ((correct / questions.length) * 10).toFixed(1);
+
+  const panel = document.getElementById("result-panel");
+  panel.classList.add("show");
+  document.getElementById("final-grade").textContent = `${grade} / 10`;
+  document.getElementById("final-stats").textContent = `Aciertos: ${correct} de ${questions.length} (${pct.toFixed(0)}%) | Respondidas: ${answered}/50`;
+
+  const fb = document.getElementById("final-feedback");
+  if (pct < 50) {
+    fb.className = "feedback-msg fail-msg";
+    fb.textContent = "Suspendido. Debes repasar el documento antes de volver a realizar el cuestionario.";
+  } else if (pct < 60) {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+  } else if (pct < 70) {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+  } else if (pct < 90) {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Notable. Demuestras un buen dominio de la materia.";
+  } else {
+    fb.className = "feedback-msg pass-msg";
+    fb.textContent = "Sobresaliente. Dominas por completo el documento estudiado.";
+  }
+  panel.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  userAnswers = new Array(questions.length).fill(null);
+  document.getElementById("result-panel").classList.remove("show");
+  renderQuiz();
+  updateStats();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function downloadResults() {
+  const letters = ["A", "B", "C", "D"];
+  let correct = 0;
+  let lines = ["RESULTADOS CUESTIONARIO TEMA 11.2 CÁNCER - PARTE 1 (PREGUNTAS 1-50)", "=================================================================", ""];
+  questions.forEach((item, i) => {
+    const u = userAnswers[i];
+    const isOk = u === item.ans;
+    if (isOk) correct++;
+    lines.push(`Pregunta ${i + 1}: ${item.q}`);
+    lines.push(`Tu respuesta: ${u !== null ? letters[u] + ") " + item.opts[u] : "Sin responder"} -> ${isOk ? "CORRECTA" : "INCORRECTA"}`);
+    if (!isOk) {
+      lines.push(`Respuesta correcta: ${letters[item.ans]}) ${item.opts[item.ans]}`);
+    }
+    lines.push("");
+  });
+  const grade = ((correct / questions.length) * 10).toFixed(1);
+  lines.unshift(`Nota final: ${grade} / 10 (${correct}/50 aciertos)
+`);
+
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ResultadosCuestionarioTema112CancerParte1.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
