@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoología U5 - Parte 3 (Preguntas 101–150): Clases Ofiuroideos y Equinoideos</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --navy-light: #27497a;
+    --gold: #d4af37;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --green: #2e7d32;
+    --orange: #e65100;
+    --blue-exp: #0d47a1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--navy);
+    color: #ffffff;
+    border-bottom: 4px solid var(--gold);
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .header-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .brand {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.28rem;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .progress-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width 0.25s ease;
+  }
+  main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid #dce1e8;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 1.03rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 0.84rem;
+    margin-right: 8px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.96rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eef3f9;
+    border-color: var(--navy);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-key {
+    font-weight: 700;
+    min-width: 22px;
+  }
+  .opt-btn.correct {
+    background-color: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background-color: var(--orange) !important;
+    border-color: var(--orange) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: #eef5ff;
+    border-left: 4px solid var(--blue-exp);
+    border-radius: 6px;
+    font-size: 0.94rem;
+    color: var(--blue-exp);
+    font-weight: 500;
+  }
+  .feedback.visible {
+    display: block;
+  }
+  .actions-bottom {
+    text-align: center;
+    margin-top: 28px;
+  }
+  .btn-main {
+    background: var(--navy);
+    color: #ffffff;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px;
+  }
+  .btn-main:hover {
+    background: var(--navy-light);
+  }
+  #summary {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 26px 20px;
+    text-align: center;
+    margin-top: 26px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  #summary.visible {
+    display: block;
+  }
+  #summary h2 {
+    margin: 0 0 10px 0;
+    color: var(--navy);
+  }
+  .score-big {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0;
+  }
+  .score-detail {
+    font-size: 1.02rem;
+    margin-bottom: 14px;
+    color: #374151;
+    font-weight: 600;
+  }
+  .score-msg {
+    background: #eef3f9;
+    color: var(--navy);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <div class="brand">Zoología · Unidad 5 — Deuteróstomos no cordados</div>
+    <h1>Parte 3 (Preguntas 101–150): Clases Ofiuroideos y Equinoideos</h1>
+    <div class="status-bar">
+      <span>Respondidas: <span id="answered">0</span> / 50</span>
+      <span>Aciertos: <span id="hits">0</span> / 50</span>
+      <span>Nota actual: <span id="live-grade">0.00</span> / 10</span>
+    </div>
+    <div class="progress-bg">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="quiz"></div>
+
+  <div class="actions-bottom">
+    <button class="btn-main" onclick="finishNow()">Ver Calificación Final</button>
+    <button class="btn-main" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+  </div>
+
+  <div id="summary">
+    <h2>Resultado de la Evaluación</h2>
+    <div class="score-big" id="score-grade">0.00 / 10</div>
+    <div class="score-detail" id="score-extra">Aciertos: 0 de 50 | Fallos: 0 | Sin responder: 50 (0%)</div>
+    <div class="score-msg" id="score-message"></div>
+    <button class="btn-main" onclick="resetQuiz()">Volver a intentar</button>
+  </div>
+</main>
+
+<script>
+const quizData = [{"num": 101, "q": "¿Cuántas especies actuales de ofiuroideos (ofiuras) se conocen aproximadamente y cuál es su alimentación?", "opts": ["Unas 1.200 especies; parásitas de corales", "Unas 700 especies; exclusivamente herbívoras", "Unas 2.000 especies; mayoría detritívoros y las de brazos ramificados suspensívoras", "Unas 1.000 especies; depredadores de bivalvos mediante estómago evertible"], "ans": 2, "exp": "Hay unas 2.000 especies de ofiuroideos: la mayoría son detritívoros, mientras que las especies de brazos ramificados (gorgonocéfalos) son suspensívoras."}, {"num": 102, "q": "¿Qué rasgo morfológico externo diferencia claramente a las ofiuras de las estrellas de mar?", "opts": ["Carecen de brazos y tienen testa rígida", "Tienen brazos delgados, netamente separados del disco central", "Poseen tentáculos bucales ramificados en un extremo alargado", "Tienen la cara oral orientada hacia arriba"], "ans": 1, "exp": "Las ofiuras poseen brazos finos y articulados muy bien delimitados respecto al disco central, donde se concentran sus órganos."}, {"num": 103, "q": "¿Cómo se desplazan las ofiuras y qué función tienen sus podios?", "opts": ["Se mueven mediante el movimiento de los brazos; sus podios carecen de ventosa y son solo alimenticios", "Se desplazan con los podios con ventosa; los brazos son inmóviles", "Se arrastran usando la linterna de Aristóteles", "Nadan mediante árboles respiratorios cloacales"], "ans": 0, "exp": "Las ofiuras se desplazan serpenteando con sus brazos articulados; sus podios han perdido las ventosas y tienen función únicamente alimenticia (y sensorial)."}, {"num": 104, "q": "¿Dónde se localiza el madreporito en los ofiuroideos?", "opts": ["Es interno dentro del celoma visceral", "En el centro de la cara aboral", "Carecen de madreporito", "En la cara oral, situado en uno de los escudos orales"], "ans": 3, "exp": "A diferencia de estrellas y erizos, en los ofiuroideos el madreporito ha migrado a la cara oral y se sitúa en un escudo oral."}, {"num": 105, "q": "¿Cómo es el aparato digestivo de las ofiuras?", "opts": ["Un gran estómago ciego en el disco, sin ano ni ciegos en los brazos", "Intestino largo enrollado con sifón y ano aboral", "Estómago cardiaco evertible y diez ciegos pilóricos", "Tubo digestivo en U con ano en la cara oral"], "ans": 0, "exp": "Los órganos están concentrados en el disco; su digestivo consiste en un gran estómago ciego y carecen de ano."}, {"num": 106, "q": "¿Qué son las bursas de las ofiuras, cuántas tienen y qué doble función cumplen?", "opts": ["Son reservorios del canal anular", "Son 10 invaginaciones (bursas genitobranquiales, a cada lado de los brazos) que actúan como gonoporo y superficie respiratoria-excretora", "Son 5 bolsas digestivas en los brazos", "Son 10 espinas venenosas en la boca"], "ans": 1, "exp": "Las ofiuras presentan 10 bursas genitobranquiales que se abren por hendiduras en la cara oral a ambos lados de la base de cada brazo; reciben los gametos y sirven para respiración y excreción."}, {"num": 107, "q": "¿Qué descubrimiento reciente (2021) se menciona sobre los pedicelarios de los ofiuroideos?", "opts": ["Que las ofiuras usan pedicelarios para perforar rocas", "Se descubrieron pedicelarios en ofiuras ramificadas, formados por varias valvas en gancho sobre una base, sin pedúnculo", "Que todas las ofiuras tienen pedicelarios de dos piezas iguales a los de las estrellas", "Que los pedicelarios de las ofiuras producen luz azul"], "ans": 1, "exp": "En 2021 se describieron pedicelarios en ofiuras ramificadas constituidos por varias valvas en forma de gancho sobre una base, carentes de pedúnculo."}, {"num": 108, "q": "¿Qué mecanismo defensivo relacionado con la regeneración es muy habitual en las ofiuras?", "opts": ["La expulsión de túbulos de Cuvier pegajosos", "La evisceración del estómago", "La autotomía: sueltan un brazo fácilmente para distraer al depredador y luego lo regeneran", "La retracción dentro de una testa calcárea"], "ans": 2, "exp": "Muchas ofiuras practican la autotomía soltando un brazo ante un depredador para escapar, regenerándolo posteriormente."}, {"num": 109, "q": "¿Cómo se denomina la larva planctotrófica de los ofiuroideos y cómo realiza la metamorfosis?", "opts": ["Larva tornaria; excava en el fango", "Larva ofiopluteus con brazos ciliados; cae al fondo pero no se fija al sustrato", "Larva auricularia; se transforma en doliolaria", "Larva braquiolaria; se fija al sustrato por un tallo delantero"], "ans": 1, "exp": "Las ofiuras tienen una larva planctotrófica ofiopluteus con brazos ciliados que desciende al fondo sin fijarse (algunas especies incuban en las bursas)."}, {"num": 110, "q": "En los esquemas de ofiura (Hickman), ¿qué estructuras internas se observan en la visión aboral del disco?", "opts": ["Las bursas, las gónadas y los ciegos gástricos", "El glomérulo y la estomocorda", "La linterna de Aristóteles y el órgano axial", "Los árboles respiratorios y las vesículas de Poli"], "ans": 0, "exp": "En la disección aboral del disco de una ofiura se observan las 10 bursas, las gónadas asociadas a ellas y los lóbulos de los ciegos gástricos."}, {"num": 111, "q": "¿Cuántas especies actuales de equinoideos (erizos de mar) existen aproximadamente y cómo se clasifican ecológicamente?", "opts": ["Unas 1.500 especies: todos depredadores de estrellas", "Unas 2.000 especies: todos pelágicos filtradores", "Unas 1.000 especies: regulares (epibentónicos, herbívoros o detritívoros) e irregulares (excavadores detritívoros)", "Unas 500 especies: todos sésiles pedunculados"], "ans": 2, "exp": "Existen unas 1.000 especies de equinoideos divididas en erizos regulares (epibentónicos, herbívoros o detritívoros) e irregulares (excavadores sedimentívoros/detritívoros)."}, {"num": 112, "q": "¿Cuántas filas verticales de placas componen el caparazón o testa de un erizo de mar?", "opts": ["10 filas (una por radio y una por interradio)", "40 filas dispuestas en espiral", "5 filas radiales únicamente", "20 filas: cada uno de los 5 radios y de los 5 interradios tiene dos filas de placas"], "ans": 3, "exp": "La testa está formada por 20 filas de placas fusionadas que van del polo oral al aboral: 5 radios (ambulacros) con 2 filas cada uno y 5 interradios con 2 filas cada uno."}, {"num": 113, "q": "¿Qué diferencia hay en la disposición de los ambulacros de un erizo de mar respecto a una estrella de mar?", "opts": ["En los erizos los ambulacros se disponen meridiana y continuamente desde la boca hasta el ápice (eje oral-aboral)", "En los erizos los ambulacros van únicamente por la cara oral", "En los erizos los ambulacros son internos y no salen podios", "Los erizos solo tienen tres ambulacros"], "ans": 0, "exp": "La anatomía interna del erizo es muy similar a la de una estrella, pero los canales radiales ambulacrales se extienden desde la boca hasta el ápice aboral."}, {"num": 114, "q": "¿Qué estructura recibe el nombre de 'órgano axial' en los equinoideos?", "opts": ["La unión de la glándula axial y el seno axial", "El eje que sostiene las espinas aborales", "El anillo nervioso alrededor del ano", "El conjunto de la linterna de Aristóteles y el esófago"], "ans": 0, "exp": "En los equinoideos se denomina órgano axial al conjunto formado por la glándula axial y el seno axial."}, {"num": 115, "q": "¿Cuántas placas forman el aparato apical en el polo aboral de un erizo regular y de qué tipos son?", "opts": ["20 placas articuladas móviles", "2 placas semicirculares alrededor de la boca", "5 placas únicamente, todas con madreporito", "10 placas: 5 radiales (llamadas basales u oculares) y 5 interradiales genitales con gonoporo"], "ans": 3, "exp": "El aparato apical consta de 10 placas: 5 radiales (basales u oculares) y 5 interradiales genitales perforadas por un gonoporo (una de ellas actúa además como madreporito)."}, {"num": 116, "q": "¿Qué estructura ocupa el centro del aparato apical en los erizos regulares?", "opts": ["El periprocto con el ano", "El peristomio con los podios bucales", "La linterna de Aristóteles", "La vesícula de Poli"], "ans": 0, "exp": "En el centro del aparato apical de los erizos regulares se encuentra el periprocto, una membrana con pequeñas placas donde se abre el ano."}, {"num": 117, "q": "¿Qué es el peristomio de un erizo de mar y qué estructuras se sitúan en él?", "opts": ["El conjunto de pétalos aborales", "La región aboral alrededor del ano", "La zona blanda alrededor de la boca y de la linterna de Aristóteles, donde hay 10 podios bucales y 10 branquias", "La cubierta gelatinosa de la larva equinopluteus"], "ans": 2, "exp": "El peristomio es la membrana blanda que rodea la boca y la linterna de Aristóteles en la cara oral; contiene 10 podios bucales y 10 branquias ramificadas."}, {"num": 118, "q": "¿Qué es la linterna de Aristóteles y cuántos dientes posee?", "opts": ["Un complejo aparato masticador calcáreo situado en la boca con cinco dientes", "Una estructura defensiva en el periprocto", "Un órgano bioluminiscente aboral con 10 fotóforos", "Un sistema de filtrado branquial con cinco hendiduras"], "ans": 0, "exp": "La linterna de Aristóteles es el aparato masticador de los erizos de mar, dotado de cinco dientes calcáreos que crecen continuamente."}, {"num": 119, "q": "¿Qué diferencia morfológica distingue a los pedicelarios de los erizos de mar frente a los de las estrellas de mar?", "opts": ["Los de los erizos son internos", "Los erizos carecen de pedicelarios", "Los de los erizos tienen dos piezas y los de las estrellas cinco", "Los de los erizos tienen tres piezas (valvas), mientras que los de las estrellas tienen dos"], "ans": 3, "exp": "Los pedicelarios de los equinoideos están formados por tres piezas (tridáctilos) articuladas sobre tubérculos de las placas, frente a las dos piezas de los asteroideos."}, {"num": 120, "q": "¿Qué grupos de equinoideos reciben el nombre común de 'galletas de mar' (dólares de arena) y 'corazones de mar'?", "opts": ["Los edrioasteroideos fósiles", "Los holoturoideos planos", "Los erizos regulares de aguas profundas", "Los erizos irregulares"], "ans": 3, "exp": "Las galletas de mar (dólares de arena) y los corazones de mar son erizos irregulares adaptados a la vida excavadora en fondos blandos."}, {"num": 121, "q": "¿Qué modificaciones anatómicas caracterizan a los erizos irregulares frente a los regulares?", "opts": ["Aparición de una linterna de Aristóteles gigante en los corazones de mar", "Simetría bilateral secundaria, ambulacros aborales en forma de pétalos, desplazamiento de la boca hacia delante y salida del ano del ápice hacia el interradio trasero", "Desplazamiento del ano al interior de la boca", "Adquisición de cinco brazos largos y pérdida de la testa"], "ans": 1, "exp": "Los erizos irregulares tienen simetría bilateral secundaria con pétalos aborales, espinas dirigidas hacia atrás, boca desplazada hacia delante y periprocto/ano desplazado fuera del ápice hacia el interradio trasero."}, {"num": 122, "q": "¿Qué ocurre con la linterna de Aristóteles y el número de gónadas en los erizos irregulares?", "opts": ["La linterna está muy desarrollada y tienen 10 gónadas", "Conservan la linterna completa y 5 gónadas siempre", "Tienen dos linternas y una sola gónada", "La linterna está reducida en las galletas de mar y ausente en los corazones de mar, y poseen de 2 a 4 gónadas"], "ans": 3, "exp": "Al ser sedimentívoros de fondo blando, la linterna de Aristóteles se reduce en galletas de mar y desaparece en corazones de mar, reduciéndose también las gónadas a 2-4."}, {"num": 123, "q": "¿Qué función tienen los ambulacros aborales modificados en forma de pétalos en los erizos irregulares?", "opts": ["Intercambio gaseoso (podios branquiales) e incluso incubación en algunas especies como Abatus cordatus", "Locomoción rápida sobre rocas", "Trituración de algas calcáreas", "Fijación permanente al sustrato"], "ans": 0, "exp": "Los ambulacros aborales forman cinco pétalos donde los podios realizan intercambio gaseoso; en especies de mares fríos o profundos como Abatus cordatus sirven además para incubar embriones."}, {"num": 124, "q": "¿Qué estructura del tubo digestivo de un erizo regular permite derivar el exceso de agua sin diluir las enzimas digestivas?", "opts": ["El sifón intestinal", "El ciego pilórico", "El árbol respiratorio", "La estomocorda"], "ans": 0, "exp": "En el esquema anatómico interno del erizo regular se observa el sifón paralelo al intestino, que desvía el exceso de agua ingerida con el alimento."}, {"num": 125, "q": "¿Cómo se denomina la larva planctotrófica de los equinoideos y a qué otra larva se parece mucho?", "opts": ["Larva auricularia, igual a la de las holoturias", "Larva bipinnaria, idéntica a la de los asteroideos", "Larva equinopluteus, muy parecida al ofiopluteus de las ofiuras", "Larva doliolaria, igual a la de los crinoideos"], "ans": 2, "exp": "La mayoría de los equinoideos tienen una larva planctotrófica equinopluteus con brazos sostenidos por varillas calcáreas, muy semejante al ofiopluteus."}, {"num": 126, "q": "¿Qué son las branquias peristomiales de un erizo regular?", "opts": ["Los cinco dientes de la linterna", "Las placas basales del aparato apical", "10 estructuras ramificadas situadas en el peristomio (homólogas a pápulas más grandes y ramificadas)", "Hendiduras en la faringe"], "ans": 2, "exp": "En el borde del peristomio de los erizos regulares hay 10 branquias ramificadas que funcionan como pápulas especializadas en el intercambio gaseoso."}, {"num": 127, "q": "¿Cuál es la posición del gonoporo en un erizo de mar regular?", "opts": ["En las bursas orales", "En cada una de las 5 placas genitales del aparato apical aboral", "En el peristomio junto a la boca", "En el interior de la linterna de Aristóteles"], "ans": 1, "exp": "Las cinco gónadas interradiales desovan a través de los cinco gonoporos situados en las placas genitales del aparato apical, alrededor del periprocto."}, {"num": 128, "q": "¿En qué dirección apuntan las espinas de los erizos irregulares excavadores?", "opts": ["Carecen por completo de espinas", "Hacia el interior de la testa", "Perpendicularmente en todas direcciones como en un erizo regular", "Dirigidas hacia atrás para facilitar el avance en el sedimento"], "ans": 3, "exp": "Los erizos irregulares poseen numerosas espinas finas dirigidas hacia atrás adaptadas para excavar y desplazarse dentro de fondos blandos."}, {"num": 129, "q": "¿Cuál es la diferencia en el modo de vida entre los erizos regulares y los irregulares?", "opts": ["Regulares: epibentónicos, herbívoros o detritívoros; Irregulares: excavadores sedimentívoros", "Regulares: parásitos; Irregulares: depredadores activos", "Regulares: pelágicos; Irregulares: sésiles cementados", "Regulares: dulceacuícolas; Irregulares: marinos"], "ans": 0, "exp": "Los erizos regulares viven sobre el sustrato (epibentónicos) raspando algas o detritos, mientras que los irregulares viven enterrados como excavadores sedimentívoros."}, {"num": 130, "q": "¿Qué nombre alternativo reciben las 5 placas radiales del aparato apical de los erizos en muchos libros de texto?", "opts": ["Placas peristomiales", "Escudos orales", "Placas madrepóricas", "Placas oculares (llamadas basales en la diapositiva)"], "ans": 3, "exp": "El aparato apical consta de 5 placas interradiales genitales y 5 placas radiales, denominadas basales en la diapositiva y placas oculares en muchos tratados."}, {"num": 131, "q": "¿Qué estructura de la testa de un erizo de mar permite el paso de los tubos que conectan cada podio externo con su ampolla interna?", "opts": ["Poros ambulacrales en las placas radiales", "El periprocto", "Las placas genitales", "El sifón digestivo"], "ans": 0, "exp": "Las placas ambulacrales de la testa están perforadas por pares de poros a través de los cuales salen los podios hacia el exterior."}, {"num": 132, "q": "¿Qué ocurre con el sistema vascular acuífero de los equinoideos respecto a las ampollas y podios?", "opts": ["Los podios solo existen en el periprocto", "Carecen de ampollas y de podios", "Las ampollas se encuentran por fuera de las espinas", "Conservan ampollas internas y podios con ventosa que atraviesan las placas ambulacrales"], "ans": 3, "exp": "Los erizos regulares tienen un SVA con canal anular alrededor del esófago (encima de la linterna), cinco canales radiales internos y podios con ventosa y ampolla interna."}, {"num": 133, "q": "¿Por qué el texto señala que la anatomía interna de un erizo es muy parecida a la de una estrella de mar?", "opts": ["Porque conserva los 4 sistemas celómicos, 3 anillos hemales, órgano axial (glándula + seno axial) y SVA, pero con los ambulacros extendidos de la boca al ápice", "Porque evierte el estómago por la boca", "Porque carece de endoesqueleto calcáreo", "Porque tiene diez ciegos pilóricos idénticos"], "ans": 0, "exp": "La organización interna de sistemas celómicos, hemales, órgano axial y SVA es homologable a la de un asteroideo, adaptada a una testa globosa con ambulacros meridianos."}, {"num": 134, "q": "¿Qué tipo de alimentación presentan las ofiuras conocidas como gorgonocéfalos (de brazos muy ramificados)?", "opts": ["Herbívoras raspadoras de kelp", "Depredadoras de grandes erizos regulares", "Parásitas branquiales", "Suspensívoras, capturando plancton y partículas en suspensión con sus brazos ramificados"], "ans": 3, "exp": "Mientras la mayoría de ofiuras son detritívoras, las de brazos ramificados son suspensívoras."}, {"num": 135, "q": "¿Dónde se sitúan las hendiduras genitales (aberturas de las bursas) en una ofiura?", "opts": ["En la cara oral, a ambos lados de la base de cada uno de los cinco brazos (10 hendiduras)", "En el centro de la cara aboral", "Dentro del estómago ciego", "En las puntas de los brazos"], "ans": 0, "exp": "Las 10 bursas genitobranquiales se abren mediante 10 hendiduras situadas en la cara oral a cada lado de la base de los brazos."}, {"num": 136, "q": "¿Qué función cumplen las mandíbulas y escudos orales que rodean la boca de una ofiura?", "opts": ["Constituyen la linterna de Aristóteles", "Conforman el aparato bucal y el escudo oral alberga el madreporito", "Forman el aparato apical con los gonoporos", "Actúan como órganos fotorreceptores"], "ans": 1, "exp": "En la cara oral del disco de una ofiura se abren la boca rodeada por cinco mandíbulas triangulares y los escudos orales (uno de ellos con el madreporito)."}, {"num": 137, "q": "¿Cómo están articuladas las espinas de los erizos de mar sobre las placas de la testa?", "opts": ["Están soldadas de forma inmóvil", "Mediante músculos y tejido conjuntivo mutable sobre tubérculos redondeados de las placas, permitiendo moverlas", "Flotan libres en el celoma visceral", "Solo existen en la fase larvaria equinopluteus"], "ans": 1, "exp": "Las espinas se articulan mediante músculos y tejido conjuntivo mutable sobre tubérculos de las placas de la testa, pudiendo orientarse activamente."}, {"num": 138, "q": "¿Qué función especial tienen los pedicelarios globíferos (venenosos) en algunos erizos regulares?", "opts": ["Fijar los embriones en el ápice", "Triturar algas calcáreas", "Defensa química frente a depredadores como estrellas de mar", "Bombear agua hacia el sifón"], "ans": 2, "exp": "Los pedicelarios de tres piezas de los erizos sirven para limpieza de la superficie y defensa activa frente a depredadores."}, {"num": 139, "q": "¿Qué simetría exterior se aprecia en una galleta de mar (Clypeasteroida) al observar su cara aboral?", "opts": ["Cinco brazos largos sin pétalos", "Dos valvas articuladas", "Simetría radial perfecta con el ano en el centro exacto", "Un radio anterior (ambulacro frontal) y un interradio posterior (donde se sitúa el ano), con cinco pétalos ambulacrales"], "ans": 3, "exp": "En los erizos irregulares se define un eje anteroposterior secundario con un radio delantero, un interradio trasero con el ano y cinco ambulacros petaloideos."}, {"num": 140, "q": "¿Cuál es la longitud de las espinas de una galleta de mar o un corazón de mar comparada con la de un erizo regular?", "opts": ["Tienen únicamente cinco espinas gigantes", "Son muy cortas, finas y densas, formando un revestimiento aterciopelado dirigido hacia atrás", "Son mucho más largas y gruesas", "Son idénticas en tamaño y forma"], "ans": 1, "exp": "Los erizos irregulares poseen espinas cortas, finas y dirigidas hacia atrás adaptadas para excavar sin ofrecer resistencia en la arena o el fango."}, {"num": 141, "q": "¿Qué placas forman el esqueleto externo de los brazos de una ofiura alrededor de las vértebras internas?", "opts": ["Escudos aborales, laterales (con espinas) y orales del brazo", "Placas genitales y oculares", "Osículos microscópicos dispersos", "Paxilas y pápulas"], "ans": 0, "exp": "En la sección del brazo de una ofiura se observan los escudos aboral, laterales (portadores de espinas) y oral rodeando las vértebras articuladas internas."}, {"num": 142, "q": "¿Por qué los podios de las ofiuras no participan en la locomoción por marcha sobre el sustrato?", "opts": ["Porque solo aparecen en la cara aboral", "Porque son rígidos como espinas", "Porque están dentro del estómago ciego", "Porque han perdido las ventosas y están reducidos a papilas sensoriales y alimenticias que pasan partículas hacia la boca"], "ans": 3, "exp": "Los podios de las ofiuras carecen de ventosas y ampollas desarrolladas; sirven para la alimentación y la recepción sensorial, mientras los brazos ejecutan la locomoción."}, {"num": 143, "q": "¿Cómo respiran los erizos regulares además de hacerlo a través de las diez branquias peristomiales?", "opts": ["A través de los podios del sistema ambulacral que atraviesan la testa", "Mediante pulmones en libro", "Con hendiduras faríngeas", "Con árboles respiratorios cloacales"], "ans": 0, "exp": "En los equinoideos el intercambio gaseoso se realiza tanto por las 10 branquias ramificadas del peristomio como a través de la pared fina de los podios ambulacrales."}, {"num": 144, "q": "¿Qué ocurre con el sistema nervioso de un erizo regular respecto a la testa?", "opts": ["El anillo nervioso rodea la faringe dentro de la linterna de Aristóteles y los cinco nervios radiales corren por dentro de los ambulacros hacia el ápice", "Los nervios están en el extremo de las espinas", "Tiene un cerebro dorsal en el periprocto", "Carece de nervios radiales"], "ans": 0, "exp": "En los equinoideos el anillo nervioso oral circunda el esófago en la región de la linterna de Aristóteles y emite cinco nervios radiales internos a lo largo de los ambulacros."}, {"num": 145, "q": "¿Qué ocurre con la simetría de la linterna de Aristóteles cuando está presente en las galletas de mar (erizos irregulares)?", "opts": ["Se transforma en cinco brazos móviles", "Se abre en la cara aboral", "Está muy reducida y adaptada a triturar pequeñas partículas de arena y detritos", "Es diez veces mayor que en los erizos regulares"], "ans": 2, "exp": "Las galletas de mar conservan una linterna de Aristóteles reducida y aplanada, mientras que los corazones de mar la han perdido por completo."}, {"num": 146, "q": "¿Cómo se protege el ano en los erizos regulares frente a la entrada de partículas o pequeños organismos?", "opts": ["Está cubierto por el madreporito", "Está rodeado por las pequeñas placas del periprocto en el centro del aparato apical", "Se cierra con la linterna de Aristóteles", "No existe ano en los erizos regulares"], "ans": 1, "exp": "El ano desemboca en el centro de la membrana del periprocto, reforzada por pequeñas placas calcáreas y rodeada por las 10 placas del aparato apical."}, {"num": 147, "q": "¿Qué diferencia existe entre el número de gónadas de un erizo regular y el de un erizo irregular?", "opts": ["Regulares: 2 gónadas; Irregulares: 8 gónadas", "Regulares: 5 gónadas interradiales; Irregulares: reducidas a 2–4 gónadas", "Regulares: 1 gónada; Irregulares: 10 gónadas", "Ambos tienen siempre 5 gónadas"], "ans": 1, "exp": "Los erizos regulares conservan la simetría pentámera con 5 gónadas interradiales, mientras que en los irregulares la simetría bilateral secundaria reduce las gónadas a entre 2 y 4."}, {"num": 148, "q": "¿Qué especie de erizo irregular antártico o de aguas frías se cita como ejemplo de incubación de crías en los pétalos aborales?", "opts": ["Balanoglossus clavigerus", "Abatus cordatus", "Martasterias glacialis", "Pelagothuria natatrix"], "ans": 1, "exp": "Los apuntes citan expresamente a Abatus cordatus como ejemplo de erizo irregular que incuba a sus descendientes en los pétalos aborales."}, {"num": 149, "q": "¿Qué estructuras sostienen los largos brazos ciliados de las larvas ofiopluteus y equinopluteus?", "opts": ["Varillas esqueléticas calcáreas internas", "Una notocorda cartilaginosa", "Anillos de quitina", "Cenecio gelatinoso"], "ans": 0, "exp": "Tanto el ofiopluteus (ofiuroideos) como el equinopluteus (equinoideos) son larvas planctotróficas con brazos alargados sostenidos por varillas calcáreas."}, {"num": 150, "q": "¿Cómo es la capacidad de regeneración en los equinoideos comparada con estrellas y ofiuras?", "opts": ["Pueden regenerar espinas, pedicelarios y pequeñas zonas de la testa, pero no regeneran un individuo completo a partir de un fragmento como estrellas u ofiuras", "Carecen por completo de capacidad de regeneración", "Pueden regenerar un erizo completo a partir de una sola espina", "Practican la autotomía de su testa"], "ans": 0, "exp": "Los erizos pueden reparar espinas, pedicelarios y daños locales de la testa, pero debido a su caparazón rígido fusionado no se fragmentan para regenerar individuos enteros."}];
+
+let answers = new Array(quizData.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  quizData.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = `card-${idx}`;
+
+    let optsHTML = "";
+    item.opts.forEach((opt, oIdx) => {
+      optsHTML += `
+        <button class="opt-btn" id="btn-${idx}-${oIdx}" onclick="choose(${idx}, ${oIdx})">
+          <span class="opt-key">${letters[oIdx]})</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-title"><span class="q-badge">${item.num}</span>${item.q}</div>
+      <div class="options">${optsHTML}</div>
+      <div class="feedback" id="fb-${idx}"><strong>Explicación:</strong> ${item.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function choose(qIdx, oIdx) {
+  if (answers[qIdx] !== null) return;
+  answers[qIdx] = oIdx;
+
+  const item = quizData[qIdx];
+  const btns = document.querySelectorAll(`#card-${qIdx} .opt-btn`);
+  btns.forEach(b => b.disabled = true);
+
+  if (oIdx === item.ans) {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("correct");
+  } else {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("wrong");
+    document.getElementById(`btn-${qIdx}-${item.ans}`).classList.add("correct");
+    document.getElementById(`fb-${qIdx}`).classList.add("visible");
+  }
+
+  updateHeader();
+}
+
+function updateHeader() {
+  const answered = answers.filter(a => a !== null).length;
+  let hits = 0;
+  answers.forEach((a, i) => {
+    if (a !== null && a === quizData[i].ans) hits++;
+  });
+
+  const grade = ((hits / quizData.length) * 10).toFixed(2);
+  document.getElementById("answered").textContent = answered;
+  document.getElementById("hits").textContent = hits;
+  document.getElementById("live-grade").textContent = grade;
+  document.getElementById("progress").style.width = `${(answered / quizData.length) * 100}%`;
+
+  if (answered === quizData.length) {
+    showSummary();
+  }
+}
+
+function finishNow() {
+  showSummary();
+}
+
+function showSummary() {
+  const total = quizData.length;
+  let hits = 0;
+  let wrongs = 0;
+  let unanswered = 0;
+
+  answers.forEach((a, i) => {
+    if (a === null) unanswered++;
+    else if (a === quizData[i].ans) hits++;
+    else wrongs++;
+  });
+
+  const pct = Math.round((hits / total) * 100);
+  const grade = ((hits / total) * 10).toFixed(2);
+
+  document.getElementById("score-grade").textContent = `${grade} / 10`;
+  document.getElementById("score-extra").textContent = `Aciertos: ${hits} de ${total} | Fallos: ${wrongs} | Sin responder: ${unanswered} (${pct}%)`;
+
+  let msg = "";
+  if (hits < 25) {
+    msg = "Suspenso. Repasa los apuntes de la Unidad 5 (equinodermos y hemicordados) y vuelve a intentarlo.";
+  } else if (hits < 35) {
+    msg = "Aprobado. Dominas los conceptos fundamentales, pero conviene afianzar detalles anatómicos y larvarios.";
+  } else if (hits < 45) {
+    msg = "Notable. Muy buen dominio de la Unidad 5 de Zoología.";
+  } else {
+    msg = "Sobresaliente. Excelente preparación sobre deuteróstomos no cordados, equinodermos y hemicordados.";
+  }
+
+  document.getElementById("score-message").textContent = msg;
+  const sum = document.getElementById("summary");
+  sum.classList.add("visible");
+  sum.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  answers = new Array(quizData.length).fill(null);
+  document.getElementById("summary").classList.remove("visible");
+  renderQuiz();
+  updateHeader();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
