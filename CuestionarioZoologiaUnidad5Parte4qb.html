@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoología U5 - Parte 4 (Preguntas 151–200): Holoturoideos, Crinoideos e Inicio de Hemicordados</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --navy-light: #27497a;
+    --gold: #d4af37;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --green: #2e7d32;
+    --orange: #e65100;
+    --blue-exp: #0d47a1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--navy);
+    color: #ffffff;
+    border-bottom: 4px solid var(--gold);
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .header-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .brand {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.28rem;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .progress-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width 0.25s ease;
+  }
+  main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid #dce1e8;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 1.03rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 0.84rem;
+    margin-right: 8px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.96rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eef3f9;
+    border-color: var(--navy);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-key {
+    font-weight: 700;
+    min-width: 22px;
+  }
+  .opt-btn.correct {
+    background-color: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background-color: var(--orange) !important;
+    border-color: var(--orange) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: #eef5ff;
+    border-left: 4px solid var(--blue-exp);
+    border-radius: 6px;
+    font-size: 0.94rem;
+    color: var(--blue-exp);
+    font-weight: 500;
+  }
+  .feedback.visible {
+    display: block;
+  }
+  .actions-bottom {
+    text-align: center;
+    margin-top: 28px;
+  }
+  .btn-main {
+    background: var(--navy);
+    color: #ffffff;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px;
+  }
+  .btn-main:hover {
+    background: var(--navy-light);
+  }
+  #summary {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 26px 20px;
+    text-align: center;
+    margin-top: 26px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  #summary.visible {
+    display: block;
+  }
+  #summary h2 {
+    margin: 0 0 10px 0;
+    color: var(--navy);
+  }
+  .score-big {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0;
+  }
+  .score-detail {
+    font-size: 1.02rem;
+    margin-bottom: 14px;
+    color: #374151;
+    font-weight: 600;
+  }
+  .score-msg {
+    background: #eef3f9;
+    color: var(--navy);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <div class="brand">Zoología · Unidad 5 — Deuteróstomos no cordados</div>
+    <h1>Parte 4 (Preguntas 151–200): Holoturoideos, Crinoideos e Inicio de Hemicordados</h1>
+    <div class="status-bar">
+      <span>Respondidas: <span id="answered">0</span> / 50</span>
+      <span>Aciertos: <span id="hits">0</span> / 50</span>
+      <span>Nota actual: <span id="live-grade">0.00</span> / 10</span>
+    </div>
+    <div class="progress-bg">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="quiz"></div>
+
+  <div class="actions-bottom">
+    <button class="btn-main" onclick="finishNow()">Ver Calificación Final</button>
+    <button class="btn-main" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+  </div>
+
+  <div id="summary">
+    <h2>Resultado de la Evaluación</h2>
+    <div class="score-big" id="score-grade">0.00 / 10</div>
+    <div class="score-detail" id="score-extra">Aciertos: 0 de 50 | Fallos: 0 | Sin responder: 50 (0%)</div>
+    <div class="score-msg" id="score-message"></div>
+    <button class="btn-main" onclick="resetQuiz()">Volver a intentar</button>
+  </div>
+</main>
+
+<script>
+const quizData = [{"num": 151, "q": "¿Cuántas especies actuales de holoturoideos (pepinos de mar) existen y dónde habitan?", "opts": ["Unas 1.200 especies, presentes en todas las profundidades y muy comunes hasta zonas batiales y abisales", "Unas 80 especies, enterradas en fangos estuáricos", "Unas 600 especies, todas sésiles con tallo", "Unas 20 especies, exclusivas de arrecifes superficiales"], "ans": 0, "exp": "Hay unas 1.200 especies de holoturoideos (como Holothuria y Cucumaria) distribuidas en todas las profundidades, siendo muy abundantes en zonas batiales y abisales."}, {"num": 152, "q": "¿Qué género de holoturia de profundidad es nadador y bioluminiscente, citado junto a la pelágica Pelagothuria?", "opts": ["Balanoglossus", "Enypniastes", "Martasterias", "Antedon"], "ans": 1, "exp": "Además de Pelagothuria (único equinodermo estrictamente pelágico), los apuntes citan a Enypniastes como ejemplo de holoturia nadadora y bioluminiscente de profundidad."}, {"num": 153, "q": "¿Cómo adquieren los holoturoideos su simetría bilateral secundaria?", "opts": ["Por aplastamiento dorsoventral y desplazamiento del ano", "Por alargamiento del eje oral-aboral, quedando la parte oral delante y la aboral detrás", "Por fusión con un cenecio colonial", "Por pérdida de dos de sus cinco radios"], "ans": 1, "exp": "Las holoturias se alargan a lo largo del eje oral-aboral y se apoyan sobre un costado, de modo que el polo oral (boca con tentáculos) queda delante y el aboral (ano) detrás."}, {"num": 154, "q": "¿Cómo se distribuyen los cinco ambulacros longitudinales en el cuerpo de una holoturia?", "opts": ["Tres ambulacros superiores y dos inferiores", "Dos ambulacros superiores (bivio) y tres inferiores (trivio) con podios más desarrollados", "Todos concentrados alrededor del ano", "Cinco ambulacros iguales en la cara dorsal"], "ans": 1, "exp": "En las holoturias los cinco ambulacros recorren longitudinalmente el cuerpo: dos dorsales o superiores forman el bivio y tres ventrales o inferiores forman el trivio."}, {"num": 155, "q": "¿Qué estructuras forman la llamada 'suela' ventral sobre la que reptan los pepinos de mar?", "opts": ["Los osículos calcáreos fusionados", "Los diez tentáculos orales", "El bivio y el madreporito", "El trivio (tres ambulacros inferiores) más los dos interradios situados entre ellos"], "ans": 3, "exp": "La superficie inferior o suela está constituida por el trivio (tres ambulacros ventrales con podios locomotores desarrollados) y los dos interradios que los separan."}, {"num": 156, "q": "¿Cómo es el endoesqueleto de los holoturoideos?", "opts": ["Está reducido a osículos microscópicos dispersos en la dermis", "Un caparazón articulado con vértebras", "Carecen por completo de osículos calcáreos", "Una testa rígida de 20 filas de placas"], "ans": 0, "exp": "En los pepinos de mar el esqueleto está muy reducido y consta únicamente de osículos microscópicos (con estereoma) embebidos en la pared corporal."}, {"num": 157, "q": "¿Qué son los tentáculos orales con los que se alimentan las holoturias?", "opts": ["Diez podios bucales modificados", "Expansiones de la faringe quitinosa", "Placas de la linterna de Aristóteles", "Brazos articulados con pínnulas"], "ans": 0, "exp": "Los tentáculos orales que rodean la boca de las holoturias son diez podios bucales modificados utilizados para capturar sedimento o partículas en suspensión."}, {"num": 158, "q": "¿Dónde se localiza el madreporito en los holoturoideos?", "opts": ["En la punta de uno de los tentáculos orales", "En el centro de la suela ventral", "Es interno (abierto al líquido celómico) y puede haber varios", "Junto al ano en la superficie externa"], "ans": 2, "exp": "A diferencia de estrellas y erizos, el madreporito de las holoturias es interno (a veces múltiple) y toma líquido del celoma."}, {"num": 159, "q": "¿Qué son los árboles respiratorios de los holoturoideos y de dónde parten?", "opts": ["Branquias externas que rodean los tentáculos", "Expansiones de los ambulacros del bivio", "Órganos respiratorios internos muy ramificados que parten de la cloaca", "Filamentos que salen del canal anular"], "ans": 2, "exp": "Los árboles respiratorios son dos estructuras tubulares muy ramificadas que nacen de la cloaca; el animal bombea agua hacia ellos a través del ano para respirar."}, {"num": 160, "q": "¿Qué son los túbulos de Cuvier que poseen algunas holoturias?", "opts": ["Estolones para la reproducción asexual", "Conductos genitales múltiples", "Órganos excretores conectados al madreporito", "Filamentos pegajosos defensivos que expulsan por la cloaca para enredar a los depredadores"], "ans": 3, "exp": "Algunas holoturias poseen túbulos de Cuvier unidos a la base del árbol respiratorio o cloaca, que expulsan como hilos pegajosos defensivos."}, {"num": 161, "q": "¿Qué ocurre con la reproducción asexual y el número de gónadas en los holoturoideos?", "opts": ["Tienen 5 gónadas radiales y se dividen por gemación adulta", "Carecen de gónadas permanentes", "Pueden eviscerarse y regenerar, pero no hay reproducción asexual; poseen una sola gónada en el interradio dorsal", "Se reproducen asexualmente por fisión y tienen 10 gónadas"], "ans": 2, "exp": "Aunque tienen gran capacidad de regeneración (pudiendo eviscerar sus vísceras ante un peligro), no presentan reproducción asexual y tienen una única gónada situada en el interradio dorsal."}, {"num": 162, "q": "¿Cuál es la secuencia de fases larvarias en el desarrollo planctotrófico de los holoturoideos y qué particularidad tiene su metamorfosis?", "opts": ["Bipinnaria → braquiolaria; forma un rudimento izquierdo", "Tornaria → auricularia; se fija por un tallo", "Ofiopluteus → pentactula; pierde el tubo digestivo", "Auricularia → doliolaria → pentactula; no hay rudimento y se conserva el eje oral-aboral larvario"], "ans": 3, "exp": "El desarrollo pasa por las larvas auricularia, doliolaria y pentactula; no se forma un rudimento lateral sino que se conserva directamente el eje oral-aboral larvario."}, {"num": 163, "q": "¿Cuántas especies actuales de crinoideos existen y en qué dos grandes tipos morfológicos se dividen?", "opts": ["Unas 1.500 especies: regulares e irregulares", "Unas 100 especies: todas sésiles", "Unas 2.000 especies: de brazos simples y ramificados", "Unas 700 especies: ~100 sésiles de profundidad con tallo (lirios de mar, como Neocrinus) y ~600 móviles sin tallo (comátulas, como Antedon)"], "ans": 3, "exp": "Existen unas 700 especies de crinoideos: unas 100 son lirios de mar sésiles pedunculados de profundidad (Neocrinus) y unas 600 son comátulas móviles (Antedon)."}, {"num": 164, "q": "¿Cómo se fijan las comátulas adultas al sustrato tras abandonar su fase juvenil sésil?", "opts": ["Cementando su madreporito a la roca", "Enterrándose en el fango con una probóscide", "Mediante cirros aborales articulados que nacen de la base del cáliz", "Con ventosas en los podios orales"], "ans": 2, "exp": "Las comátulas pasan por una fase juvenil fija con tallo y luego se liberan, sujetándose temporalmente al sustrato con cirros aborales."}, {"num": 165, "q": "¿Qué orientación corporal presentan los crinoideos respecto a todos los demás equinodermos actuales?", "opts": ["La cara oral mira hacia abajo contra el sustrato", "La cara oral mira hacia arriba (hacia la columna de agua) y la cara aboral hacia el sustrato, al revés que los demás", "No tienen diferenciadas cara oral ni aboral", "La cara oral está en el extremo del tallo"], "ans": 1, "exp": "Los crinoideos conservan la orientación ancestral de los pelmatozoos: la cara oral (con boca, ano y surcos ambulacrales) mira hacia arriba y la aboral hacia el sustrato."}, {"num": 166, "q": "¿Cómo capturan el alimento los crinoideos y qué función tienen sus podios?", "opts": ["Son depredadores que usan podios con ventosa", "Son suspensívoros que atrapan partículas con los podios situados en los surcos ambulacrales de los brazos y sus pínnulas (podios solo alimenticios)", "Son herbívoros con linterna de Aristóteles", "Son excavadores que filtran con hendiduras branquiales"], "ans": 1, "exp": "Los crinoideos son suspensívoros pasivos: sus largos brazos ramificados llevan pínnulas con surcos ambulacrales cuyos podios, sin ventosa, son exclusivamente alimenticios."}, {"num": 167, "q": "¿Qué forma tiene el tubo digestivo de los crinoideos y dónde se abre el ano?", "opts": ["Estómago ciego sin ano", "Digestivo en U, abriéndose el ano en la cara oral, en un interradio", "Tubo recto con ano en el extremo del tallo aboral", "Intestino helicoidal con cloaca y árboles respiratorios"], "ans": 1, "exp": "El tubo digestivo de los crinoideos tiene forma de U y el ano desemboca en la propia cara oral del cáliz, en un interradio."}, {"num": 168, "q": "¿Cómo es el madreporito y dónde se localizan las gónadas en los crinoideos?", "opts": ["Madreporito interno único y gónada dorsal única", "Madreporito en un escudo oral y gónadas en bursas", "Madreporito difuso (múltiples poros) y gónadas situadas en la cara oral de los brazos (o pínnulas)", "Madreporito en una placa genital aboral y 5 gónadas en el cáliz"], "ans": 2, "exp": "Los crinoideos tienen un sistema vascular acuífero con madreporito difuso y desarrollan sus gónadas en la cara oral de los brazos."}, {"num": 169, "q": "¿Qué tipo de larva tienen los crinoideos y cuál es su modo de nutrición?", "opts": ["Larva auricularia planctotrófica", "Larva doliolaria lecitotrófica, con desarrollo y fijación delantera similares a los asteroideos", "Desarrollo directo sin fase larvaria", "Larva equinopluteus planctotrófica"], "ans": 1, "exp": "Los crinoideos presentan una larva doliolaria lecitotrófica (se nutre de vitelo) que se fija al sustrato por su parte delantera para metamorfosear."}, {"num": 170, "q": "¿Qué dos clases forman el filo Hemicordados y cuántas especies incluye cada una aproximadamente?", "opts": ["Asteroideos (~1.500) y Ofiuroideos (~2.000)", "Urocordados (~3.000) y Cefalocordados (~30)", "Crinoideos (~700) y Holoturoideos (~1.200)", "Enteropneustos (~80 especies) y Pterobranquios (~20 especies, 22 en la diapositiva 58)"], "ans": 3, "exp": "El filo Hemicordados (todos marinos) comprende las clases Enteropneustos (~80 especies, p. ej. Balanoglossus) y Pterobranquios (~20-22 especies, p. ej. Rhabdopleura, Cephalodiscus)."}, {"num": 171, "q": "¿En qué tres regiones externas se divide el cuerpo de un hemicordado y a qué bolsas celómicas corresponden?", "opts": ["Peristomio, testa y periprocto", "Probóscide (escudo oral en pterobranquios), collar y tronco, correspondientes a protocele, mesocele y metacele", "Cáliz, brazos y tallo (axocele, hidrocele, somatocele)", "Cabeza, tórax y abdomen (ectocele, mesocele, endocele)"], "ans": 1, "exp": "El cuerpo tripartito de los hemicordados consta de probóscide (o escudo oral/cefálico), collar y tronco, que se corresponden internamente con los tres pares de celomas: protocele, mesocele y metacele."}, {"num": 172, "q": "¿Cómo es el modo de vida y la morfología externa de los enteropneustos ('gusanos bellota')?", "opts": ["Coloniales sésiles en aguas profundas antárticas", "Nadadores pelágicos con notocorda y cola postanal", "Epibentónicos con caparazón calcáreo", "Solitarios, vermiformes, sedimentívoros de fangos costeros (de 10 cm a 2,5 m), con epidermis ciliada sin cutícula"], "ans": 3, "exp": "Los enteropneustos son animales solitarios vermiformes de 10 cm a 2,5 m que excavan en fangos costeros y capturan sedimento con los cilios de su probóscide."}, {"num": 173, "q": "¿Qué función cumplen las branquias faríngeas (hendiduras) de los enteropneustos y cuál es su significado evolutivo?", "opts": ["Evacúan el agua sobrante ingerida con el alimento y sirven para respirar; son probablemente homólogas de las hendiduras faríngeas de los cordados", "Sirven para expulsar gametos; son homólogas del madreporito", "Segregan el cenecio", "Trituran partículas minerales; son homólogas de la linterna de Aristóteles"], "ans": 0, "exp": "Las hendiduras faríngeas permiten evacuar el exceso de agua y realizar el intercambio gaseoso, constituyendo la principal homología probable entre hemicordados y cordados."}, {"num": 174, "q": "¿Dónde ocurre la digestión en los enteropneustos y qué estructura esquelética se descubrió en ellos en 2022?", "opts": ["En el glomérulo; espículas silíceas", "En el divertículo bucal; una notocorda calcificada", "En el estómago cardiaco; placas con estereoma", "En ciegos digestivos (= hepáticos); en 2022 se descubrieron osículos dérmicos microscópicos sin estereoma y de función desconocida"], "ans": 3, "exp": "La digestión tiene lugar en los ciegos digestivos (hepáticos), y en 2022 se descubrió que los enteropneustos poseen osículos dérmicos microscópicos sin estereoma."}, {"num": 175, "q": "¿Cómo circula la sangre en los vasos principales de un enteropneusto?", "opts": ["Por el vaso dorsal hacia delante (con ramas a las branquias) y por el vaso ventral hacia atrás", "Por el vaso dorsal hacia atrás y por el vaso ventral hacia delante", "No tienen vasos longitudinales, solo un anillo oral", "La sangre circula en ambos sentidos alternativamente por un único vaso"], "ans": 0, "exp": "En los enteropneustos, la sangre fluye hacia delante por el vaso dorsal (enviando ramas a las branquias) y hacia atrás por el vaso ventral."}, {"num": 176, "q": "¿Qué estructuras integran el complejo 'corazón-riñón' en la probóscide de un enteropneusto y sobre qué estructura se apoyan?", "opts": ["Las alas genitales y los ciegos hepáticos", "El hidroporo y la vesícula de Poli", "El corazón celómico y el glomérulo, apoyados sobre un divertículo bucal llamado estomocorda", "La neurocorda y el tubo digestivo, apoyados sobre el collar"], "ans": 2, "exp": "En la base de la probóscide se sitúan el corazón celómico y el glomérulo (complejo corazón-riñón), apoyados sobre la estomocorda (un divertículo dorsal de la cavidad bucal)."}, {"num": 177, "q": "¿Cómo se realiza la excreción en los enteropneustos y por dónde sale la orina?", "opts": ["Por metanefridios en cada segmento del tronco", "A través de pápulas epidérmicas", "Ultrafiltración por podocitos del glomérulo hacia el celoma de la probóscide (que recupera agua), saliendo la orina por el poro de la probóscide (dorsal)", "Por árboles respiratorios cloacales"], "ans": 2, "exp": "Los podocitos del glomérulo ultrafiltran hacia el celoma de la probóscide (protocele), donde se reabsorbe agua, y la orina se expulsa al exterior por el poro dorsal de la probóscide."}, {"num": 178, "q": "¿Qué homologías existen entre el complejo axial de los enteropneustos y el de los equinodermos?", "opts": ["Estomocorda = linterna de Aristóteles; alas genitales = bursas", "Neurocorda = anillo nervioso aboral; hendiduras faríngeas = pápulas", "Corazón = saco dorsal; glomérulo = glándula axial; celoma de la probóscide = protocele larvario; poro de la probóscide = madreporito", "Vaso ventral = conducto pétreo; ciegos hepáticos = vesículas de Poli"], "ans": 2, "exp": "Los ambulacrarios comparten homologías profundas: corazón = saco dorsal, glomérulo = glándula axial, celoma de la probóscide = protocele y poro de la probóscide = madreporito."}, {"num": 179, "q": "¿Es la estomocorda de los hemicordados homóloga de la notocorda de los cordados?", "opts": ["Sí, solo cambia su nombre en los adultos", "Sí, tienen el mismo origen mesodérmico y función mecánica", "No: la estomocorda es un divertículo endodérmico del digestivo (cavidad bucal), no una notocorda", "No, porque la estomocorda es parte del sistema nervioso"], "ans": 2, "exp": "La estomocorda es un divertículo anterior del digestivo (cavidad bucal) y no es homóloga de la notocorda de los cordados."}, {"num": 180, "q": "¿Qué es la neurocorda de los enteropneustos y por qué hoy no se considera probable su homología con el tubo neural de los cordados?", "opts": ["Es un refuerzo esquelético del tronco; es homóloga de la columna vertebral", "Es el cordón nervioso ventral; no es homóloga porque es maciza", "Es el cordón nervioso dorsal hueco del collar formado por invaginación epidérmica; no es homóloga si se admite la inversión dorsoventral de los cordados", "Es el nervio de la probóscide; carece de neuronas"], "ans": 2, "exp": "Aunque la neurocorda del collar es dorsal y hueca (formada por neurulación), la inversión dorsoventral sufrida por los cordados indica que el tubo neural de cordados corresponde al lado ventral de otros bilaterales."}, {"num": 181, "q": "¿Qué función tienen las pínnulas que salen lateralmente a lo largo de los brazos de un crinoideo?", "opts": ["Aumentan enormemente la superficie de captura de alimento mediante surcos ambulacrales ciliados y alojan las gónadas", "Bombean agua hacia la cloaca", "Sirven para excavar galerías en la arena", "Forman una testa calcárea protectora"], "ans": 0, "exp": "Las pínnulas son ramificaciones laterales alternas de los brazos de los crinoideos por las que continúan los surcos ambulacrales con podios alimenticios y donde se desarrollan las gónadas."}, {"num": 182, "q": "¿Cómo es la capacidad de natación de las comátulas (crinoideos sin tallo) como Antedon?", "opts": ["Pueden nadar moviendo alternativamente sus brazos plumosos o desplazarse y sujetarse con sus cirros aborales", "Son totalmente inmóviles y viven cementadas", "Nadan expulsando agua por un sifón", "Se impulsan con una cola postanal"], "ans": 0, "exp": "Las comátulas pierden el tallo tras la fase juvenil y son capaces de desplazarse y nadar batiendo sus brazos, fijándose temporalmente con cirros aborales."}, {"num": 183, "q": "¿Qué estructuras componen el cuerpo de un crinoideo pedunculado típico como Neocrinus?", "opts": ["Disco central y diez bursas", "Tallo articulado (pedúnculo) con cirros de fijación, cáliz (corona) con cara oral hacia arriba y brazos ramificados con pínnulas", "Probóscide, collar y tronco", "Bivio, trivio y árboles respiratorios"], "ans": 1, "exp": "Los lirios de mar constan de un tallo articulado fijado al sustrato, un cáliz que aloja las vísceras con la cara oral hacia arriba y una corona de brazos ramificados con pínnulas."}, {"num": 184, "q": "¿Qué ocurre con el sistema nervioso y los órganos de los sentidos en los holoturoideos respecto a las estrellas de mar?", "opts": ["Poseen un cerebro dorsal y neurocorda", "Carecen de ojos en los extremos de los radios; tienen anillo nervioso oral alrededor de la boca y cinco nervios radiales", "Tienen diez ojos compuestos en los tentáculos", "Carecen por completo de nervios radiales"], "ans": 1, "exp": "Las holoturias presentan un anillo nervioso alrededor de la boca (base de los tentáculos) del que parten cinco nervios radiales a lo largo de los ambulacros, sin manchas oculares."}, {"num": 185, "q": "¿Por qué el cuerpo de las holoturias es blando y flexible en comparación con el de un erizo de mar?", "opts": ["Porque sus osículos dérmicos están reducidos a piezas microscópicas aisladas dentro de una dermis gruesa con tejido conjuntivo mutable", "Porque carecen de mesodermo", "Porque su esqueleto es de quitina flexible", "Porque viven en agua dulce"], "ans": 0, "exp": "A diferencia de la testa fusionada de los equinoideos, las holoturias tienen osículos microscópicos dispersos en la dermis, lo que les otorga un cuerpo blando y contráctil."}, {"num": 186, "q": "¿Qué papel desempeña la vesícula de Poli en el sistema vascular acuífero de los holoturoideos?", "opts": ["Produce los gametos masculinos", "Actúa como reservorio de líquido ambulacral unido al canal anular", "Sustituye a los árboles respiratorios", "Digiere las partículas capturadas por los tentáculos"], "ans": 1, "exp": "Al igual que en otros equinodermos, las vesículas de Poli (una o varias) nacen del canal anular y regulan el volumen y presión del líquido ambulacral."}, {"num": 187, "q": "¿Qué ocurre cuando una holoturia sufre evisceración como respuesta defensiva?", "opts": ["Se transforma en una larva doliolaria", "Libera miles de zooides coloniales", "Expulsa parte de sus vísceras (digestivo, árboles respiratorios, gónada) por la cloaca o boca y posteriormente las regenera", "Muere irremediablemente en pocas horas"], "ans": 2, "exp": "La evisceración es un mecanismo defensivo por el cual el pepino de mar expulsa sus órganos internos para distraer al depredador, regenerándolos por completo después."}, {"num": 188, "q": "¿Qué rasgo diferencia la larva doliolaria de los crinoideos de las larvas bipinnaria o equinopluteus?", "opts": ["La doliolaria carece de cilios", "La doliolaria tiene cinco brazos calcáreos largos", "La doliolaria es parásita de peces", "La doliolaria de los crinoideos es lecitotrófica (en forma de tonel con bandas ciliadas transversales) y no se alimenta del plancton"], "ans": 3, "exp": "La larva doliolaria de los crinoideos es lecitotrófica (se nutre de sus reservas de vitelo), tiene forma de tonel con anillos ciliados y se fija por delante para metamorfosear."}, {"num": 189, "q": "¿Dónde se abre la boca en un enteropneusto como Balanoglossus?", "opts": ["En el extremo posterior del tronco", "En la punta anterior de la probóscide", "En el dorso de la región branquial", "En posición ventral, en el surco situado entre la base de la probóscide y el borde anterior del collar"], "ans": 3, "exp": "La boca de los enteropneustos se sitúa ventralmente en la unión entre el pedúnculo de la probóscide y el collar."}, {"num": 190, "q": "¿Cómo captura el alimento del sedimento un enteropneusto excavador?", "opts": ["Filtrando con brazos tentaculares del collar", "Inyectando veneno con pedicelarios", "Mediante corrientes mucociliares en la superficie de la probóscide que conducen las partículas orgánicas hacia la boca ventral", "Masticando con dientes calcáreos"], "ans": 2, "exp": "La epidermis ciliada de la probóscide segrega moco al que se adhieren partículas orgánicas del sedimento, que son transportadas por cilios hacia la boca."}, {"num": 191, "q": "¿En qué dos modos distintos usan sus diez tentáculos orales las holoturias como Holothuria y Cucumaria?", "opts": ["Ninguna de las dos tiene tentáculos orales", "Ambas son depredadoras de peces rápidos", "Holothuria los usa para recoger sedimento del fondo (sedimentívora) y Cucumaria extiende tentáculos muy ramificados para capturar plancton (suspensívora)", "Holothuria los usa para nadar y Cucumaria para perforar rocas"], "ans": 2, "exp": "Los tentáculos orales (podios modificados) están adaptados al régimen: simples o peltados en sedimentívoras como Holothuria, y muy ramificados (dendríticos) en suspensívoras como Cucumaria."}, {"num": 192, "q": "¿Cuál es la disposición del tubo digestivo en una holoturia desde la boca hasta el ano?", "opts": ["Un tubo largo y enrollado en asa dentro del celoma visceral que desemboca en una cloaca muscular en el polo aboral", "Desemboca en el madreporito interno", "Un saco ciego sin salida", "Un tubo recto de 2 milímetros"], "ans": 0, "exp": "El tubo digestivo de los holoturoideos recorre longitudinalmente el cuerpo formando un asa larga y termina en la cloaca, donde también se abren los árboles respiratorios."}, {"num": 193, "q": "¿Qué nombre recibe el estado juvenil de cinco tentáculos que sigue a la larva doliolaria en los holoturoideos?", "opts": ["Larva pentactula", "Larva trocófora", "Larva braquiolaria", "Larva tornaria"], "ans": 0, "exp": "La secuencia larvaria planctotrófica de los holoturoideos es: auricularia → doliolaria → pentactula (juvenil con cinco tentáculos primarios y primeros podios)."}, {"num": 194, "q": "¿Por qué los crinoideos reciben el nombre común de 'lirios de mar' (los pedunculados) y 'comátulas' (los no pedunculados)?", "opts": ["Porque viven en lagos de agua dulce", "Porque tienen pétalos calcáreos enterrados", "Porque realizan la fotosíntesis", "Por su aspecto floral con una corona de brazos plumosos que surge del cáliz orientado hacia arriba"], "ans": 3, "exp": "Los crinoideos tienen aspecto de flor o pluma marina debido a su cáliz y su corona de brazos ramificados con pínnulas dirigidos hacia la columna de agua."}, {"num": 195, "q": "¿Qué función desempeñan las espinas protectoras que bordean los surcos ambulacrales abiertos de los crinoideos?", "opts": ["Inyectan veneno a los tiburones", "Bombean sangre por el vaso dorsal", "Sirven para caminar por el fondo", "Protegen los surcos ciliados y los podios alimenticios cuando el animal se retrae o ante perturbaciones"], "ans": 3, "exp": "A lo largo de los brazos y pínnulas, los surcos ambulacrales abiertos están flanqueados por pequeñas placas/espinas protectoras."}, {"num": 196, "q": "¿Qué regiones se distinguen externamente a lo largo del tronco de un enteropneusto?", "opts": ["Disco, cinco brazos y periprocto", "Cáliz, pínnulas y cirros", "Bivio, trivio y cloaca", "Región branquial (anterior, con poros branquiales y alas genitales), región hepática (con ciegos digestivos) y región intestinal posterior con ano terminal"], "ans": 3, "exp": "El tronco alargado de un enteropneusto presenta una región anterior branquial (donde también están las gónadas/alas genitales), una región media con ciegos hepáticos y una región posterior intestinal hasta el ano."}, {"num": 197, "q": "¿Cómo excava en la arena o el fango un enteropneusto como Balanoglossus?", "opts": ["Con una concha bivalva calcárea", "Con cinco dientes de una linterna de Aristóteles", "Con sus alas genitales", "Mediante contracciones peristálticas de la probóscide y el collar impulsadas por la presión hidráulica de sus cavidades celómicas (protocele y mesocele)"], "ans": 3, "exp": "Los enteropneustos excavan galerías en forma de U en el sedimento mediante movimientos peristálticos de su probóscide y collar llenos de líquido celómico."}, {"num": 198, "q": "¿Qué parte del sistema nervioso de un enteropneusto recorre tanto la línea media dorsal como la línea media ventral del tronco?", "opts": ["Un único ganglio en el ano", "Carecen de cordón nervioso ventral", "Cinco nervios radiales alrededor de la boca", "Dos cordones nerviosos subepidérmicos (dorsal y ventral) conectados por un anillo nervioso en la base del collar, además de la neurocorda dorsal en el collar"], "ans": 3, "exp": "Los enteropneustos poseen un plexo nervioso subepidérmico concentrado en cordones dorsal y ventral en el tronco, unidos en el collar, donde el cordón dorsal se invagina formando la neurocorda hueca."}, {"num": 199, "q": "¿Qué sustancia producen muchos enteropneustos que les da un olor característico parecido al yodo o yodoformo?", "opts": ["Quitina líquida", "Hemocianina oxidada", "Compuestos halogenados (bromofenoles) segregados por glándulas epidérmicas con función protectora", "Ácido sulfúrico en el estómago cardiaco"], "ans": 2, "exp": "Los enteropneustos tienen una epidermis rica en glándulas mucosas y secretoras de compuestos bromados que los protegen en sus galerías."}, {"num": 200, "q": "¿Por qué el filo Hemicordados recibió originalmente ese nombre ('medio cordados')?", "opts": ["Porque tienen medio cuerpo calcificado", "Porque viven la mitad de su vida en tierra firme", "Porque son parásitos de los cordados", "Porque se pensó erróneamente que su estomocorda era una mitad de notocorda y por tener hendiduras faríngeas y neurocorda dorsal"], "ans": 3, "exp": "Se les llamó hemicordados porque comparten con los cordados las hendiduras faríngeas (y tienen una neurocorda dorsal), aunque hoy se sabe que la estomocorda no es homóloga de la notocorda."}];
+
+let answers = new Array(quizData.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  quizData.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = `card-${idx}`;
+
+    let optsHTML = "";
+    item.opts.forEach((opt, oIdx) => {
+      optsHTML += `
+        <button class="opt-btn" id="btn-${idx}-${oIdx}" onclick="choose(${idx}, ${oIdx})">
+          <span class="opt-key">${letters[oIdx]})</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-title"><span class="q-badge">${item.num}</span>${item.q}</div>
+      <div class="options">${optsHTML}</div>
+      <div class="feedback" id="fb-${idx}"><strong>Explicación:</strong> ${item.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function choose(qIdx, oIdx) {
+  if (answers[qIdx] !== null) return;
+  answers[qIdx] = oIdx;
+
+  const item = quizData[qIdx];
+  const btns = document.querySelectorAll(`#card-${qIdx} .opt-btn`);
+  btns.forEach(b => b.disabled = true);
+
+  if (oIdx === item.ans) {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("correct");
+  } else {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("wrong");
+    document.getElementById(`btn-${qIdx}-${item.ans}`).classList.add("correct");
+    document.getElementById(`fb-${qIdx}`).classList.add("visible");
+  }
+
+  updateHeader();
+}
+
+function updateHeader() {
+  const answered = answers.filter(a => a !== null).length;
+  let hits = 0;
+  answers.forEach((a, i) => {
+    if (a !== null && a === quizData[i].ans) hits++;
+  });
+
+  const grade = ((hits / quizData.length) * 10).toFixed(2);
+  document.getElementById("answered").textContent = answered;
+  document.getElementById("hits").textContent = hits;
+  document.getElementById("live-grade").textContent = grade;
+  document.getElementById("progress").style.width = `${(answered / quizData.length) * 100}%`;
+
+  if (answered === quizData.length) {
+    showSummary();
+  }
+}
+
+function finishNow() {
+  showSummary();
+}
+
+function showSummary() {
+  const total = quizData.length;
+  let hits = 0;
+  let wrongs = 0;
+  let unanswered = 0;
+
+  answers.forEach((a, i) => {
+    if (a === null) unanswered++;
+    else if (a === quizData[i].ans) hits++;
+    else wrongs++;
+  });
+
+  const pct = Math.round((hits / total) * 100);
+  const grade = ((hits / total) * 10).toFixed(2);
+
+  document.getElementById("score-grade").textContent = `${grade} / 10`;
+  document.getElementById("score-extra").textContent = `Aciertos: ${hits} de ${total} | Fallos: ${wrongs} | Sin responder: ${unanswered} (${pct}%)`;
+
+  let msg = "";
+  if (hits < 25) {
+    msg = "Suspenso. Repasa los apuntes de la Unidad 5 (equinodermos y hemicordados) y vuelve a intentarlo.";
+  } else if (hits < 35) {
+    msg = "Aprobado. Dominas los conceptos fundamentales, pero conviene afianzar detalles anatómicos y larvarios.";
+  } else if (hits < 45) {
+    msg = "Notable. Muy buen dominio de la Unidad 5 de Zoología.";
+  } else {
+    msg = "Sobresaliente. Excelente preparación sobre deuteróstomos no cordados, equinodermos y hemicordados.";
+  }
+
+  document.getElementById("score-message").textContent = msg;
+  const sum = document.getElementById("summary");
+  sum.classList.add("visible");
+  sum.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  answers = new Array(quizData.length).fill(null);
+  document.getElementById("summary").classList.remove("visible");
+  renderQuiz();
+  updateHeader();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
