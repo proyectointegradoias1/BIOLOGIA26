@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoología U5 - Parte 1 (Preguntas 1–50): Filogenia animal, Deuteróstomos y Equinodermos generales</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --navy-light: #27497a;
+    --gold: #d4af37;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --green: #2e7d32;
+    --orange: #e65100;
+    --blue-exp: #0d47a1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--navy);
+    color: #ffffff;
+    border-bottom: 4px solid var(--gold);
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .header-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .brand {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.28rem;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .progress-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width 0.25s ease;
+  }
+  main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid #dce1e8;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 1.03rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 0.84rem;
+    margin-right: 8px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.96rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eef3f9;
+    border-color: var(--navy);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-key {
+    font-weight: 700;
+    min-width: 22px;
+  }
+  .opt-btn.correct {
+    background-color: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background-color: var(--orange) !important;
+    border-color: var(--orange) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: #eef5ff;
+    border-left: 4px solid var(--blue-exp);
+    border-radius: 6px;
+    font-size: 0.94rem;
+    color: var(--blue-exp);
+    font-weight: 500;
+  }
+  .feedback.visible {
+    display: block;
+  }
+  .actions-bottom {
+    text-align: center;
+    margin-top: 28px;
+  }
+  .btn-main {
+    background: var(--navy);
+    color: #ffffff;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px;
+  }
+  .btn-main:hover {
+    background: var(--navy-light);
+  }
+  #summary {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 26px 20px;
+    text-align: center;
+    margin-top: 26px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  #summary.visible {
+    display: block;
+  }
+  #summary h2 {
+    margin: 0 0 10px 0;
+    color: var(--navy);
+  }
+  .score-big {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0;
+  }
+  .score-detail {
+    font-size: 1.02rem;
+    margin-bottom: 14px;
+    color: #374151;
+    font-weight: 600;
+  }
+  .score-msg {
+    background: #eef3f9;
+    color: var(--navy);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <div class="brand">Zoología · Unidad 5 — Deuteróstomos no cordados</div>
+    <h1>Parte 1 (Preguntas 1–50): Filogenia animal, Deuteróstomos y Equinodermos generales</h1>
+    <div class="status-bar">
+      <span>Respondidas: <span id="answered">0</span> / 50</span>
+      <span>Aciertos: <span id="hits">0</span> / 50</span>
+      <span>Nota actual: <span id="live-grade">0.00</span> / 10</span>
+    </div>
+    <div class="progress-bg">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="quiz"></div>
+
+  <div class="actions-bottom">
+    <button class="btn-main" onclick="finishNow()">Ver Calificación Final</button>
+    <button class="btn-main" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+  </div>
+
+  <div id="summary">
+    <h2>Resultado de la Evaluación</h2>
+    <div class="score-big" id="score-grade">0.00 / 10</div>
+    <div class="score-detail" id="score-extra">Aciertos: 0 de 50 | Fallos: 0 | Sin responder: 50 (0%)</div>
+    <div class="score-msg" id="score-message"></div>
+    <button class="btn-main" onclick="resetQuiz()">Volver a intentar</button>
+  </div>
+</main>
+
+<script>
+const quizData = [{"num": 1, "q": "En el árbol filogenético general de los animales (Giribet 2015, modificado), ¿qué grupo presenta simetría radial o ninguna y cuerpo formado directamente desde la gástrula?", "opts": ["Los ecdisozoos", "Los no bilaterales", "Los deuteróstomos", "Los nefrozoos"], "ans": 1, "exp": "Los no bilaterales tienen simetría radial o ninguna, su cuerpo se forma directamente desde la gástrula y carecen de mesodermo endodérmico."}, {"num": 2, "q": "¿Qué dos filos de animales no bilaterales carecen de simetría según el cuadro de filogenia general?", "opts": ["Briozoos y quinorrincos", "Acelos y xenoturbélidos", "Cnidarios y ctenóforos", "Esponjas y placozoos"], "ans": 3, "exp": "Las esponjas y los placozoos son los ejemplos de animales no bilaterales sin simetría, mientras que cnidarios y ctenóforos son radiales."}, {"num": 3, "q": "¿Sobre qué dos grupos existen dudas filogenéticas respecto a cuál se separó primero en la base de los animales?", "opts": ["Esponjas y ctenóforos", "Protóstomos y deuteróstomos", "Placozoos y cnidarios", "Equinodermos y hemicordados"], "ans": 0, "exp": "En la filogenia de Giribet (2015, modificado) se señala que existen dudas sobre qué grupo se separó primero: esponjas o ctenóforos."}, {"num": 4, "q": "¿Qué caracteriza a los animales bilaterales en cuanto al origen de su mesodermo?", "opts": ["Su mesodermo deriva al menos en parte del endodermo", "Su mesodermo procede exclusivamente del ectodermo larvario", "Carecen por completo de mesodermo", "Forman el mesodermo únicamente a partir de la cutícula"], "ans": 0, "exp": "Los bilaterales se definen por su simetría bilateral, cefalización y un mesodermo derivado al menos en parte del endodermo."}, {"num": 5, "q": "¿Qué rasgos definen a los xenacelomorfos (como acelos y Xenoturbella) en el esquema filogenético?", "opts": ["Sin órganos ni cavidades internas, digestivo ciego y red nerviosa", "Sistema excretor por ultrafiltración y cordón nervioso ventral", "Cutícula con mudas y segmentación espiral", "Celoma enterocélico tripartito y hendiduras branquiales"], "ans": 0, "exp": "Los xenacelomorfos tienen posición dudosa y carecen de órganos y cavidades internas, con digestivo ciego y red nerviosa."}, {"num": 6, "q": "¿Qué estructuras definen a los nefrozoos (protóstomos y deuteróstomos)?", "opts": ["Sistema excretor por ultrafiltración, digestivo con boca y ano, y sistema nervioso bien desarrollado", "Cutícula quitinosa y larva trocófora obligatoria", "Segmentación radial en todos sus filos y ausencia total de celoma", "Digestivo en saco ciego y ausencia de células nerviosas"], "ans": 0, "exp": "Los nefrozoos reúnen a protóstomos y deuteróstomos y poseen sistema excretor por ultrafiltración, tubo digestivo completo y sistema nervioso bien desarrollado."}, {"num": 7, "q": "¿Cómo se forma el celoma y qué posición ocupa el cordón nervioso en los protóstomos?", "opts": ["Celoma tripartito y red nerviosa subepidérmica", "Celoma esquizocélico (si existe) y cordón nervioso ventral", "Celoma enterocélico y cordón nervioso dorsal", "Sin celoma y tubo neural hueco dorsal"], "ans": 1, "exp": "En los protóstomos la boca (y a veces el ano) deriva del blastoporo, el celoma (si existe) es esquizocélico y el cordón nervioso es ventral."}, {"num": 8, "q": "¿Qué rasgos caracterizan a los espirales (lofotrocozoos) dentro de los protóstomos?", "opts": ["Segmentación espiral determinada, larva trocófora, regeneración y reproducción asexual frecuentes", "Ausencia de quitina y hendiduras faríngeas", "Cutícula con mudas, sin cilios locomotores y desarrollo directo", "Segmentación radial indeterminada y larva dipléurula"], "ans": 0, "exp": "Los espirales o lofotrocozoos (platelmintos, anélidos, moluscos, briozoos) presentan segmentación espiral determinada, larva trocófora y frecuente regeneración y reproducción asexual."}, {"num": 9, "q": "¿Qué rasgos distinguen a los ecdisozoos (artrópodos, nematodos, quinorrincos)?", "opts": ["Larva trocófora y abundante reproducción asexual", "Celoma enterocélico y segmentación radial", "Cutícula con mudas, sin cilios locomotores, casi siempre dioicos, desarrollo directo y poca regeneración", "Epidermis ciliada sin cutícula y endoesqueleto calcáreo"], "ans": 2, "exp": "Los ecdisozoos mudan su cutícula, carecen de cilios locomotores, suelen ser dioicos, tienen desarrollo directo y escasa capacidad de regeneración."}, {"num": 10, "q": "¿Qué destino embrionario tiene el blastoporo en los deuteróstomos?", "opts": ["Se cierra para formar la notocorda", "Origina el madreporito directamente", "Origina siempre la boca y nunca el ano", "Da lugar al ano y nunca a la boca"], "ans": 3, "exp": "En los deuteróstomos el blastoporo origina el ano, mientras que la boca se forma de manera secundaria."}, {"num": 11, "q": "¿Qué tipo de segmentación embrionaria caracteriza a los deuteróstomos?", "opts": ["Discoidal meroblástica", "Radial indeterminada", "Superficial determinada", "Espiral determinada"], "ans": 1, "exp": "Los deuteróstomos presentan segmentación radial indeterminada."}, {"num": 12, "q": "¿Cómo se denomina el tipo general de larva planctotrófica característica de los deuteróstomos cuando existe?", "opts": ["Larva plánula", "Larva nauplio", "Larva dipléurula", "Larva trocófora"], "ans": 2, "exp": "Las larvas planctotróficas de los deuteróstomos, cuando existen, son de tipo dipléurula."}, {"num": 13, "q": "¿Cómo se forma el celoma en los deuteróstomos?", "opts": ["No desarrollan celoma en ninguna fase", "Por enterocelia, a partir de bolsas que se separan del intestino primitivo", "Por esquizocelia a partir de bandas mesodérmicas", "Por ahuecamiento del blastocele"], "ans": 1, "exp": "Los deuteróstomos desarrollan un celoma enterocélico mediante evaginaciones o bolsas que se separan del arquénteron (intestino primitivo)."}, {"num": 14, "q": "¿Qué polisacárido estructural está ausente en todos los deuteróstomos?", "opts": ["La celulosa", "El almidón", "La quitina", "El glucógeno"], "ans": 2, "exp": "La ausencia de quitina es uno de los caracteres diagnósticos de los deuteróstomos."}, {"num": 15, "q": "¿Cuál era el modo de alimentación original de los deuteróstomos y qué ha ocurrido con él en los equinodermos actuales?", "opts": ["Eran depredadores activos; los equinodermos conservan mandíbulas faríngeas", "Eran micrófagos branquiales que filtraban con hendiduras faríngeas, carácter perdido en los equinodermos actuales", "Eran parásitos internos que adquirieron branquias secundariamente", "Eran herbívoros raspadores sin faringe"], "ans": 1, "exp": "Originalmente los deuteróstomos eran micrófagos branquiales con hendiduras en la faringe, pero los equinodermos actuales han perdido dichas hendiduras branquiales."}, {"num": 16, "q": "¿Qué filos integran el clado Ambulacraria (Ambulacrarios)?", "opts": ["Xenacelomorfos y cordados", "Equinodermos y cordados", "Hemicordados y cordados", "Equinodermos y hemicordados"], "ans": 3, "exp": "Los Ambulacrarios agrupan a los filos Equinodermos y Hemicordados, que junto con los Cordados forman los Deuteróstomos."}, {"num": 17, "q": "¿Qué plantea la hipótesis Xenambulacraria mencionada en los apuntes?", "opts": ["Que los cordados derivan directamente de los erizos irregulares", "Que las esponjas tienen larva dipléurula", "Que los pterobranquios son protóstomos espirales", "Que los xenacelomorfos serían el grupo hermano de los ambulacrarios (aún no confirmado)"], "ans": 3, "exp": "La hipótesis Xenambulacraria propone que los xenacelomorfos serían hermanos de los ambulacrarios, aunque no está confirmada."}, {"num": 18, "q": "Según el árbol filogenético de los deuteróstomos (modif. de Hickman), ¿qué dos novedades evolutivas añaden los cordados además de notocorda, cola postanal y endostilo?", "opts": ["Metamería e inversión dorsoventral", "Pérdida de hendiduras branquiales y pentarradialidad", "Complejo axial y celoma tripartito", "Estereoma y divertículo bucal"], "ans": 0, "exp": "En el cladograma de los deuteróstomos, los cordados añaden inversión dorsoventral y metamería, además de endostilo/tiroides, notocorda y cola postanal."}, {"num": 19, "q": "¿Qué sinapomorfías unen a Equinodermos y Hemicordados en el tronco común de los Ambulacrarios según el cladograma de Hickman modificado?", "opts": ["Osículos con estereoma y pentarradialidad", "Metamería e inversión dorsoventral", "Complejo axial, celoma tripartito y conductos mesocelómicos", "Notocorda y cola postanal"], "ans": 2, "exp": "En la rama basal de los Ambulacrarios aparecen el complejo axial, el celoma tripartito y los conductos mesocelómicos."}, {"num": 20, "q": "¿Qué plantean varios trabajos moleculares recientes (Serra-Silva et al. 2025) sobre la monofilia de los deuteróstomos?", "opts": ["Que los deuteróstomos podrían no ser monofiléticos sino un artefacto, y que la deuterostomía podría ser primitiva", "Que los deuteróstomos incluyen también a los anélidos y moluscos", "Que los equinodermos son el grupo basal de todos los animales", "Que la enterocelia apareció tres veces dentro de los artrópodos"], "ans": 0, "exp": "Serra-Silva et al. (2025) sugieren que los deuteróstomos podrían no ser monofiléticos (un artefacto por la antigüedad de la divergencia) y que la deuterostomía sería primitiva."}, {"num": 21, "q": "¿Qué características tenía el fósil Ctenoimbricata spinosa (clase Ctenocystoidea, Murero, Zaragoza, ~510 Ma)?", "opts": ["Era pentarradial, sésil y con pedúnculo calcáreo", "Era un erizo irregular excavador con linterna de Aristóteles", "Era un hemicordado colonial con cenecio", "Era bilateral, móvil y probablemente suspensívoro o sedimentívoro con branquia alimenticia"], "ans": 3, "exp": "Ctenoimbricata spinosa (~510 Ma, Murero, Zaragoza) demuestra que los primeros equinodermos eran bilaterales, móviles y probablemente suspensívoros o sedimentívoros con branquia alimenticia."}, {"num": 22, "q": "¿Cuál fue la secuencia evolutiva de la simetría en los equinodermos según Rahman y Zamora (2024)?", "opts": ["Pentarradial → trirradial → asimétrico → bilateral", "Trirradial → bilateral → pentarradial → asimétrico", "Asimétrico → bilateral → pentarradial → trirradial", "Bilateral → asimétrico → trirradial → pentarradial"], "ans": 3, "exp": "La evolución de la simetría en los equinodermos pasó de formas bilaterales a asimétricas, luego trirradiales y finalmente pentarradiales."}, {"num": 23, "q": "¿Cómo se divide el grupo corona (clases actuales) de los equinodermos?", "opts": ["En Pelmatozoos (crinoideos) y Eleuterozoos (Asterozoos y Equinozoos)", "En Homalozoos y Helicoplacoideos", "En Ctenocistoideos y Edrioasteroideos", "En Enteropneustos y Pterobranquios"], "ans": 0, "exp": "El grupo corona de los equinodermos se divide en Pelmatozoos (crinoideos) y Eleuterozoos, que a su vez comprenden Asterozoos (asteroideos y ofiuroideos) y Equinozoos (equinoideos y holoturoideos)."}, {"num": 24, "q": "¿Qué clases actuales integran el clado de los Asterozoos?", "opts": ["Crinoideos y asteroideos", "Ofiuroideos y equinoideos", "Equinoideos y holoturoideos", "Asteroideos y ofiuroideos"], "ans": 3, "exp": "Dentro de los Eleuterozoos, los Asterozoos agrupan a los asteroideos y a los ofiuroideos."}, {"num": 25, "q": "¿Qué clases actuales integran el clado de los Equinozoos?", "opts": ["Ofiuroideos y holoturoideos", "Asteroideos y crinoideos", "Equinoideos y holoturoideos", "Crinoideos y equinoideos"], "ans": 2, "exp": "Los Equinozoos comprenden las clases Equinoideos (erizos de mar) y Holoturoideos (pepinos de mar)."}, {"num": 26, "q": "¿Cuál de las siguientes NO es una clase fósil del Paleozoico mencionada en el esquema de equinodermos?", "opts": ["Homalozoos", "Pterobranquios", "Edrioasteroideos", "Helicoplacoideos"], "ans": 1, "exp": "Edrioasteroideos, homalozoos y helicoplacoideos son grupos fósiles del Paleozoico; los pterobranquios son una clase actual de hemicordados."}, {"num": 27, "q": "¿Cuántas especies actuales y fósiles de equinodermos se conocen aproximadamente?", "opts": ["Unas 80 actuales y 500 fósiles", "Unas 1.500 actuales y 2.000 fósiles", "Unas 13.000 actuales y 6.000 fósiles", "Unas 6.000 actuales y 13.000 fósiles"], "ans": 3, "exp": "Se conocen aproximadamente 6.000 especies actuales de equinodermos y unas 13.000 especies fósiles."}, {"num": 28, "q": "¿Cuál es la única especie planctónica conocida entre todos los equinodermos actuales?", "opts": ["La holoturia Pelagothuria", "El erizo Abatus cordatus", "Martasterias glacialis", "La comátula Antedon"], "ans": 0, "exp": "Todos los equinodermos son marinos y bentónicos, excepto una única especie planctónica: la holoturia Pelagothuria."}, {"num": 29, "q": "¿Por qué se afirma que la simetría radial pentámera de los equinodermos es secundaria?", "opts": ["Porque carecen de ejes oral y aboral", "Porque sus larvas son bilaterales (y sus ancestros fósiles también lo eran)", "Porque solo aparece en los ejemplares seniles", "Porque tienen cinco corazones bilaterales"], "ans": 1, "exp": "La simetría pentarradial es secundaria: las larvas son bilaterales y el adulto se construye sobre el lado izquierdo larvario, además de que los fósiles basales eran bilaterales."}, {"num": 30, "q": "¿Qué grupos de equinodermos actuales han desarrollado una simetría bilateral secundaria superpuesta a la pentarradial?", "opts": ["Las estrellas de mar y las comátulas", "Los erizos irregulares y las holoturias", "Los lirios de mar pedunculados y las ofiuras", "Solo los crinoideos sésiles"], "ans": 1, "exp": "Algunos equinodermos, concretamente los erizos irregulares y las holoturias, presentan una simetría bilateral secundaria como modificación de la radial."}, {"num": 31, "q": "¿Cómo es el tegumento de los equinodermos?", "opts": ["Concha externa segregada por el manto", "Cutícula quitinosa gruesa sin cilios", "Túnica de celulosa acelular", "Epidermis ciliada sin cutícula"], "ans": 3, "exp": "Los equinodermos poseen una epidermis ciliada y carecen de cutícula."}, {"num": 32, "q": "¿Dónde se localiza el endoesqueleto de los equinodermos y cómo se denomina la estructura reticulada de sus osículos calcáreos?", "opts": ["En la epidermis; se denomina cenecio", "En la cavidad gástrica; se denomina testa", "En el peritoneo; se denomina estomocorda", "En la dermis; se denomina estereoma"], "ans": 3, "exp": "El endoesqueleto está situado en la dermis y está formado por osículos calcáreos con estereoma, una estructura esponjosa reticulada característica donde se insertan los músculos."}, {"num": 33, "q": "¿Por qué no existen equinodermos en ambientes de agua dulce?", "opts": ["Porque sus larvas necesitan hielo marino para metamorfosear", "Porque su sistema vascular acuífero se abre al exterior por el madreporito, dificultando la osmorregulación (son osmoconformes)", "Porque su cutícula se disuelve en agua dulce", "Porque carecen por completo de sistema excretor"], "ans": 1, "exp": "Al abrirse el sistema vascular acuífero al exterior mediante el madreporito, pierden y reponen agua continuamente, lo que les impide osmorregular y los convierte en osmoconformes estrictamente marinos."}, {"num": 34, "q": "¿Qué propiedad singular presenta el tejido conjuntivo mutable de los equinodermos?", "opts": ["Su dureza se regula por impulso nervioso, pudiendo endurecerse o ablandarse rápidamente", "Sustituye al sistema vascular acuífero en la locomoción", "Produce bioluminiscencia verde en todas las especies", "Almacena hemoglobina para el transporte de oxígeno"], "ans": 0, "exp": "El tejido conjuntivo mutable cambia rápidamente de rigidez bajo control nervioso, permitiendo mantener posturas sin gasto muscular o facilitar la autotomía."}, {"num": 35, "q": "¿Qué tres caracteres permiten reconocer inequívocamente a un equinodermo según la idea clave de los apuntes?", "opts": ["Simetría pentarradial secundaria, endoesqueleto de osículos con estereoma y sistema vascular acuífero con madreporito", "Probóscide, collar y tronco con estomocorda", "Notocorda, hendiduras faríngeas y cola postanal", "Cutícula quitinosa, celoma esquizocélico y larva trocófora"], "ans": 0, "exp": "Los tres caracteres diagnósticos fundamentales de un equinodermo son: simetría pentarradial secundaria, endoesqueleto de osículos con estereoma y sistema vascular acuífero con madreporito."}, {"num": 36, "q": "¿En qué etapa evolutiva de los equinodermos aparece el origen del grupo corona según el cladograma?", "opts": ["Tras la unión al sustrato por la cara aboral (o justo en esa transición con cinco surcos ambulacrales abiertos)", "Después de la fusión de los osículos en un caparazón rígido", "Antes de la pérdida de las hendiduras branquiales", "Antes de la aparición del estereoma y del sistema vascular acuífero"], "ans": 0, "exp": "En el árbol filogenético de los equinodermos, el origen del grupo corona se sitúa tras la aparición de los cinco surcos ambulacrales abiertos y la unión al sustrato por la cara aboral."}, {"num": 37, "q": "¿Qué rasgo comparten los crinoideos (pelmatozoos) frente a los eleuterozoos en la filogenia de los equinodermos?", "opts": ["Los crinoideos tienen la superficie oral contra el sustrato", "Los crinoideos presentan pérdida del madreporito externo y brazos con surcos ambulacrales abiertos para la alimentación suspensívora", "Los crinoideos poseen ventosas en los podios para desplazarse", "Los crinoideos carecen de surcos ambulacrales"], "ans": 1, "exp": "En el cladograma, la rama de los crinoideos se caracteriza por la pérdida del madreporito externo y brazos con surcos ambulacrales abiertos para alimentación suspensívora, mientras que los eleuterozoos orientan la superficie oral contra el sustrato y desarrollan ventosas en los podios."}, {"num": 38, "q": "¿Qué ocurre con el madreporito en la evolución de los equinozoos (equinoideos y holoturoideos)?", "opts": ["Desaparece en los erizos regulares y pasa a la cara oral en los irregulares", "Se transforma en la linterna de Aristóteles", "En los holoturoideos pasa a ser madreporito interno", "Se duplica en diez madreporitos externos en los erizos"], "ans": 2, "exp": "Mientras los equinoideos conservan el madreporito en la cara aboral (en una placa genital), en los holoturoideos el madreporito se vuelve interno."}, {"num": 39, "q": "¿Qué carácter separa a los asterozoos (asteroideos y ofiuroideos) dentro del cladograma de los eleuterozoos?", "opts": ["Los asteroideos carecen de podios y los ofiuroideos tienen caparazón rígido", "Los asteroideos tienen cinco brazos unidos ampliamente al disco central, mientras que los ofiuroideos pierden las ventosas en los podios, migran el madreporito a la superficie oral y desarrollan brazos con 'vértebras' articuladas", "Los ofiuroideos conservan ventosas en todos sus podios", "Los asteroideos tienen madreporito oral y los ofiuroideos aboral"], "ans": 1, "exp": "En el esquema filogenético, los asteroideos mantienen brazos unidos ampliamente al disco, mientras que los ofiuroideos pierden las ventosas de los podios, migran el madreporito a la cara oral y tienen brazos con 'vértebras' articuladas."}, {"num": 40, "q": "¿Qué régimen alimenticio predomina de forma general en el filo Equinodermos?", "opts": ["Frugívoros intermareales", "Sedimentívoros o suspensívoros (aunque existen de cualquier régimen)", "Exclusivamente carnívoros de peces pelágicos", "Hematófagos y parásitos internos"], "ans": 1, "exp": "Aunque en los equinodermos se da cualquier régimen alimenticio, lo más común es que sean sedimentívoros o suspensívoros."}, {"num": 41, "q": "¿Cómo es la reproducción habitual de los equinodermos en cuanto a sexos y desarrollo?", "opts": ["Reproducción asexual por estrobilación como forma principal", "Mayoría dioicos, con fecundación externa y larvas planctotróficas; reproducción asexual muy infrecuente", "Hermafroditas simultáneos con desarrollo directo exclusivamente", "Partenogenéticos obligados sin fase larvaria"], "ans": 1, "exp": "La mayoría de los equinodermos son dioicos, con fecundación externa y larvas planctotróficas, siendo la reproducción asexual muy infrecuente."}, {"num": 42, "q": "¿Cuántos sistemas de canales y espacios forma el celoma en los equinodermos?", "opts": ["Seis sistemas metaméricos", "Cuatro sistemas celómicos", "Dos sistemas (oral y aboral)", "Un único celoma indiviso sin canales"], "ans": 1, "exp": "El celoma está muy desarrollado, ocupa la mayor parte del cuerpo y se organiza en cuatro sistemas de canales y espacios."}, {"num": 43, "q": "En el diagrama de filogenia general, ¿qué grupos se incluyen dentro de los Protóstomos?", "opts": ["Acelos y Xenoturbella", "Platelmintos, anélidos, moluscos, briozoos, artrópodos, nematodos y quinorrincos", "Equinodermos, hemicordados y cordados", "Esponjas, placozoos, cnidarios y ctenóforos"], "ans": 1, "exp": "Los protóstomos incluyen espirales/lofotrocozoos (platelmintos, anélidos, moluscos, briozoos) y ecdisozoos (artrópodos, nematodos, quinorrincos)."}, {"num": 44, "q": "¿Qué ocurre en los protóstomos con el destino del blastoporo?", "opts": ["Forma el sistema vascular acuífero", "Nunca da lugar a la boca", "Origina exclusivamente las hendiduras branquiales", "Origina la boca (y a veces también el ano)"], "ans": 3, "exp": "A diferencia de los deuteróstomos, en los protóstomos el blastoporo origina la boca (y en algunos casos también el ano)."}, {"num": 45, "q": "¿Cuál es el nivel de movilidad de los deuteróstomos en general?", "opts": ["Poca movilidad, excepto los vertebrados", "Todos son nadadores pelágicos muy rápidos", "Solo se desplazan mediante cilios epidérmicos en estado adulto", "Todos son sésiles cementados al sustrato"], "ans": 0, "exp": "Los deuteróstomos se caracterizan en general por tener poca movilidad, con la excepción de los vertebrados."}, {"num": 46, "q": "¿Qué nombre recibe el sistema celómico exclusivo de los equinodermos encargado de la locomoción y la alimentación?", "opts": ["Sistema hemal axial", "Sistema hiponeural", "Sistema de cenecio", "Sistema vascular acuífero (o ambulacral)"], "ans": 3, "exp": "El sistema vascular acuífero (SVA), también llamado sistema ambulacral, es un sistema celómico exclusivo de los equinodermos."}, {"num": 47, "q": "¿Qué relación mantienen los músculos de los equinodermos con su endoesqueleto?", "opts": ["Solo poseen musculatura lisa en el tubo digestivo", "Los músculos se insertan directamente en los osículos calcáreos", "Los músculos se fijan a una cutícula externa quitinosa", "Carecen de tejido muscular y se mueven solo por presión hidráulica"], "ans": 1, "exp": "Los músculos de los equinodermos se insertan en los osículos calcáreos del endoesqueleto dérmico."}, {"num": 48, "q": "¿Qué ocurre en la transición evolutiva hacia los equinozoos respecto a la superficie aboral?", "opts": ["La superficie aboral queda reducida a la región de alrededor del ano", "La superficie aboral desaparece y el ano se abre en la boca", "La superficie aboral se expande hasta cubrir todo el cuerpo", "La superficie aboral forma un tallo de fijación"], "ans": 0, "exp": "En la evolución hacia los equinozoos (equinoideos y holoturoideos), la superficie aboral se reduce a la pequeña región que rodea el ano, extendiéndose los surcos ambulacrales del polo oral al aboral."}, {"num": 49, "q": "¿Qué ocurre en los equinoideos respecto a los osículos esqueléticos según el árbol evolutivo?", "opts": ["Desaparecen por completo en el adulto", "Se reducen a espículas microscópicas aisladas", "Se fusionan para formar un caparazón rígido (testa)", "Se transforman en vértebras articuladas dentro de los brazos"], "ans": 2, "exp": "En los equinoideos se produce la fusión de los osículos esqueléticos para formar un caparazón rígido denominado testa."}, {"num": 50, "q": "¿Qué carácter define a los holoturoideos en el cladograma de los equinodermos respecto a su eje corporal y osículos?", "opts": ["Alargamiento del eje oral-aboral y reducción de los osículos", "Aparición de cinco brazos articulados y madreporito oral", "Pérdida del sistema vascular acuífero y aparición de cenecio", "Acortamiento del eje oral-aboral y fusión de placas"], "ans": 0, "exp": "Los holoturoideos se caracterizan en el cladograma por el madreporito interno, el alargamiento del eje oral-aboral y la reducción de los osículos."}];
+
+let answers = new Array(quizData.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  quizData.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = `card-${idx}`;
+
+    let optsHTML = "";
+    item.opts.forEach((opt, oIdx) => {
+      optsHTML += `
+        <button class="opt-btn" id="btn-${idx}-${oIdx}" onclick="choose(${idx}, ${oIdx})">
+          <span class="opt-key">${letters[oIdx]})</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-title"><span class="q-badge">${item.num}</span>${item.q}</div>
+      <div class="options">${optsHTML}</div>
+      <div class="feedback" id="fb-${idx}"><strong>Explicación:</strong> ${item.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function choose(qIdx, oIdx) {
+  if (answers[qIdx] !== null) return;
+  answers[qIdx] = oIdx;
+
+  const item = quizData[qIdx];
+  const btns = document.querySelectorAll(`#card-${qIdx} .opt-btn`);
+  btns.forEach(b => b.disabled = true);
+
+  if (oIdx === item.ans) {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("correct");
+  } else {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("wrong");
+    document.getElementById(`btn-${qIdx}-${item.ans}`).classList.add("correct");
+    document.getElementById(`fb-${qIdx}`).classList.add("visible");
+  }
+
+  updateHeader();
+}
+
+function updateHeader() {
+  const answered = answers.filter(a => a !== null).length;
+  let hits = 0;
+  answers.forEach((a, i) => {
+    if (a !== null && a === quizData[i].ans) hits++;
+  });
+
+  const grade = ((hits / quizData.length) * 10).toFixed(2);
+  document.getElementById("answered").textContent = answered;
+  document.getElementById("hits").textContent = hits;
+  document.getElementById("live-grade").textContent = grade;
+  document.getElementById("progress").style.width = `${(answered / quizData.length) * 100}%`;
+
+  if (answered === quizData.length) {
+    showSummary();
+  }
+}
+
+function finishNow() {
+  showSummary();
+}
+
+function showSummary() {
+  const total = quizData.length;
+  let hits = 0;
+  let wrongs = 0;
+  let unanswered = 0;
+
+  answers.forEach((a, i) => {
+    if (a === null) unanswered++;
+    else if (a === quizData[i].ans) hits++;
+    else wrongs++;
+  });
+
+  const pct = Math.round((hits / total) * 100);
+  const grade = ((hits / total) * 10).toFixed(2);
+
+  document.getElementById("score-grade").textContent = `${grade} / 10`;
+  document.getElementById("score-extra").textContent = `Aciertos: ${hits} de ${total} | Fallos: ${wrongs} | Sin responder: ${unanswered} (${pct}%)`;
+
+  let msg = "";
+  if (hits < 25) {
+    msg = "Suspenso. Repasa los apuntes de la Unidad 5 (equinodermos y hemicordados) y vuelve a intentarlo.";
+  } else if (hits < 35) {
+    msg = "Aprobado. Dominas los conceptos fundamentales, pero conviene afianzar detalles anatómicos y larvarios.";
+  } else if (hits < 45) {
+    msg = "Notable. Muy buen dominio de la Unidad 5 de Zoología.";
+  } else {
+    msg = "Sobresaliente. Excelente preparación sobre deuteróstomos no cordados, equinodermos y hemicordados.";
+  }
+
+  document.getElementById("score-message").textContent = msg;
+  const sum = document.getElementById("summary");
+  sum.classList.add("visible");
+  sum.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  answers = new Array(quizData.length).fill(null);
+  document.getElementById("summary").classList.remove("visible");
+  renderQuiz();
+  updateHeader();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
