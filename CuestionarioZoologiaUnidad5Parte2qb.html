@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoología U5 - Parte 2 (Preguntas 51–100): Clase Asteroideos y Desarrollo de Equinodermos</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --navy-light: #27497a;
+    --gold: #d4af37;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --green: #2e7d32;
+    --orange: #e65100;
+    --blue-exp: #0d47a1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--navy);
+    color: #ffffff;
+    border-bottom: 4px solid var(--gold);
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .header-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .brand {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.28rem;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .progress-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width 0.25s ease;
+  }
+  main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid #dce1e8;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 1.03rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 0.84rem;
+    margin-right: 8px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.96rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eef3f9;
+    border-color: var(--navy);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-key {
+    font-weight: 700;
+    min-width: 22px;
+  }
+  .opt-btn.correct {
+    background-color: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background-color: var(--orange) !important;
+    border-color: var(--orange) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: #eef5ff;
+    border-left: 4px solid var(--blue-exp);
+    border-radius: 6px;
+    font-size: 0.94rem;
+    color: var(--blue-exp);
+    font-weight: 500;
+  }
+  .feedback.visible {
+    display: block;
+  }
+  .actions-bottom {
+    text-align: center;
+    margin-top: 28px;
+  }
+  .btn-main {
+    background: var(--navy);
+    color: #ffffff;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px;
+  }
+  .btn-main:hover {
+    background: var(--navy-light);
+  }
+  #summary {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 26px 20px;
+    text-align: center;
+    margin-top: 26px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  #summary.visible {
+    display: block;
+  }
+  #summary h2 {
+    margin: 0 0 10px 0;
+    color: var(--navy);
+  }
+  .score-big {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0;
+  }
+  .score-detail {
+    font-size: 1.02rem;
+    margin-bottom: 14px;
+    color: #374151;
+    font-weight: 600;
+  }
+  .score-msg {
+    background: #eef3f9;
+    color: var(--navy);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <div class="brand">Zoología · Unidad 5 — Deuteróstomos no cordados</div>
+    <h1>Parte 2 (Preguntas 51–100): Clase Asteroideos y Desarrollo de Equinodermos</h1>
+    <div class="status-bar">
+      <span>Respondidas: <span id="answered">0</span> / 50</span>
+      <span>Aciertos: <span id="hits">0</span> / 50</span>
+      <span>Nota actual: <span id="live-grade">0.00</span> / 10</span>
+    </div>
+    <div class="progress-bg">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="quiz"></div>
+
+  <div class="actions-bottom">
+    <button class="btn-main" onclick="finishNow()">Ver Calificación Final</button>
+    <button class="btn-main" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+  </div>
+
+  <div id="summary">
+    <h2>Resultado de la Evaluación</h2>
+    <div class="score-big" id="score-grade">0.00 / 10</div>
+    <div class="score-detail" id="score-extra">Aciertos: 0 de 50 | Fallos: 0 | Sin responder: 50 (0%)</div>
+    <div class="score-msg" id="score-message"></div>
+    <button class="btn-main" onclick="resetQuiz()">Volver a intentar</button>
+  </div>
+</main>
+
+<script>
+const quizData = [{"num": 51, "q": "¿Cuántas especies actuales de asteroideos (estrellas de mar) existen aproximadamente y cuál es su alimentación habitual?", "opts": ["Unas 80 especies, sedimentívoras de fango", "Unas 1.500 especies, depredadores o detritívoros", "Unas 2.000 especies, exclusivamente herbívoras", "Unas 700 especies, exclusivamente suspensívoras"], "ans": 1, "exp": "La clase Asteroideos cuenta con unas 1.500 especies que actúan como depredadores o detritívoros (algunas son plaga de corales y bancos de bivalvos)."}, {"num": 52, "q": "¿Cómo es la morfología externa general de una estrella de mar respecto a su disco y brazos?", "opts": ["Generalmente cinco brazos (pueden ser más) y el disco no está claramente separado de los brazos", "Cuerpo vermiforme dividido en probóscide, collar y tronco", "Cuerpo globoso sin brazos con testa rígida", "Brazos muy finos netamente separados del disco central"], "ans": 0, "exp": "En los asteroideos (como Martasterias glacialis o Labidiaster), el disco central no está claramente delimitado respecto a los brazos."}, {"num": 53, "q": "¿Qué son las pápulas de los asteroideos y cuál es su función principal?", "opts": ["Espinas en forma de pinza para la defensa", "Reservorios de líquido del canal anular", "Placas calcáreas que rodean el ano", "Expansiones entre los osículos, de pared fina, dedicadas al intercambio gaseoso y, sobre todo, a la excreción"], "ans": 3, "exp": "Las pápulas son evaginaciones de pared fina (epidermis y peritoneo) entre los osículos que realizan intercambio gaseoso y, principalmente, excreción."}, {"num": 54, "q": "¿Qué son los pedicelarios de las estrellas de mar y cuántas piezas tienen?", "opts": ["Espinas modificadas en forma de pinza de dos piezas con función defensiva y de limpieza", "Bolsas respiratorias internas de diez piezas", "Tentáculos bucales modificados", "Órganos fotorreceptores de tres piezas en la punta de los brazos"], "ans": 0, "exp": "Los pedicelarios de los asteroideos son espinas modificadas en forma de pinza formadas por dos piezas (a diferencia de las tres piezas de los erizos) que sirven para defensa y limpieza."}, {"num": 55, "q": "¿Qué función desempeñan las paxilas en las estrellas de mar?", "opts": ["Segregar la envuelta gelatinosa larvaria", "Triturar el alimento en el estómago pilórico", "Bombear agua hacia el conducto pétreo", "Son espinas ensanchadas en la parte superior que forman un espacio protegido para las pápulas"], "ans": 3, "exp": "Las paxilas son espinas con el extremo superior ensanchado en parasol que crean una cámara protectora sobre las pápulas."}, {"num": 56, "q": "¿Cuál es el recorrido exacto del agua en el sistema vascular acuífero (SVA) de una estrella de mar?", "opts": ["Madreporito → canal anular → conducto pétreo → podios → canales radiales", "Podios → canales laterales → canal anular → madreporito → ano", "Madreporito → conducto pétreo → canal anular → canales radiales → canales laterales → podios (con ampollas)", "Boca → faringe → conducto pétreo → canal anular → pápulas"], "ans": 2, "exp": "El agua entra por el madreporito, pasa al conducto pétreo, llega al canal anular, recorre los canales radiales (uno por brazo) y los canales laterales hasta alcanzar los podios y sus ampollas."}, {"num": 57, "q": "¿Qué dos estructuras emergen del canal anular del sistema ambulacral de un asteroideo?", "opts": ["Las pápulas y las paxilas", "Las vesículas de Poli (reservorios) y los cuerpos de Tiedemann", "Los árboles respiratorios y los túbulos de Cuvier", "Las bursas genitobranquiales y la linterna de Aristóteles"], "ans": 1, "exp": "Del canal anular parten las vesículas de Poli (reservorios de líquido) y los cuerpos de Tiedemann."}, {"num": 58, "q": "¿Para qué sirven el madreporito y el conducto pétreo en el mantenimiento hídrico de la estrella de mar?", "opts": ["Reponen el agua que se pierde a través de la pared del cuerpo y restablecen la presión del sistema", "Filtran sedimentos orgánicos hacia el estómago cardiaco", "Producen enzimas digestivas para el estómago pilórico", "Para expulsar los gametos durante la freza"], "ans": 0, "exp": "El madreporito y el conducto pétreo compensan las pérdidas de agua a través de la pared corporal y mantienen la presión hidráulica necesaria para los podios."}, {"num": 59, "q": "¿Cuál era probablemente la función exclusiva del sistema ambulacral en los equinodermos primitivos?", "opts": ["Exclusivamente reproductora", "Exclusivamente excretora", "Exclusivamente respiratoria", "Exclusivamente alimenticia"], "ans": 3, "exp": "Aunque hoy sirve para captura de alimento y locomoción, en los equinodermos primitivos el sistema ambulacral era probablemente solo alimenticio."}, {"num": 60, "q": "¿Cómo funciona el tubo digestivo de una estrella de mar depredadora cuando se alimenta de un bivalvo como un mejillón?", "opts": ["Succiona el bivalvo entero hacia los ciegos pilóricos sin abrirlo", "Tritura la concha con una linterna de Aristóteles", "Absorbe los nutrientes directamente por las pápulas", "Evierte su estómago cardiaco por la boca para digerir fuera del cuerpo dentro del mejillón"], "ans": 3, "exp": "La boca (cara oral) comunica con el estómago cardiaco, que puede evertirse al exterior para realizar digestión externa dentro de las valvas de un bivalvo; luego pasa al estómago pilórico con ciegos digestivos en los brazos."}, {"num": 61, "q": "¿Qué ocurre con el ano en muchas especies de asteroideos?", "opts": ["Falta en muchas especies", "Está situado dentro del canal anular", "Se fusiona con el madreporito", "Se abre en el extremo del brazo líder"], "ans": 0, "exp": "El digestivo termina en el estómago pilórico con ciegos en los brazos, y el ano falta en muchas especies de estrellas de mar."}, {"num": 62, "q": "¿Cuáles son los cuatro sistemas celómicos presentes en los asteroideos?", "opts": ["Ectoneural, hiponeural, epidérmico y dérmico", "Cardíaco, pilórico, axial y branquial", "Ambulacral, hiponeural, visceral y genital", "Protocele, mesocele, metacele y hemocelo"], "ans": 2, "exp": "Los cuatro sistemas celómicos de un equinodermo son: 1) Ambulacral (SVA), 2) Hiponeural, 3) Visceral y 4) Genital."}, {"num": 63, "q": "¿Qué estructuras componen el sistema celómico hiponeural y qué sistema hemal envuelve?", "opts": ["Canales laterales y ampollas; envuelve los ciegos pilóricos", "La cavidad general del cuerpo; envuelve el estómago cardiaco", "Anillo oral y senos radiales (sin podios) más el seno axial; envuelve los vasos hemales hiponeurales y la glándula axial", "Únicamente las gónadas aborales; envuelve el saco dorsal"], "ans": 2, "exp": "El celoma hiponeural corre paralelo al ambulacral pero sin podios (anillo oral, senos radiales y seno axial paralelo al conducto pétreo) y envuelve los vasos hemales hiponeurales y la glándula axial."}, {"num": 64, "q": "¿Cuál es el mayor de los cuatro sistemas celómicos en una estrella de mar y qué sistema hemal contiene?", "opts": ["El celoma genital; contiene el seno hemal genital", "El celoma visceral, que ocupa casi todo el volumen y baña los órganos; contiene el sistema hemal gástrico y pilórico", "El celoma hiponeural; contiene el saco dorsal", "El celoma ambulacral; contiene la glándula axial"], "ans": 1, "exp": "El celoma visceral es el más voluminoso, baña los órganos internos y contiene el sistema hemal gástrico y pilórico."}, {"num": 65, "q": "¿Cómo se organiza el sistema hemal de un asteroideo y qué órgano pulsa en su extremo aboral?", "opts": ["Una red capilar cerrada con eritrocitos nucleados", "Tres anillos hemales (hiponeural oral, gástrico y aboral) unidos por la glándula axial, con el saco dorsal (corazón) en su extremo aboral", "Dos vasos longitudinales sin corazón ni glándula axial", "Un corazón ventral tubular con hemoglobina conectado a las branquias"], "ans": 1, "exp": "Los tres anillos hemales están conectados por la glándula axial (interradial y paralela al conducto pétreo), en cuyo extremo aboral se encuentra el saco dorsal o corazón, de latido muy lento."}, {"num": 66, "q": "¿Transporta oxígeno el sistema hemal de los equinodermos? ¿Cuál es su función probable?", "opts": ["Sí, mediante hemoglobina en celomocitos", "No, carece de pigmentos sanguíneos y no transporta oxígeno; probablemente distribuye alimento desde el digestivo a gónadas y nervios", "Sí, mediante hemocianina disuelta", "No, su única función es expulsar orina por el ano"], "ans": 1, "exp": "El sistema hemal carece de pigmentos respiratorios y no transporta oxígeno; su función probable es llevar nutrientes desde el digestivo hacia las gónadas y el sistema nervioso."}, {"num": 67, "q": "¿Dónde se produce ultrafiltración de líquido desde el sistema hemal hacia el celoma en las estrellas de mar?", "opts": ["En la pared de la glándula axial", "En el estómago cardiaco", "En las vesículas de Poli", "En las paxilas aborales"], "ans": 0, "exp": "En la pared de la glándula axial (situada dentro del seno axial) tiene lugar ultrafiltración hacia el celoma."}, {"num": 68, "q": "¿Cómo es el sistema nervioso de los asteroideos y cuáles son los dos componentes de su sistema oral?", "opts": ["Carecen totalmente de sistema nervioso en fase adulta", "Es subepitelial en plexo, sin cerebro, con anillos oral y aboral y nervios radiales; el sistema oral es doble: ectoneural (sensitivo) e hiponeural (motor)", "Está formado únicamente por una neurocorda hueca en el disco", "Poseen un cerebro ganglionar dorsal y un cordón ventral"], "ans": 1, "exp": "No tienen cerebro; su sistema nervioso subepitelial consta de anillos oral y aboral y nervios radiales, diferenciándose en el lado oral un componente ectoneural (sensitivo, unido a la epidermis) y otro hiponeural (motor, unido al peritoneo)."}, {"num": 69, "q": "¿Qué estructuras sensoriales especializadas se localizan en el extremo de cada brazo de una estrella de mar?", "opts": ["Un estatocisto calcáreo y un par de branquias", "Un madreporito secundario y un gonoporo", "Podios sensitivos sin ventosa y un ojo (mancha roja)", "Dos pedicelarios tridáctilos y una bursa"], "ans": 2, "exp": "En la punta de cada brazo hay podios sensitivos sin ventosa y una mancha ocular roja (ojo), desplazándose la estrella en la dirección de un brazo líder variable."}, {"num": 70, "q": "¿Qué requisito suele ser necesario para que un fragmento de estrella de mar regenere un individuo completo?", "opts": ["Que incluya una parte del disco central", "Que conserve el madreporito intacto", "Que se encuentre en fase larvaria bipinnaria", "Que tenga al menos tres brazos unidos"], "ans": 0, "exp": "Los equinodermos poseen gran capacidad de regeneración, pero en las estrellas de mar suele hacer falta que el fragmento conserve una porción del disco central."}, {"num": 71, "q": "¿En qué casos se observa reproducción asexual en los equinodermos?", "opts": ["Por fragmentación de los pétalos en galletas de mar", "Por gemación en algunas larvas de eleuterozoos y por fisión del disco en algunas estrellas y ofiuras juveniles", "Por estrobilación del tallo en crinoideos adultos", "Por bipartición transversal en todos los erizos adultos"], "ans": 1, "exp": "La reproducción asexual es muy infrecuente y se limita a gemación en algunas larvas de eleuterozoos y fisión del disco en ciertas estrellas y ofiuras juveniles."}, {"num": 72, "q": "¿Cómo se denominan los tres pares de bolsas celómicas enterocélicas que aparecen en la larva dipléurula de los equinodermos?", "opts": ["Axoceles (protoceles), hidroceles (mesoceles) y somatoceles (metaceles)", "Hemocele, pericardio y nefrocele", "Ectocele, mesocele y endocele", "Blastocele, arquénteron y neurocele"], "ans": 0, "exp": "El celoma enterocélico tripartito consta de tres pares de bolsas: axoceles (protoceles), hidroceles (mesoceles) y somatoceles (metaceles)."}, {"num": 73, "q": "¿Qué estructuras del adulto de un equinodermo derivan del axocele (protocele) izquierdo?", "opts": ["El celoma visceral y las gónadas", "El estómago cardiaco y los ciegos pilóricos", "El sistema vascular acuífero completo", "El madreporito (a partir del hidroporo), el conducto pétreo y el sistema hiponeural"], "ans": 3, "exp": "El axocele izquierdo origina el madreporito (desde el hidroporo), el conducto pétreo y el sistema celómico hiponeural."}, {"num": 74, "q": "¿Qué sistema del equinodermo adulto se forma a partir del hidrocele (mesocele) izquierdo?", "opts": ["El celoma genital", "El sistema ambulacral (sistema vascular acuífero)", "El saco dorsal o corazón", "El celoma visceral"], "ans": 1, "exp": "El hidrocele izquierdo crece y rodea el esófago para formar el sistema ambulacral (SVA)."}, {"num": 75, "q": "¿Qué origina el somatocele (metacele) en el adulto de los equinodermos?", "opts": ["La epidermis ciliada", "El madreporito y el conducto pétreo", "El celoma visceral (y el somatocele izquierdo forma además el celoma genital)", "Los nervios radiales ectoneurales"], "ans": 2, "exp": "Los somatoceles forman el celoma visceral, y el somatocele izquierdo origina adicionalmente el celoma genital."}, {"num": 76, "q": "¿En qué lado de la larva bilateral se forma el esbozo o rudimento del adulto durante la metamorfosis de los equinodermos?", "opts": ["En el polo posterior alrededor del ano larvario", "En el extremo anterior del axocele derecho", "En el lado izquierdo de la larva, pasando el lado izquierdo larvario a ser la cara oral del adulto", "En el lado derecho, que pasa a ser la cara aboral"], "ans": 2, "exp": "El rudimento del adulto se desarrolla en el lado izquierdo larvario, de modo que el lado izquierdo de la larva se convierte en la cara oral del adulto."}, {"num": 77, "q": "¿Por qué fases larvarias pasan las estrellas de mar antes de sufrir la metamorfosis?", "opts": ["Bipinnaria y braquiolaria (con brazos ciliados)", "Ofiopluteus y equinopluteus", "Auricularia, doliolaria y pentactula", "Tornaria y actinotroca"], "ans": 0, "exp": "Los asteroideos pasan por una larva bipinnaria y posteriormente una braquiolaria con brazos ciliados."}, {"num": 78, "q": "¿En qué dos únicas clases de equinodermos se fija la larva al sustrato por su parte delantera durante la metamorfosis?", "opts": ["Crinoideos y asteroideos", "Holoturoideos y equinoideos", "Asteroideos y ofiuroideos", "Ofiuroideos y equinoideos"], "ans": 0, "exp": "La fijación larvaria al fondo por la parte delantera mediante un tallo temporal ocurre exclusivamente en crinoideos y asteroideos."}, {"num": 79, "q": "¿Qué ocurre con la boca y el ano larvarios durante la metamorfosis de una estrella de mar?", "opts": ["Se conservan exactamente en la misma posición", "La boca larvaria se transforma en el madreporito y el ano en el estómago pilórico", "La boca larvaria y el ano larvario desaparecen, formándose una boca nueva (en el lado izquierdo) y un ano nuevo (en posición aboral)", "Se fusionan para formar el canal anular"], "ans": 2, "exp": "En el esquema de metamorfosis de la estrella se observa que tanto la boca larvaria como el ano larvario desaparecen, abriéndose una boca nueva en el lado izquierdo y un ano nuevo."}, {"num": 80, "q": "En el corte transversal de un brazo de asteroideo, ¿cómo se sitúan las dos partes del nervio radial respecto al canal radial ambulacral?", "opts": ["Dentro de la luz del canal radial ambulacral", "Ambas en la cara aboral junto al músculo aboral", "Rodeando los ciegos pilóricos en el celoma visceral", "El nervio radial hiponeural (motor) se sitúa pegado al celoma hiponeural/peritoneo y el nervio radial ectoneural (sensitivo) más externo unido a la epidermis"], "ans": 3, "exp": "En el corte del brazo se aprecia el nervio radial hiponeural (motor) asociado al celoma hiponeural y el nervio radial ectoneural (sensitivo) hacia la epidermis."}, {"num": 81, "q": "¿Qué estructura vasculonerviosa recorre la cara aboral del brazo de un asteroideo en el esquema anatómico?", "opts": ["El estómago cardiaco", "El canal anular ambulacral", "El conducto pétreo", "El músculo y nervio aboral junto con el celoma y anillo/seno hemal genital"], "ans": 3, "exp": "En la región aboral del brazo se localizan el músculo y nervio aboral, el celoma genital con las gónadas y los ciegos pilóricos suspendidos por mesenterios."}, {"num": 82, "q": "¿Cuál es la posición del seno axial respecto al conducto pétreo en los asteroideos?", "opts": ["Perpendicular en el extremo de un brazo", "Se encuentra dentro del estómago cardiaco", "Va paralelo al conducto pétreo y aloja en su interior a la glándula axial", "Rodea cada podio ambulacral"], "ans": 2, "exp": "El seno axial (parte del celoma hiponeural) discurre paralelo al conducto pétreo y contiene la glándula axial."}, {"num": 83, "q": "¿Qué relación hay entre los tres anillos hemales de un asteroideo?", "opts": ["Son totalmente independientes y no se comunican", "Se fusionan en una sola ampolla en la punta del brazo", "Son los anillos hiponeural oral, gástrico y aboral, y están unidos entre sí por la glándula axial", "Están conectados únicamente por el tubo digestivo"], "ans": 2, "exp": "Los tres anillos hemales (hiponeural oral, gástrico y aboral) están conectados verticalmente por la glándula axial."}, {"num": 84, "q": "¿Cómo es el latido del saco dorsal (corazón) situado en el extremo aboral de la glándula axial?", "opts": ["Inexistente, es una estructura rígida calcificada", "Solo late durante la fase larvaria bipinnaria", "Muy rápido y sincronizado con el movimiento de los podios", "De latido muy lento"], "ans": 3, "exp": "El saco dorsal o corazón se sitúa en el extremo aboral de la glándula axial y presenta un latido muy lento."}, {"num": 85, "q": "¿Qué sentidos predominan en la epidermis de las estrellas de mar?", "opts": ["Termorrecepción exclusivamente en el madreporito", "Ecolocalización y electrorrecepción", "Visión en color y audición", "Tacto y quimiorrecepción distribuidos por toda la epidermis"], "ans": 3, "exp": "Los órganos de los sentidos están poco desarrollados: poseen tacto y quimiorrecepción por toda la epidermis, además de los ocelos y podios táctiles terminales."}, {"num": 86, "q": "¿Qué ocurre con la dirección de desplazamiento de una estrella de mar?", "opts": ["Se mueve en la dirección de un brazo líder, que generalmente es variable", "No puede desplazarse en fase adulta", "Siempre avanza con el brazo donde está el madreporito por delante", "Solo puede desplazarse girando en cíulos sobre el disco"], "ans": 0, "exp": "Las estrellas de mar caminan mediante sus podios con ventosa siguiendo la dirección de un brazo líder que cambia según el momento."}, {"num": 87, "q": "¿Qué estructura interna de la pápula está en contacto directo con el líquido celómico?", "opts": ["El peritoneo", "La epidermis", "El osículo calcáreo", "La cutícula"], "ans": 0, "exp": "En el esquema histológico de la pápula se observa la epidermis hacia el exterior y el peritoneo revistiendo internamente la cavidad celómica que penetra en ella."}, {"num": 88, "q": "¿Qué diferencia histológica existe entre una espina en reposo y una excitada en el esquema de los asteroideos?", "opts": ["Cuando está excitada se calcifica y se cae", "En reposo es intracelular", "En reposo tiene tres piezas y excitada dos", "Cuando está excitada se retrae el tejido blando circundante dejando más expuesta la espina/pedicelarios"], "ans": 3, "exp": "En las diapositivas se muestra la espina en estado de reposo (cubierta parcialmente por el tejido epidérmico/pedicelarios) y en estado excitado."}, {"num": 89, "q": "¿En qué lugar anatómico se abren los conductos del celoma genital en las estrellas de mar?", "opts": ["En el conducto pétreo", "En el interior de las ampollas de los podios", "En la boca oral", "En un anillo aboral y conductos dirigidos hacia las gónadas"], "ans": 3, "exp": "El cuarto sistema celómico, el genital, forma un anillo aboral y conductos hacia las gónadas (envolviendo el sistema hemal genital y las gónadas)."}, {"num": 90, "q": "¿Qué nombre recibe el género de estrella de mar de muchos brazos citado como ejemplo junto a Martasterias glacialis?", "opts": ["Cucumaria", "Labidiaster", "Rhabdopleura", "Antedon"], "ans": 1, "exp": "Los apuntes citan como ejemplos de asteroideos a Martasterias glacialis (cinco brazos) y Labidiaster (con numerosos brazos)."}, {"num": 91, "q": "¿Qué estructura permite que cada podio de una estrella de mar se extienda hidráulicamente?", "opts": ["El cierre del ano aboral", "La contracción de su ampolla interna asociada, conectada al canal lateral", "La entrada de aire desde las pápulas", "El bombeo directo del corazón dorsal"], "ans": 1, "exp": "Cada podio consta de una ampolla interna muscular y un tubo externo con ventosa; al contraerse la ampolla, el líquido pasa al podio y lo extiende."}, {"num": 92, "q": "¿En qué posición del cuerpo de un asteroideo se encuentran el madreporito y el ano (cuando existe)?", "opts": ["En el interior del estómago cardiaco", "En el extremo del brazo líder", "En la cara aboral (el madreporito en posición interradial)", "En la cara oral, junto a la boca"], "ans": 2, "exp": "En las estrellas de mar, el ano (cuando está presente) y el madreporito interradial se abren en la superficie aboral."}, {"num": 93, "q": "¿Qué parte del estómago de una estrella de mar se conecta con los diez ciegos digestivos situados en los brazos?", "opts": ["La ampolla ambulacral", "El estómago pilórico", "El estómago cardiaco", "El conducto pétreo"], "ans": 1, "exp": "El estómago cardiaco (evertible) da paso al estómago pilórico, del que salen dos ciegos pilóricos hacia cada uno de los cinco brazos."}, {"num": 94, "q": "¿Por qué el celoma hiponeural carece de podios pese a ser paralelo al sistema ambulacral?", "opts": ["Porque su función es envolver y proteger los vasos hemales hiponeurales y los nervios motores asociados, no la locomoción hidráulica", "Porque desaparece antes de la metamorfosis", "Porque forma parte del tubo digestivo", "Porque está lleno de aire"], "ans": 0, "exp": "El sistema celómico hiponeural corre paralelo al ambulacral (anillo oral y senos radiales) sin podios, alojando el sistema hemal hiponeural y acompañando al sistema nervioso hiponeural."}, {"num": 95, "q": "¿Cuál es la localización interradial de la glándula axial en los asteroideos?", "opts": ["Discurre paralela al conducto pétreo desde el anillo oral hasta el anillo aboral", "Se encuentra dentro de los ciegos pilóricos", "Rodea el periprocto en los erizos regulares", "Recorre longitudinalmente el borde de los cinco brazos"], "ans": 0, "exp": "La glándula axial está en posición interradial, paralela al conducto pétreo y rodeada por el seno axial, uniendo los tres anillos hemales."}, {"num": 96, "q": "¿Qué diferencia funcional existe entre la porción ectoneural y la porción hiponeural del sistema nervioso oral de un asteroideo?", "opts": ["Ambas son endocrinas", "Ectoneural es sensitiva (unida a la epidermis) e hiponeural es motora (unida al peritoneo)", "Ectoneural es motora e hiponeural es exclusivamente visual", "Ectoneural está en la cara aboral e hiponeural en los ciegos pilóricos"], "ans": 1, "exp": "El sistema nervioso oral es doble: la parte ectoneural es sensitiva y está asociada a la epidermis, mientras que la hiponeural es motora y está unida al peritoneo."}, {"num": 97, "q": "¿Qué ocurre con el sistema nervioso aboral de los asteroideos respecto al sistema ectoneural?", "opts": ["No existe en ningún equinodermo", "Sustituye al estómago cardiaco", "Tiene un anillo aboral y nervios aborales hacia cada brazo", "Es una continuación del ectoneural"], "ans": 2, "exp": "En las estrellas de mar existe además un sistema nervioso aboral con su propio anillo aboral y nervios radiales aborales que inervan la musculatura aboral."}, {"num": 98, "q": "¿Cuál es el orden correcto de las fases del desarrollo de una estrella de mar desde el huevo hasta el juvenil?", "opts": ["Cigoto → larva tornaria → larva trocófora → adulto", "Cigoto → larva equinopluteus → adulto", "Cigoto → larva auricularia → larva doliolaria → larva pentactula", "Cigoto → blástula → gástrula → larva bipinnaria → larva braquiolaria → fijación y metamorfosis → estrella juvenil"], "ans": 3, "exp": "El desarrollo indirecto típico de los asteroideos sigue la secuencia: cigoto → blástula → gástrula → bipinnaria → braquiolaria → fijación delantera y metamorfosis → juvenil."}, {"num": 99, "q": "¿Qué estructura de la larva dipléurula permite la natación y la captura de microalgas planctónicas?", "opts": ["Cirros aborales", "Aletas calcáreas articuladas", "Bandas ciliadas circumorales y preorales", "Tentáculos urticantes"], "ans": 2, "exp": "Las larvas planctotróficas de tipo dipléurula (como bipinnaria, auricularia o tornaria) nadan y capturan partículas mediante bandas ciliadas."}, {"num": 100, "q": "¿Qué importancia ecológica negativa tienen algunas especies de estrellas de mar según los apuntes?", "opts": ["Destruyen cables submarinos con su linterna de Aristóteles", "Algunas especies son plaga de arrecifes de coral y de bancos de bivalvos", "Contaminan el agua dulce de los embalses", "Son parásitas internas de peces comerciales"], "ans": 1, "exp": "Al ser depredadoras voraces (como la corona de espinas en corales o estrellas en cultivos de mejillones/ostras), ciertas especies actúan como plagas de corales y bancos de bivalvos."}];
+
+let answers = new Array(quizData.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  quizData.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = `card-${idx}`;
+
+    let optsHTML = "";
+    item.opts.forEach((opt, oIdx) => {
+      optsHTML += `
+        <button class="opt-btn" id="btn-${idx}-${oIdx}" onclick="choose(${idx}, ${oIdx})">
+          <span class="opt-key">${letters[oIdx]})</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-title"><span class="q-badge">${item.num}</span>${item.q}</div>
+      <div class="options">${optsHTML}</div>
+      <div class="feedback" id="fb-${idx}"><strong>Explicación:</strong> ${item.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function choose(qIdx, oIdx) {
+  if (answers[qIdx] !== null) return;
+  answers[qIdx] = oIdx;
+
+  const item = quizData[qIdx];
+  const btns = document.querySelectorAll(`#card-${qIdx} .opt-btn`);
+  btns.forEach(b => b.disabled = true);
+
+  if (oIdx === item.ans) {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("correct");
+  } else {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("wrong");
+    document.getElementById(`btn-${qIdx}-${item.ans}`).classList.add("correct");
+    document.getElementById(`fb-${qIdx}`).classList.add("visible");
+  }
+
+  updateHeader();
+}
+
+function updateHeader() {
+  const answered = answers.filter(a => a !== null).length;
+  let hits = 0;
+  answers.forEach((a, i) => {
+    if (a !== null && a === quizData[i].ans) hits++;
+  });
+
+  const grade = ((hits / quizData.length) * 10).toFixed(2);
+  document.getElementById("answered").textContent = answered;
+  document.getElementById("hits").textContent = hits;
+  document.getElementById("live-grade").textContent = grade;
+  document.getElementById("progress").style.width = `${(answered / quizData.length) * 100}%`;
+
+  if (answered === quizData.length) {
+    showSummary();
+  }
+}
+
+function finishNow() {
+  showSummary();
+}
+
+function showSummary() {
+  const total = quizData.length;
+  let hits = 0;
+  let wrongs = 0;
+  let unanswered = 0;
+
+  answers.forEach((a, i) => {
+    if (a === null) unanswered++;
+    else if (a === quizData[i].ans) hits++;
+    else wrongs++;
+  });
+
+  const pct = Math.round((hits / total) * 100);
+  const grade = ((hits / total) * 10).toFixed(2);
+
+  document.getElementById("score-grade").textContent = `${grade} / 10`;
+  document.getElementById("score-extra").textContent = `Aciertos: ${hits} de ${total} | Fallos: ${wrongs} | Sin responder: ${unanswered} (${pct}%)`;
+
+  let msg = "";
+  if (hits < 25) {
+    msg = "Suspenso. Repasa los apuntes de la Unidad 5 (equinodermos y hemicordados) y vuelve a intentarlo.";
+  } else if (hits < 35) {
+    msg = "Aprobado. Dominas los conceptos fundamentales, pero conviene afianzar detalles anatómicos y larvarios.";
+  } else if (hits < 45) {
+    msg = "Notable. Muy buen dominio de la Unidad 5 de Zoología.";
+  } else {
+    msg = "Sobresaliente. Excelente preparación sobre deuteróstomos no cordados, equinodermos y hemicordados.";
+  }
+
+  document.getElementById("score-message").textContent = msg;
+  const sum = document.getElementById("summary");
+  sum.classList.add("visible");
+  sum.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  answers = new Array(quizData.length).fill(null);
+  document.getElementById("summary").classList.remove("visible");
+  renderQuiz();
+  updateHeader();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
