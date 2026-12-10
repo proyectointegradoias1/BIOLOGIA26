@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoología U5 - Parte 5 (Preguntas 201–250): Enteropneustos, Pterobranquios y Larvas Dipléurulas</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --navy-light: #27497a;
+    --gold: #d4af37;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --green: #2e7d32;
+    --orange: #e65100;
+    --blue-exp: #0d47a1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--navy);
+    color: #ffffff;
+    border-bottom: 4px solid var(--gold);
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .header-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .brand {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.28rem;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .progress-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width 0.25s ease;
+  }
+  main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid #dce1e8;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 1.03rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .q-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 0.84rem;
+    margin-right: 8px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.96rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eef3f9;
+    border-color: var(--navy);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-key {
+    font-weight: 700;
+    min-width: 22px;
+  }
+  .opt-btn.correct {
+    background-color: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background-color: var(--orange) !important;
+    border-color: var(--orange) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+  .feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: #eef5ff;
+    border-left: 4px solid var(--blue-exp);
+    border-radius: 6px;
+    font-size: 0.94rem;
+    color: var(--blue-exp);
+    font-weight: 500;
+  }
+  .feedback.visible {
+    display: block;
+  }
+  .actions-bottom {
+    text-align: center;
+    margin-top: 28px;
+  }
+  .btn-main {
+    background: var(--navy);
+    color: #ffffff;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px;
+  }
+  .btn-main:hover {
+    background: var(--navy-light);
+  }
+  #summary {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 26px 20px;
+    text-align: center;
+    margin-top: 26px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  #summary.visible {
+    display: block;
+  }
+  #summary h2 {
+    margin: 0 0 10px 0;
+    color: var(--navy);
+  }
+  .score-big {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0;
+  }
+  .score-detail {
+    font-size: 1.02rem;
+    margin-bottom: 14px;
+    color: #374151;
+    font-weight: 600;
+  }
+  .score-msg {
+    background: #eef3f9;
+    color: var(--navy);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <div class="brand">Zoología · Unidad 5 — Deuteróstomos no cordados</div>
+    <h1>Parte 5 (Preguntas 201–250): Enteropneustos, Pterobranquios y Larvas Dipléurulas</h1>
+    <div class="status-bar">
+      <span>Respondidas: <span id="answered">0</span> / 50</span>
+      <span>Aciertos: <span id="hits">0</span> / 50</span>
+      <span>Nota actual: <span id="live-grade">0.00</span> / 10</span>
+    </div>
+    <div class="progress-bg">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="quiz"></div>
+
+  <div class="actions-bottom">
+    <button class="btn-main" onclick="finishNow()">Ver Calificación Final</button>
+    <button class="btn-main" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+  </div>
+
+  <div id="summary">
+    <h2>Resultado de la Evaluación</h2>
+    <div class="score-big" id="score-grade">0.00 / 10</div>
+    <div class="score-detail" id="score-extra">Aciertos: 0 de 50 | Fallos: 0 | Sin responder: 50 (0%)</div>
+    <div class="score-msg" id="score-message"></div>
+    <button class="btn-main" onclick="resetQuiz()">Volver a intentar</button>
+  </div>
+</main>
+
+<script>
+const quizData = [{"num": 201, "q": "¿Dónde se sitúan las gónadas de los enteropneustos como Schizocardium?", "opts": ["En la punta de la probóscide", "En la dermis de la región branquial del tronco, formando las llamadas alas genitales", "Dentro del collar alrededor de la neurocorda", "En los ciegos digestivos posteriores"], "ans": 1, "exp": "Los enteropneustos son dioicos y alojan sus gónadas en la dermis de la zona branquial, que a menudo se expande lateralmente formando alas genitales."}, {"num": 202, "q": "¿Cómo es la reproducción asexual en los enteropneustos?", "opts": ["Frecuente por fisión (fragmentación y regeneración), gracias a su gran capacidad regenerativa", "Por formación de estatoblastos resistentes", "Inexistente en todo el grupo", "Mediante gemación de zooides en un cenecio"], "ans": 0, "exp": "Los enteropneustos tienen gran capacidad de regeneración y presentan reproducción asexual frecuente por fisión."}, {"num": 203, "q": "¿Cómo se denomina la larva planctotrófica de los enteropneustos y qué estructuras muestra?", "opts": ["Larva trocófora con prototroca y metatroca", "Larva tornaria (de tipo dipléurula), con bandas ciliadas, vesícula pulsátil (corazón), protocele, hidroporo, mesocele, metacele y digestivo completo", "Larva equinopluteus con espinas calcáreas", "Larva braquiolaria con tallo adhesivo"], "ans": 1, "exp": "La larva tornaria es una larva dipléurula planctotrófica con bandas ciliadas, vesícula pulsátil, hidroporo, protocele, mesocele y metacele, extraordinariamente parecida a las larvas de equinodermos."}, {"num": 204, "q": "¿Qué géneros principales representan a los pterobranquios y dónde viven mayoritariamente?", "opts": ["Antedon y Neocrinus; en arrecifes de coral someros", "Holothuria y Cucumaria; en praderas de fanerógamas", "Rhabdopleura y Cephalodiscus; la mayoría en aguas profundas alrededor de la Antártida", "Balanoglossus y Schizocardium; en playas arenosas tropicales"], "ans": 2, "exp": "Los pterobranquios (~20-22 especies) incluyen principalmente a Rhabdopleura y Cephalodiscus, filtradores sésiles coloniales abundantes en aguas profundas antárticas."}, {"num": 205, "q": "¿Qué es el cenecio de los pterobranquios y qué estructura del zooide lo segrega?", "opts": ["La envuelta o tubo gelatinoso común de la colonia, segregada por los escudos orales (cefálicos) de los zooides", "El endoesqueleto calcáreo segregado por el tronco", "El pedúnculo contráctil segregado por el ano", "La larva lecitotrófica encapsulada"], "ans": 0, "exp": "Los zooides (de pocos milímetros) viven dentro de una envuelta gelatinosa o quitinoide común llamada cenecio, segregada por sus escudos orales."}, {"num": 206, "q": "¿Cómo se unen entre sí los zooides dentro de una colonia de pterobranquios y qué función cumple su escudo oral?", "opts": ["Se unen por la base de un pedúnculo; el escudo oral (o cefálico) sirve para desplazarse dentro del cenecio y segregarlo", "Se unen por los brazos tentaculares; el escudo oral almacena gametos", "Están completamente libres sin pedúnculo; el escudo oral es una branquia", "Se fusionan por el ano; el escudo oral sirve para masticar"], "ans": 0, "exp": "Los zooides se unen por la base mediante un pedúnculo y emplean el escudo oral/cefálico (homólogo de la probóscide) para reptar por el cenecio y segregarlo."}, {"num": 207, "q": "¿Cómo es el tubo digestivo de un pterobranquio?", "opts": ["Con estómago evertible", "En forma de U, abriéndose el ano en posición dorsal (cerca del collar)", "Ciego sin ano", "Recto con ano terminal posterior"], "ans": 1, "exp": "Al vivir dentro de tubos del cenecio, los pterobranquios tienen un tubo digestivo en U con el ano en posición dorsal."}, {"num": 208, "q": "¿Cómo capturan el alimento los pterobranquios y de qué región corporal parten sus brazos?", "opts": ["Son filtradores que usan brazos con tentáculos ciliados producidos dorsalmente por el collar", "Con una linterna de Aristóteles", "Con diez tentáculos bucales derivados del hidrocele", "Con la probóscide excavadora"], "ans": 0, "exp": "El collar de los pterobranquios produce dorsalmente brazos provistos de tentáculos ciliados que crean corrientes para filtrar partículas en suspensión."}, {"num": 209, "q": "¿Qué diferencia presenta el sistema nervioso del collar de los pterobranquios respecto al de los enteropneustos?", "opts": ["Los pterobranquios tienen neurocorda hueca y los enteropneustos ganglio", "Los pterobranquios carecen de neurocorda y presentan un ganglio dorsal en el collar", "Ambos poseen exactamente la misma neurocorda tubular", "Los pterobranquios tienen cerebro tripartito y los enteropneustos carecen de nervios"], "ans": 1, "exp": "A diferencia de los enteropneustos (que tienen neurocorda hueca), los pterobranquios carecen de neurocorda y poseen un ganglio dorsal en el collar."}, {"num": 210, "q": "¿Cuántos orificios branquiales tienen los pterobranquios y dónde realizan el intercambio gaseoso?", "opts": ["Árboles respiratorios cloacales", "Un par de orificios branquiales o ninguno (solo para eliminar agua); el intercambio gaseoso se realiza en los brazos tentaculares", "Decenas de hendiduras faríngeas donde respiran", "Cinco branquias peristomiales"], "ans": 1, "exp": "Los pterobranquios tienen solo un par de orificios branquiales (Cephalodiscus) o ninguno (Rhabdopleura) para evacuar agua, realizándose la respiración en los brazos con tentáculos."}, {"num": 211, "q": "¿Cómo es la reproducción asexual, la sexualidad colonial y el desarrollo de los pterobranquios?", "opts": ["Partenogénesis; larva ofiopluteus", "Fisión transversal; larva auricularia", "Reproducción asexual por gemación a partir del pedúnculo; colonias hermafroditas con zooides dioicos; larvas lecitotróficas o desarrollo directo, sin tornaria (algunas incuban en el cenecio)", "Sin reproducción asexual; larva tornaria planctotrófica"], "ans": 2, "exp": "Se reproducen asexualmente desde el pedúnculo; las colonias suelen ser hermafroditas con zooides dioicos y presentan larvas lecitotróficas o desarrollo directo (sin tornaria), incubando algunas en el cenecio."}, {"num": 212, "q": "¿Qué argumento principal une a Equinodermos y Hemicordados en el clado Ambulacrarios?", "opts": ["La simetría pentarradial secundaria en los adultos de ambos filos", "El endoesqueleto de placas con estereoma en ambos filos", "Sus larvas dipléurulas casi idénticas (bandas ciliadas, digestivo y tres pares de celomas) y las homologías corazón-saco dorsal, glomérulo-glándula axial y poro de la probóscide-madreporito", "La presencia de notocorda y metamería"], "ans": 2, "exp": "Los Ambulacrarios se sustentan tanto en la morfología compartida de sus larvas dipléurulas (Lowe et al. 2015) como en las homologías del complejo axial y el celoma tripartito."}, {"num": 213, "q": "¿Cuál es la diferencia fundamental en la expresión anatómica de las tres regiones celómicas (proto-, meso- y metacele) entre hemicordados y equinodermos?", "opts": ["En hemicordados se ven externamente (probóscide, collar, tronco), mientras que en equinodermos quedan ocultas: el hidrocele (mesocele) da el SVA y el axocele (protocele) el madreporito", "Los equinodermos solo tienen protocele y los hemicordados solo metacele", "En hemicordados forman los brazos y en equinodermos el cenecio", "No existe diferencia alguna en el adulto"], "ans": 0, "exp": "Todos los ambulacrarios tienen celoma tripartito: en hemicordados corresponde a probóscide, collar y tronco; en equinodermos se reorganiza internamente formando el SVA (hidrocele izquierdo) y el madreporito/conducto pétreo/sistema hiponeural (axocele izquierdo)."}, {"num": 214, "q": "En el estudio comparado de Lowe et al. (2015) sobre larvas de hemicordados y equinodermos, ¿qué grupos de enteropneustos aparecen representados junto a los pterobranquios?", "opts": ["Ctenocystoidea y Homalozoa", "Crinoids y Asteroids", "Spengelids y Harrimaniids", "Holothuroids y Echinoids"], "ans": 2, "exp": "La figura de Lowe et al. (2015, Nature 520) compara las larvas de hemicordados (Pterobranchs, Spengelids, Harrimaniids) con las de las cinco clases de equinodermos."}, {"num": 215, "q": "¿Qué estructura sensorial apical aparece en las larvas tanto de hemicordados como de equinodermos según el esquema de Lowe et al. (2015)?", "opts": ["Un ganglio apical (apical ganglion) y manchas oculares (eye spots) en hemicordados", "Un par de bursas genitobranquiales", "Una linterna de Aristóteles larvaria", "Un tallo de fijación posterior"], "ans": 0, "exp": "En los esquemas larvarios comparados de Lowe et al. (2015) se observa el ganglio apical en el polo anterior tanto en hemicordados como en equinodermos."}, {"num": 216, "q": "¿Cuál es la relación correcta entre las tres 'cordas' mencionadas en la advertencia de la página 10 de los apuntes?", "opts": ["Ninguna de las tres existe en animales marinos", "Notocorda, estomocorda y neurocorda son estructuras homólogas del mismo origen", "La estomocorda (divertículo bucal) y la neurocorda (cordón nervioso hueco del collar) NO son homólogas de la notocorda de los cordados", "La estomocorda es la notocorda de los equinodermos y la neurocorda la de los crinoideos"], "ans": 2, "exp": "La advertencia subraya que ni la estomocorda (evaginación del digestivo) ni la neurocorda (cordón nervioso hueco del collar) son homólogas de la notocorda de los cordados."}, {"num": 217, "q": "¿Qué estructura de los equinodermos es homóloga al 'corazón' de los enteropneustos?", "opts": ["La ampolla del podio", "El estómago cardiaco", "El saco dorsal situado en el extremo aboral de la glándula axial", "La vesícula de Poli"], "ans": 2, "exp": "El corazón celómico de la probóscide de los enteropneustos es homólogo al saco dorsal (corazón) de los equinodermos."}, {"num": 218, "q": "¿Qué estructura de los equinodermos es homóloga al 'glomérulo' de los enteropneustos?", "opts": ["La glándula axial", "La linterna de Aristóteles", "El ciego pilórico", "El cuerpo de Tiedemann"], "ans": 0, "exp": "El glomérulo excretor de los enteropneustos es homólogo a la glándula axial de los equinodermos (ambos realizan ultrafiltración)."}, {"num": 219, "q": "¿Qué estructura de los equinodermos es homóloga al 'poro de la probóscide' de los enteropneustos?", "opts": ["La boca secundaria", "El madreporito (hidroporo)", "El ano aboral", "El gonoporo"], "ans": 1, "exp": "El poro dorsal de la probóscide de los hemicordados es homólogo al hidroporo/madreporito de los equinodermos."}, {"num": 220, "q": "¿Cuál de las siguientes parejas Clase de Equinodermo – Tipo de Larva es INCORRECTA?", "opts": ["Holoturoideos – Auricularia / doliolaria / pentactula", "Ofiuroideos – Ofiopluteus", "Asteroideos – Bipinnaria / braquiolaria", "Equinoideos – Tornaria"], "ans": 3, "exp": "La larva de los equinoideos es el equinopluteus; la larva tornaria pertenece a los hemicordados enteropneustos."}, {"num": 221, "q": "¿Cuál de las siguientes parejas Clase de Equinodermo – Posición del Madreporito es CORRECTA?", "opts": ["Ofiuroideos – Aboral en el ápice", "Equinoideos – Aboral en una placa genital", "Crinoideos – Interno único", "Holoturoideos – Oral en un escudo oral"], "ans": 1, "exp": "En los equinoideos el madreporito se sitúa en la cara aboral (en una de las placas genitales); en ofiuroideos es oral, en holoturoideos es interno y en crinoideos es difuso."}, {"num": 222, "q": "¿Qué clase de equinodermos carece completamente de ano en estado adulto?", "opts": ["Equinoideos", "Crinoideos", "Holoturoideos", "Ofiuroideos (y muchas especies de asteroideos)"], "ans": 3, "exp": "Los ofiuroideos tienen un gran estómago ciego sin ano (y también falta el ano en muchas especies de asteroideos)."}, {"num": 223, "q": "¿En qué clase de equinodermos se encuentran los 'escudos orales' y 'escudos aborales del brazo'?", "opts": ["En los holoturoideos", "En los crinoideos pedunculados", "En los equinoideos regulares", "En los ofiuroideos"], "ans": 3, "exp": "Las placas esqueléticas que recubren externamente el disco y los brazos de las ofiuras reciben nombres como escudo oral (donde se abre el madreporito) y escudo oral/aboral del brazo."}, {"num": 224, "q": "¿Qué estructura de los holoturoideos desempeña una función equivalente a las pápulas de las estrellas y a las branquias peristomiales de los erizos?", "opts": ["Los osículos dérmicos", "Los árboles respiratorios cloacales", "La vesícula de Poli", "Los túbulos de Cuvier"], "ans": 1, "exp": "Los árboles respiratorios ramificados desde la cloaca son los principales órganos de intercambio gaseoso (y excreción) de los holoturoideos."}, {"num": 225, "q": "¿Por qué los equinodermos actuales no tienen hendiduras branquiales en la faringe a pesar de ser deuteróstomos?", "opts": ["Porque las perdieron secundariamente a lo largo de su evolución (los fósiles troncales más antiguos como Ctenoimbricata sí tenían branquia alimenticia)", "Porque nunca existieron en los ancestros de los deuteróstomos", "Porque se transformaron en la linterna de Aristóteles", "Porque solo las desarrollan en la fase de gástrula"], "ans": 0, "exp": "Los deuteróstomos ancestrales eran micrófagos branquiales con hendiduras faríngeas (presentes aún en hemicordados y cordados), pero el linaje de los equinodermos las perdió."}, {"num": 226, "q": "¿Cuál de los siguientes géneros es un ejemplo de holoturia sedimentívora citada en los apuntes?", "opts": ["Holothuria", "Cucumaria", "Antedon", "Cephalodiscus"], "ans": 0, "exp": "En el apartado de holoturoideos se cita a Holothuria como ejemplo de sedimentívoro y a Cucumaria como ejemplo de suspensívoro."}, {"num": 227, "q": "¿Cuál de los siguientes géneros es un ejemplo de crinoideo sésil de profundidad con tallo?", "opts": ["Antedon", "Labidiaster", "Neocrinus", "Abatus"], "ans": 2, "exp": "Los apuntes citan a Neocrinus como ejemplo de lirio de mar sésil pedunculado de profundidad (~100 especies) y a Antedon como ejemplo de comátula móvil (~600 especies)."}, {"num": 228, "q": "¿Qué diferencia existe entre el número de especies de enteropneustos y de pterobranquios?", "opts": ["Los enteropneustos están extintos y solo quedan pterobranquios", "Hay unas 80 especies de enteropneustos frente a unas 20 (o 22) especies de pterobranquios", "Hay muchas más especies de pterobranquios (~800) que de enteropneustos (~20)", "Ambos grupos tienen exactamente 1.000 especies"], "ans": 1, "exp": "Los enteropneustos cuentan con unas 80 especies actuales, mientras que los pterobranquios son un grupo muy reducido de unas 20-22 especies."}, {"num": 229, "q": "¿Qué estructura permite a un pterobranquio del género Cephalodiscus desplazarse por el interior de su cenecio?", "opts": ["Sus podios ambulacrales con ventosa", "Un pie musculosoventral de molusco", "Sus cirros aborales", "Su escudo oral o cefálico muscular"], "ans": 3, "exp": "El escudo oral (o cefálico), homólogo de la probóscide de los enteropneustos, sirve tanto para segregar el cenecio como para desplazarse por él."}, {"num": 230, "q": "¿Qué ocurre con el sistema circulatorio de un enteropneusto al llegar sangre por el vaso dorsal hacia la región anterior?", "opts": ["Se detiene en el ano", "Envía ramas a las branquias faríngeas y llega al corazón celómico y glomérulo en la base de la probóscide", "Sale directamente al exterior por la boca", "Se convierte en líquido ambulacral"], "ans": 1, "exp": "El vaso dorsal lleva la sangre hacia delante, emite ramas hacia las hendiduras branquiales para oxigenarse y abastece al complejo corazón-glomérulo de la probóscide."}, {"num": 231, "q": "¿Qué tipo de simetría tiene una galleta de mar (dólar de arena) y cómo se manifiesta en su cara aboral?", "opts": ["Simetría trirradial con tres brazos", "Simetría bilateral secundaria, manifestada en cinco ambulacros aborales en forma de pétalos (petaloide) y desplazamiento del ano", "Simetría esférica perfecta sin ejes", "Asimetría total sin patrones repetitivos"], "ans": 1, "exp": "Las galletas de mar son erizos irregulares con simetría bilateral secundaria: tienen un radio delantero y un interradio trasero (donde se abre el ano) y sus radios aborales forman una figura de cinco pétalos."}, {"num": 232, "q": "¿Qué ocurre durante la metamorfosis de una estrella de mar respecto a su fijación al sustrato?", "opts": ["Nunca toca el sustrato en toda su vida", "La larva braquiolaria se fija temporalmente al sustrato por su parte delantera mediante un tallo antes de liberarse como juvenil", "Se entierra en el fango y pierde los brazos", "Se fija por el ano aboral de por vida"], "ans": 1, "exp": "En los asteroideos (y en los crinoideos), la larva se fija al fondo por su parte delantera mediante un tallo temporal mientras se desarrolla el rudimento izquierdo del adulto."}, {"num": 233, "q": "¿Cuál es la función de los cuerpos de Tiedemann asociados al canal anular de los asteroideos?", "opts": ["Forman parte del sistema ambulacral saliendo del canal anular (junto con las vesículas de Poli)", "Son las glándulas digestivas de los ciegos pilóricos", "Son las gónadas principales de la estrella", "Son los ojos situados en la punta de los brazos"], "ans": 0, "exp": "En el esquema y descripción del SVA de los asteroideos se indica que del canal anular emergen las vesículas de Poli (reservorios) y los cuerpos de Tiedemann."}, {"num": 234, "q": "¿Qué diferencia hay entre el celoma de los protóstomos y el de los deuteróstomos?", "opts": ["Ninguno de los dos grupos tiene celoma verdadero", "Ambos tienen celoma enterocélico tripartito", "Protóstomos: enterocélico; Deuteróstomos: esquizocélico", "Protóstomos: esquizocélico (si existe); Deuteróstomos: enterocélico"], "ans": 3, "exp": "El celoma (cuando está presente) se forma por esquizocelia en los protóstomos y por enterocelia en los deuteróstomos."}, {"num": 235, "q": "¿Qué grupo de animales tiene sistema excretor por ultrafiltración, tubo digestivo con boca y ano y sistema nervioso bien desarrollado, pero NO incluye a los xenacelomorfos?", "opts": ["Los nefrozoos", "Los placozoos", "Los no bilaterales", "Los cnidarios"], "ans": 0, "exp": "Los nefrozoos agrupan a protóstomos y deuteróstomos, quedando fuera de ellos los no bilaterales y los xenacelomorfos (que carecen de órganos y cavidades internas)."}, {"num": 236, "q": "¿Qué yacimiento español del Cámbrico (~510 Ma) proporcionó el fósil bilateral de equinodermo troncal Ctenoimbricata spinosa?", "opts": ["Las Hoyas (Cuenca)", "Sierra de Albarracín (Teruel)", "Atapuerca (Burgos)", "Murero (Zaragoza)"], "ans": 3, "exp": "Ctenoimbricata spinosa (clase Ctenocystoidea, ~510 Ma) procede del yacimiento de Murero, en Zaragoza."}, {"num": 237, "q": "¿Por qué se afirma en los apuntes que el sistema ambulacral de los equinodermos determina su simetría radial?", "opts": ["Porque es el único órgano del cuerpo", "Porque su disposición pentámera (canal anular y cinco canales radiales) organiza la arquitectura radial del adulto", "Porque se forma antes de la fecundación", "Porque tiene cinco corazones en el centro"], "ans": 1, "exp": "El sistema vascular acuífero (ambulacral) se estructura en un canal anular del que parten los cinco canales radiales, estableciendo el patrón de simetría pentarradial."}, {"num": 238, "q": "¿Qué estructura rodea el sistema hemal genital y las gónadas en las estrellas de mar?", "opts": ["La vesícula de Poli", "El celoma hiponeural", "El estómago cardiaco", "El celoma genital"], "ans": 3, "exp": "Cada uno de los cuatro sistemas celómicos envuelve su correspondiente porción del sistema hemal: el celoma genital envuelve el sistema hemal genital y las gónadas."}, {"num": 239, "q": "¿En qué interradio se sitúa la única gónada de un holoturoideo?", "opts": ["En el centro del bivio y trivio alrededor del ano", "En el interradio ventral derecho", "En los tentáculos orales", "En el interradio dorsal"], "ans": 3, "exp": "A diferencia de otros equinodermos pentámeros, los holoturoideos tienen una única gónada localizada en el interradio dorsal."}, {"num": 240, "q": "¿Qué ocurriría si un erizo irregular como un corazón de mar intentara raspar algas duras de una roca?", "opts": ["No podría hacerlo porque los corazones de mar carecen de linterna de Aristóteles y son excavadores sedimentívoros", "Evaginaria su estómago cardiaco", "Lo haría fácilmente con su linterna de Aristóteles", "Usaría sus tentáculos orales plumosos"], "ans": 0, "exp": "Los corazones de mar han perdido completamente la linterna de Aristóteles (que está reducida en las galletas de mar) y se alimentan de partículas orgánicas del sedimento."}, {"num": 241, "q": "¿Cuál es la diferencia en la ubicación del ano entre un erizo regular y un erizo irregular?", "opts": ["Regular: en el peristomio oral; Irregular: en el ápice aboral", "Ambos tienen el ano exactamente en el centro del ápice", "Regular: en el periprocto del ápice aboral; Irregular: desplazado fuera del ápice hacia el interradio trasero (en posición periférica u oral)", "Regular: carece de ano; Irregular: tiene cinco anos"], "ans": 2, "exp": "En los erizos regulares el ano se abre en el centro del aparato apical (periprocto), mientras que en los irregulares sale del ápice hacia el interradio trasero."}, {"num": 242, "q": "¿Qué estructura del brazo de las ofiuras les permite una gran flexibilidad y locomoción rápida sin usar podios?", "opts": ["Una notocorda cartilaginosa en cada brazo", "Osículos internos articulados denominados 'vértebras'", "Hidroesqueleto sin piezas calcáreas", "Túnica elástica de celulosa"], "ans": 1, "exp": "Los brazos de los ofiuroideos contienen una serie central de osículos articulados ('vértebras') movidos por músculos intervertebrales."}, {"num": 243, "q": "¿Cómo es la reproducción de algunas ofiuras y erizos que habitan en mares fríos o grandes profundidades?", "opts": ["Incuban a sus crías (las ofiuras en las bursas y algunos erizos como Abatus cordatus en huecos/pétalos de la testa)", "Tienen larvas pelágicas que viven varios años en superficie", "Solo se reproducen asexualmente por esporas", "Son vivíparos con placenta"], "ans": 0, "exp": "En ambientes fríos o profundos muchas especies evitan la fase planctónica incubando: las ofiuras en sus bursas genitobranquiales y erizos como Abatus cordatus en los pétalos de su caparazón."}, {"num": 244, "q": "¿Qué significa que un pterobranquio tenga 'colonias hermafroditas con zooides dioicos'?", "opts": ["Que cada zooide tiene ambos sexos a la vez pero la colonia es de un solo sexo", "Que cambian de género al salir del cenecio", "Que cada zooide individual es macho o hembra (dioico), pero dentro de una misma colonia coexisten zooides masculinos y femeninos (colonia hermafrodita)", "Que carecen de reproducción sexual"], "ans": 2, "exp": "En las colonias de pterobranquios coexisten individuos (zooides) masculinos y femeninos procedentes de reproducción asexual, por lo que los zooides son dioicos y la colonia es hermafrodita."}, {"num": 245, "q": "¿Qué diferencia al líquido del sistema hemal de un holoturoideo respecto al de otros equinodermos?", "opts": ["Circula por el exterior del cuerpo", "Está muy desarrollado y contiene líquido celómico (con celomocitos)", "Es completamente sólido", "Carece de vasos dorsales y ventrales"], "ans": 1, "exp": "En los holoturoideos el sistema hemal está muy desarrollado (con senos hemal dorsal, ventral y transverso) y circula líquido celómico."}, {"num": 246, "q": "¿Qué músculos participan en el bombeo de agua hacia los árboles respiratorios en el extremo posterior de una holoturia?", "opts": ["Los cirros aborales", "Los músculos de las pápulas", "Los músculos cloacales", "Los músculos de la linterna de Aristóteles"], "ans": 2, "exp": "En el esquema anatómico de la holoturia (Hickman) se distinguen los músculos cloacales asociados a la cloaca y el ano, responsables del bombeo de agua hacia los árboles respiratorios."}, {"num": 247, "q": "¿Qué ocurre con el número de especies fósiles frente a las actuales en el filo Equinodermos y qué clase actual tiene un amplio registro fósil desde el Cámbrico?", "opts": ["Los holoturoideos forman la mayor parte de los arrecifes fósiles del Cámbrico", "No se conocen equinodermos fósiles", "Hay 6.000 fósiles y 13.000 actuales", "Hay más del doble de especies fósiles (~13.000) que actuales (~6.000), destacando los crinoideos por su amplio registro fósil desde el Cámbrico"], "ans": 3, "exp": "Se conocen unas 13.000 especies fósiles frente a ~6.000 actuales, siendo los crinoideos un grupo con abundantísimo registro fósil desde el Cámbrico."}, {"num": 248, "q": "¿Por qué el hallazgo de osículos dérmicos microscópicos en enteropneustos en 2022 es relevante, aunque no sean idénticos a los de equinodermos?", "opts": ["Porque muestra la presencia de osículos calcáreos dérmicos en hemicordados, aunque sin la estructura de estereoma propia de los equinodermos", "Porque prueba que los enteropneustos son vertebrados", "Porque demuestra que los enteropneustos tienen caparazón rígido", "Porque sustituyen a las hendiduras faríngeas"], "ans": 0, "exp": "El descubrimiento en 2022 de osículos dérmicos microscópicos (sin estereoma y de función desconocida) en enteropneustos aporta un dato comparativo interesante dentro de los ambulacrarios."}, {"num": 249, "q": "En una estrella de mar, ¿qué estructura conecta el madreporito aboral con el canal anular oral?", "opts": ["La estomocorda", "El pedúnculo del cenecio", "El intestino pilórico", "El conducto pétreo (acompañado por el seno axial y la glándula axial)"], "ans": 3, "exp": "El conducto pétreo (reforzado con calcita) desciende desde el madreporito hasta el canal anular, discurriendo paralelo al seno axial y la glándula axial."}, {"num": 250, "q": "En resumen, ¿qué tres grandes clados de animales bilaterales conforman los Deuteróstomos clásicos estudiados en esta unidad?", "opts": ["Esponjas, Cnidarios y Ctenóforos", "Platelmintos, Anélidos y Moluscos", "Artrópodos, Nematodos y Quinorrincos", "Equinodermos, Hemicordados (ambos forman Ambulacraria) y Cordados"], "ans": 3, "exp": "Los Deuteróstomos comprenden los Ambulacrarios (Equinodermos + Hemicordados) y los Cordados."}];
+
+let answers = new Array(quizData.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  quizData.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = `card-${idx}`;
+
+    let optsHTML = "";
+    item.opts.forEach((opt, oIdx) => {
+      optsHTML += `
+        <button class="opt-btn" id="btn-${idx}-${oIdx}" onclick="choose(${idx}, ${oIdx})">
+          <span class="opt-key">${letters[oIdx]})</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-title"><span class="q-badge">${item.num}</span>${item.q}</div>
+      <div class="options">${optsHTML}</div>
+      <div class="feedback" id="fb-${idx}"><strong>Explicación:</strong> ${item.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function choose(qIdx, oIdx) {
+  if (answers[qIdx] !== null) return;
+  answers[qIdx] = oIdx;
+
+  const item = quizData[qIdx];
+  const btns = document.querySelectorAll(`#card-${qIdx} .opt-btn`);
+  btns.forEach(b => b.disabled = true);
+
+  if (oIdx === item.ans) {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("correct");
+  } else {
+    document.getElementById(`btn-${qIdx}-${oIdx}`).classList.add("wrong");
+    document.getElementById(`btn-${qIdx}-${item.ans}`).classList.add("correct");
+    document.getElementById(`fb-${qIdx}`).classList.add("visible");
+  }
+
+  updateHeader();
+}
+
+function updateHeader() {
+  const answered = answers.filter(a => a !== null).length;
+  let hits = 0;
+  answers.forEach((a, i) => {
+    if (a !== null && a === quizData[i].ans) hits++;
+  });
+
+  const grade = ((hits / quizData.length) * 10).toFixed(2);
+  document.getElementById("answered").textContent = answered;
+  document.getElementById("hits").textContent = hits;
+  document.getElementById("live-grade").textContent = grade;
+  document.getElementById("progress").style.width = `${(answered / quizData.length) * 100}%`;
+
+  if (answered === quizData.length) {
+    showSummary();
+  }
+}
+
+function finishNow() {
+  showSummary();
+}
+
+function showSummary() {
+  const total = quizData.length;
+  let hits = 0;
+  let wrongs = 0;
+  let unanswered = 0;
+
+  answers.forEach((a, i) => {
+    if (a === null) unanswered++;
+    else if (a === quizData[i].ans) hits++;
+    else wrongs++;
+  });
+
+  const pct = Math.round((hits / total) * 100);
+  const grade = ((hits / total) * 10).toFixed(2);
+
+  document.getElementById("score-grade").textContent = `${grade} / 10`;
+  document.getElementById("score-extra").textContent = `Aciertos: ${hits} de ${total} | Fallos: ${wrongs} | Sin responder: ${unanswered} (${pct}%)`;
+
+  let msg = "";
+  if (hits < 25) {
+    msg = "Suspenso. Repasa los apuntes de la Unidad 5 (equinodermos y hemicordados) y vuelve a intentarlo.";
+  } else if (hits < 35) {
+    msg = "Aprobado. Dominas los conceptos fundamentales, pero conviene afianzar detalles anatómicos y larvarios.";
+  } else if (hits < 45) {
+    msg = "Notable. Muy buen dominio de la Unidad 5 de Zoología.";
+  } else {
+    msg = "Sobresaliente. Excelente preparación sobre deuteróstomos no cordados, equinodermos y hemicordados.";
+  }
+
+  document.getElementById("score-message").textContent = msg;
+  const sum = document.getElementById("summary");
+  sum.classList.add("visible");
+  sum.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  answers = new Array(quizData.length).fill(null);
+  document.getElementById("summary").classList.remove("visible");
+  renderQuiz();
+  updateHeader();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
