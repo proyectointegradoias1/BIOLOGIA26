@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario Tema 14: Cromoalveolados I (Parte 1 de 2)</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background-color: #f4f6f9; color: #222; margin: 0; padding: 20px; line-height: 1.5; }
+  .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+  h1 { text-align: center; color: #1a3a5c; margin-bottom: 5px; font-size: 1.8rem; }
+  .subtitle { text-align: center; color: #555; margin-bottom: 25px; font-size: 0.95rem; }
+  .status-bar { position: sticky; top: 0; z-index: 100; background: #1a3a5c; color: #fff; padding: 12px 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .status-bar span { font-weight: bold; font-size: 0.95rem; }
+  .question-card { border: 1px solid #e0e4e8; border-radius: 10px; padding: 20px; margin-bottom: 20px; background: #fafbfc; transition: border-color 0.2s; }
+  .question-title { font-weight: bold; font-size: 1.05rem; margin-bottom: 14px; color: #1a2a3a; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { text-align: left; padding: 12px 15px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.97rem; transition: all 0.2s; color: #222; }
+  .option-btn:hover:not(:disabled) { background: #eef4fa; border-color: #3b82f6; }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { background-color: #2e7d32 !important; color: #ffffff !important; border-color: #1b5e20 !important; font-weight: bold; }
+  .option-btn.wrong { background-color: #e65100 !important; color: #ffffff !important; border-color: #bf360c !important; font-weight: bold; }
+  .feedback { margin-top: 14px; padding: 12px 15px; border-radius: 8px; background: #fff3e0; border-left: 5px solid #e65100; font-size: 0.94rem; display: none; }
+  .feedback.ok { background: #e8f5e9; border-left-color: #2e7d32; color: #1b5e20; }
+  .correct-answer-blue { color: #1565c0; font-weight: bold; }
+  .final-box { margin-top: 35px; padding: 25px; border-radius: 12px; background: #eef4fa; border: 2px solid #1a3a5c; text-align: center; }
+  .final-score { font-size: 2rem; font-weight: bold; color: #1a3a5c; margin: 10px 0; }
+  .final-msg { font-size: 1.1rem; margin-bottom: 20px; font-weight: 500; }
+  .btn-action { background: #1a3a5c; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1rem; cursor: pointer; margin: 5px; font-weight: bold; }
+  .btn-action:hover { background: #26517e; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Tema 14: Grupo de los Cromoalveolados I</h1>
+  <div class="subtitle">Cuestionario Interactivo 1 de 2 (Preguntas 1 a 50) &bull; Botánica I</div>
+
+  <div class="status-bar">
+    <span id="progress-text">Respondidas: 0 / 50</span>
+    <span id="score-text">Aciertos: 0 | Fallos: 0</span>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="final-box" id="final-box">
+    <h2>Resultado Final del Cuestionario</h2>
+    <div class="final-score" id="final-grade">Nota: 0.0 / 10</div>
+    <p class="final-msg" id="final-message">Responde a todas las preguntas para obtener tu calificación final.</p>
+    <button class="btn-action" onclick="calcularNotaFinal()">Calcular / Actualizar Nota Final</button>
+    <button class="btn-action" onclick="reiniciarCuestionario()">Reiniciar Cuestionario</button>
+  </div>
+</div>
+
+<script>
+const preguntas = [
+  {
+    q: "1. Según el índice general de Botánica I en los apuntes, ¿en qué unidad temática se encuadran los Rhizarios, Excavados y Chromoalveolados?",
+    opts: ["A) Unidad 05", "B) Unidad 07", "C) Unidad 06", "D) Unidad 08"],
+    ans: 1,
+    exp: "En el programa de Botánica I, los Rhizarios, Excavados y Chromoalveolados corresponden a la Unidad 07."
+  },
+  {
+    q: "2. Dentro de la Unidad temática VII, ¿qué título exacto corresponde al Tema 14?",
+    opts: ["A) Grupo de los Cromoalveolados II", "B) Introducción al linaje de los Bicontos", "C) Grupo de los Cromoalveolados I", "D) Grupo de los Excavados y grupo de los Rizarios"],
+    ans: 2,
+    exp: "El Tema 14 se titula 'Grupo de los Cromoalveolados I', mientras que los temas 15, 16 y 17 corresponden a Cromoalveolados II, III y IV."
+  },
+  {
+    q: "3. Según los conceptos clave del Tema 14, ¿cuál es el origen de los plastos con clorofilas a y c en los grupos cromistas según la hipótesis Chromalveolata?",
+    opts: ["A) Endosimbiosis primaria con una cianobacteria", "B) Endosimbiosis secundaria con un alga verde", "C) Endosimbiosis secundaria con un alga roja", "D) Endosimbiosis terciaria con un dinoflagelado"],
+    ans: 2,
+    exp: "La hipótesis Chromalveolata explica el origen de los plastos con clorofilas a y c mediante una endosimbiosis secundaria con un alga roja."
+  },
+  {
+    q: "4. En el árbol de los tres dominios de los seres vivos (Vargas y Zardoya, 2012), ¿a partir de qué análisis se han definido Bacteria, Archaea y Eucarya?",
+    opts: ["A) Del análisis morfológico de paredes celulares", "B) Del análisis filogenético de marcadores muy conservados como el RNA ribosómico", "C) Del estudio exclusivo de pigmentos fotosintéticos", "D) Del registro fósil del Jurásico"],
+    ans: 1,
+    exp: "Los tres dominios se han definido a partir del análisis filogenético de marcadores muy conservados, como el RNA ribosómico."
+  },
+  {
+    q: "5. En el árbol filogenético de los Eucariotas (Vargas y Zardoya, 2012), ¿en qué gran agrupación se incluyen Chromalveolata, Plantae, Rhizaria y Excavata?",
+    opts: ["A) Unicontos", "B) Opisthokonta", "C) Bicontos", "D) Amoebozoa"],
+    ans: 2,
+    exp: "En dicho árbol filogenético, Plantae, Chromalveolata, Rhizaria y Excavata se reúnen dentro de los Bicontos."
+  },
+  {
+    q: "6. ¿Por qué proceso evolutivo derivan los linajes de 'algas' que componen los cromalveolados?",
+    opts: ["A) Endosimbiosis primaria con bacterias púrpuras", "B) Endosimbiosis secundaria en la que un eucariota ingiere otro eucariota con un plastidio", "C) Fusión nuclear entre dos hongos unicelulares", "D) Pérdida secundaria de mitocondrias en anaerobiosis"],
+    ans: 1,
+    exp: "Los cromalveolados derivan de una endosimbiosis secundaria en la cual un eucariota adquiere por ingestión otro eucariota con un plastidio."
+  },
+  {
+    q: "7. Según los apuntes, ¿cuáles son los cuatro grupos principales de antiguas 'algas' que componen los cromalveolados?",
+    opts: ["A) Dinoflagellata, Cryptophyta, Haptophyta y Stramenopiles", "B) Glaucophyta, Rhodophyta, Clorobionta y Haptophyta", "C) Ciliata, Apicomplexa, Radiolaria y Foraminifera", "D) Jakobida, Discicristata, Malawimonada y Metamonada"],
+    ans: 0,
+    exp: "Los cromalveolados se componen de cuatro grupos principales de antiguas 'algas': Dinoflagellata, Cryptophyta, Haptophyta y Stramenopiles."
+  },
+  {
+    q: "8. De los cuatro grupos principales de antiguas 'algas' de los cromalveolados, ¿cuál incluye tanto formas unicelulares como pluricelulares?",
+    opts: ["A) Dinoflagellata", "B) Cryptophyta", "C) Haptophyta", "D) Stramenopiles"],
+    ans: 3,
+    exp: "Dinoflagellata, Cryptophyta y Haptophyta se señalan como unicelulares, mientras que Stramenopiles incluye unicelulares y pluricelulares."
+  },
+  {
+    q: "9. ¿Qué grupos unicelulares no fotosintéticos relacionados se mencionan explícitamente dentro de los cromalveolados en la diapositiva de Vargas y Zardoya (2012)?",
+    opts: ["A) Choanoflagellata y Ichthyosporea", "B) Ciliata y Apicomplexa", "C) Lobosea y Conosea", "D) Cercozoa y Radiolaria"],
+    ans: 1,
+    exp: "Junto a los cuatro grupos de antiguas 'algas', se mencionan los grupos unicelulares no fotosintéticos Ciliata y Apicomplexa."
+  },
+  {
+    q: "10. En el esquema de Eukaryotes (Keeling et al., 2009), ¿qué tres linajes integran exactamente el grupo de los Alveolates?",
+    opts: ["A) Haptophyta, Cryptomonads y Stramenopiles", "B) Dinoflagellates, ciliates y apicomplexan parasites", "C) Cercozoa, Foraminifera y Radiolaria", "D) Euglenozoa, Heterolobosea y Jakobida"],
+    ans: 1,
+    exp: "El grupo de los Alveolados lo forman los dinoflagelados, los apicomplejos y los ciliados."
+  },
+  {
+    q: "11. ¿Qué estructura celular característica comparten todos los miembros del grupo de los Alveolados?",
+    opts: ["A) Haptonema", "B) Nucleomorfo", "C) Alvéolos corticales", "D) Cocolitos de calcita"],
+    ans: 2,
+    exp: "Los alveolados comparten la posesión de alvéolos corticales bajo la membrana celular."
+  },
+  {
+    q: "12. ¿En qué consisten exactamente los alvéolos corticales de los Alveolados?",
+    opts: ["A) En placas externas de carbonato cálcico secretadas por el aparato de Golgi", "B) En una serie de vesículas aplanadas que forman una capa casi continua bajo la membrana celular", "C) En filamentos contráctiles para capturar presas", "D) En vesículas de reserva de crisolaminarina"],
+    ans: 1,
+    exp: "Los alvéolos corticales son una serie de vesículas aplanadas que forman una capa casi continua debajo de la membrana celular."
+  },
+  {
+    q: "13. En la Figura 3 de diversidad de los Alveolata, ¿qué especie se muestra como ejemplo de Dinoflagellata (Gonyaulacales)?",
+    opts: ["A) Paramecium caudatum", "B) Gregarina sp.", "C) Ceratium platycorne", "D) Guillardia theta"],
+    ans: 2,
+    exp: "En la Figura 3, Ceratium platycorne representa a Dinoflagellata, Gregarina sp. a Apicomplexa y Paramecium caudatum a Ciliophora."
+  },
+  {
+    q: "14. En el esquema de la hipótesis Chromalveolata (Vargas y Zardoya, 2012), ¿qué indica el signo de interrogación (?) en los Ciliados?",
+    opts: ["A) Que poseen cuatro membranas plastidiales", "B) Que no hay evidencias de presencia de plasto", "C) Que realizan endosimbiosis terciaria con haptófitos", "D) Que tienen plastos fotosintéticos de color rojo"],
+    ans: 1,
+    exp: "Según la leyenda del esquema, la interrogación (?) indica que no hay evidencias de presencia de plasto."
+  },
+  {
+    q: "15. En ese mismo esquema de la hipótesis Chromalveolata, ¿qué indican las flechas rojas que aparecen en Heterocontos, Dinoflagelados y Apicomplejos?",
+    opts: ["A) Adquisición de plastos por endosimbiosis primaria", "B) Pérdidas de plasto en algunos linajes del grupo en que aparecen", "C) Formación de cocolitos", "D) División meiótica del zigoto"],
+    ans: 1,
+    exp: "Las flechas rojas señalan pérdidas de plasto en algunos linajes del grupo donde aparecen."
+  },
+  {
+    q: "16. ¿Qué indican las flechas verde y negra que apuntan al plasto de los Dinoflagelados en el esquema de Vargas y Zardoya (2012)?",
+    opts: ["A) La pérdida total del genoma mitocondrial", "B) Endosimbiosis terciarias con criptófitos, heterocontos y haptófitos, o secundarias en serie con un alga verde", "C) La síntesis de paramilo y crisolaminarina", "D) La expulsión de tricocistos defensivos"],
+    ans: 1,
+    exp: "Indican respectivamente endosimbiosis terciarias (con criptófitos, heterocontos y haptófitos) o secundarias en serie con un alga verde."
+  },
+  {
+    q: "17. ¿Cuántos géneros y especies comprende aproximadamente la División Dinophyta según los apuntes?",
+    opts: ["A) 12 géneros y unas 200 especies", "B) 550 géneros y unas 4000 especies", "C) 50 géneros y unas 500 especies", "D) 120 géneros y unas 1500 especies"],
+    ans: 1,
+    exp: "La División Dinophyta comprende una sola clase con 550 géneros y unas 4000 especies."
+  },
+  {
+    q: "18. ¿De qué sustancia está compuesta fundamentalmente la pared celular o teca de las dinofitas cuando está presente?",
+    opts: ["A) Quitina", "B) Sílice", "C) Celulosa", "D) Carbonato cálcico"],
+    ans: 2,
+    exp: "La pared celular o teca de Dinophyta, cuando se presenta, está compuesta fundamentalmente de celulosa."
+  },
+  {
+    q: "19. ¿Cuál es la sustancia de reserva de las dinofitas y dónde se acumula?",
+    opts: ["A) Crisolaminarina dentro del cloroplasto", "B) Almidón, que se acumula fuera del cloroplasto", "C) Paramilo dentro de la mitocondria", "D) Glucógeno en el interior del núcleo"],
+    ans: 1,
+    exp: "Las dinofitas utilizan almidón como sustancia de reserva, acumulándose fuera del cloroplasto."
+  },
+  {
+    q: "20. ¿Qué proporción de especies de Dinophyta son fotosintéticas y qué pigmentos poseen?",
+    opts: ["A) Todas son fotosintéticas y poseen clorofilas a y b", "B) Aproximadamente la mitad son fotosintéticas, con clorofila a, algunas clorofila c, xantofilas como peridinina y beta-caroteno", "C) Solo el 10 % son fotosintéticas y poseen ficobilisomas", "D) Ninguna es fotosintética"],
+    ans: 1,
+    exp: "Aproximadamente la mitad son fotosintéticas y presentan clorofila a, algunas clorofila c, xantofilas como la peridinina y beta-caroteno."
+  },
+  {
+    q: "21. En la morfología de un dinoflagelado tecado como Pyrodinium bahamense, ¿cómo se denominan las dos mitades de la teca separadas por el cíngulo?",
+    opts: ["A) Epivalva e hipovalva", "B) Epicono (epicone) e hipocono (hypocone)", "C) Periplasto y vestíbulo", "D) Apical y basal"],
+    ans: 1,
+    exp: "En el diagrama de Pyrodinium bahamense se distinguen el epicono (epicone) y el hipocono (hypocone), separados por el cíngulo."
+  },
+  {
+    q: "22. ¿Qué formas de vida presentan los dinoflagelados según los apuntes?",
+    opts: ["A) Exclusivamente parásitos obligados de peces", "B) Endosimbiontes de animales y protistas, parásitos, y mayoritariamente de vida libre (fotosintéticos o predadores)", "C) Únicamente coloniales sésiles de agua dulce", "D) Exclusivamente saprófitos terrestres"],
+    ans: 1,
+    exp: "Algunos viven como endosimbiontes (corales, anémonas, bivalvos, radiolarios, foraminíferos), otros son parásitos y la mayoría son de vida libre."
+  },
+  {
+    q: "23. ¿Qué género de dinoflagelado aparece en los apuntes como ejemplo de endosimbionte asociado a corales?",
+    opts: ["A) Oodinium", "B) Symbiodinium", "C) Noctiluca", "D) Prymnesium"],
+    ans: 1,
+    exp: "Symbiodinium aparece ilustrado como endosimbionte en el tejido (mesoglea/simbiosoma) de corales."
+  },
+  {
+    q: "24. ¿Qué género de dinoflagelado se muestra provocando una fuerte infección parasitaria en un pez?",
+    opts: ["A) Ceratium", "B) Oodinium", "C) Guillardia", "D) Phaeocystis"],
+    ans: 1,
+    exp: "En los apuntes se muestra un pez con una fuerte infección por los parásitos Oodinium (rotulado Oodonium en la diapositiva)."
+  },
+  {
+    q: "25. En la diversidad morfológica dentro de Dinophyta, ¿qué género presenta un tentáculo además de flagelo y una gran vacuola?",
+    opts: ["A) Peridinium", "B) Gonyaulax", "C) Prorocentrum", "D) Noctiluca"],
+    ans: 3,
+    exp: "En la lámina de diversidad morfológica, Noctiluca muestra un tentáculo, flagelo, vacuola y núcleo."
+  },
+  {
+    q: "26. ¿Qué función desempeña cada uno de los dos flagelos en Dinophyta?",
+    opts: ["A) Ambos producen movimiento rectilíneo hacia atrás", "B) El flagelo transversal produce movimiento de giro y el flagelo longitudinal produce movimiento de avance", "C) El transversal sirve para fijarse al sustrato y el longitudinal para capturar presas", "D) Ninguno interviene en el desplazamiento"],
+    ans: 1,
+    exp: "El flagelo transversal proporciona el movimiento de giro y el flagelo longitudinal proporciona el movimiento de avance."
+  },
+  {
+    q: "27. ¿Por cuántas membranas está rodeado el cloroplasto con peridinina típico de Dinophyta?",
+    opts: ["A) Dos membranas", "B) Tres membranas", "C) Cuatro membranas", "D) Una sola membrana"],
+    ans: 1,
+    exp: "El diagrama celular de Dinophyta especifica que el cloroplasto con peridinina está rodeado por tres membranas."
+  },
+  {
+    q: "28. ¿Qué característica estructural presenta el flagelo longitudinal de los dinoflagelados en el esquema de Taylor (1980)?",
+    opts: ["A) Carece totalmente de pelos o bárbulas", "B) Presenta dos filas de mastigonemas fibrilares", "C) Está cubierto de cocolitos calcificados", "D) Tiene tres membranas concéntricas como un haptonema"],
+    ans: 1,
+    exp: "En el esquema de Taylor (1980) se señala que el flagelo longitudinal presenta dos filas de mastigonemas fibrilares."
+  },
+  {
+    q: "29. ¿Cuál es la función de los tricocistos en los dinoflagelados?",
+    opts: ["A) Almacenar almidón de reserva", "B) Función defensiva: proyectan filamentos proteicos que impulsan la célula en dirección contraria a la excitación", "C) Realizar la fotosíntesis en aguas profundas", "D) Unir los gametos durante la singamia"],
+    ans: 1,
+    exp: "Los tricocistos tienen función defensiva y proyectan filamentos proteicos que impulsan la célula en dirección contraria a la excitación."
+  },
+  {
+    q: "30. ¿Cómo se denomina el núcleo característico con cromosomas condensados que aparece rotulado en el esquema celular de Dinophyta?",
+    opts: ["A) Nucleomorfo", "B) Dinocarión (dinokaryon)", "C) Pirenoide", "D) Leucoplasto"],
+    ans: 1,
+    exp: "En el esquema celular de Dinophyta aparece rotulado como 'dinokaryon with chromosomes'."
+  },
+  {
+    q: "31. ¿Qué rasgo morfológico distingue a Togula britannica dentro de Dinophyta según los apuntes?",
+    opts: ["A) Teca con largas prolongaciones en forma de cuernos", "B) Sin teca y con cíngulo muy asimétrico", "C) Flagelos apicales con disposición desmoconta", "D) Cubierta de placas de calcita"],
+    ans: 1,
+    exp: "Togula britannica se caracteriza por no tener teca y poseer un cíngulo muy asimétrico."
+  },
+  {
+    q: "32. ¿Qué disposición flagelar presenta Prorocentrum lima?",
+    opts: ["A) Flagelos en cíngulo y sulcus sin teca", "B) Flagelos apicales con disposición desmoconta", "C) Cuatro flagelos iguales en un vestíbulo", "D) Ausencia total de flagelos en fase vegetativa"],
+    ans: 1,
+    exp: "Prorocentrum lima presenta flagelos apicales con disposición desmoconta."
+  },
+  {
+    q: "33. ¿Qué género de dinoflagelado se caracteriza en los apuntes por tener una teca con largas prolongaciones en forma de cuernos?",
+    opts: ["A) Gymnodinium sp.", "B) Ceratium tripos", "C) Togula britannica", "D) Pyrocystis lunula"],
+    ans: 1,
+    exp: "Ceratium tripos se describe con teca con largas prolongaciones en forma de cuernos."
+  },
+  {
+    q: "34. ¿Qué se destaca de Dinophysis tripos en la diapositiva de diversidad de Dinophyta?",
+    opts: ["A) Que es un parásito exclusivo de peces de agua dulce", "B) Que produce mareas rojas y toxinas DSP, y algunas especies presentan cleptoplastia", "C) Que forma colonias gelatinosas visibles desde el espacio", "D) Que posee un nucleomorfo con cuatro genomas"],
+    ans: 1,
+    exp: "De Dinophysis tripos se indica: 'Mareas rojas y toxinas DSP; algunas especies presentan cleptoplastia'."
+  },
+  {
+    q: "35. ¿Cómo es la morfología de 'Gymnodinium' sp. según los apuntes?",
+    opts: ["A) Con gruesa teca de celulosa y cuernos apicales", "B) Sin teca, con dos flagelos en cíngulo y sulcus", "C) Con semiteca y flagelos apicales", "D) Colonial y sésil"],
+    ans: 1,
+    exp: "'Gymnodinium' sp. carece de teca y presenta dos flagelos dispuestos en el cíngulo y el sulcus."
+  },
+  {
+    q: "36. En la reproducción asexual por bipartición de las dinofitas tecadas, ¿qué ocurre con la teca de la célula madre?",
+    opts: ["A) Se disuelve por completo antes de la división", "B) Cada célula hija lleva una parte de la teca de la madre y reconstruye el resto", "C) Una hija hereda toda la teca y la otra queda desnuda para siempre", "D) Se transforma en un quiste de resistencia"],
+    ans: 1,
+    exp: "En la bipartición, cada célula hija lleva una parte de la teca de la madre y reconstruye el resto."
+  },
+  {
+    q: "37. ¿Qué desencadena la reproducción sexual en las dinofitas según el ciclo reproductor descrito en los apuntes?",
+    opts: ["A) El exceso de luz ultravioleta en verano", "B) La escasez de nutrientes, que hace que las células paren de dividirse y formen gametos", "C) La presencia de depredadores ciliados", "D) El aumento brusco de la salinidad"],
+    ans: 1,
+    exp: "Si los nutrientes escasean, las células dejan de dividirse y se forman los gametos."
+  },
+  {
+    q: "38. ¿Qué ocurre tras la fusión de los gametos (singamia) en el ciclo sexual de las dinofitas?",
+    opts: ["A) Se forma inmediatamente una colonia pluricelular", "B) Se origina un zigoto que forma un quiste de resistencia que permanece en el fondo hasta que germina al año siguiente", "C) El zigoto se divide por mitosis indefinidamente sin enquistarse", "D) Se liberan cocolitos al sedimento marino"],
+    ans: 1,
+    exp: "Los gametos se fusionan en un zigoto que forma un quiste de resistencia en el fondo hasta germinar al año siguiente."
+  },
+  {
+    q: "39. En el esquema detallado del ciclo reproductor de Dinofitas (planogamia isógama), ¿cuántas células haploides se forman tras la meiosis (R!) del zigoto enquistado (2N) y qué ocurre con ellas?",
+    opts: ["A) Se forman 2 células haploides y ambas sobreviven", "B) Se forman 4 células haploides y 2 de ellas degeneran", "C) Se forman 8 zoosporas diploides", "D) Se forman 4 gametos que vuelven a fusionarse sin salir del quiste"],
+    ans: 1,
+    exp: "Tras la meiosis (R!) del zigoto enquistado (2N) se producen 4 células haploides, de las cuales 2 células degeneran."
+  },
+  {
+    q: "40. Ecológicamente, ¿qué lugar ocupan las dinofíceas como productores primarios en el mar?",
+    opts: ["A) Son los únicos productores primarios del océano", "B) Tras las diatomeas, son los productores primarios más importantes del mar", "C) No son productores primarios porque todas son heterótrofas", "D) Ocupan el cuarto lugar tras feofíceas, rodofíceas y clorofíceas"],
+    ans: 1,
+    exp: "Según los apuntes, tras las diatomeas, son los productores primarios más importantes del mar."
+  },
+  {
+    q: "41. ¿Dónde alcanzan las dinofíceas su mayor desarrollo en biomasa y dónde su mayor diversidad?",
+    opts: ["A) Mayor biomasa en aguas cálidas y mayor diversidad en aguas frías", "B) Mayor biomasa en aguas frías y mayor diversidad en aguas cálidas", "C) Ambas en aguas dulces continentales", "D) Ambas en fondos abisales sin luz"],
+    ans: 1,
+    exp: "Su mayor desarrollo en biomasa se da en aguas frías, mientras que alcanzan su mayor diversidad en aguas cálidas."
+  },
+  {
+    q: "42. ¿Qué provoca el fenómeno conocido como 'mareas rojas' y qué consecuencias puede tener sobre la fauna marina?",
+    opts: ["A) El enfriamiento polar del agua, que congela los peces", "B) El desarrollo masivo de dinofíceas por corrientes marinas cálidas que afloran a la superficie, ocasionando la muerte de peces o bivalvos filtradores por la alta concentración de toxinas", "C) La acumulación de cocolitos blancos que impide el paso de la luz", "D) La simbiosis masiva con corales en arrecifes"],
+    ans: 1,
+    exp: "Se producen por proliferaciones masivas ligadas a corrientes cálidas superficiales y pueden matar peces o bivalvos filtradores por las toxinas segregadas."
+  },
+  {
+    q: "43. ¿Desde qué periodo geológico se conocen fósiles de dinofíceas según los apuntes?",
+    opts: ["A) Desde el Cámbrico (540 Ma)", "B) Desde el Jurásico (200-145 Ma)", "C) Desde el Cuaternario (2 Ma)", "D) Desde el Devónico (400 Ma)"],
+    ans: 1,
+    exp: "En la diapositiva de ecología de las dinofíceas se indica que se conocen fósiles desde el Jurásico (200-145 Ma)."
+  },
+  {
+    q: "44. Además de Noctiluca, ¿qué otra especie de dinofita bioluminiscente aparece en los apuntes asociada a un vestido vivo de alta costura de Iris Van Herpen (2025)?",
+    opts: ["A) Guillardia theta", "B) Pyrocystis lunula", "C) Emiliania huxleyi", "D) Cryptomonas sp."],
+    ans: 1,
+    exp: "La diapositiva muestra el vestido vivo de Iris Van Herpen con el alga bioluminiscente Pyrocystis lunula."
+  },
+  {
+    q: "45. ¿Qué dos divisiones integran el grupo de los Hacrobios estudiado en el Tema 14?",
+    opts: ["A) Dinophyta y Ciliophora", "B) Cryptophyta y Haptophyta", "C) Apicomplexa y Stramenopiles", "D) Radiolaria y Foraminifera"],
+    ans: 1,
+    exp: "El grupo de los Hacrobios está formado por las divisiones Cryptophyta (criptofitas) y Haptophyta (haptofitas)."
+  },
+  {
+    q: "46. ¿Cuál es la característica principal que define a los criptófitos (División Cryptophyta)?",
+    opts: ["A) La presencia de un haptonema contráctil", "B) La presencia de un nucleomorfo, que es el núcleo vestigial del alga roja endosimbionte", "C) La cubierta de placas de carbonato cálcico", "D) La presencia de tricocistos con celulosa"],
+    ans: 1,
+    exp: "La característica principal de los criptófitos es la presencia de un nucleomorfo (núcleo vestigial del alga roja endosimbionte)."
+  },
+  {
+    q: "47. ¿Cuántos genomas diferentes coexisten en una célula de criptófito y cuáles son?",
+    opts: ["A) Dos: nuclear y mitocondrial", "B) Tres: nuclear, mitocondrial y plastidial", "C) Cuatro: nuclear, mitocondrial, plastidial y el del nucleomorfo", "D) Cinco: nuclear, dos mitocondriales, plastidial y flagelar"],
+    ans: 2,
+    exp: "En los criptófitos hay cuatro genomas diferentes: el nuclear, el mitocondrial, el plastidial y el del nucleomorfo."
+  },
+  {
+    q: "48. ¿Cuántos géneros y especies comprende aproximadamente la División Cryptophyta según los apuntes?",
+    opts: ["A) 550 géneros y unas 4000 especies", "B) 12 géneros y unas 200 especies, marinas o de agua dulce", "C) 500 géneros y unas 50 especies", "D) 80 géneros y unas 1200 especies"],
+    ans: 1,
+    exp: "Cryptophyta comprende una sola clase con 12 géneros y unas 200 especies, marinas o de agua dulce."
+  },
+  {
+    q: "49. ¿Cómo está recubierta la célula de las criptofitas al carecer de pared celular?",
+    opts: ["A) Por cocolitos de calcita", "B) Es desnuda y presenta únicamente placas de proteína (placas del periplasto) y a veces placas externas", "C) Por una teca gruesa de celulosa", "D) Por frústulos de sílice"],
+    ans: 1,
+    exp: "Son organismos unicelulares desnudos (sin pared celular) rodeados por la membrana plasmática y placas proteicas del periplasto."
+  },
+  {
+    q: "50. ¿Cómo se disponen las bárbulas (mastigonemas) en los dos flagelos casi iguales de las criptofitas?",
+    opts: ["A) En ambos flagelos se organizan en tres filas", "B) En el flagelo más corto están organizadas en una fila y en el más largo lo están en dos", "C) Ninguno de los dos flagelos posee bárbulas", "D) Solo el flagelo corto tiene bárbulas y el largo es completamente liso"],
+    ans: 1,
+    exp: "Presentan dos flagelos casi iguales con bárbulas: en el más corto están organizadas en una fila y en el más largo en dos."
+  }
+];
+
+let respondidas = new Array(preguntas.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  preguntas.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    const title = document.createElement("div");
+    title.className = "question-title";
+    title.textContent = item.q;
+    card.appendChild(title);
+
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "options";
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = optText;
+      btn.id = `q${idx}_opt${oIdx}`;
+      btn.onclick = () => seleccionarOpcion(idx, oIdx);
+      optsDiv.appendChild(btn);
+    });
+    card.appendChild(optsDiv);
+
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = `fb_${idx}`;
+    card.appendChild(fb);
+
+    container.appendChild(card);
+  });
+}
+
+function seleccionarOpcion(qIdx, oIdx) {
+  if (respondidas[qIdx] !== null) return;
+  const item = preguntas[qIdx];
+  const esCorrecta = (oIdx === item.ans);
+  respondidas[qIdx] = esCorrecta;
+
+  for (let i = 0; i < item.opts.length; i++) {
+    const btn = document.getElementById(`q${qIdx}_opt${i}`);
+    btn.disabled = true;
+    if (i === oIdx) {
+      btn.classList.add(esCorrecta ? "correct" : "wrong");
+    }
+  }
+
+  const fb = document.getElementById(`fb_${qIdx}`);
+  fb.style.display = "block";
+  if (esCorrecta) {
+    fb.classList.add("ok");
+    fb.innerHTML = `<strong>¡Correcto!</strong> ${item.exp}`;
+  } else {
+    fb.innerHTML = `<strong>Incorrecto.</strong> ${item.exp}<br>Respuesta correcta: <span class="correct-answer-blue">${item.opts[item.ans]}</span>`;
+  }
+
+  actualizarMarcador();
+}
+
+function actualizarMarcador() {
+  const totalResp = respondidas.filter(r => r !== null).length;
+  const aciertos = respondidas.filter(r => r === true).length;
+  const fallos = respondidas.filter(r => r === false).length;
+  document.getElementById("progress-text").textContent = `Respondidas: ${totalResp} / ${preguntas.length}`;
+  document.getElementById("score-text").textContent = `Aciertos: ${aciertos} | Fallos: ${fallos}`;
+  if (totalResp === preguntas.length) {
+    calcularNotaFinal();
+  }
+}
+
+function calcularNotaFinal() {
+  const aciertos = respondidas.filter(r => r === true).length;
+  const porcentaje = (aciertos / preguntas.length) * 100;
+  const nota = ((aciertos / preguntas.length) * 10).toFixed(1);
+  document.getElementById("final-grade").textContent = `Nota: ${nota} / 10 (${porcentaje.toFixed(0)} %)`;
+
+  let mensaje = "";
+  if (porcentaje < 50) {
+    mensaje = "SUSPENDIDO. No has alcanzado el 50 % de aciertos. Debes repasar el documento del Tema 14 antes de volver a intentarlo.";
+  } else if (porcentaje < 60) {
+    mensaje = "APROBADO (Suficiente). Has superado el mínimo exigido, pero conviene repasar los conceptos fallados.";
+  } else if (porcentaje < 70) {
+    mensaje = "BIEN. Tienes una base aceptable del Tema 14, aunque puedes afianzar mejor los detalles.";
+  } else if (porcentaje < 90) {
+    mensaje = "NOTABLE. Demuestras un buen dominio de los Cromoalveolados I.";
+  } else {
+    mensaje = "SOBRESALIENTE. Dominas por completo el contenido del Tema 14.";
+  }
+  document.getElementById("final-message").textContent = mensaje;
+}
+
+function reiniciarCuestionario() {
+  respondidas = new Array(preguntas.length).fill(null);
+  document.getElementById("progress-text").textContent = `Respondidas: 0 / ${preguntas.length}`;
+  document.getElementById("score-text").textContent = `Aciertos: 0 | Fallos: 0`;
+  document.getElementById("final-grade").textContent = `Nota: 0.0 / 10`;
+  document.getElementById("final-message").textContent = "Responde a todas las preguntas para obtener tu calificación final.";
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
