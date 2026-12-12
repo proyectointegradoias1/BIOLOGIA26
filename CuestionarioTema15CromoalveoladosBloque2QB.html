@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 15 (Bloque 2): Cromoalveolados II — Bacilariofíceas (Diatomeas) y Síntesis</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px 36px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+    header {
+      border-bottom: 3px solid #1565c0;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.65rem;
+      color: #0d47a1;
+    }
+    .subtitle {
+      margin: 0;
+      color: #555;
+      font-size: 0.98rem;
+    }
+    .status-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 600;
+      color: #0d47a1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .question-card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+    .question-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #1a1a1a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid #cfd8dc;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.97rem;
+      color: #222;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #eef5fc;
+      border-color: #1565c0;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.correct-selected {
+      background-color: #2e7d32 !important;
+      border-color: #1b5e20 !important;
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+    .option-btn.wrong-selected {
+      background-color: #e65100 !important;
+      border-color: #bf360c !important;
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback-box.correct {
+      display: block;
+      background-color: #e8f5e9;
+      border-left: 5px solid #2e7d32;
+      color: #1b5e20;
+    }
+    .feedback-box.wrong {
+      display: block;
+      background-color: #fff3e0;
+      border-left: 5px solid #e65100;
+      color: #333;
+    }
+    .correct-answer-highlight {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background-color: #e3f2fd;
+      border-left: 4px solid #1565c0;
+      color: #1565c0;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+    .actions-footer {
+      margin-top: 30px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary {
+      background-color: #1565c0;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background-color: #0d47a1;
+    }
+    .btn-secondary {
+      background-color: #546e7a;
+      color: #fff;
+    }
+    .btn-secondary:hover {
+      background-color: #37474f;
+    }
+    .result-panel {
+      display: none;
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 10px;
+      text-align: center;
+      border: 2px solid #1565c0;
+      background: #f8fbff;
+    }
+    .result-score {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #0d47a1;
+      margin: 8px 0;
+    }
+    .result-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .badge-fail { background: #ffebee; color: #c62828; }
+    .badge-pass { background: #e8f5e9; color: #2e7d32; }
+    .badge-good { background: #e3f2fd; color: #1565c0; }
+    .badge-great { background: #ede7f6; color: #4527a0; }
+    .badge-top { background: #fff8e1; color: #ef6c00; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tema 15 (Bloque 2): Cromoalveolados II — Bacilariofíceas (Diatomeas) y Síntesis</h1>
+      <p class="subtitle">Botánica I · Frústula, simetría céntrica y pennada, rafe, reproducción y síntesis comparativa (Preguntas 51 a 100)</p>
+    </header>
+
+    <div class="status-bar">
+      <span id="progress-text">Respondidas: 0 / 50</span>
+      <span id="score-live">Aciertos: 0 | Fallos: 0</span>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="actions-footer">
+      <button class="btn-primary" onclick="calcularNotaFinal()">Calcular calificación final</button>
+      <button class="btn-secondary" onclick="reiniciarCuestionario()">Reiniciar cuestionario</button>
+    </div>
+
+    <div id="result-panel" class="result-panel">
+      <h2>Resultado del cuestionario</h2>
+      <div id="result-score" class="result-score">0.0 / 10</div>
+      <div id="result-badge" class="result-badge"></div>
+      <p id="result-message"></p>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "q": "51. ¿Cuál es el rasgo estructural más característico de las células de la Clase Bacilariofíceas (diatomeas)?",
+    "options": [
+      "A) Presentan una lórica flexible de celulosa con un único flagelo anterior",
+      "B) Poseen una cubierta celular rígida de sílice llamada frústula, formada por dos mitades encajadas como una caja de Petri",
+      "C) Tienen escamas calcáreas imbricadas dispuestas en espiral",
+      "D) Carecen por completo de pared celular y se desplazan mediante pseudópodos reticulados"
+    ],
+    "answer": 1,
+    "explanation": "Las diatomeas (Bacilariofíceas) se caracterizan por poseer una pared o cubierta silícea rígida llamada frústula, compuesta por dos valvas que encajan como una caja de Petri."
+  },
+  {
+    "q": "52. ¿Cómo se denominan las dos mitades (tecas) que constituyen la frústula de una diatomea y cuál encaja dentro de la otra?",
+    "options": [
+      "A) La epiteca (parte superior mayor) encaja sobre la hipoteca (parte inferior menor)",
+      "B) Epivalva e hipovalva son del mismo tamaño y se sueldan borde con borde sin solaparse",
+      "C) Se denominan periteca y endoteca, separadas por un tabique de quitina",
+      "D) La hipoteca (parte superior mayor) cubre externamente a la epiteca (parte inferior menor)"
+    ],
+    "answer": 0,
+    "explanation": "La frústula consta de dos tecas: la epiteca (mayor, externa, formada por epivalva y epicingulo) encaja sobre la hipoteca (menor, interna, formada por hipovalva e hipocingulo)."
+  },
+  {
+    "q": "53. ¿De qué partes se compone cada teca (epiteca o hipoteca) de la frústula de una diatomea?",
+    "options": [
+      "A) De un rafe central y dos nódulos polares exclusivamente",
+      "B) De una placa basal de celulosa y un tapón silíceo apical",
+      "C) De tres láminas de peptidoglicano y una cubierta mucosa",
+      "D) De una valva (superficie principal) y una banda conectiva o cíngulo (pleura) en su borde"
+    ],
+    "answer": 3,
+    "explanation": "Cada teca está formada por una valva (epivalva o hipovalva) y su correspondiente banda conectiva o cíngulo (epicingulo e hipocingulo), cuyo conjunto forma el cíngulo."
+  },
+  {
+    "q": "54. En el estudio morfológico de las diatomeas, ¿qué diferencia existe entre la visión valvar y la visión cingular (o pleural)?",
+    "options": [
+      "A) La visión valvar muestra el núcleo en división y la cingular los flagelos del talo vegetativo",
+      "B) La visión valvar solo se observa en diatomeas céntricas y la cingular exclusivamente en las pennadas",
+      "C) La visión valvar muestra la diatomea desde la cara superior o inferior (viendo el contorno y ornamentación de la valva), mientras que la visión cingular la muestra de perfil (viendo el solapamiento de epiteca e hipoteca)",
+      "D) Ambas visiones son exactamente idénticas en todas las especies de diatomeas"
+    ],
+    "answer": 2,
+    "explanation": "En visión valvar se observa la superficie de la valva (simetría radial o bilateral), mientras que en visión cingular o lateral se aprecia la unión y solapamiento de las dos tecas."
+  },
+  {
+    "q": "55. ¿Cuál es la composición química fundamental de la frústula de las diatomeas y qué capa orgánica la recubre?",
+    "options": [
+      "A) Carbonato cálcico cristalino recubierto de alginatos",
+      "B) Quitina pura sin componentes minerales",
+      "C) Celulosa microfibrilar impregnada en lignina",
+      "D) Sílice amorfa hidratada (ópalo, SiO2·nH2O) recubierta por una fina capa orgánica (pectina/polisacáridos y proteínas)"
+    ],
+    "answer": 3,
+    "explanation": "La frústula está formada por sílice amorfa hidratada (ópalo) asociada a una delgada cubierta orgánica que protege la sílice de la disolución en el agua."
+  },
+  {
+    "q": "56. ¿En qué dos grandes grupos morfológicos (órdenes tradicionales) se dividen las diatomeas según la simetría de sus valvas?",
+    "options": [
+      "A) Diatomeas céntricas (simetría radial) y diatomeas pennadas (simetría bilateral)",
+      "B) Diatomeas sifonales y diatomeas parenquimatosas",
+      "C) Diatomeas flageladas y diatomeas ameboides",
+      "D) Diatomeas calcáreas y diatomeas celulósicas"
+    ],
+    "answer": 0,
+    "explanation": "Según la simetría de sus valvas en visión valvar, se distinguen las diatomeas céntricas (simetría radial) y las diatomeas pennadas (simetría bilateral)."
+  },
+  {
+    "q": "57. ¿Qué tipo de simetría y distribución de ornamentación presentan las diatomeas céntricas?",
+    "options": [
+      "A) Asimetría total sin ningún patrón geométrico reconocible",
+      "B) Simetría bilateral con ornamentación dispuesta a ambos lados de un eje longitudinal",
+      "C) Simetría helicoidal con un rafe en forma de S en ambas valvas",
+      "D) Simetría radial, con poros y ornamentaciones dispuestos concéntrica o radialmente respecto a un punto central"
+    ],
+    "answer": 3,
+    "explanation": "Las diatomeas céntricas tienen simetría radial (contorno circular, triangular o poligonal) con ornamentación radial o concéntrica desde el centro."
+  },
+  {
+    "q": "58. ¿Qué rasgo estructural exclusivo puede aparecer en las valvas de muchas diatomeas pennadas (y nunca en las céntricas)?",
+    "options": [
+      "A) Un anillo de seis cloroplastos alrededor del núcleo",
+      "B) La barra paraflagelar en la base del flagelo",
+      "C) El rafe, una hendidura longitudinal en la valva interrumpida por un nódulo central y dos nódulos polares",
+      "D) Un tapón silíceo apical para la germinación de la estatospora"
+    ],
+    "answer": 2,
+    "explanation": "Muchas diatomeas pennadas poseen rafe, una fisura o hendidura longitudinal en una o ambas valvas con un nódulo central y nódulos polares."
+  },
+  {
+    "q": "59. ¿Cómo se clasifican las diatomeas pennadas según la presencia o ausencia de rafe en sus valvas?",
+    "options": [
+      "A) Univalvas, bivalvas y multivalvas",
+      "B) Haplontes, diplontes y haplodiplontes",
+      "C) Arrafídeas (sin rafe en ninguna valva), monorrafídeas (rafe en una sola valva) y birrafídeas (rafe en ambas valvas)",
+      "D) Isógamas, anisógamas y oógamas"
+    ],
+    "answer": 2,
+    "explanation": "Las diatomeas pennadas se dividen en arrafídeas (sin rafe, con pseudorafe o esternón), monorrafídeas (rafe en una valva) y birrafídeas (rafe en ambas valvas)."
+  },
+  {
+    "q": "60. ¿Cómo consiguen desplazarse por deslizamiento sobre un sustrato las diatomeas pennadas que poseen rafe?",
+    "options": [
+      "A) Por secreción de mucílago a través del rafe que se adhiere al sustrato y se desplaza hacia atrás mediante corrientes citoplasmáticas internas",
+      "B) Mediante la emisión de rizópodos filiformes por los polos",
+      "C) Por contracción de vacuolas pulsátiles laterales",
+      "D) Mediante el batido sincronizado de dos flagelos heterocontos permanentes"
+    ],
+    "answer": 0,
+    "explanation": "Solo las diatomeas pennadas con rafe tienen movimiento activo por deslizamiento, secretando mucílago a través del rafe en contacto con un sustrato."
+  },
+  {
+    "q": "61. ¿Qué son las areolas en la ultraestructura de la frústula de las diatomeas?",
+    "options": [
+      "A) Las gotas lipídicas de reserva acumuladas en el citoplasma",
+      "B) Los gametos masculinos uniflagelados de las diatomeas céntricas",
+      "C) Los cloroplastos discoidales situados junto al cíngulo",
+      "D) Perforaciones regulares o cámaras en la pared silícea de la valva que permiten el intercambio de sustancias con el medio"
+    ],
+    "answer": 3,
+    "explanation": "Las areolas son perforaciones o cavidades ordenadas en la sílice de la valva que comunican el protoplasto con el exterior manteniendo la resistencia mecánica."
+  },
+  {
+    "q": "62. Dentro de la estructura de una areola compleja (lóculo) de diatomea, ¿qué son el velum (cribrum) y el foramen?",
+    "options": [
+      "A) El velum (como el cribrum) es una fina lámina silícea perforada por diminutos poros que cierra un lado de la areola, mientras que el foramen es la abertura amplia en el lado opuesto",
+      "B) El velum es el núcleo de la diatomea y el foramen es el pirenoide",
+      "C) Ambos son pigmentos accesorios exclusivos de las diatomeas marinas",
+      "D) El velum es la hipoteca y el foramen es la epiteca"
+    ],
+    "answer": 0,
+    "explanation": "Las areolas loculadas presentan en un extremo una placa silícea finamente perforada llamada velum (p. ej., cribrum) y en el extremo opuesto una abertura más amplia llamada foramen."
+  },
+  {
+    "q": "63. ¿Cuál es la dotación cromosómica (ploidía) de las células vegetativas de las diatomeas (Bacilariofíceas)?",
+    "options": [
+      "A) Son triploides (3n) en todas las fases de su ciclo",
+      "B) Son haploides (n), con meiosis zigótica",
+      "C) Son diploides (2n), con meiosis gamética",
+      "D) Alternan una generación haploide pluricelular y otra diploide unicelular"
+    ],
+    "answer": 2,
+    "explanation": "A diferencia de Crisofíceas, Sinurofíceas o Xantofíceas (haploides), las diatomeas tienen células vegetativas diploides (2n) y ciclo diplóntico."
+  },
+  {
+    "q": "64. ¿Presentan flagelos las células vegetativas de las diatomeas?",
+    "options": [
+      "A) No, las células vegetativas carecen de flagelos; en todo el grupo solo existen flagelos en los gametos masculinos de las diatomeas céntricas",
+      "B) Sí, todas las diatomeas vegetativas nadan mediante dos flagelos apicales desiguales",
+      "C) Sí, poseen un flagelo único con barra paraflagelar durante toda su vida",
+      "D) No, ni las células vegetativas ni ningún gameto de diatomea tiene jamás flagelos"
+    ],
+    "answer": 0,
+    "explanation": "Las diatomeas carecen de flagelos en fase vegetativa; únicamente los espermatozoides (gametos masculinos) de las diatomeas céntricas presentan un flagelo anterior con mastigonemas."
+  },
+  {
+    "q": "65. ¿Qué pigmentos fotosintéticos y sustancias de reserva presentan las diatomeas (Bacilariofíceas)?",
+    "options": [
+      "A) Clorofilas a y c, beta-caroteno y xantofilas (sobre todo fucoxantina); reservan crisolaminarina y aceites",
+      "B) Clorofila a, ficoeritrina y almidón de florídeas",
+      "C) Clorofila a, vauquerioxantina y glucógeno",
+      "D) Clorofilas a y b, luteína y almidón intraplastidial"
+    ],
+    "answer": 0,
+    "explanation": "Como ocrofitas típicas de tonos pardo-dorados, poseen clorofilas a y c, beta-caroteno y abundante fucoxantina, acumulando crisolaminarina y gotas de aceite."
+  },
+  {
+    "q": "66. ¿Qué ocurre con el tamaño de las células hijas durante la reproducción asexual por bipartición (mitosis) en las diatomeas?",
+    "options": [
+      "A) La epiteca parental se disuelve y ambas células hijas sintetizan tecas nuevas más grandes",
+      "B) Todas las células hijas mantienen exactamente el mismo tamaño indefinidamente",
+      "C) Cada teca parental actúa como epiteca de la célula hija; la que hereda la hipoteca parental fabrica una hipoteca aún menor, reduciendo progresivamente el tamaño medio de la población",
+      "D) Ambas células hijas duplican su diámetro en cada división mitótica"
+    ],
+    "answer": 2,
+    "explanation": "Durante la mitosis, tanto la epiteca como la hipoteca parentales pasan a ser epitecas de las dos células hijas, que sintetizan nuevas hipotecas internas; así, la línea que hereda la hipoteca reduce su talla en cada generación (regla de MacDonald-Pfitzer)."
+  },
+  {
+    "q": "67. ¿Cómo recuperan las diatomeas su tamaño máximo original cuando las sucesivas divisiones mitóticas han reducido demasiado su talla?",
+    "options": [
+      "A) Dividiendo su núcleo tres veces sin citocinesis",
+      "B) Mediante la reproducción sexual y la formación de una auxospora que crece y sintetiza una nueva frústula de tamaño máximo",
+      "C) Por fusión directa de cuatro células vegetativas sin meiosis",
+      "D) Abandonando la frústula y viviendo indefinidamente como amebas desnudas"
+    ],
+    "answer": 1,
+    "explanation": "Al alcanzar un umbral mínimo de tamaño, se induce la reproducción sexual; el zigoto resultante forma una auxospora extensible que recupera el tamaño máximo de la especie."
+  },
+  {
+    "q": "68. ¿Qué diferencia fundamental existe entre la reproducción sexual de las diatomeas céntricas y la de las diatomeas pennadas?",
+    "options": [
+      "A) Las céntricas presentan oogamia (con gametos masculinos uniflagelados y ovocélula inmóvil), mientras que las pennadas presentan isogamia con gametos ameboides sin flagelos",
+      "B) Las céntricas son isógamas con gametos biflagelados y las pennadas son oógamas",
+      "C) Ambos grupos se reproducen exclusivamente por conjugación de filamentos",
+      "D) Las céntricas carecen de auxosporas y las pennadas forman estatosporas con tapón"
+    ],
+    "answer": 0,
+    "explanation": "Las diatomeas céntricas tienen reproducción sexual por oogamia (espermatozoides uniflagelados con mastigonemas y ovocélulas), mientras que las pennadas realizan isogamia mediante gametos ameboides aflagelados."
+  },
+  {
+    "q": "69. ¿Qué rasgo peculiar tiene el único flagelo de los gametos masculinos (espermatozoides) de las diatomeas céntricas?",
+    "options": [
+      "A) Presenta una barra paraflagelar roja en su extremo apical",
+      "B) Es un flagelo liso posterior con cuatro hileras de escamas calcáreas",
+      "C) Es un flagelo anterior con mastigonemas que carece del par central de microtúbulos (estructura 9+0 en lugar de 9+2)",
+      "D) Está formado por celulosa cristalina"
+    ],
+    "answer": 2,
+    "explanation": "El espermatozoide de las diatomeas céntricas tiene un único flagelo anterior con mastigonemas cuyo axonema carece del par central de microtúbulos."
+  },
+  {
+    "q": "70. En la reproducción sexual de las diatomeas pennadas, ¿cómo se produce el encuentro de los gametos?",
+    "options": [
+      "A) Dos células vegetativas diploides se aproximan y quedan envueltas en una vaina mucilaginosa común, sufren meiosis y los gametos ameboides se fusionan formando uno o dos zigotos (auxosporas)",
+      "B) Un gameto masculino abandona su lórica y penetra en la lórica de una célula vecina",
+      "C) Se liberan sinzoosporas plurinucleadas al plancton",
+      "D) Los gametos masculinos nadan libremente gracias a dos flagelos desiguales hasta encontrar una ovocélula"
+    ],
+    "answer": 0,
+    "explanation": "En las diatomeas pennadas, dos células se emparejan dentro de mucílago, realizan meiosis y producen gametos ameboides sin flagelos que se fusionan para originar la auxospora."
+  },
+  {
+    "q": "71. ¿Qué es exactamente una auxospora en el ciclo vital de las diatomeas?",
+    "options": [
+      "A) Una espora haploide producida por mitosis de la epiteca",
+      "B) El zigoto (o célula especializada) dotado de una pared orgánica extensible (perizonio) que aumenta de volumen hasta restaurar el tamaño máximo y formar dentro la frústula inicial",
+      "C) Un quiste silíceo de resistencia con tapón típico de las algas doradas",
+      "D) Una zoospora pluriflagelada asexual"
+    ],
+    "answer": 1,
+    "explanation": "La auxospora es la célula resultante de la reproducción sexual que carece de frústula rígida, expande su volumen y genera en su interior una nueva frústula de talla máxima."
+  },
+  {
+    "q": "72. ¿Cuál es la importancia ecológica global de las diatomeas en los ecosistemas acuáticos?",
+    "options": [
+      "A) Son organismos heterótrofos estrictos que consumen oxígeno sin realizar fotosíntesis",
+      "B) Solo habitan en fuentes hidrotermales profundas sin luz",
+      "C) Son responsables de una parte muy importante de la producción primaria global (fijación de CO2 y producción de oxígeno) en océanos y aguas continentales",
+      "D) Son exclusivamente parásitas de raíces de plantas terrestres"
+    ],
+    "answer": 2,
+    "explanation": "Las diatomeas constituyen uno de los grupos principales del fitoplancton y fitobentos, siendo responsables de una fracción fundamental de la producción primaria y fijación de carbono en la Tierra."
+  },
+  {
+    "q": "73. ¿Cómo se denomina la roca sedimentaria o depósito fósil formado por la acumulación masiva de frústulas silíceas de diatomeas en fondos marinos o lacustres?",
+    "options": [
+      "A) Turba esfagnácea",
+      "B) Estromatolito calcáreo",
+      "C) Diatomita o tierra de diatomeas (kieselgur)",
+      "D) Creta o caliza cocolítica"
+    ],
+    "answer": 2,
+    "explanation": "La acumulación sedimentaria de frústulas de diatomeas fósiles forma la diatomita o tierra de diatomeas."
+  },
+  {
+    "q": "74. ¿Qué aplicaciones industriales y tecnológicas de la tierra de diatomeas (diatomita) y de las frústulas se mencionan en el tema?",
+    "options": [
+      "A) Fabricación exclusiva de tejidos textiles de celulosa",
+      "B) Filtros (clarificación de líquidos), abrasivos suaves, aislantes, absorbentes, insecticidas físicos y aplicaciones en nanotecnología/biomimética",
+      "C) Producción de antibióticos betalactámicos",
+      "D) Obtención de agar y carragenatos para medios de cultivo"
+    ],
+    "answer": 1,
+    "explanation": "Por su porosidad y resistencia silícea, la diatomita y las frústulas se emplean en filtración, como abrasivos, aislantes, insecticidas y modelos en nanotecnología."
+  },
+  {
+    "q": "75. ¿Qué relación con el petróleo y los hidrocarburos se señala respecto a las diatomeas fósiles?",
+    "options": [
+      "A) Las diatomeas degradan el petróleo convirtiéndolo en sílice pura",
+      "B) El petróleo se forma exclusivamente a partir de la celulosa de las criptofitas",
+      "C) Los abundantes aceites de reserva acumulados por las diatomeas fósiles contribuyeron a la formación de yacimientos de petróleo",
+      "D) Las frústulas de diatomeas impiden cualquier acumulación de materia orgánica en los sedimentos"
+    ],
+    "answer": 2,
+    "explanation": "Las reservas lipídicas (aceites) de las diatomeas sedimentadas a lo largo de eras geológicas han contribuido significativamente a la génesis de depósitos de petróleo."
+  },
+  {
+    "q": "76. ¿Qué género de diatomeas pennadas mencionado en el tema puede producir ácido domoico, una neurotoxina causante de intoxicación amnésica por mariscos (ASP)?",
+    "options": [
+      "A) Vaucheria",
+      "B) Dinobryon",
+      "C) Coscinodiscus",
+      "D) Pseudo-nitzschia"
+    ],
+    "answer": 3,
+    "explanation": "Algunas especies del género pennado planctónico Pseudo-nitzschia producen ácido domoico, responsable de intoxicaciones amnésicas."
+  },
+  {
+    "q": "77. ¿Cuál de los siguientes géneros corresponde a una diatomea céntrica típica de contorno circular?",
+    "options": [
+      "A) Navicula",
+      "B) Gomphonema",
+      "C) Coscinodiscus (o Cyclotella / Thalassiosira)",
+      "D) Pinnularia"
+    ],
+    "answer": 2,
+    "explanation": "Coscinodiscus, Cyclotella y Thalassiosira son ejemplos clásicos de diatomeas céntricas con simetría radial."
+  },
+  {
+    "q": "78. ¿Qué característica morfológica distingue al género Chaetoceros, diatomea céntrica planctónica muy abundante en el mar?",
+    "options": [
+      "A) Posee una lórica arborescente de celulosa",
+      "B) Es una diatomea pennada solitaria con rafe en forma de S",
+      "C) Es un filamento sifonal terrestre con rizoides",
+      "D) Forma cadenas coloniales cuyas células presentan largas sedas o prolongaciones silíceas que favorecen la flotabilidad y disuaden a depredadores"
+    ],
+    "answer": 3,
+    "explanation": "Chaetoceros es una diatomea céntrica colonial cuyas células desarrollan largas setas o espinas silíceas que aumentan su flotabilidad en el plancton."
+  },
+  {
+    "q": "79. ¿Qué forma presenta el género Triceratium, citado entre la diversidad de diatomeas céntricas?",
+    "options": [
+      "A) Valvas alargadas en forma de barca con rafe central",
+      "B) Valvas de contorno triangular (o poligonal) con simetría radial",
+      "C) Colonia en estrella de ocho brazos pennados",
+      "D) Célula ameboide sin pared silícea"
+    ],
+    "answer": 1,
+    "explanation": "Triceratium es una diatomea céntrica característica por sus valvas de contorno triangular."
+  },
+  {
+    "q": "80. ¿Qué tipo de colonias forma el género pennado arrafídeo Asterionella?",
+    "options": [
+      "A) Agregados ameboides sin pared celular",
+      "B) Colonias estrelladas, con células alargadas unidas por uno de sus extremos",
+      "C) Filamentos ramificados de células plurinucleadas",
+      "D) Colonias esféricas flageladas recubiertas de escamas de sílice"
+    ],
+    "answer": 1,
+    "explanation": "Asterionella es una diatomea pennada planctónica que forma llamativas colonias en forma de estrella."
+  },
+  {
+    "q": "81. ¿Qué géneros de diatomeas pennadas birrafídeas son ejemplos clásicos de formas alargadas o naviculares con rafe en ambas valvas?",
+    "options": [
+      "A) Dictyocha y Pedinella",
+      "B) Coscinodiscus y Thalassiosira",
+      "C) Navicula y Pinnularia",
+      "D) Synura y Mallomonas"
+    ],
+    "answer": 2,
+    "explanation": "Navicula y Pinnularia son ejemplos representativos de diatomeas pennadas birrafídeas con simetría bilateral y rafe longitudinal."
+  },
+  {
+    "q": "82. ¿Qué aspecto presenta el género pennado Pleurosigma (o Gyrosigma)?",
+    "options": [
+      "A) Valvas sigmoideas (ligeramente curvadas en forma de S) con rafe sigmoideo",
+      "B) Colonia arborescente dentro de lóricas en urna",
+      "C) Valvas circulares con radios concéntricos",
+      "D) Esqueleto interno estrellado con un único flagelo"
+    ],
+    "answer": 0,
+    "explanation": "Pleurosigma y Gyrosigma son diatomeas pennadas birrafídeas reconocibles por su contorno y rafe sigmoideos."
+  },
+  {
+    "q": "83. ¿Cuál es la principal diferencia ecológica entre las diatomeas céntricas y las pennadas?",
+    "options": [
+      "A) Las céntricas carecen de sílice y las pennadas carecen de clorofila",
+      "B) Las céntricas son mayoritariamente planctónicas y marinas, mientras que las pennadas abundan especialmente en ambientes bentónicos y de aguas continentales (aunque hay excepciones en ambos grupos)",
+      "C) Las céntricas viven solo en suelos secos y las pennadas solo en fuentes termales",
+      "D) Las céntricas son todas heterótrofas y las pennadas son todas parásitas"
+    ],
+    "answer": 1,
+    "explanation": "En términos generales, las diatomeas céntricas predominan en el plancton marino, mientras que las pennadas son muy diversas en el bentos y en aguas dulces."
+  },
+  {
+    "q": "84. ¿Para qué se utilizan ampliamente las comunidades de diatomeas en estudios ambientales y paleoecológicos?",
+    "options": [
+      "A) Para datar rocas ígneas volcánicas del Precámbrico",
+      "B) Como indicadores exclusivos de contaminación por metales pesados en bosques secos",
+      "C) Para medir directamente la radiación ultravioleta en la estratosfera",
+      "D) Como bioindicadores de la calidad del agua (eutrofización, pH, salinidad, contaminación) y para reconstruir climas y ambientes pasados a partir de sedimentos"
+    ],
+    "answer": 3,
+    "explanation": "Dado que cada especie tiene requerimientos ecológicos precisos y sus frústulas fosilizan muy bien, son excelentes bioindicadores actuales y paleoambientales."
+  },
+  {
+    "q": "85. ¿Qué relación existe entre las diatomeas y los bolidófitos (Bolidophyceae) en la filogenia de las Ocrofitas?",
+    "options": [
+      "A) Los bolidófitos son el grupo basal de los unicontos",
+      "B) Los bolidófitos son pequeñas algas unicelulares flageladas (picoplancton) que constituyen el grupo hermano más cercano a las diatomeas, pero carecen de frústula silícea",
+      "C) Los bolidófitos son algas pardas gigantes de hasta 50 metros",
+      "D) Los bolidófitos pertenecen a los hongos verdaderos"
+    ],
+    "answer": 1,
+    "explanation": "En el árbol filogenético de Stramenopiles del tema, Bolidophytes aparece como grupo hermano de Diatoms (diatomeas)."
+  },
+  {
+    "q": "86. ¿Cómo se sintetiza y deposita la nueva hipoteca durante la división celular de una diatomea?",
+    "options": [
+      "A) Por captura mecánica de granos de arena del fondo marino",
+      "B) Por precipitación espontánea de carbonato cálcico fuera de la membrana plasmática",
+      "C) A partir de fibras de celulosa secretadas por el núcleo",
+      "D) En el interior de una vesícula especializada derivada del aparato de Golgi llamada vesícula de deposición de sílice (SDV), mediante transporte activo de ácido silícico"
+    ],
+    "answer": 3,
+    "explanation": "La célula absorbe ácido silícico del medio y polimeriza la sílice dentro de la vesícula de deposición de sílice (SDV) antes de exocitar la nueva valva."
+  },
+  {
+    "q": "87. ¿Qué consecuencia tiene la rigidez e inextensibilidad de la frústula silícea sobre el crecimiento celular de las diatomeas?",
+    "options": [
+      "A) Obliga a la célula a mudar su frústula cada hora sin dividirse",
+      "B) Impide la entrada de luz al interior de los cloroplastos",
+      "C) Permite que la célula crezca indefinidamente como un filamento cenocítico",
+      "D) Impide que la célula crezca en anchura/diámetro durante la fase vegetativa; solo puede alargarse ligeramente separando las bandas del cíngulo antes de dividirse"
+    ],
+    "answer": 3,
+    "explanation": "Como la frústula es rígida, la célula no puede aumentar su diámetro; solo puede incrementar su volumen separando ligeramente epiteca e hipoteca a nivel del cíngulo."
+  },
+  {
+    "q": "88. ¿En qué se diferencia la sílice de las Crisofíceas/Sinurofíceas respecto a la de las Bacilariofíceas?",
+    "options": [
+      "A) Crisofíceas tienen frústula bivalva y las Bacilariofíceas carecen totalmente de sílice",
+      "B) No existe ninguna diferencia en la organización de la sílice entre ellas",
+      "C) Crisofíceas y Sinurofíceas forman quistes (estatosporas) o escamas/espinas silíceas, mientras que las Bacilariofíceas encierran toda la célula en una frústula bivalva continua",
+      "D) Las Sinurofíceas tienen esqueleto silíceo interno y las Bacilariofíceas tienen pared de quitina"
+    ],
+    "answer": 2,
+    "explanation": "Aunque varias ocrofitas usan sílice, las diatomeas son las únicas con una pared celular bivalva completa (frústula) encajada en epiteca e hipoteca."
+  },
+  {
+    "q": "89. Comparando los ciclos biológicos de las clases vistas en el Tema 15, ¿cuál es diplóntica y cuáles son haplónticas?",
+    "options": [
+      "A) Todas las clases del Tema 15 tienen ciclo haplodiplóntico isomórfico",
+      "B) Las Bacilariofíceas (diatomeas) tienen ciclo diplóntico (células vegetativas 2n), mientras que Crisofíceas, Sinurofíceas y Xantofíceas tienen ciclos haplónticos (células vegetativas n)",
+      "C) Todas las clases del Tema 15 tienen ciclo diplóntico",
+      "D) Las Xantofíceas son diplónticas y las Bacilariofíceas son haplónticas"
+    ],
+    "answer": 1,
+    "explanation": "En el Tema 15 destaca el contraste entre las diatomeas (células vegetativas 2n, meiosis gamética) y las Crisofíceas, Sinurofíceas y Xantofíceas (células vegetativas n, meiosis zigótica)."
+  },
+  {
+    "q": "90. ¿Qué estructura fotorreceptora o sensora está presente en las Ocrofitas flageladas y cómo varía entre clases?",
+    "options": [
+      "A) Las diatomeas vegetativas tienen dos estigmas rojos junto al rafe",
+      "B) Ninguna ocrofita posee estructuras relacionadas con la fotorrecepción",
+      "C) Todas las clases tienen ojos compuestos multicelulares fuera del citoplasma",
+      "D) Las Crisofíceas y Xantofíceas flageladas suelen tener mancha ocular (estigma) en el cloroplasto asociada a un engrosamiento flagelar; las Sinurofíceas carecen de estigma y solo tienen engrosamiento en la base de los flagelos; las Dictyofíceas tienen barra paraflagelar"
+    ],
+    "answer": 3,
+    "explanation": "Los apuntes destacan el estigma en Crisofíceas (como Ochromonas), la ausencia de mancha ocular con engrosamiento basal flagelar en Sinurofíceas y la barra paraflagelar en Dictyofíceas."
+  },
+  {
+    "q": "91. ¿Qué rasgo ultraestructural de los cloroplastos comparten TODAS las clases fotosintéticas del Tema 15 (Crisofíceas, Sinurofíceas, Xantofíceas, Dictyofíceas y Bacilariofíceas)?",
+    "options": [
+      "A) Plastos rodeados por dos membranas con almidón intraplastidial y tilacoides aislados",
+      "B) Ausencia total de tilacoides apilados y reserva de glucógeno",
+      "C) Plastos con peptidoglicano entre sus membranas y ficobilisomas",
+      "D) Plastos rodeados por cuatro membranas (las dos externas correspondientes al retículo endoplasmático cloroplastidial) y tilacoides agrupados de 3 en 3 (lamelas), con clorofila a y c (salvo raramente c en Xantofíceas) y reserva extraplastidial de crisolaminarina y aceites"
+    ],
+    "answer": 3,
+    "explanation": "Todas las ocrofitas comparten el origen por endosimbiosis secundaria de un alga roja: plasto con retículo endoplasmático externo, tilacoides de 3 en 3 y reserva de crisolaminarina y aceites."
+  },
+  {
+    "q": "92. ¿Qué característica de los flagelos heterocontos permite incluir a las diatomeas dentro de Stramenopiles (Heterokonta) si sus células vegetativas no tienen flagelos?",
+    "options": [
+      "A) La presencia de cuatro flagelos lisos en las auxosporas",
+      "B) La presencia de un único flagelo anterior con mastigonemas tubulares tripartitos en los gametos masculinos de las diatomeas céntricas (además de la evidencia molecular y plastidial)",
+      "C) Las valvas silíceas están hechas de mastigonemas solidificados",
+      "D) El movimiento del rafe se realiza mediante flagelos internos ocultos"
+    ],
+    "answer": 1,
+    "explanation": "Los espermatozoides de las diatomeas céntricas conservan el flagelo pleuronemático con mastigonemas tripartitos típico de los estramenopilos."
+  },
+  {
+    "q": "93. ¿Qué diferencia química en los pigmentos permite distinguir a simple vista o cromatográficamente una Xantofícea de una Crisofícea o una Diatomea?",
+    "options": [
+      "A) Las Diatomeas carecen de xantofilas y las Xantofíceas tienen fucoxantina pura",
+      "B) Las Xantofíceas tienen clorofila b y las Diatomeas tienen ficocianina",
+      "C) Las Crisofíceas carecen de clorofila a y las Xantofíceas carecen de carotenoides",
+      "D) Las Xantofíceas carecen de fucoxantina (por lo que sus plastos son verde-amarillentos y tienen vauquerioxantina/diadinoxantina), mientras que Crisofíceas y Diatomeas son ricas en fucoxantina (tonos dorados o pardos)"
+    ],
+    "answer": 3,
+    "explanation": "La ausencia de fucoxantina en las Xantofíceas explica su color verde-amarillento frente al tono dorado-pardo rico en fucoxantina de Crisofíceas y Bacilariofíceas."
+  },
+  {
+    "q": "94. ¿Qué ejemplo de organismo colonial arborescente con lóricas en forma de urna se estudió en el tema?",
+    "options": [
+      "A) Chaetoceros (Clase Bacilariofíceas)",
+      "B) Dinobryon (Clase Crisofíceas)",
+      "C) Vaucheria (Clase Xantofíceas)",
+      "D) Synura (Clase Sinurofíceas)"
+    ],
+    "answer": 1,
+    "explanation": "Dinobryon forma colonias ramificadas arborescentes donde cada célula habita dentro de una lórica en forma de urna."
+  },
+  {
+    "q": "95. ¿Qué organismo del Tema 15 presenta un talo filamentoso sifonal (cenocítico, plurinucleado y sin tabiques transversales salvo al formar gametangios o esporangios)?",
+    "options": [
+      "A) Vaucheria (Clase Xantofíceas)",
+      "B) Navicula (Clase Bacilariofíceas)",
+      "C) Mallomonas (Clase Sinurofíceas)",
+      "D) Tribonema (Clase Xantofíceas)"
+    ],
+    "answer": 0,
+    "explanation": "Vaucheria posee un talo filamentoso sifonal cenocítico, a diferencia de Tribonema que es filamentoso tabicado."
+  },
+  {
+    "q": "96. ¿Qué estructura silícea poseen los Silicoflagelados (Clase Dictyofíceas, como Dictyocha)?",
+    "options": [
+      "A) Un esqueleto interno silíceo perforado (tubular con espinas radiales) rodeado por el citoplasma",
+      "B) Una frústula bivalva externa con rafe longitudinal",
+      "C) Un quiste silíceo con tapón formado tras la isogamia",
+      "D) Escamas silíceas imbricadas recubriendo dos flagelos"
+    ],
+    "answer": 0,
+    "explanation": "Los silicoflagelados poseen un esqueleto silíceo perforado rodeado por citoplasma reticulado, conocido como microfósil desde el Cretácico."
+  },
+  {
+    "q": "97. ¿Por qué las Sinurofíceas (Synura, Mallomonas) son muy valoradas en limnología?",
+    "options": [
+      "A) Porque son las únicas algas capaces de vivir en aguas residuales anóxicas",
+      "B) Porque viven preferentemente en aguas continentales limpias y poco contaminadas, actuando como excelentes bioindicadores de la calidad del agua",
+      "C) Porque fijan nitrógeno atmosférico en simbiosis con helechos acuáticos",
+      "D) Porque producen grandes arrecifes calcáreos en lagos salados"
+    ],
+    "answer": 1,
+    "explanation": "Las Sinurofíceas habitan en aguas continentales poco contaminadas y sus escamas silíceas específicas permiten evaluar la calidad del agua."
+  },
+  {
+    "q": "98. ¿Qué ocurre en el experimento natural de cleptoplastidia citado en el tema entre Elysia chlorotica y Vaucheria?",
+    "options": [
+      "A) La babosa marina Elysia chlorotica ingiere Vaucheria, retiene sus cloroplastos funcionales en sus células digestivas y realiza la fotosíntesis durante meses",
+      "B) Elysia chlorotica fabrica frústulas de diatomeas a partir de Vaucheria",
+      "C) Vaucheria digiere las células de Elysia chlorotica para obtener sílice",
+      "D) Vaucheria parasita el sistema nervioso de Elysia chlorotica"
+    ],
+    "answer": 0,
+    "explanation": "Los apuntes destacan el caso de Elysia chlorotica, animal que al alimentarse del alga xantofícea Vaucheria incorpora sus plastos y realiza fotosíntesis."
+  },
+  {
+    "q": "99. Si observas al microscopio una microalga unicelular con simetría bilateral, cubierta silícea bivalva, desplazamiento deslizante sobre el portaobjetos y plastos pardo-dorados sin flagelos, ¿a qué grupo pertenece?",
+    "options": [
+      "A) Clase Dictyofíceas (silicoflagelado)",
+      "B) Clase Bacilariofíceas (diatomea pennada rafídea)",
+      "C) Clase Bacilariofíceas (diatomea céntrica)",
+      "D) Clase Sinurofíceas (Mallomonas)"
+    ],
+    "answer": 1,
+    "explanation": "Simetría bilateral, frústula silícea bivalva, plastos pardo-dorados y desplazamiento deslizante (mediante rafe) identifican inequívocamente a una diatomea pennada rafídea."
+  },
+  {
+    "q": "100. ¿Cuál de las siguientes afirmaciones resume correctamente la síntesis global del Tema 15 (Grupo de los Cromoalveolados II)?",
+    "options": [
+      "A) Los heterocontos fotosintéticos (Ocrofitas) tienen plastos procedentes de endosimbiosis secundaria de un alga roja (clorofila a y c, tilacoides de 3 en 3, crisolaminarina y aceites) y engloban clases como Crisofíceas, Sinurofíceas, Xantofíceas, Dictyofíceas y Bacilariofíceas (diatomeas con frústula silícea bivalva y ciclo diplóntico)",
+      "B) Todas las Ocrofitas carecen de sílice, presentan ciclo haplodiplóntico y poseen dos flagelos iguales lisos durante toda su fase vegetativa",
+      "C) Las Ocrofitas son unicontos con plastos primarios de cianobacteria, clorofila a y b, reserva de almidón y pared de quitina en todas sus clases",
+      "D) Las diatomeas son algas verdes pluricelulares con pared celulósica que acumulan almidón intraplastidial"
+    ],
+    "answer": 0,
+    "explanation": "Esta síntesis recoge los conceptos clave del Tema 15: origen por endosimbiosis secundaria de alga roja, rasgos plastidiales y de reserva de Ochrophyta, diversidad de clases y rasgos distintivos de las Bacilariofíceas."
+  }
+];
+
+    let answeredCount = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      answeredCount = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      updateStatusBar();
+      document.getElementById('result-panel').style.display = 'none';
+
+      QUESTIONS.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = 'q-card-' + qIndex;
+
+        const title = document.createElement('div');
+        title.className = 'question-title';
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+
+        item.options.forEach((optText, oIndex) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = optText;
+          btn.onclick = () => handleAnswer(qIndex, oIndex);
+          optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optionsDiv);
+
+        const feedback = document.createElement('div');
+        feedback.className = 'feedback-box';
+        feedback.id = 'feedback-' + qIndex;
+        card.appendChild(feedback);
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleAnswer(qIndex, selectedIndex) {
+      const item = QUESTIONS[qIndex];
+      const card = document.getElementById('q-card-' + qIndex);
+      const buttons = card.querySelectorAll('.option-btn');
+      const feedback = document.getElementById('feedback-' + qIndex);
+
+      if (buttons[0].disabled) return;
+
+      buttons.forEach(btn => { btn.disabled = true; });
+      answeredCount++;
+
+      if (selectedIndex === item.answer) {
+        correctCount++;
+        buttons[selectedIndex].classList.add('correct-selected');
+        feedback.className = 'feedback-box correct';
+        feedback.innerHTML = '<strong>¡Correcto!</strong> ' + item.explanation;
+      } else {
+        wrongCount++;
+        buttons[selectedIndex].classList.add('wrong-selected');
+        feedback.className = 'feedback-box wrong';
+        feedback.innerHTML =
+          '<strong>Incorrecto.</strong> ' + item.explanation +
+          '<div class="correct-answer-highlight">Respuesta correcta: ' +
+          item.options[item.answer] + '</div>';
+      }
+
+      updateStatusBar();
+      if (answeredCount === QUESTIONS.length) {
+        calcularNotaFinal();
+      }
+    }
+
+    function updateStatusBar() {
+      document.getElementById('progress-text').textContent =
+        'Respondidas: ' + answeredCount + ' / ' + QUESTIONS.length;
+      document.getElementById('score-live').textContent =
+        'Aciertos: ' + correctCount + ' | Fallos: ' + wrongCount;
+    }
+
+    function calcularNotaFinal() {
+      const panel = document.getElementById('result-panel');
+      const scoreEl = document.getElementById('result-score');
+      const badgeEl = document.getElementById('result-badge');
+      const msgEl = document.getElementById('result-message');
+
+      const nota = ((correctCount / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(nota);
+
+      scoreEl.textContent = nota + ' / 10 (' + correctCount + ' de ' + QUESTIONS.length + ' aciertos)';
+
+      let badgeText = '';
+      let badgeClass = '';
+      let message = '';
+
+      if (notaNum < 5.0) {
+        badgeText = 'Suspendido';
+        badgeClass = 'badge-fail';
+        message = 'Has obtenido menos de un 5 (menos del 50 % de aciertos). Estás suspendido; debes repasar el documento antes de volver a realizar el cuestionario.';
+      } else if (notaNum < 6.0) {
+        badgeText = 'Aprobado (Suficiente)';
+        badgeClass = 'badge-pass';
+        message = 'Has superado el cuestionario con Suficiente. Repasa los fallos para afianzar los detalles del tema.';
+      } else if (notaNum < 7.0) {
+        badgeText = 'Bien';
+        badgeClass = 'badge-good';
+        message = 'Buen resultado. Dominas los aspectos principales, aunque conviene revisar algunos conceptos puntuales.';
+      } else if (notaNum < 9.0) {
+        badgeText = 'Notable';
+        badgeClass = 'badge-great';
+        message = '¡Muy buen trabajo! Tienes un dominio sólido del contenido de los apuntes.';
+      } else {
+        badgeText = 'Sobresaliente';
+        badgeClass = 'badge-top';
+        message = '¡Excelente! Dominas prácticamente la totalidad de los conceptos del tema.';
+      }
+
+      badgeEl.textContent = badgeText;
+      badgeEl.className = 'result-badge ' + badgeClass;
+      msgEl.textContent = message;
+      panel.style.display = 'block';
+      panel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reiniciarCuestionario() {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
