@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Tema 13: Grupo de los Excavados y grupo de los Rizarios</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .header-inner { max-width: 920px; margin: 0 auto; }
+    header h1 { margin: 0 0 6px 0; font-size: 1.25rem; }
+    .subtitle { margin: 0 0 12px 0; font-size: 0.9rem; opacity: 0.9; }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    main { max-width: 920px; margin: 24px auto 48px auto; padding: 0 16px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
+    button.action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button.action-btn.secondary { background: #486581; }
+    button.action-btn:hover { opacity: 0.9; }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(16, 42, 67, 0.05);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .q-text { font-size: 1.05rem; font-weight: 600; margin: 8px 0 16px 0; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.97rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fbfd; }
+    .option-btn:disabled { cursor: default; }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .option-btn.correct-selected { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .option-btn.correct-selected .opt-letter { background: #ffffff; color: var(--green); }
+    .option-btn.wrong-selected { background: var(--orange); border-color: var(--orange); color: #ffffff; }
+    .option-btn.wrong-selected .opt-letter { background: #ffffff; color: var(--orange); }
+    .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.95rem; display: none; }
+    .feedback.visible { display: block; }
+    .feedback.ok { background: var(--green-bg); border-left: 5px solid var(--green); color: #1b5e20; }
+    .feedback.err { background: var(--blue-bg); border-left: 5px solid var(--orange); color: var(--text); }
+    .correct-blue { color: var(--blue); font-weight: 700; display: block; margin-top: 6px; }
+    .final-panel {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(16, 42, 67, 0.08);
+    }
+    .final-panel h2 { margin-top: 0; color: var(--primary); }
+    .grade-box { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
+    .grade-msg {
+      font-size: 1.08rem;
+      font-weight: 600;
+      max-width: 680px;
+      margin: 12px auto 20px auto;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--primary-light);
+    }
+    .final-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Tema 13: Grupo de los Excavados y grupo de los Rizarios</h1>
+      <p class="subtitle">Botánica I · Unidad temática VII · 50 preguntas (basadas estrictamente en los apuntes)</p>
+      <div class="stats-bar">
+        <div class="badges">
+          <span class="badge" id="stat-answered">Respondidas: 0 / 50</span>
+          <span class="badge" id="stat-correct">Aciertos: 0</span>
+          <span class="badge" id="stat-wrong">Fallos: 0</span>
+          <span class="badge" id="stat-grade">Nota provisional: 0.0 / 10</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <button class="action-btn secondary" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      <button class="action-btn" onclick="downloadResults()">Descargar resultados (.txt)</button>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <section class="final-panel" id="final-panel">
+      <h2>Resultado Final — Tema 13 (50 preguntas)</h2>
+      <p id="final-summary">Responde a las 50 preguntas para completar tu evaluación sobre 10.</p>
+      <div class="grade-box" id="final-grade">0.0 / 10</div>
+      <div class="grade-msg" id="final-message">Aún no has completado todas las preguntas del cuestionario.</div>
+      <div class="final-actions">
+        <button class="action-btn secondary" onclick="resetQuiz()">Volver a empezar</button>
+        <button class="action-btn" onclick="downloadResults()">Descargar resultados</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "¿Qué dos grupos de organismos y qué divisiones representativas se estudian específicamente en el Tema 13 de Botánica I?",
+        options: [
+          "Grupo de los Rizarios (Chlorarachniofitas) y grupo de los Excavados (Euglenofitas)",
+          "Grupo de los Amebozoos (Mixomicotas) y grupo de los Opistocontos (Quítridos)",
+          "Grupo de los Cromoalveolados (Diatomeas) y grupo de los Arqueoplastidos (Rodofitas)",
+          "Grupo de las Briofitas (Musgos) y grupo de las Pteridofitas (Helechos)"
+        ],
+        correct: 0,
+        explanation: "El Tema 13 trata el Grupo de los Rizarios (Chlorarachniofitas) y el Grupo de los Excavados (Euglenofitas), sus características generales, ejemplos, ecología e importancia."
+      },
+      {
+        q: "Según los conceptos clave del Tema 13, ¿en qué supergrupo y gran división eucariota se sitúa Rhizaria?",
+        options: [
+          "En el supergrupo Opisthokonta dentro de los unicontos",
+          "En el supergrupo Archaeplastida dentro de las plantas terrestres",
+          "En el supergrupo SAR dentro de los bicontos",
+          "En el dominio Archaea dentro de Crenarchaeota"
+        ],
+        correct: 2,
+        explanation: "Los conceptos clave indican expresamente reconocer la posición de Rhizaria en el supergrupo SAR (bicontos) y en la filogenia de los eucariotas."
+      },
+      {
+        q: "Según la diapositiva 5 (Vargas y Zardoya, 2012), ¿a partir de qué análisis se han definido los tres dominios de los seres vivos (Bacteria, Archaea y Eucarya)?",
+        options: [
+          "Del análisis de pigmentos liposolubles de membrana",
+          "Del análisis filogenético de marcadores muy conservados (como el RNA ribosómico)",
+          "De la presencia o ausencia de pared celular de celulosa",
+          "Del número de membranas que rodean a las mitocondrias"
+        ],
+        correct: 1,
+        explanation: "Los tres dominios (Bacteria, Archaea y Eucarya) se han definido a partir del análisis filogenético de marcadores muy conservados, como el RNA ribosómico."
+      },
+      {
+        q: "En el árbol filogenético de los Eucariotas (Vargas y Zardoya, 2012), ¿qué tres linajes principales aparecen dentro de Rhizaria (rizarios)?",
+        options: [
+          "Radiolaria, Cercozoa y Foraminifera",
+          "Jakobida, Discicristata y Metamonada",
+          "Glaucophyta, Clorobionta y Rhodophyta",
+          "Alveolata, Heterokonta y Hacrobia"
+        ],
+        correct: 0,
+        explanation: "En el árbol filogenético de los Eucariotas de Vargas y Zardoya (2012), Rhizaria comprende Radiolaria, Cercozoa y Foraminifera."
+      },
+      {
+        q: "Según el texto de la diapositiva 7 sobre Rhizaria, ¿qué tipo de organismos engloba este grupo?",
+        options: [
+          "Exclusivamente plantas vasculares terrestres con semillas",
+          "Únicamente hongos saprófitos pluricelulares",
+          "Una gran diversidad de linajes unicelulares de vida libre (como Foraminifera y Radiolaria) junto con algunos parásitos, tanto de plantas como de animales",
+          "Bacterias fotosintéticas filamentosas con heterocistos"
+        ],
+        correct: 2,
+        explanation: "Los rizarios engloban una gran diversidad de linajes unicelulares de vida libre (entre ellos Foraminifera y Radiolaria) junto con algunos parásitos, tanto de plantas como de animales."
+      },
+      {
+        q: "En el árbol de Keeling et al. (2009) de The Tree of Life Web Project (diapositiva 8), ¿dentro de qué rama de Rhizaria se sitúan las chlorarachniophytes?",
+        options: [
+          "Dentro de Foraminifera",
+          "Dentro de Radiolaria",
+          "Dentro de Hacrobia",
+          "Dentro de Cercozoa (amoeboflagellates)"
+        ],
+        correct: 3,
+        explanation: "En el esquema de Keeling et al. (2009), las chlorarachniophytes aparecen dentro de Cercozoa (junto con euglyphids)."
+      },
+      {
+        q: "Según el esquema de «Endosimbiosis primaria cloroplástica» (diapositiva 9), ¿qué organismo fagocita a una cianobacteria para originar un protozoo fotosintético precursor de las plantas?",
+        options: [
+          "Un protozoo aerobio",
+          "Una arquea metanógena",
+          "Un hongo basidiomiceto",
+          "Un dinoflagelado con tres membranas plastidiales"
+        ],
+        correct: 0,
+        explanation: "En el diagrama de la diapositiva 9, un protozoo aerobio realiza la fagocitosis completa de una cianobacteria, transformándose en un protozoo fotosintético que da lugar a las plantas (algas rojas, verdes y plantas terrestres)."
+      },
+      {
+        q: "¿Cuántos géneros y cuántas especies se conocen de la división Chlorarachniophyta según los apuntes?",
+        options: [
+          "Unos 800 géneros y 2.000 especies",
+          "Sólo 5 géneros y 6 especies",
+          "50 géneros y 120 especies",
+          "1 género y 1 única especie"
+        ],
+        correct: 1,
+        explanation: "La diapositiva 11 indica literalmente que de la división Chlorarachniophyta se conocen sólo 5 géneros y 6 especies."
+      },
+      {
+        q: "¿Cuál es el hábitat y la estructura celular básica de los miembros de la división Chlorarachniophyta?",
+        options: [
+          "Son hongos terrestres pluricelulares con pared de quitina",
+          "Son algas dulceacuícolas filamentosas con pared de sílice",
+          "Son algas marinas unicelulares, desnudas, que pueden presentar formas ameboides",
+          "Son algas pardas marinas gigantes con aerocistes"
+        ],
+        correct: 2,
+        explanation: "Las Chlorarachniophytas son algas marinas unicelulares, desnudas, que pueden presentar formas ameboides."
+      },
+      {
+        q: "Además de presentarse como amebas pequeñas, ¿qué otras formas de organización pueden adoptar las Chlorarachniophytas?",
+        options: [
+          "Pueden formar colonias plasmodiales reticuladas, o presentarse libres como formas cocoides y flageladas",
+          "Forman talos parenquimatosos con rizoides, cauloides y filoides",
+          "Forman estromatolitos calcáreos estratificados",
+          "Forman cuerpos fructíferos con ascas y ascosporas"
+        ],
+        correct: 0,
+        explanation: "Según los apuntes, pueden formar colonias plasmodiales reticuladas, o presentarse libres como formas cocoides y flageladas."
+      },
+      {
+        q: "¿Qué estrategia trófica caracteriza típicamente a las Chlorarachniophytas?",
+        options: [
+          "Son estrictamente fotoautótrofas obligadas",
+          "Son exclusivamente quimioautótrofas del azufre",
+          "Son parásitos intracelulares obligados sin cloroplastos",
+          "Son típicamente mixótrofas, ingiriendo bacterias y protistas más pequeños además de realizar la fotosíntesis"
+        ],
+        correct: 3,
+        explanation: "Las Chlorarachniophytas son típicamente mixótrofas: ingieren bacterias y protistas más pequeños además de realizar la fotosíntesis."
+      },
+      {
+        q: "¿Qué pigmentos fotosintéticos contienen las Chlorarachniophytas?",
+        options: [
+          "Clorofila a y c2 con peridinina",
+          "Clorofila a y b",
+          "Clorofila a únicamente con ficoeritrina",
+          "Bacterioclorofila a y c"
+        ],
+        correct: 1,
+        explanation: "Las Chlorarachniophytas contienen clorofila a y clorofila b."
+      },
+      {
+        q: "Según los apuntes, ¿con qué dos grupos presentan afinidades las Chlorarachniophytas y qué rasgo las diferencia respecto al almacenamiento en sus cloroplastos?",
+        options: [
+          "Con rodofíceas y cianofíceas, almacenando floridósido en el núcleo",
+          "Con feofíceas y diatomeas, almacenando sílice en la vacuola",
+          "Presentan afinidades con xantofíceas y con clorófitas (clorofila b), aunque no almacenan almidón en los cloroplastos",
+          "Con briofitas y helechos, almacenando celulosa en el pirenoide"
+        ],
+        correct: 2,
+        explanation: "Los apuntes destacan que presentan afinidades con xantofíceas y con clorófitas (clorofila b), aunque no almacenan almidón en los cloroplastos."
+      },
+      {
+        q: "¿Qué dos especies se citan como ejemplos representativos de la división Chlorarachniophyta en las diapositivas 11 a 18?",
+        options: [
+          "Euglena deses y Phacus gigas",
+          "Trachelomonas exangulata y Colacium vesiculosum",
+          "Peranema sp. y Lepocinclis sp.",
+          "Chlorarachnion reptans y Bigelowiella natans"
+        ],
+        correct: 3,
+        explanation: "Los dos ejemplos ilustrados y nombrados en la división Chlorarachniophyta son Chlorarachnion reptans y Bigelowiella natans."
+      },
+      {
+        q: "En el esquema celular de Bigelowiella natans (diapositiva 13), ¿cuántos genes se indican para el nucleomorfo (NM), el plastidio (Plastid), la mitocondria (MT) y el núcleo (Nucleus)?",
+        options: [
+          "Nucleomorfo: 284 genes; Plastidio: 57 genes; Mitocondria: 34 genes; Núcleo: 21.708 genes",
+          "Nucleomorfo: 57 genes; Plastidio: 284 genes; Mitocondria: 21.708 genes; Núcleo: 34 genes",
+          "Nucleomorfo: 1.000 genes; Plastidio: 500 genes; Mitocondria: 100 genes; Núcleo: 5.000 genes",
+          "Nucleomorfo: 0 genes; Plastidio: 21.708 genes; Mitocondria: 284 genes; Núcleo: 57 genes"
+        ],
+        correct: 0,
+        explanation: "El esquema de Bigelowiella natans detalla: Plastid 57 genes, NM (nucleomorfo) 284 genes, MT 34 genes y Nucleus 21.708 genes."
+      },
+      {
+        q: "Según la ultraestructura del cloroplasto de Chlorarachnion reptans (diapositiva 14), ¿cómo se dispone el pirenoide asociado a cada cloroplasto?",
+        options: [
+          "En el exterior de la membrana plasmática sin cubierta",
+          "Situado lateralmente y rodeado por una vesícula",
+          "En el interior del núcleo del hospedador",
+          "Adherido al extremo distal del flagelo"
+        ],
+        correct: 1,
+        explanation: "La diapositiva 14 indica textualmente: «Cada cloroplasto lleva asociado un pirenoide, situado lateralmente y rodeado por una vesícula»."
+      },
+      {
+        q: "¿Qué es el nucleomorfo presente en el complejo plastidial de las Chlorarachniophytas?",
+        options: [
+          "Una vacuola contráctil para regular la presión osmótica",
+          "Un gránulo de reserva de paramilo cristalizado",
+          "Un orgánulo locomotor formado por microtúbulos",
+          "El remanente del núcleo del alga endosimbionte"
+        ],
+        correct: 3,
+        explanation: "En el esquema de ultraestructura (diapositiva 14) se señala que el nucleomorfo es el remanente del núcleo del alga endosimbionte."
+      },
+      {
+        q: "¿Por cuántas membranas está rodeado el cloroplasto de Chlorarachnion reptans y con qué orgánulo es continua la membrana más externa?",
+        options: [
+          "Por dos membranas; la exterior es continua con la membrana plasmática",
+          "Por tres membranas; la exterior es continua con el aparato de Golgi",
+          "Por cuatro membranas, la exterior de las cuales es continua con el retículo endoplasmático",
+          "Por una única membrana continua con la envoltura nuclear"
+        ],
+        correct: 2,
+        explanation: "El cloroplasto está rodeado por cuatro membranas, la exterior de las cuales es continua con el retículo endoplasmático."
+      },
+      {
+        q: "¿Cómo se interpreta el compartimento periplastidial en las Chlorarachniophytas según la diapositiva 15?",
+        options: [
+          "Como los restos del citoplasma del eucariota endosimbióntico (probablemente un alga verde) tras una endosimbiosis secundaria por un protozoo",
+          "Como el espacio intermembrana de la mitocondria del hospedador",
+          "Como la cavidad de la vacuola digestiva donde se digieren bacterias",
+          "Como el lumen interior de los tilacoides apilados"
+        ],
+        correct: 0,
+        explanation: "El compartimento periplastidial se interpreta como los restos del citoplasma del alga verde endosimbionte incorporada mediante endosimbiosis secundaria por un protozoo."
+      },
+      {
+        q: "¿Qué dos pruebas principales apoyan el origen de los cloroplastos de Chlorarachniophyta a partir de algas verdes según los apuntes?",
+        options: [
+          "La presencia de ficocianina y pared de peptidoglucanos",
+          "Su pigmentación (que incluye clorofilas a y b) y las semejanzas genéticas",
+          "La acumulación de almidón de florídeas y la ausencia de tilacoides",
+          "La presencia de peridinina y frústulos silíceos"
+        ],
+        correct: 1,
+        explanation: "La diapositiva 15 indica que el origen a partir de algas verdes está apoyado por: 1) su pigmentación, que incluye clorofilas a y b, y 2) semejanzas genéticas."
+      },
+      {
+        q: "Según el esquema de la diapositiva 17 («¿De dónde vienen las 4 membranas?» en Chlorarachniophyta), ¿cuál es el origen de cada una de las 4 membranas del cloroplasto de dentro hacia fuera (1 a 4)?",
+        options: [
+          "1 y 2: membranas del hospedador; 3 y 4: membranas de la cianobacteria",
+          "1: membrana nuclear; 2: retículo endoplasmático; 3: aparato de Golgi; 4: pared celular",
+          "1 y 2: membranas interna y externa del cloroplasto del alga; 3: membrana plasmática del alga; 4: membrana de la vacuola digestiva del hospedador",
+          "1: tilacoide; 2: pirenoide; 3: nucleomorfo; 4: periplasto"
+        ],
+        correct: 2,
+        explanation: "La leyenda de la diapositiva 17 detalla: 1) membrana interna del cloroplasto (del alga), 2) membrana externa del cloroplasto (del alga), 3) membrana del alga, y 4) membrana de la vacuola digestiva del hospedador (por fagocitosis del alga)."
+      },
+      {
+        q: "¿Cómo capturan presas y se conectan entre sí las células de Chlorarachnion reptans según la diapositiva 18?",
+        options: [
+          "Mediante un único flagelo apical largo con mastigonemas",
+          "A través de poros en una concha calcárea multicameral",
+          "Mediante hifas cenocíticas con septos perforados",
+          "Mediante extensiones citoplásmicas ramificadas (filopodios/seudópodos) con las que capturan presas y conectan unas células con otras formando una red"
+        ],
+        correct: 3,
+        explanation: "Chlorarachnion reptans tiene forma de amebas pequeñas con extensiones citoplásmicas ramificadas con las que captura presas y conecta unas células con otras, formando una red."
+      },
+      {
+        q: "En el árbol filogenético de los Eucariotas (Vargas y Zardoya, 2012, diapositiva 20), ¿qué cuatro linajes integran el grupo Excavata (excavados)?",
+        options: [
+          "Jakobida, Discicristata, Malawimonada y Metamonada",
+          "Radiolaria, Cercozoa, Foraminifera y Centroheliozoa",
+          "Conosea, Lobosea, Ichthyosporea y Nucleariidae",
+          "Glaucophyta, Clorobionta, Rhodophyta y Haptophyta"
+        ],
+        correct: 0,
+        explanation: "En el árbol de Vargas y Zardoya (2012), Excavata está formado por Jakobida, Discicristata, Malawimonada y Metamonada."
+      },
+      {
+        q: "Según el texto de la diapositiva 20 sobre Excavata, ¿cómo son la mayoría de sus miembros y qué característica evolutiva tienen los euglenozoos fotosintéticos como Euglena?",
+        options: [
+          "Son pluricelulares sésiles y adquirieron sus cloroplastos por endosimbiosis primaria",
+          "Son unicelulares, la mayoría flagelados y heterótrofos (muchos de importancia médica), y los euglenozoos contienen «algas» secundarias como Euglena de origen independiente al de los cromalveolados",
+          "Son organismos procariotas simbiontes de raíces de leguminosas",
+          "Son algas rojas calcáreas que forman arrecifes coralinos"
+        ],
+        correct: 1,
+        explanation: "Los excavados son unicelulares, la mayoría flagelados y heterótrofos (muchos de gran importancia médica), y los euglenozoos contienen «algas» secundarias como Euglena, de origen independiente del de los cromalveolados."
+      },
+      {
+        q: "En el esquema filogenético de Keeling et al. (2009) (diapositiva 21), ¿dentro de qué subgrupo de Excavates se sitúa Euglenozoa?",
+        options: [
+          "Dentro de Fornicata",
+          "Dentro de Parabasalids",
+          "Dentro de Discicristates (junto con Heterolobosea)",
+          "Dentro de Preaxostyla"
+        ],
+        correct: 2,
+        explanation: "En el árbol de Keeling et al. (2009), Euglenozoa (que incluye euglenids, diplonemids y kinetoplastids como Euglena y Trypanosoma) se sitúa dentro de Discicristates."
+      },
+      {
+        q: "¿Cuántas clases y aproximadamente cuántas especies incluye la división Euglenophyta según los apuntes?",
+        options: [
+          "Tres clases y unas 50 especies exclusivamente marinas",
+          "Cinco clases y 10.000 especies terrestres",
+          "Dos clases y 6 especies",
+          "Una sola clase (Euglenoidea) que incluye unas 800 especies, la mayoría de agua dulce"
+        ],
+        correct: 3,
+        explanation: "La división Euglenophyta está formada por una sola clase (Euglenoidea) que incluye unas 800 especies, la mayoría de agua dulce."
+      },
+      {
+        q: "Según los apuntes de Euglenophyta (diapositiva 23), ¿son todas unicelulares?",
+        options: [
+          "Sí, son todas unicelulares salvo el género Colacium",
+          "No, todas forman talos laminares pluricelulares",
+          "Sí, no existe ninguna excepción colonial ni pluricelular",
+          "No, la mayoría son sifonales multinucleadas"
+        ],
+        correct: 0,
+        explanation: "Los apuntes especifican literalmente: «Son todas unicelulares salvo el género Colacium» (ilustrado en la diapositiva por Colacium vesiculosum)."
+      },
+      {
+        q: "¿Todos los miembros de la división Euglenophyta poseen cloroplastos?",
+        options: [
+          "Sí, el 100 % de las especies son fotoautótrofas obligadas",
+          "No, solo una parte presenta cloroplastos; el resto son heterótrofas",
+          "Ninguna especie tiene cloroplastos; todas son parásitas",
+          "Solo tienen cloroplastos durante la fase de quiste"
+        ],
+        correct: 1,
+        explanation: "En la diapositiva 23 se indica que solo una parte presenta cloroplastos y el resto son heterótrofas."
+      },
+      {
+        q: "¿Qué pigmentos fotosintéticos y cuántas membranas plastidiales poseen las Euglenophytas fotosintéticas?",
+        options: [
+          "Clorofila a y c2, peridinina; plastos con 4 membranas",
+          "Clorofila a, ficocianina y ficoeritrina; plastos con 2 membranas",
+          "Clorofila a y b, β-caroteno y diversas xantofilas; plastos rodeados por dos membranas más la del retículo endoplasmático (= 3 membranas)",
+          "Clorofila a y fucoxantina; plastos sin membrana externa"
+        ],
+        correct: 2,
+        explanation: "Las Euglenophytas presentan clorofila a y b, β-caroteno y diversas xantofilas, y sus plastos están rodeados por dos membranas más la del retículo endoplasmático (= 3 membranas)."
+      },
+      {
+        q: "¿Cuáles son las dos sustancias de reserva de las Euglenophytas y dónde se localiza cada una según la diapositiva 23?",
+        options: [
+          "Almidón intraplastidial y glucógeno nuclear",
+          "Cianoficina en el citoplasma y agar en la pared",
+          "Manitol en el periplasto y celulosa en el estigma",
+          "Gránulos de paramilo (polisacárido), que rodea al pirenoide fuera del cloroplasto, y crisolaminarina, en forma líquida, en vacuolas"
+        ],
+        correct: 3,
+        explanation: "Sus sustancias de reserva son gránulos de paramilo (polisacárido), situado rodeando al pirenoide fuera del cloroplasto, y crisolaminarina, en forma líquida, en vacuolas."
+      },
+      {
+        q: "¿Con qué grupo tienen una relación muy estrecha las Euglenophytas y cuál es su origen evolutivo probable según los apuntes?",
+        options: [
+          "Con los protozoos zoomastigomicetos; probablemente son el resultado de la ingestión de un alga verde por un protozoo",
+          "Con las algas rojas coralináceas; resultado de endosimbiosis primaria de una cianobacteria",
+          "Con los hongos ascomicetos; resultado de la simbiosis con un liquen",
+          "Con las diatomeas céntricas; resultado de endosimbiosis terciaria de una haptofita"
+        ],
+        correct: 0,
+        explanation: "Tienen una relación muy estrecha con los protozoos zoomastigomicetos y probablemente son el resultado de la ingestión de un alga verde por un protozoo."
+      },
+      {
+        q: "¿Qué cuatro ejemplos de especies de Euglenophyta aparecen ilustrados y nombrados en la diapositiva 23?",
+        options: [
+          "Chlorarachnion reptans, Bigelowiella natans, Laminaria hyperborea y Fucus vesiculosus",
+          "Phacus gigas, Trachelomonas exangulata, Colacium vesiculosum y Euglena deses",
+          "Chlorella vulgaris, Volvox globator, Ceratium hirundinella y Asterionella formosa",
+          "Trypanosoma brucei, Giardia lamblia, Trichomonas vaginalis y Radiolaria sp."
+        ],
+        correct: 1,
+        explanation: "Las cuatro fotografías de la diapositiva 23 corresponden a Phacus gigas, Trachelomonas exangulata, Colacium vesiculosum y Euglena deses."
+      },
+      {
+        q: "Según el esquema anatómico de Euglena (diapositiva 24), ¿qué dos estructuras forman juntas la mancha ocular y cuál es su función?",
+        options: [
+          "El reservorio y la citofaringe; regulan la ingestión de bacterias",
+          "La vacuola contráctil y el núcleo; controlan la mitosis",
+          "El fotorreceptor y el estigma adyacente; controlan el movimiento flagelar por acción de la luz",
+          "El pirenoide y los gránulos de paramilo; sintetizan clorofila b"
+        ],
+        correct: 2,
+        explanation: "La diapositiva 24 señala literalmente: «Fotorreceptor y estigma adyacente (juntos forman la mancha ocular) controlan el movimiento flagelar por acción de la luz»."
+      },
+      {
+        q: "En los diagramas celulares de Euglena (diapositivas 24 y 25), ¿qué estructuras se identifican en el extremo anterior de la célula?",
+        options: [
+          "Filopodios reticulados, extrusomas y nucleomorfo",
+          "Heterocistos, acinetos y hormogonios",
+          "Rizoides pluricelulares y frondes laminares",
+          "Flagelo, citofaringe, reservorio, estigma, fotorreceptor y vacuola contráctil"
+        ],
+        correct: 3,
+        explanation: "Los esquemas de Euglena muestran en su región anterior el flagelo emergiendo del reservorio/citofaringe, junto con el estigma, el fotorreceptor y la vacuola contráctil."
+      },
+      {
+        q: "¿Qué dos tipos de locomoción característicos presenta Euglena según la diapositiva 26?",
+        options: [
+          "Una natación activa usando uno de sus dos flagelos para moverse en el agua, o un cambio de forma flexible para moverse en superficies o espacios confinados, conocido como traslación ondulante",
+          "Reptación por pseudópodos lobulados y propulsión a chorro por sifón",
+          "Deslizamiento mediante mucílago por el rafe de una frústula silícea",
+          "Carece por completo de movimiento propio en todas las fases de su ciclo"
+        ],
+        correct: 0,
+        explanation: "Euglena presenta natación activa usando uno de sus dos flagelos en el agua, o un cambio de forma flexible en superficies o espacios confinados denominado traslación ondulante."
+      },
+      {
+        q: "¿Gracias a qué estructura submembranar es posible la traslación ondulante (movimiento euglenoide) en Euglena?",
+        options: [
+          "A una pared rígida de placas de celulosa impregnadas de carbonato cálcico",
+          "A unas bandas proteicas (periplasto) dispuestas helicoidalmente debajo de la membrana plasmática e imbricadas unas con otras, sostenidas por microtúbulos dorsales y ventrales",
+          "A una cápsula externa de peptidoglucanos y ácido algínico",
+          "A contracciones de fibras musculares estriadas"
+        ],
+        correct: 1,
+        explanation: "La diapositiva 27 explica que la traslación ondulante es posible gracias a unas bandas proteicas (periplasto) dispuestas helicoidalmente debajo de la membrana plasmática e imbricadas unas con otras, sostenidas por microtúbulos dorsales y ventrales."
+      },
+      {
+        q: "En la diapositiva 27, ¿qué dos géneros adicionales de euglenofitas se muestran comparados a escala como «small bacteriovore» (10 µm) y «large euglenophyte» (25 µm)?",
+        options: [
+          "Bigelowiella (10 µm) y Chlorarachnion (25 µm)",
+          "Colacium (10 µm) y Phacus (25 µm)",
+          "Petalomonas (10 µm) y Lepocinclis (25 µm)",
+          "Peranema (10 µm) y Trachelomonas (25 µm)"
+        ],
+        correct: 2,
+        explanation: "En la imagen inferior derecha de la diapositiva 27 se comparan a la misma escala Petalomonas (small bacteriovore, 10 µm) y Lepocinclis (large euglenophyte, 25 µm)."
+      },
+      {
+        q: "¿Cómo se reproduce Euglena según la diapositiva 28?",
+        options: [
+          "Por oogamia con anteridios y oogonios pluricelulares",
+          "Por esporangios aéreos que liberan meiósporas flageladas",
+          "Exclusivamente por conjugación isógama en fase enquistada",
+          "Asexualmente por bipartición (no se conoce bien su reproducción sexual) cuando están en fase flagelada"
+        ],
+        correct: 3,
+        explanation: "Euglena se reproduce asexualmente por bipartición (no se conoce bien su reproducción sexual) cuando se encuentra en fase flagelada."
+      },
+      {
+        q: "¿Cómo transcurre el proceso de división celular por bipartición en Euglena según los apuntes?",
+        options: [
+          "Primero hay una duplicación de todos los orgánulos seguida por la citocinesis, continuando las líneas helicoidales de las bandas del periplasto",
+          "Primero se rompe el periplasto, se pierde el núcleo y luego se fragmenta en ocho células hijas",
+          "Se forma un fragmoplasto transversal de celulosa que divide la célula por la mitad",
+          "Ocurre únicamente dentro de un quiste calcáreo en el fondo marino"
+        ],
+        correct: 0,
+        explanation: "En la bipartición de Euglena primero hay una duplicación de todos los orgánulos seguida por la citocinesis, continuando las líneas helicoidales de las bandas del periplasto."
+      },
+      {
+        q: "¿Qué mecanismo de resistencia adopta Euglena cuando las condiciones ambientales no son favorables?",
+        options: [
+          "Forma esporas sexuales resistentes llamadas cigosporas",
+          "Se enquista (enquistamiento)",
+          "Desarrolla una teca de sílice impenetrable",
+          "Se transforma en un micelio pluricelular"
+        ],
+        correct: 1,
+        explanation: "La diapositiva 28 indica literalmente: «Cuando las condiciones no son favorables se enquistan»."
+      },
+      {
+        q: "¿En qué tipo de hábitats viven habitualmente las euglenas y qué papel ecológico desempeñan según los apuntes?",
+        options: [
+          "En aguas oligotróficas de alta montaña muy pobres en nutrientes",
+          "En arrecifes coralinos tropicales a más de 100 m de profundidad",
+          "En aguas estancadas eutróficas (charcas, abrevaderos o zonas estancadas de estercoleros), actuando como bioindicadores de la calidad de aguas continentales",
+          "En suelos desérticos hipersalinos sin agua líquida"
+        ],
+        correct: 2,
+        explanation: "Viven habitualmente en aguas estancadas eutróficas (charcas, abrevaderos o zonas estancadas de estercoleros) y algunas especies son indicadoras de la calidad de aguas continentales."
+      },
+      {
+        q: "¿Por qué motivo las aguas pobladas de euglenas adquieren un intenso color verde?",
+        options: [
+          "Por la liberación masiva de ficocianina disuelta en el agua",
+          "Por la presencia de bacterias sulfurosas verdes simbiontes",
+          "Por la acumulación de crisolaminarina extracelular",
+          "Debido a la rápida y masiva multiplicación de sus células"
+        ],
+        correct: 3,
+        explanation: "Según la diapositiva 29, las aguas pobladas de euglenas aparecen de color verde debido a la rápida y masiva multiplicación de sus células."
+      },
+      {
+        q: "¿Qué género incoloro de Euglenophyta se cita en los apuntes como ejemplo especializado en el modo de nutrición heterótrofa?",
+        options: [
+          "Peranema (Peranema sp.)",
+          "Colacium",
+          "Bigelowiella",
+          "Chlorarachnion"
+        ],
+        correct: 0,
+        explanation: "La diapositiva 29 señala que existen formas incoloras que se han especializado en el modo de nutrición heterótrofa y cita como ejemplo a Peranema (Peranema sp.)."
+      },
+      {
+        q: "¿Qué reflexión general sobre la organización biológica destaca la diapositiva 29 respecto a las euglenofitas?",
+        options: [
+          "Que poseen tejidos conductores verdaderos idénticos a las plantas superiores",
+          "Que en estos organismos los límites entre organización vegetal y animal son poco precisos",
+          "Que carecen de núcleo verdadero y pertenecen al reino Monera",
+          "Que son estrictamente autótrofas en cualquier circunstancia"
+        ],
+        correct: 1,
+        explanation: "El último punto de la diapositiva 29 indica literalmente: «En estos organismos, los límites entre organización vegetal y animal son poco precisos»."
+      },
+      {
+        q: "Según la infografía divulgativa de Euglena gracilis (diapositiva 30), ¿cómo se define el término «fototaxis»?",
+        options: [
+          "La síntesis de glucosa a partir de dióxido de carbono y luz",
+          "La división celular longitudinal durante la noche",
+          "Moverse en respuesta a la luz (detectada por el estigma y ejecutada con el flagelo)",
+          "La ingestión de bacterias mediante pseudópodos"
+        ],
+        correct: 2,
+        explanation: "En la diapositiva 30 se define: «Fototaxis = moverme en respuesta a la luz», utilizando el estigma para detectar la luz y el flagelo para desplazarse hacia ella."
+      },
+      {
+        q: "Según la misma infografía sobre Euglena gracilis (diapositiva 30), ¿en qué consiste la «mixotrofía»?",
+        options: [
+          "En realizar exclusivamente fotosíntesis oxigénica durante todo el día",
+          "En vivir únicamente como parásito intracelular de animales",
+          "En alternar una fase haploide fotosintética con una diploide saprófita",
+          "En combinar la fotosíntesis cuando hay luz con la nutrición heterótrofa utilizando materia orgánica del medio cuando no hay luz"
+        ],
+        correct: 3,
+        explanation: "La infografía resume la mixotrofía de Euglena gracilis como: Fotosíntesis + Materia orgánica del medio (Nutrición heterótrofa) = Mixotrofía."
+      },
+      {
+        q: "¿Por qué las Euglenophytas tienen un plastidio rodeado por 3 membranas a diferencia de las Chlorarachniophytas que tienen 4 membranas?",
+        options: [
+          "Porque en la endosimbiosis secundaria del alga verde en Euglenophyta se perdieron membranas adicionales quedando las dos membranas del plastidio más la del retículo endoplasmático (3 en total), mientras que en Chlorarachniophyta se conservan 4 membranas y el nucleomorfo",
+          "Porque Euglenophyta adquirió su plastidio por endosimbiosis primaria de una cianobacteria",
+          "Porque Chlorarachniophyta carece por completo de cloroplastos",
+          "Porque Euglenophyta pertenece al dominio Bacteria"
+        ],
+        correct: 0,
+        explanation: "Los apuntes señalan que los plastos de Euglenophyta están rodeados por dos membranas más la del retículo endoplasmático (= 3 membranas), mientras que los de Chlorarachniophyta conservan 4 membranas y el nucleomorfo."
+      },
+      {
+        q: "¿Cuál de las siguientes afirmaciones compara correctamente el almacenamiento de reservas entre Chlorarachniophyta y Euglenophyta según el Tema 13?",
+        options: [
+          "Ambas almacenan grandes granos de almidón dentro del estroma del cloroplasto",
+          "Chlorarachniophyta no almacena almidón en los cloroplastos, mientras que Euglenophyta almacena gránulos de paramilo fuera del cloroplasto (rodeando al pirenoide) y crisolaminarina líquida en vacuolas",
+          "Chlorarachniophyta almacena paramilo y Euglenophyta almacena glucógeno bacteriano",
+          "Ninguna de las dos divisiones posee sustancias de reserva de naturaleza glucídica"
+        ],
+        correct: 1,
+        explanation: "Según las diapositivas 11 y 23, Chlorarachniophyta no almacena almidón en los cloroplastos, y Euglenophyta almacena gránulos de paramilo fuera del cloroplasto (rodeando al pirenoide) y crisolaminarina líquida en vacuolas."
+      },
+      {
+        q: "¿Qué característica común comparten el origen de los cloroplastos de Chlorarachniophyta y el de Euglenophyta?",
+        options: [
+          "Ambos derivan de la endosimbiosis primaria de una cianobacteria",
+          "Ambos derivan de la endosimbiosis secundaria de un alga roja",
+          "Ambos son el resultado independiente de una endosimbiosis secundaria a partir de un alga verde (por eso ambos poseen clorofila a y b)",
+          "Ambos se originaron por endosimbiosis terciaria de una diatomea"
+        ],
+        correct: 2,
+        explanation: "Tanto Chlorarachniophyta (en Rhizaria) como Euglenophyta (en Excavata) adquirieron sus cloroplastos de forma independiente mediante endosimbiosis secundaria con un alga verde, lo que explica que ambas presenten clorofila a y b."
+      },
+      {
+        q: "Si comparamos el medio acuático predominante de Chlorarachniophyta y Euglenophyta según los apuntes del Tema 13, ¿cuál es la diferencia principal?",
+        options: [
+          "Las Chlorarachniophytas son exclusivamente de agua dulce y las Euglenophytas exclusivamente abisales",
+          "Ambas divisiones son estrictamente terrestres",
+          "Ambas divisiones habitan únicamente en fuentes termales volcánicas",
+          "Las Chlorarachniophytas son algas marinas, mientras que la mayoría de las especies de Euglenophyta son de agua dulce (aguas continentales estancadas)"
+        ],
+        correct: 3,
+        explanation: "Los apuntes especifican que las Chlorarachniophytas son algas marinas (diapositivas 4, 7 y 11), mientras que las Euglenophytas son en su mayoría de agua dulce, habituales en aguas estancadas eutróficas (diapositivas 23 y 29)."
+      }
+    ];
+
+    const userAnswers = new Array(questions.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      questions.forEach((item, qIndex) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${qIndex}`;
+
+        let optionsHtml = "";
+        item.options.forEach((optText, optIndex) => {
+          optionsHtml += `
+            <button class="option-btn" id="opt-${qIndex}-${optIndex}" onclick="selectAnswer(${qIndex}, ${optIndex})">
+              <span class="opt-letter">${letters[optIndex]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Pregunta ${qIndex + 1} de 50</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options">${optionsHtml}</div>
+          <div class="feedback" id="fb-${qIndex}"></div>
+        `;
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function selectAnswer(qIndex, selectedIndex) {
+      if (userAnswers[qIndex] !== null) return;
+      userAnswers[qIndex] = selectedIndex;
+      const item = questions[qIndex];
+      const isCorrect = selectedIndex === item.correct;
+      const letters = ["A", "B", "C", "D"];
+
+      for (let i = 0; i < item.options.length; i++) {
+        const btn = document.getElementById(`opt-${qIndex}-${i}`);
+        btn.disabled = true;
+        if (i === selectedIndex) {
+          btn.classList.add(isCorrect ? "correct-selected" : "wrong-selected");
+        }
+      }
+
+      const fb = document.getElementById(`fb-${qIndex}`);
+      fb.classList.add("visible");
+
+      if (isCorrect) {
+        fb.classList.add("ok");
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.classList.add("err");
+        fb.innerHTML = `
+          <strong>Respuesta incorrecta.</strong> Has marcado la opción <strong>${letters[selectedIndex]}</strong>. ${item.explanation}
+          <span class="correct-blue">Respuesta correcta (${letters[item.correct]}): ${item.options[item.correct]}</span>
+        `;
+      }
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === questions[idx].correct) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / total) * 100);
+      const nota = ((correct / total) * 10).toFixed(1);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${total}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-wrong").textContent = `Fallos: ${wrong}`;
+      document.getElementById("stat-grade").textContent = `Nota provisional: ${nota} / 10`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const finalGradeEl = document.getElementById("final-grade");
+      const finalSummaryEl = document.getElementById("final-summary");
+      const finalMsgEl = document.getElementById("final-message");
+      finalGradeEl.textContent = `${nota} / 10`;
+
+      if (answered < total) {
+        finalSummaryEl.textContent = `Has respondido ${answered} de ${total} preguntas (${correct} aciertos y ${wrong} fallos). Completa las restantes para cerrar tu nota.`;
+        finalMsgEl.textContent = "Continúa respondiendo todas las preguntas para obtener la valoración final.";
+      } else {
+        const numericNota = parseFloat(nota);
+        finalSummaryEl.textContent = `Cuestionario completado: ${correct} aciertos y ${wrong} fallos de ${total} preguntas.`;
+        if (numericNota < 5) {
+          finalMsgEl.textContent = "Suspendido. Debes repasar el vídeo o documento antes de volver a realizar el cuestionario.";
+        } else if (numericNota < 6) {
+          finalMsgEl.textContent = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+        } else if (numericNota < 7) {
+          finalMsgEl.textContent = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+        } else if (numericNota < 9) {
+          finalMsgEl.textContent = "Notable. Demuestras un buen dominio de la materia.";
+        } else {
+          finalMsgEl.textContent = "Sobresaliente. Dominas por completo el vídeo o documento estudiado.";
+        }
+      }
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadResults() {
+      const total = questions.length;
+      const letters = ["A", "B", "C", "D"];
+      let answered = 0, correct = 0, wrong = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === questions[idx].correct) correct++;
+          else wrong++;
+        }
+      });
+
+      const nota = ((correct / total) * 10).toFixed(1);
+      let lines = [
+        "RESULTADOS - CUESTIONARIO TEMA 13: GRUPO DE LOS EXCAVADOS Y GRUPO DE LOS RIZARIOS",
+        "==================================================================================",
+        `Respondidas: ${answered} / ${total}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${wrong}`,
+        `Calificacion sobre 10: ${nota} / 10`,
+        ""
+      ];
+
+      questions.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        const status = ans === null ? "SIN RESPONDER" : (ans === item.correct ? "ACIERTO" : "FALLO");
+        const userStr = ans === null ? "-" : `${letters[ans]}) ${item.options[ans]}`;
+        const corrStr = `${letters[item.correct]}) ${item.options[item.correct]}`;
+        lines.push(`Pregunta ${idx + 1}: [${status}]`);
+        lines.push(`  Enunciado: ${item.q}`);
+        lines.push(`  Tu respuesta: ${userStr}`);
+        lines.push(`  Respuesta correcta: ${corrStr}`);
+        lines.push("");
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosTema13ExcavadosRizarios.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
