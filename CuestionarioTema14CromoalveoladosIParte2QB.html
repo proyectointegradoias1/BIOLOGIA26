@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario Tema 14: Cromoalveolados I (Parte 2 de 2)</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background-color: #f4f6f9; color: #222; margin: 0; padding: 20px; line-height: 1.5; }
+  .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+  h1 { text-align: center; color: #1a3a5c; margin-bottom: 5px; font-size: 1.8rem; }
+  .subtitle { text-align: center; color: #555; margin-bottom: 25px; font-size: 0.95rem; }
+  .status-bar { position: sticky; top: 0; z-index: 100; background: #1a3a5c; color: #fff; padding: 12px 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .status-bar span { font-weight: bold; font-size: 0.95rem; }
+  .question-card { border: 1px solid #e0e4e8; border-radius: 10px; padding: 20px; margin-bottom: 20px; background: #fafbfc; transition: border-color 0.2s; }
+  .question-title { font-weight: bold; font-size: 1.05rem; margin-bottom: 14px; color: #1a2a3a; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { text-align: left; padding: 12px 15px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.97rem; transition: all 0.2s; color: #222; }
+  .option-btn:hover:not(:disabled) { background: #eef4fa; border-color: #3b82f6; }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { background-color: #2e7d32 !important; color: #ffffff !important; border-color: #1b5e20 !important; font-weight: bold; }
+  .option-btn.wrong { background-color: #e65100 !important; color: #ffffff !important; border-color: #bf360c !important; font-weight: bold; }
+  .feedback { margin-top: 14px; padding: 12px 15px; border-radius: 8px; background: #fff3e0; border-left: 5px solid #e65100; font-size: 0.94rem; display: none; }
+  .feedback.ok { background: #e8f5e9; border-left-color: #2e7d32; color: #1b5e20; }
+  .correct-answer-blue { color: #1565c0; font-weight: bold; }
+  .final-box { margin-top: 35px; padding: 25px; border-radius: 12px; background: #eef4fa; border: 2px solid #1a3a5c; text-align: center; }
+  .final-score { font-size: 2rem; font-weight: bold; color: #1a3a5c; margin: 10px 0; }
+  .final-msg { font-size: 1.1rem; margin-bottom: 20px; font-weight: 500; }
+  .btn-action { background: #1a3a5c; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1rem; cursor: pointer; margin: 5px; font-weight: bold; }
+  .btn-action:hover { background: #26517e; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Tema 14: Grupo de los Cromoalveolados I</h1>
+  <div class="subtitle">Cuestionario Interactivo 2 de 2 (Preguntas 51 a 100) &bull; Botánica I</div>
+
+  <div class="status-bar">
+    <span id="progress-text">Respondidas: 0 / 50</span>
+    <span id="score-text">Aciertos: 0 | Fallos: 0</span>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="final-box" id="final-box">
+    <h2>Resultado Final del Cuestionario</h2>
+    <div class="final-score" id="final-grade">Nota: 0.0 / 10</div>
+    <p class="final-msg" id="final-message">Responde a todas las preguntas para obtener tu calificación final.</p>
+    <button class="btn-action" onclick="calcularNotaFinal()">Calcular / Actualizar Nota Final</button>
+    <button class="btn-action" onclick="reiniciarCuestionario()">Reiniciar Cuestionario</button>
+  </div>
+</div>
+
+<script>
+const preguntas = [
+  {
+    q: "51. ¿Qué pigmentos fotosintéticos presentan las criptofitas y dónde se localizan sus ficobiliproteínas?",
+    opts: ["A) Clorofilas a y b, con ficobiliproteínas en ficobilisomas externos", "B) Clorofila a y c, varios pigmentos accesorios y ficobiliproteínas situadas entre los tilacoides del cloroplasto (no en ficobilisomas)", "C) Únicamente clorofila a y peridinina en el citoplasma", "D) Ficocianina exclusivamente en vesículas corticales"],
+    ans: 1,
+    exp: "Las criptofitas presentan clorofila a y c, pigmentos accesorios y ficobiliproteínas situadas entre los tilacoides del cloroplasto, no en ficobilisomas."
+  },
+  {
+    q: "52. ¿Cuántos cloroplastos suelen tener las criptofitas y qué ocurre en géneros saprofíticos como Chilomonas?",
+    opts: ["A) Tienen decenas de cloroplastos y Chilomonas conserva todos activos", "B) La mayoría tiene un solo cloroplasto y en algunas falta (p. ej., Chilomonas es saprofítica y tiene un leucoplasto)", "C) Carecen por completo de plastos en toda la división", "D) Tienen cuatro cloroplastos unidos al núcleo"],
+    ans: 1,
+    exp: "La mayoría tiene un solo cloroplasto; en algunas falta, como en Chilomonas, que es saprofítica y posee un leucoplasto."
+  },
+  {
+    q: "53. ¿Cuál es el material de reserva de las criptofitas y dónde se encuentra exactamente?",
+    opts: ["A) Crisolaminarina en vacuolas posteriores", "B) Almidón extraplastidial, asociado con plastos y núcleo (en los pirenoides)", "C) Glucógeno en la matriz mitocondrial", "D) Aceites en el interior del nucleomorfo"],
+    ans: 1,
+    exp: "Utilizan almidón como material de reserva, siendo extraplastidial y asociado con los plastos y el núcleo (en los pirenoides)."
+  },
+  {
+    q: "54. ¿Por cuántas membranas está rodeado el cloroplasto de las criptofitas según los conceptos clave del Tema 14?",
+    opts: ["A) Dos membranas", "B) Tres membranas", "C) Cuatro membranas", "D) Una membrana"],
+    ans: 2,
+    exp: "En los conceptos clave del Tema 14 se destaca que el cloroplasto de las criptofitas posee cuatro membranas."
+  },
+  {
+    q: "55. En el diagrama ultraestructural de Cryptomonas, ¿qué estructura rodea tanto al cloroplasto bilobulado como al núcleo?",
+    opts: ["A) La teca de celulosa", "B) El retículo endoplasmático del cloroplasto (REC) que envuelve al núcleo", "C) Una capa de cocolitos de calcita", "D) Los alvéolos corticales"],
+    ans: 1,
+    exp: "El esquema de Cryptomonas señala el retículo endoplasmático del cloroplasto (REC) que envuelve al núcleo."
+  },
+  {
+    q: "56. ¿Cómo se denominan los orgánulos defensivos o eyectables presentes en Cryptomonas equivalentes a los tricocistes?",
+    opts: ["A) Haptonemas", "B) Eyectosomas (tricocistes)", "C) Cocolitos", "D) Cíngulos"],
+    ans: 1,
+    exp: "En el esquema de Cryptomonas aparecen rotulados junto al vestíbulo los eyectosomas (tricocistes)."
+  },
+  {
+    q: "57. ¿Cómo se denomina la invaginación anterior de donde emergen los dos flagelos en Cryptomonas?",
+    opts: ["A) Sulcus", "B) Vestíbulo", "C) Cíngulo", "D) Epicono"],
+    ans: 1,
+    exp: "En el diagrama de Cryptomonas se rotula como vestíbulo la depresión de la que parten los flagelos."
+  },
+  {
+    q: "58. ¿Qué tipo de ciclo biológico y reproducción sexual presentan las criptofitas como Cryptomonas?",
+    opts: ["A) Diplonte con meiosis gamética", "B) Haplonte, por hologamia, con meiosis zigótica", "C) Diplohaplonte con alternancia de generaciones isomorfas", "D) Carecen por completo de meiosis y singamia"],
+    ans: 1,
+    exp: "Los apuntes describen la reproducción sexual de Criptófitas como haplonte, por hologamia (rotulado 'halogamia' en la lámina), con meiosis zigótica."
+  },
+  {
+    q: "59. En la reproducción sexual de Cryptomonas, ¿cómo se produce la unión de las células haploides y qué zigoto originan?",
+    opts: ["A) Se fusionan por sus flagelos originando un zigoto aflagelado", "B) Las células haploides se unen introduciendo una su extremo apiculado en el surco de la otra, originando un zigoto tetraflagelado que a las pocas horas se divide meióticamente", "C) Liberan espermatozoides biflagelados que fecundan una ovocélula inmóvil", "D) Forman un quiste de resistencia que permanece un año en el sedimento"],
+    ans: 1,
+    exp: "Una célula haploide introduce su extremo apiculado en el surco de la otra, formando un zigoto tetraflagelado que a las pocas horas sufre meiosis."
+  },
+  {
+    q: "60. ¿Cómo se realiza la reproducción asexual en las criptofitas?",
+    opts: ["A) Por gemación múltiple", "B) Por bipartición", "C) Por fragmentación de talos filamentosos", "D) Por formación de cocolitos"],
+    ans: 1,
+    exp: "La reproducción asexual en Criptófitas se realiza por bipartición."
+  },
+  {
+    q: "61. ¿Cuáles son los tres géneros de criptofitas más estudiados como modelos de fotosíntesis compleja, endosimbiosis secundaria y pigmentación?",
+    opts: ["A) Ceratium, Noctiluca y Peridinium", "B) Cryptomonas, Rhodomonas y Guillardia", "C) Emiliania, Prymnesium y Phaeocystis", "D) Paramecium, Gregarina y Oodinium"],
+    ans: 1,
+    exp: "Los apuntes indican que las criptofitas más estudiadas son Cryptomonas, Rhodomonas y Guillardia."
+  },
+  {
+    q: "62. ¿Qué especie concreta de criptofita aparece ilustrada mostrando sus cuatro genomas (nuclear, mitocondrial, plastidial y nucleomorfo) y al microscopio electrónico?",
+    opts: ["A) Guillardia theta", "B) Pyrodinium bahamense", "C) Togula britannica", "D) Chrysochromulina parva"],
+    ans: 0,
+    exp: "Guillardia theta aparece tanto en el esquema de los cuatro genomas como en la micrografía electrónica de Cryptophyta."
+  },
+  {
+    q: "63. ¿Cuántas especies comprende aproximadamente la División Haptophyta y cuál es su hábitat principal?",
+    opts: ["A) Unas 4000 especies exclusivamente terrestres", "B) Unas 500 especies flageladas, coloniales y filamentosas, la mayoría formando parte del plancton marino (y otras parásitas)", "C) Unas 200 especies únicamente de agua dulce", "D) Unas 50 especies sésiles de aguas termales"],
+    ans: 1,
+    exp: "Haptophyta comprende unas 500 especies flageladas, coloniales y filamentosas, mayoritariamente del plancton marino (además de algunas parásitas)."
+  },
+  {
+    q: "64. ¿Qué género de haptófita se cita explícitamente como parásito en los apuntes?",
+    opts: ["A) Guillardia", "B) Prymnesium", "C) Discosphaera", "D) Pavlova"],
+    ans: 1,
+    exp: "En la presentación de Haptophyta se señala '(otras son parásitas - Prymnesium)'."
+  },
+  {
+    q: "65. ¿Cuál es la característica morfológica principal que define a la División Haptophyta?",
+    opts: ["A) La presencia de nucleomorfo", "B) La presencia del haptonema", "C) La presencia de alvéolos corticales", "D) La teca de celulosa con cíngulo"],
+    ans: 1,
+    exp: "Su característica principal es la presencia del haptonema."
+  },
+  {
+    q: "66. ¿Qué estructura y capacidad de movimiento posee el haptonema de las haptófitas según el esquema de Chrysochromulina?",
+    opts: ["A) Tiene estructura idéntica a un flagelo (9+2) y es rígido", "B) Tiene estructura diferente a la de los flagelos, presenta tres membranas concéntricas y puede encogerse y estirarse", "C) Está formado por placas de calcita articuladas", "D) Es una prolongación del retículo endoplasmático rugoso sin membranas"],
+    ans: 1,
+    exp: "El haptonema tiene una estructura diferente a la de los flagelos, presenta tres membranas concéntricas y puede encogerse y estirarse."
+  },
+  {
+    q: "67. ¿Qué funciones desempeña el haptonema en las haptófitas según los apuntes?",
+    opts: ["A) Exclusivamente propulsión rápida en línea recta", "B) Adhesión/sujeción al sustrato, percepción y captura de partículas o presas", "C) Intercambio de material genético durante la meiosis", "D) Almacenamiento de almidón"],
+    ans: 1,
+    exp: "Los apuntes indican que el haptonema está implicado en la adhesión/sujeción al sustrato, percepción y captura de partículas o presas."
+  },
+  {
+    q: "68. ¿Qué modos de nutrición pueden darse en las haptófitas?",
+    opts: ["A) Únicamente fotoautótrofos obligados", "B) La mayoría son fotoautótrofos, pero pueden darse modos de vida heterótrofos, saprófitos o fagótrofos", "C) Exclusivamente saprófitos", "D) Únicamente parásitos intracelulares"],
+    ans: 1,
+    exp: "Aunque la mayoría son fotoautótrofos, también existen modos de vida heterótrofos, saprófitos o fagótrofos."
+  },
+  {
+    q: "69. ¿Qué pigmentos fotosintéticos caracterizan a la División Haptophyta?",
+    opts: ["A) Clorofila a y b, y luteína", "B) Clorofila a y c, xantofilas (diadinoxantina, diatoxantina y fucoxantina) y beta-caroteno", "C) Clorofila a y ficobiliproteínas entre los tilacoides", "D) Bacterioclorofila y peridinina"],
+    ans: 1,
+    exp: "Las haptófitas presentan clorofila a y c, xantofilas (diadinoxantina, diatoxantina y fucoxantina) y beta-caroteno."
+  },
+  {
+    q: "70. ¿De qué proceso evolutivo procede el plasto de las haptófitas y cuántas membranas presenta?",
+    opts: ["A) Endosimbiosis primaria con dos membranas", "B) Endosimbiosis secundaria con un alga roja, presentando cuatro membranas", "C) Endosimbiosis secundaria con un alga verde y tres membranas", "D) Endosimbiosis terciaria con cinco membranas"],
+    ans: 1,
+    exp: "El plasto de las haptófitas procede de endosimbiosis secundaria con un alga roja y presenta 4 membranas."
+  },
+  {
+    q: "71. En la lámina ilustrada de diversidad de Haptophyta, ¿qué especie forma una colonia gelatinosa compuesta por numerosas células integradas en lóbulos susceptibles de separarse para reproducirse vegetativamente?",
+    opts: ["A) Pavlova lutheri", "B) Phaeocystis poucheti", "C) Acanthoica aculeata", "D) Discosphaera thompsoni"],
+    ans: 1,
+    exp: "Phaeocystis poucheti se describe como una colonia gelatinosa con lóbulos susceptibles de separarse y generar formas vegetativas de reproducción."
+  },
+  {
+    q: "72. En la secuencia numerada (1 a 8) de Chrysochromulina polylepis que aparece en los apuntes, ¿qué proceso se representa con el haptonema y una partícula azul?",
+    opts: ["A) La formación de cocolitos calcificados", "B) La captura y transporte de una partícula/presa a lo largo del haptonema hasta la célula", "C) La división mitótica del núcleo", "D) La expulsión de tricocistos"],
+    ans: 1,
+    exp: "La secuencia 1-8 de Chrysochromulina polylepis ilustra la captura y desplazamiento de partículas mediante el haptonema."
+  },
+  {
+    q: "73. ¿A qué otras fases celulares pasan con frecuencia las haptófitas además de los estados flagelados?",
+    opts: ["A) A fases miceliales pluricelulares con quitina", "B) A fases sésiles o ameboides", "C) A fases esporofíticas vasculares", "D) Nunca abandonan el estado flagelado"],
+    ans: 1,
+    exp: "Con frecuencia pasan de estados flagelados a fases sésiles o ameboides."
+  },
+  {
+    q: "74. ¿Qué sustancias de reserva acumulan las haptófitas?",
+    opts: ["A) Almidón extraplastidial exclusivamente", "B) Crisolaminarina, aceites y paramilo", "C) Celulosa y quitina", "D) Glucógeno y peridinina"],
+    ans: 1,
+    exp: "Como sustancia de reserva, las haptófitas acumulan crisolaminarina, aceites y paramilo."
+  },
+  {
+    q: "75. ¿De qué orgánulo celular proceden las escamas elipsoidales que cubren a muchas haptófitas antes de calcificarse?",
+    opts: ["A) De la mitocondria", "B) Del aparato de Golgi", "C) Del nucleomorfo", "D) Del pirenoide"],
+    ans: 1,
+    exp: "Están cubiertas por escamas elipsoidales procedentes del aparato de Golgi que posteriormente se calcifican."
+  },
+  {
+    q: "76. Además de escamas calcificadas, ¿de qué otra naturaleza pueden ser las escamas que cubren a haptófitas como Chrysochromulina?",
+    opts: ["A) Escamas de polisacáridos (orgánicas), dispuestas en varios estratos", "B) Escamas de sílice opalina", "C) Escamas de queratina", "D) Escamas de lignina"],
+    ans: 0,
+    exp: "En el esquema de Chrysochromulina se indica que están cubiertos por varios estratos de escamas orgánicas de polisacáridos."
+  },
+  {
+    q: "77. ¿Qué tipo de crestas presentan las mitocondrias de las haptófitas según la diapositiva anatómica de Chrysochromulina?",
+    opts: ["A) Crestas discoidales", "B) Crestas tubulares", "C) Crestas laminares planas", "D) Carecen de crestas mitocondriales"],
+    ans: 1,
+    exp: "La diapositiva especifica explícitamente: 'Las mitocondrias presentan crestas tubulares'."
+  },
+  {
+    q: "78. ¿Cómo son los flagelos de las haptófitas en cuanto a longitud y ornamentación según los apuntes?",
+    opts: ["A) Uniflageladas con flagelo liso", "B) Células biflageladas, isocontas o heterocontas, con o sin mastigonemas", "C) Tetraflageladas con mastigonemas en tres filas", "D) Con un solo flagelo transversal alojado en un cíngulo"],
+    ans: 1,
+    exp: "Son células biflageladas, isocontas o heterocontas (rotulado 'iso o heterocontas'), con o sin mastigonemas."
+  },
+  {
+    q: "79. ¿Qué son los cocolitofóridos dentro de la División Haptophyta?",
+    opts: ["A) Haptófitas parásitas de peces de agua dulce", "B) Haptófitas cuyas células están cubiertas de placas de celulosa sobre las que se deposita calcita (carbonato cálcico), formando cocolitos", "C) Dinofitas bioluminiscentes sin pared celular", "D) Criptofitas con dos nucleomorfos"],
+    ans: 1,
+    exp: "Los cocolitofóridos tienen células cubiertas de placas de celulosa sobre las que se deposita calcita (carbonato cálcico), formando una coraza de cocolitos."
+  },
+  {
+    q: "80. ¿Desde qué época geológica se conocen microfósiles de cocolitofóridos?",
+    opts: ["A) Desde el Precámbrico", "B) Desde el Jurásico", "C) Desde el Silúrico", "D) Desde el Holoceno"],
+    ans: 1,
+    exp: "Se conocen microfósiles desde el Jurásico, los cocolitofóridos cubiertos de placas de carbonato cálcico (cocolitos)."
+  },
+  {
+    q: "81. ¿Qué especie de cocolitofórido famosa por sus grandes floraciones (blooms) visibles desde satélite aparece citada tanto como Emiliania huxleyi como Gephyrocapsa huxleyi?",
+    opts: ["A) Syracosphaera nodosa", "B) Emiliania huxleyi / Gephyrocapsa huxleyi", "C) Calcidiscus leptoporus", "D) Discosphaera tubifera"],
+    ans: 1,
+    exp: "En los apuntes aparece Emiliania huxleyi (y su sinonimia Gephyrocapsa huxleyi) formando grandes blooms oceánicos captados por satélite."
+  },
+  {
+    q: "82. En la imagen de NASA Earth Observatory (agosto de 2025) incluida en los apuntes, ¿qué coloración dieron las floraciones de Gephyrocapsa huxleyi a las aguas árticas cerca de Bear Island (mar de Barents)?",
+    opts: ["A) Rojo intenso", "B) Azul turquesa y verde", "C) Marrón oscuro", "D) Violeta brillante"],
+    ans: 1,
+    exp: "El texto de la imagen de NASA Earth Observatory señala que pintaron los mares de azul turquesa y verde ('turquoise-blue and green')."
+  },
+  {
+    q: "83. ¿Qué otros tres géneros de cocolitofóridos aparecen fotografiados junto a Gephyrocapsa huxleyi en la lámina de cocolitos?",
+    opts: ["A) Cryptomonas, Rhodomonas y Chilomonas", "B) Syracosphaera nodosa, Calcidiscus leptoporus y Discosphaera tubifera", "C) Ceratium, Gonyaulax y Prorocentrum", "D) Paramecium, Gregarina y Oodinium"],
+    ans: 1,
+    exp: "En esa lámina figuran Syracosphaera nodosa, Calcidiscus leptoporus, Discosphaera tubifera y Gephyrocapsa huxleyi."
+  },
+  {
+    q: "84. ¿Qué géneros de haptófitas se destacan en la diapositiva que advierte que 'periódicamente producen floraciones algales marinas tóxicas'?",
+    opts: ["A) Guillardia, Cryptomonas y Rhodomonas", "B) Chrysochromulina (p. ej., C. leadbeateri), Phaeocystis y Prymnesium parvum", "C) Noctiluca, Ceratium y Togula", "D) Paramecium y Gregarina"],
+    ans: 1,
+    exp: "Esa diapositiva ilustra Chrysochromulina (incluida C. leadbeateri), Phaeocystis y Prymnesium parvum como productores periódicos de floraciones tóxicas."
+  },
+  {
+    q: "85. ¿Cómo se realiza habitualmente la reproducción asexual en las haptófitas?",
+    opts: ["A) Por bipartición o formación de zoósporas", "B) Por conjugación de macronúcleos", "C) Por ascósporas en cuerpos fructíferos", "D) Exclusivamente por fragmentación de raíces"],
+    ans: 0,
+    exp: "La reproducción asexual en Haptophytas ocurre generalmente por bipartición o formación de zoósporas."
+  },
+  {
+    q: "86. ¿Qué afirman los apuntes sobre la reproducción sexual y el ciclo vital de las haptófitas en general?",
+    opts: ["A) Que es siempre diplonte sin fases flageladas", "B) Que la reproducción sexual y su ciclo vital es prácticamente desconocido", "C) Que carecen de mitosis", "D) Que solo ocurre en aguas dulces continentales"],
+    ans: 1,
+    exp: "La diapositiva de reproducción en Haptophytas indica textualmente: 'La reproducción sexual y su ciclo vital es prácticamente desconocido'."
+  },
+  {
+    q: "87. En el esquema del ciclo vital de Coccolithus pelagicus que ilustra los apuntes, ¿cómo se denomina la fase haploide (n) biflagelada que alterna con la fase diploide (2n) cubierta de cocolitos?",
+    opts: ["A) Fase dinocarión", "B) Fase Crystallolithus (Crystallolithus phase)", "C) Fase leucoplasto", "D) Fase quiste de resistencia"],
+    ans: 1,
+    exp: "En el diagrama (d) de Coccolithus pelagicus (2n), tras la meiosis se pasa a la fase haploide 'Crystallolithus phase' (n)."
+  },
+  {
+    q: "88. En el esquema del ciclo vital de Phaeocystis que acompaña a la diapositiva de reproducción de Haptophytas, ¿qué ploidía tiene la colonia de Phaeocystis?",
+    opts: ["A) Haploide (n)", "B) Diploide (2n)", "C) Triploide (3n)", "D) Tetraploide (4n)"],
+    ans: 1,
+    exp: "En el esquema (a) de Phaeocystis, tanto la colonia joven como la colonia madura y las células de la colonia están rotuladas como 2n."
+  },
+  {
+    q: "89. En el árbol filogenético final de los Eucariotas (Keeling et al., 2009) con las anotaciones rojas de la última diapositiva del tema, ¿qué tres grandes grupos integran el 'Grupo SAR'?",
+    opts: ["A) Opisthokonts, Amoebozoa y Excavates", "B) Rhizaria, Alveolates y Stramenopiles", "C) Archaeplastida, Hacrobia y Fungi", "D) Cryptophyta, Haptophyta y Glaucophyta"],
+    ans: 1,
+    exp: "En el esquema final, la llave del Grupo SAR engloba Rhizaria (S/R), Alveolates (A) y Stramenopiles (S)."
+  },
+  {
+    q: "90. En ese mismo árbol filogenético final, ¿qué agrupaciones quedan englobadas dentro del recuadro rojo de los 'Cromistas'?",
+    opts: ["A) Solo Alveolates y Stramenopiles", "B) El Grupo SAR (Rhizaria, Alveolates, Stramenopiles) junto con Hacrobia", "C) Exclusivamente Green plants y Rhodophyta", "D) Únicamente Excavates y Amoebozoa"],
+    ans: 1,
+    exp: "El recuadro rojo rotulado 'Cromistas' incluye tanto al Grupo SAR (Rhizaria, Alveolates, Stramenopiles) como a Hacrobia."
+  },
+  {
+    q: "91. En la estructura celular de un dinoflagelado (esquema de Taylor, 1980), ¿qué son las púsulas (pusules) y con qué sistema se relacionan?",
+    opts: ["A) Orgánulos fotosintéticos con peridinina", "B) Estructuras asociadas al vacuoma celular ('part of the cell vacuome')", "C) Placas externas de celulosa", "D) Filamentos proteicos defensivos"],
+    ans: 1,
+    exp: "En el esquema de Taylor (1980), las púsulas ('pusules') aparecen señaladas como parte del vacuoma celular ('part of the cell vacuome')."
+  },
+  {
+    q: "92. ¿Qué estructura se encuentra asociada al cloroplasto con peridinina en el diagrama celular de Dinophyta?",
+    opts: ["A) Un pirenoide ('peridinin dino-chloroplast with pyrenoid')", "B) Un nucleomorfo con genoma propio", "C) Una pared de sílice", "D) Un haptonema retráctil"],
+    ans: 0,
+    exp: "El rótulo del esquema celular indica literalmente 'peridinin dino-chloroplast with pyrenoid'."
+  },
+  {
+    q: "93. En la anatomía externa de Pyrodinium bahamense, ¿cómo se llaman las líneas de unión entre las placas de celulosa de la teca?",
+    opts: ["A) Mastigonemas", "B) Suturas (sutures)", "C) Cocolitos", "D) Eyectosomas"],
+    ans: 1,
+    exp: "En la fotografía rotulada de Pyrodinium bahamense, las líneas de unión entre las placas de celulosa se denominan suturas ('Sutures')."
+  },
+  {
+    q: "94. ¿Qué estructura tubular o surco longitudinal aloja al flagelo longitudinal en los dinoflagelados?",
+    opts: ["A) El cíngulo (cingulum)", "B) El surco o sulcus", "C) El vestíbulo", "D) El periplasto"],
+    ans: 1,
+    exp: "El flagelo transversal va en el cíngulo y el flagelo longitudinal discurre por el surco o sulcus."
+  },
+  {
+    q: "95. En la lámina de diversidad de Dinophyta, ¿qué género presenta dos flagelos visibles pero carece de teca y tiene un aspecto fusiforme o piriforme sin cuernos?",
+    opts: ["A) Ceratium tripos", "B) 'Gymnodinium' sp.", "C) Pyrodinium bahamense", "D) Gonyaulax"],
+    ans: 1,
+    exp: "'Gymnodinium' sp. aparece descrito sin teca y con dos flagelos en cíngulo y sulcus."
+  },
+  {
+    q: "96. ¿Qué característica especial de nutrición se menciona en algunas especies de Dinophysis tripos además de producir mareas rojas y toxinas DSP?",
+    opts: ["A) Quimiosíntesis bacteriana", "B) Cleptoplastia (retención de plastos de sus presas)", "C) Saprofitismo exclusivo sobre madera", "D) Fijación de nitrógeno atmosférico"],
+    ans: 1,
+    exp: "En Dinophysis tripos se indica explícitamente que algunas especies presentan cleptoplastia."
+  },
+  {
+    q: "97. En el ciclo de Alexandrium (esquema en inglés del ciclo reproductor de Dinofitas), ¿qué condiciones estimulan la germinación de los quistes de resistencia (resting cysts) del fondo oceánico?",
+    opts: ["A) Oscuridad total y temperaturas bajo cero", "B) Temperaturas más cálidas, aumento de la luz y presencia de oxígeno en ciertas épocas del año", "C) La ausencia total de oxígeno en sedimentos profundos", "D) El contacto con corales del género Symbiodinium"],
+    ans: 1,
+    exp: "El texto del ciclo señala que los quistes germinan en ciertas épocas con temperaturas más cálidas, mayor luz y presencia de oxígeno."
+  },
+  {
+    q: "98. En el esquema de teoría endosimbiótica para el origen de orgánulos (Current Opinion in Microbiology, 2014) mostrado en los apuntes, ¿de qué linaje primario derivan los plastos de Haptophytes, Cryptophytes, Stramenopiles y Dinoflagellates?",
+    opts: ["A) Chloroplastida (algas verdes)", "B) Rhodophytes (algas rojas)", "C) Glaucophytes", "D) Euglenophytes"],
+    ans: 1,
+    exp: "En el diagrama de 2014, la línea roja que parte de Rhodophytes (tras la endosimbiosis secundaria señalada con el número 3) da origen a Cryptophytes, Haptophytes, Stramenopiles, Dinoflagellates, Perkinsids, Chromerids y Apicomplexans."
+  },
+  {
+    q: "99. Según el mismo esquema de Current Opinion in Microbiology (2014), ¿qué dos grupos adquieren sus plastos verdes de forma independiente (eventos 1 y 2) a partir de Chloroplastida y NO pertenecen a los cromalveolados?",
+    opts: ["A) Apicomplexans y Ciliates", "B) Chlorarachniophytes y Euglenophytes", "C) Haptophytes y Cryptophytes", "D) Perkinsids y Chromerids"],
+    ans: 1,
+    exp: "En la parte izquierda del diagrama, Chlorarachniophytes (1) y Euglenophytes (2) adquieren sus plastos verdes de forma independiente a partir de Chloroplastida."
+  },
+  {
+    q: "100. ¿Qué autor y año firman la obra 'Algas' en Botánica (2ª Edición, coord. J. Izco) citada en la bibliografía final del Tema 14?",
+    opts: ["A) Vargas y Zardoya (2012)", "B) Gallardo T. (2004)", "C) Graham y Wilcox (2000)", "D) Talavera S. (2002)"],
+    ans: 1,
+    exp: "En la bibliografía del Tema 14 figura: 'Gallardo T. 2004. Algas en Botánica (2ª Edición) Izco, J. (Coord.) McGraw-Hill – Interamericana de España. Madrid'."
+  }
+];
+
+let respondidas = new Array(preguntas.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  preguntas.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    const title = document.createElement("div");
+    title.className = "question-title";
+    title.textContent = item.q;
+    card.appendChild(title);
+
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "options";
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = optText;
+      btn.id = `q${idx}_opt${oIdx}`;
+      btn.onclick = () => seleccionarOpcion(idx, oIdx);
+      optsDiv.appendChild(btn);
+    });
+    card.appendChild(optsDiv);
+
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = `fb_${idx}`;
+    card.appendChild(fb);
+
+    container.appendChild(card);
+  });
+}
+
+function seleccionarOpcion(qIdx, oIdx) {
+  if (respondidas[qIdx] !== null) return;
+  const item = preguntas[qIdx];
+  const esCorrecta = (oIdx === item.ans);
+  respondidas[qIdx] = esCorrecta;
+
+  for (let i = 0; i < item.opts.length; i++) {
+    const btn = document.getElementById(`q${qIdx}_opt${i}`);
+    btn.disabled = true;
+    if (i === oIdx) {
+      btn.classList.add(esCorrecta ? "correct" : "wrong");
+    }
+  }
+
+  const fb = document.getElementById(`fb_${qIdx}`);
+  fb.style.display = "block";
+  if (esCorrecta) {
+    fb.classList.add("ok");
+    fb.innerHTML = `<strong>¡Correcto!</strong> ${item.exp}`;
+  } else {
+    fb.innerHTML = `<strong>Incorrecto.</strong> ${item.exp}<br>Respuesta correcta: <span class="correct-answer-blue">${item.opts[item.ans]}</span>`;
+  }
+
+  actualizarMarcador();
+}
+
+function actualizarMarcador() {
+  const totalResp = respondidas.filter(r => r !== null).length;
+  const aciertos = respondidas.filter(r => r === true).length;
+  const fallos = respondidas.filter(r => r === false).length;
+  document.getElementById("progress-text").textContent = `Respondidas: ${totalResp} / ${preguntas.length}`;
+  document.getElementById("score-text").textContent = `Aciertos: ${aciertos} | Fallos: ${fallos}`;
+  if (totalResp === preguntas.length) {
+    calcularNotaFinal();
+  }
+}
+
+function calcularNotaFinal() {
+  const aciertos = respondidas.filter(r => r === true).length;
+  const porcentaje = (aciertos / preguntas.length) * 100;
+  const nota = ((aciertos / preguntas.length) * 10).toFixed(1);
+  document.getElementById("final-grade").textContent = `Nota: ${nota} / 10 (${porcentaje.toFixed(0)} %)`;
+
+  let mensaje = "";
+  if (porcentaje < 50) {
+    mensaje = "SUSPENDIDO. No has alcanzado el 50 % de aciertos. Debes repasar el documento del Tema 14 antes de volver a intentarlo.";
+  } else if (porcentaje < 60) {
+    mensaje = "APROBADO (Suficiente). Has superado el mínimo exigido, pero conviene repasar los conceptos fallados.";
+  } else if (porcentaje < 70) {
+    mensaje = "BIEN. Tienes una base aceptable del Tema 14, aunque puedes afianzar mejor los detalles.";
+  } else if (porcentaje < 90) {
+    mensaje = "NOTABLE. Demuestras un buen dominio de los Cromoalveolados I.";
+  } else {
+    mensaje = "SOBRESALIENTE. Dominas por completo el contenido del Tema 14.";
+  }
+  document.getElementById("final-message").textContent = mensaje;
+}
+
+function reiniciarCuestionario() {
+  respondidas = new Array(preguntas.length).fill(null);
+  document.getElementById("progress-text").textContent = `Respondidas: 0 / ${preguntas.length}`;
+  document.getElementById("score-text").textContent = `Aciertos: 0 | Fallos: 0`;
+  document.getElementById("final-grade").textContent = `Nota: 0.0 / 10`;
+  document.getElementById("final-message").textContent = "Responde a todas las preguntas para obtener tu calificación final.";
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
