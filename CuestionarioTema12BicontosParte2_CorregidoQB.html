@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Tema 12: Introducción al linaje de los Bicontos (Parte 2 de 2)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .header-inner { max-width: 920px; margin: 0 auto; }
+    header h1 { margin: 0 0 6px 0; font-size: 1.25rem; }
+    .subtitle { margin: 0 0 12px 0; font-size: 0.9rem; opacity: 0.9; }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    main { max-width: 920px; margin: 24px auto 48px auto; padding: 0 16px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
+    button.action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button.action-btn.secondary { background: #486581; }
+    button.action-btn:hover { opacity: 0.9; }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(16, 42, 67, 0.05);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .q-text { font-size: 1.05rem; font-weight: 600; margin: 8px 0 16px 0; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.97rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fbfd; }
+    .option-btn:disabled { cursor: default; }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .option-btn.correct-selected { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .option-btn.correct-selected .opt-letter { background: #ffffff; color: var(--green); }
+    .option-btn.wrong-selected { background: var(--orange); border-color: var(--orange); color: #ffffff; }
+    .option-btn.wrong-selected .opt-letter { background: #ffffff; color: var(--orange); }
+    .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.95rem; display: none; }
+    .feedback.visible { display: block; }
+    .feedback.ok { background: var(--green-bg); border-left: 5px solid var(--green); color: #1b5e20; }
+    .feedback.err { background: var(--blue-bg); border-left: 5px solid var(--orange); color: var(--text); }
+    .correct-blue { color: var(--blue); font-weight: 700; display: block; margin-top: 6px; }
+    .final-panel {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(16, 42, 67, 0.08);
+    }
+    .final-panel h2 { margin-top: 0; color: var(--primary); }
+    .grade-box { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
+    .grade-msg {
+      font-size: 1.08rem;
+      font-weight: 600;
+      max-width: 680px;
+      margin: 12px auto 20px auto;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--primary-light);
+    }
+    .final-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Tema 12: Introducción al linaje de los Bicontos (Cuestionario 2 de 2)</h1>
+      <p class="subtitle">Botánica I · Unidad temática VII · Preguntas 51 a 100 (basadas estrictamente en los apuntes)</p>
+      <div class="stats-bar">
+        <div class="badges">
+          <span class="badge" id="stat-answered">Respondidas: 0 / 50</span>
+          <span class="badge" id="stat-correct">Aciertos: 0</span>
+          <span class="badge" id="stat-wrong">Fallos: 0</span>
+          <span class="badge" id="stat-grade">Nota provisional: 0.0 / 10</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <button class="action-btn secondary" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      <button class="action-btn" onclick="downloadResults()">Descargar resultados (.txt)</button>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <section class="final-panel" id="final-panel">
+      <h2>Resultado Final — Parte 2 (Preguntas 51 a 100)</h2>
+      <p id="final-summary">Responde a las 50 preguntas para completar tu evaluación sobre 10.</p>
+      <div class="grade-box" id="final-grade">0.0 / 10</div>
+      <div class="grade-msg" id="final-message">Aún no has completado todas las preguntas del cuestionario.</div>
+      <div class="final-actions">
+        <button class="action-btn secondary" onclick="resetQuiz()">Volver a empezar</button>
+        <button class="action-btn" onclick="downloadResults()">Descargar resultados</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "Según los esquemas de zonación litoral de los apuntes, ¿qué liquen negro caracteriza al piso supralitoral en la costa atlántica europea?",
+        options: [
+          "Verrucaria symbalana",
+          "Lichina pygmea",
+          "Verrucaria maura",
+          "Pelvetia canaliculata"
+        ],
+        correct: 2,
+        explanation: "En la costa atlántica europea el piso supralitoral está marcado por Verrucaria maura (mientras que en la costa mediterránea aparece Verrucaria symbalana)."
+      },
+      {
+        q: "En el esquema de zonación de la costa atlántica europea, ¿qué grupo de especies se sitúa en el piso eulitoral superior?",
+        options: [
+          "Pelvetia canaliculata, Lichina pygmea, Porphyra purpurea y Fucus spiralis",
+          "Laminaria ochroleuca, Laminaria hyperborea y Dilsea carnosa",
+          "Halimeda tuna, Codium vermilara y Padina pavonica",
+          "Corallina elongata, Laurencia obtusa y Cystoseira mediterranea"
+        ],
+        correct: 0,
+        explanation: "El eulitoral superior atlántico comprende Pelvetia canaliculata, Lichina pygmea, Porphyra purpurea y Fucus spiralis."
+      },
+      {
+        q: "¿Qué especie de alga verde aparece indicada en el piso eulitoral medio del esquema de la costa atlántica europea?",
+        options: [
+          "Codium vermilara",
+          "Halimeda tuna",
+          "Enteromorpha prolifera",
+          "Chlorella vulgaris"
+        ],
+        correct: 2,
+        explanation: "En el eulitoral medio de la costa atlántica europea figura Enteromorpha prolifera."
+      },
+      {
+        q: "En la zonación de la costa atlántica europea, ¿qué tres algas pardas caracterizan al piso eulitoral inferior?",
+        options: [
+          "Padina pavonica, Dictyota dichotoma y Cystoseira mediterranea",
+          "Fucus vesiculosus, Fucus serratus y Himanthalia elongata",
+          "Pelvetia canaliculata, Fucus spiralis y Mesospora macrocarpa",
+          "Laminaria rodriguezii, Nemoderma tingitanum y Vaucheria compacta"
+        ],
+        correct: 1,
+        explanation: "El eulitoral inferior atlántico está ocupado por Fucus vesiculosus, Fucus serratus y Himanthalia elongata."
+      },
+      {
+        q: "En el esquema de zonación de la costa atlántica europea, además de Laminaria ochroleuca y L. hyperborea, ¿qué dos algas rojas se citan en el piso infralitoral?",
+        options: [
+          "Porphyra leucosticta y Rissoella verruculosa",
+          "Nemalion helminthoides y Lithophyllum lichenoides",
+          "Corallina elongata y Laurencia obtusa",
+          "Dilsea carnosa y Rhodymenia pseudopalmata"
+        ],
+        correct: 3,
+        explanation: "En el infralitoral atlántico acompañan a las laminarias las dos algas rojas Dilsea carnosa y Rhodymenia pseudopalmata."
+      },
+      {
+        q: "En la zonación altitudinal de la costa mediterránea, ¿qué especies se indican en el piso eulitoral?",
+        options: [
+          "Chthamalus stellatus, Mesospora macrocarpa, Porphyra leucosticta, Rissoella verruculosa, Nemalion helminthoides y Lithophyllum lichenoides",
+          "Pelvetia canaliculata, Fucus vesiculosus, Fucus serratus y Himanthalia elongata",
+          "Laminaria ochroleuca, Laminaria hyperborea y Dilsea carnosa",
+          "Enteromorpha prolifera, Verrucaria maura y Lichina pygmea"
+        ],
+        correct: 0,
+        explanation: "El piso eulitoral mediterráneo reúne Chthamalus stellatus, Mesospora macrocarpa, Porphyra leucosticta, Rissoella verruculosa, Nemalion helminthoides y Lithophyllum lichenoides."
+      },
+      {
+        q: "Según la tabla de principales características químicas de las divisiones de algas, ¿qué pigmentos caracterizan exclusivamente a las Cianofitas?",
+        options: [
+          "Clorofila a y b junto con fucoxantina",
+          "Clorofila a y c junto con peridinina",
+          "Clorofila a, ficocianina, ficoeritrina y β-caroteno",
+          "Clorofila a, c1 y c2 sin pigmentos accesorios"
+        ],
+        correct: 2,
+        explanation: "Las Cianofitas poseen clorofila a y como pigmentos accesorios ficocianina, ficoeritrina y β-caroteno."
+      },
+      {
+        q: "¿Cuáles son las sustancias de reserva características de las Cianofitas según la tabla química de los apuntes?",
+        options: [
+          "Paramilo y crisolaminarina",
+          "Almidón de cianofíceas y gránulos de cianoficina",
+          "Almidón de florídeas y manitol",
+          "Laminarina y aceites poliinsaturados"
+        ],
+        correct: 1,
+        explanation: "En la tabla de características químicas, las Cianofitas almacenan almidón de cianofíceas y gránulos de cianoficina."
+      },
+      {
+        q: "¿De qué está compuesta la pared celular de las Cianofitas según la tabla de características químicas del Tema 12?",
+        options: [
+          "De sílice y ácido algínico",
+          "De celulosa y carbonato cálcico",
+          "De agar y carragenina",
+          "De peptidoglucanos"
+        ],
+        correct: 3,
+        explanation: "Al ser procariotas, las Cianofitas presentan pared celular de peptidoglucanos."
+      },
+      {
+        q: "Según la tabla de principales características químicas, ¿qué división conserva las ficobilinas (ficocianina y ficoeritrina) junto con clorofila a y β-caroteno, almacenando almidón y poseyendo pared de celulosa?",
+        options: [
+          "Glaucofitas",
+          "Euglenofitas",
+          "Cloraracniofitas",
+          "Haptofitas"
+        ],
+        correct: 0,
+        explanation: "Las Glaucofitas presentan clorofila a, ficocianina, ficoeritrina y β-caroteno, sustancia de reserva almidón y pared de celulosa."
+      },
+      {
+        q: "En la tabla de características químicas de las algas, ¿qué dos divisiones comparten la combinación de clorofilas a y b?",
+        options: [
+          "Dinofitas y Criptofitas",
+          "Ocrofitas y Haptofitas",
+          "Cloraracniofitas y Euglenofitas (además de Clorofitas)",
+          "Rodofitas y Glaucofitas"
+        ],
+        correct: 2,
+        explanation: "Cloraracniofitas, Euglenofitas y Clorofitas son las tres divisiones de la tabla que poseen clorofila a y clorofila b."
+      },
+      {
+        q: "¿Qué característica presenta la pared celular de las Cloraracniofitas según la tabla química de los apuntes?",
+        options: [
+          "Está formada por placas de celulosa",
+          "Carecen de pared celular",
+          "Está impregnada de sílice",
+          "Contiene peptidoglucanos y ácido algínico"
+        ],
+        correct: 1,
+        explanation: "La tabla indica explícitamente que las Cloraracniofitas carecen de pared celular."
+      },
+      {
+        q: "¿Cuál es la sustancia de reserva típica de las Euglenofitas según la tabla de características químicas?",
+        options: [
+          "Almidón de florídeas",
+          "Almidón de cianofíceas",
+          "Crisolaminarina",
+          "Paramilo"
+        ],
+        correct: 3,
+        explanation: "Las Euglenofitas almacenan paramilo como sustancia de reserva."
+      },
+      {
+        q: "¿Qué tipo de cubierta o pared celular indica la tabla química para las Euglenofitas?",
+        options: [
+          "Proteína (película proteica)",
+          "Escamas de celulosa y CaCO₃",
+          "Ácido algínico y fucoidina",
+          "Galactanos sulfatados"
+        ],
+        correct: 0,
+        explanation: "En la columna de pared celular de la tabla, para las Euglenofitas se indica «proteína»."
+      },
+      {
+        q: "Según la tabla de características químicas, ¿qué pigmento accesorio es exclusivo y diagnóstico de las Dinofitas?",
+        options: [
+          "Fucoxantina",
+          "Ficoeritrina",
+          "Peridinina",
+          "Ficocianina"
+        ],
+        correct: 2,
+        explanation: "Las Dinofitas presentan clorofilas a y c2, β-caroteno y el pigmento accesorio característico peridinina."
+      },
+      {
+        q: "¿Qué sustancias de reserva y qué composición de pared celular asigna la tabla química a las Dinofitas?",
+        options: [
+          "Reserva de paramilo; carecen de pared celular",
+          "Reserva de almidón y aceites; pared de celulosa",
+          "Reserva de crisolaminarina; pared de sílice",
+          "Reserva de gránulos de cianoficina; pared de peptidoglucanos"
+        ],
+        correct: 1,
+        explanation: "Las Dinofitas almacenan almidón y aceites como reserva y presentan pared de celulosa."
+      },
+      {
+        q: "En la tabla de características químicas, ¿qué combinación singular de pigmentos presentan las Criptofitas?",
+        options: [
+          "Clorofila a y b con paramilo",
+          "Clorofila a únicamente con gránulos de cianoficina",
+          "Clorofila a y c1 con ácido algínico",
+          "Clorofila a y c2 junto con ficocianina, ficoeritrina y β-caroteno"
+        ],
+        correct: 3,
+        explanation: "Las Criptofitas combinan clorofila a y c2 con ficobilinas (ficocianina y ficoeritrina) y β-caroteno."
+      },
+      {
+        q: "¿Cuál es la sustancia de reserva de las Criptofitas y qué presenta su pared celular según la tabla de los apuntes?",
+        options: [
+          "Almidón; pared de proteína (periplasto proteico)",
+          "Paramilo; pared de sílice",
+          "Almidón de florídeas; pared de CaCO₃",
+          "Crisolaminarina; pared de peptidoglucanos"
+        ],
+        correct: 0,
+        explanation: "Las Criptofitas tienen como reserva almidón y como pared celular proteína."
+      },
+      {
+        q: "¿Qué pigmentos, sustancia de reserva y pared celular caracterizan a las Haptofitas según la tabla química?",
+        options: [
+          "Clorofila a y b; almidón; pared de quitina",
+          "Clorofila a; almidón de florídeas; galactanos y pectina",
+          "Clorofila a, c1 y c2, fucoxantina y β-caroteno; crisolaminarina; escamas de celulosa y CaCO₃",
+          "Clorofila a y c2, peridinina; aceites; pared de celulosa"
+        ],
+        correct: 2,
+        explanation: "Las Haptofitas poseen clorofilas a, c1 y c2, fucoxantina y β-caroteno; reserva de crisolaminarina; y pared de escamas de celulosa y CaCO₃."
+      },
+      {
+        q: "Según la tabla de características químicas, ¿qué sustancias de reserva y componentes de pared celular aparecen en las Ocrofitas?",
+        options: [
+          "Almidón; peptidoglucanos",
+          "Crisolaminarina y manitol; celulosa, ácido algínico y sílice",
+          "Paramilo; proteína",
+          "Almidón de florídeas; galactanos"
+        ],
+        correct: 1,
+        explanation: "Las Ocrofitas presentan clorofilas a, c1 y c2, fucoxantina y β-caroteno; reserva de crisolaminarina y manitol; y pared de celulosa, ácido algínico y sílice."
+      },
+      {
+        q: "¿Qué pigmentos, sustancia de reserva y componentes de pared celular caracterizan a las Rodofitas según la tabla de los apuntes?",
+        options: [
+          "Clorofila a y b; almidón; celulosa",
+          "Clorofila a y c2; crisolaminarina; sílice",
+          "Clorofila a y b; paramilo; carecen de pared",
+          "Clorofila a, ficoeritrina, ficocianina y β-caroteno; almidón de florídeas; celulosa, galactanos, pectina y CaCO₃"
+        ],
+        correct: 3,
+        explanation: "Las Rodofitas poseen clorofila a, ficoeritrina, ficocianina y β-caroteno; almacenan almidón de florídeas; y su pared contiene celulosa, galactanos, pectina y CaCO₃."
+      },
+      {
+        q: "Según la tabla de principales características químicas, ¿qué rasgos definen a las Clorofitas?",
+        options: [
+          "Clorofila a y b, β-caroteno y xantofilas; sustancia de reserva almidón; pared de celulosa y CaCO₃",
+          "Clorofila a y c1; reserva de crisolaminarina; pared de ácido algínico",
+          "Clorofila a y ficocianina; reserva de paramilo; pared de peptidoglucanos",
+          "Clorofila a y peridinina; reserva de glucógeno; carecen de pared"
+        ],
+        correct: 0,
+        explanation: "Las Clorofitas tienen clorofila a y b, β-caroteno y xantofilas; almacenan almidón; y presentan pared de celulosa y CaCO₃."
+      },
+      {
+        q: "De acuerdo con la tabla química del tema, ¿qué pigmento carotenoide está presente de forma generalizada en todas las divisiones de algas?",
+        options: [
+          "Peridinina",
+          "Fucoxantina",
+          "β-caroteno",
+          "Ficoeritrina"
+        ],
+        correct: 2,
+        explanation: "En todas las divisiones recogidas en la tabla química aparece el β-caroteno (junto con la clorofila a)."
+      },
+      {
+        q: "Según el espectro de absorción de pigmentos fotosintéticos (diapositiva 18), ¿qué pigmentos se indican para las Dinofíceas?",
+        options: [
+          "Clorofila a, clorofila b y carotenoide",
+          "Clorofila a, clorofila c, β-caroteno y peridinina",
+          "Clorofila a, ficocianina y ficoeritrina",
+          "Clorofila a, clorofila c y fucoxantina"
+        ],
+        correct: 1,
+        explanation: "En la diapositiva de espectros de absorción se detallan para Dinofíceas: clorofila a, clorofila c, β-caroteno y peridinina."
+      },
+      {
+        q: "En los espectros de absorción de pigmentos de los apuntes, ¿qué pigmentos aparecen listados para las Feofíceas?",
+        options: [
+          "Clorofila a, clorofila b y carotenoide",
+          "Clorofila a, ficocianina y ficoeritrina",
+          "Clorofila a, clorofila c, β-caroteno y peridinina",
+          "Clorofila a, clorofila c y fucoxantina"
+        ],
+        correct: 3,
+        explanation: "Para las Feofíceas se indican clorofila a, clorofila c y fucoxantina."
+      },
+      {
+        q: "En el esquema evolutivo de Cavalier-Smith (1999) / Talavera (2002) incluido en los apuntes, ¿a partir de qué organismo procariota fotosintético se originan por endosimbiosis primaria los cloroplastos de Glaucophyta, Rhodophyta y Chlorophyta?",
+        options: [
+          "Una cianófita",
+          "Una arquea halófila",
+          "Una proteobacteria púrpura",
+          "Un dinoflagelado heterótrofo"
+        ],
+        correct: 0,
+        explanation: "En el esquema de Cavalier-Smith / Talavera, una cianófita (procariota fotosintético) es englobada por endosimbiosis primaria dando lugar a Glaucophyta, Rhodophyta y Chlorophyta."
+      },
+      {
+        q: "Según el esquema de Cavalier-Smith (1999) / Talavera (2002), ¿qué dos grupos adquieren sus plastidios mediante endosimbiosis secundaria a partir de un alga verde?",
+        options: [
+          "Cromistas y Alveolata",
+          "Rhodophyta y Glaucophyta",
+          "Euglenozoa y Cercozoa (Cloraracniofitas)",
+          "Opisthokonta y Amoebozoa"
+        ],
+        correct: 2,
+        explanation: "El esquema muestra que un alga verde participa en eventos de endosimbiosis secundaria independientes que originan los plastidios de Euglenozoa y Cercozoa."
+      },
+      {
+        q: "Según el mismo esquema de Cavalier-Smith (1999) / Talavera (2002), ¿qué dos grandes linajes adquieren sus cloroplastos mediante endosimbiosis secundaria a partir de un alga roja?",
+        options: [
+          "Euglenozoa y Cercozoa",
+          "Cromistas (Cryptophyta, Haptophyta, Heterokonta) y Alveolata (Dinoflagellata)",
+          "Chlorophyta y Briofitas",
+          "Cianofitas y Glaucophyta"
+        ],
+        correct: 1,
+        explanation: "En el diagrama evolutivo, un alga roja es incorporada por endosimbiosis secundaria dando lugar a los plastidios de Cromistas y Alveolata."
+      },
+      {
+        q: "En el esquema de endosimbiosis primaria, secundaria y terciaria (Current Opinion in Microbiology, 2014) de las diapositivas 27-29, ¿cuántas membranas rodean al plastidio resultante de la endosimbiosis primaria (Archaeplastida)?",
+        options: [
+          "Una membrana",
+          "Cuatro membranas",
+          "Cinco membranas",
+          "Dos membranas"
+        ],
+        correct: 3,
+        explanation: "El diagrama muestra que la endosimbiosis primaria de una cianobacteria origina el plastidio de Archaeplastida rodeado por 2 membranas."
+      },
+      {
+        q: "Según el mismo diagrama (Current Opinion in Microbiology, 2014), ¿cuántas membranas rodean típicamente a los plastidios secundarios de Euglenophyta y Dinophyta?",
+        options: [
+          "Tres membranas",
+          "Dos membranas",
+          "Una membrana",
+          "Seis membranas"
+        ],
+        correct: 0,
+        explanation: "En el esquema de membranas plastidiales, Euglenophyta (derivada de alga verde) y Dinophyta (derivada de alga roja) presentan plastidios rodeados por 3 membranas."
+      },
+      {
+        q: "¿Cuántas membranas rodean a los plastidios secundarios de Chlorarachniophyta, Ochrophyta, Haptophyta y Cryptophyta según el esquema de los apuntes?",
+        options: [
+          "Dos membranas",
+          "Tres membranas",
+          "Cuatro membranas",
+          "Una membrana"
+        ],
+        correct: 2,
+        explanation: "El esquema indica 4 membranas para los plastidios secundarios de Chlorarachniophyta (línea verde) y Ochrophyta, Haptophyta y Cryptophyta (línea roja)."
+      },
+      {
+        q: "Según el diagrama de endosimbiosis terciaria (Current Opinion in Microbiology, 2014), ¿a partir de qué tres grupos de algas con plastidio secundario han adquirido plastidios terciarios los dinoflagelados?",
+        options: [
+          "Ochrophyta (diatomeas), Haptophyta y Cryptophyta",
+          "Glaucophyta, Rhodophyta y Chlorophyta",
+          "Cianofitas, Euglenophyta y Cercozoa",
+          "Briofitas, Pteridofitas y Espermatofitas"
+        ],
+        correct: 0,
+        explanation: "El esquema muestra flechas de endosimbiosis terciaria hacia Dinophyta procedentes de Ochrophyta (diatomeas), Haptophyta y Cryptophyta."
+      },
+      {
+        q: "Según la diapositiva «Registro fósil», ¿en cuántos millones de años (Ma) están datados los primeros fósiles conocidos de organismos fotosintéticos?",
+        options: [
+          "1.000 Ma",
+          "700 Ma",
+          "2.500 Ma",
+          "3.700 Ma"
+        ],
+        correct: 3,
+        explanation: "El texto del registro fósil indica literalmente que los primeros fósiles de organismos fotosintéticos están datados en 3.700 Ma."
+      },
+      {
+        q: "¿Desde hace cuántos millones de años (Ma) se han encontrado huellas fósiles similares a cianofíceas actuales según los apuntes?",
+        options: [
+          "3.500 Ma",
+          "1.500 Ma",
+          "700 Ma",
+          "250 Ma"
+        ],
+        correct: 0,
+        explanation: "Los apuntes señalan que desde hace 3.500 Ma se han encontrado huellas similares a cianofíceas actuales."
+      },
+      {
+        q: "¿Qué antigüedad tienen los primeros fósiles de algas eucariotas según los apuntes y a qué género actual se asemejan?",
+        options: [
+          "3.700 Ma y similares a Laminaria",
+          "700 Ma y similares a Fucus",
+          "Alrededor de 1.000 Ma y eran unicelulares similares a Chlorella",
+          "100 Ma y similares a Posidonia"
+        ],
+        correct: 2,
+        explanation: "Los primeros fósiles de algas eucariotas datan de alrededor de 1.000 Ma y eran unicelulares similares a Chlorella."
+      },
+      {
+        q: "Según la diapositiva del registro fósil, ¿cuándo aparecen las primeras algas fósiles semejantes a algas rojas y verdes actuales, y por qué se han conservado?",
+        options: [
+          "Alrededor de 700 Ma, y su conservación se debe probablemente a la presencia de CaCO₃",
+          "Hace 3.500 Ma, conservadas gracias a la lignina",
+          "En el Cretácico, conservadas por peptidoglucanos",
+          "Hace 4.500 Ma, conservadas en ámbar"
+        ],
+        correct: 0,
+        explanation: "Las algas fósiles semejantes a rojas y verdes actuales tienen alrededor de 700 Ma, y su conservación se debe probablemente a la presencia de CaCO₃."
+      },
+      {
+        q: "¿Qué dos grupos de algas fósiles abundan en el Mesozoico según los apuntes y cómo se denominan los oogonios fósiles de las carales?",
+        options: [
+          "Euglenofitas y cianofitas; estromatolitos",
+          "Glaucofitas y haptofitas; cocolitos",
+          "Feofíceas y cloraracniofitas; frústulos",
+          "Carales (cuyos oogonios fósiles se llaman girogonitos) y diatomeas"
+        ],
+        correct: 3,
+        explanation: "En el Mesozoico abundan las carales fósiles (girogonitos, que son oogonios fósiles) y las diatomeas."
+      },
+      {
+        q: "Según los apuntes sobre el registro fósil, ¿desde qué periodo se conocen fósiles de feofíceas y desde qué periodo se presupone su existencia?",
+        options: [
+          "Conocidas desde el Cámbrico y presupuestas del Cuaternario",
+          "Conocidas desde el Cretácico, aunque se presuponen del Devónico",
+          "Conocidas desde el Silúrico y presupuestas del Triásico",
+          "Conocidas desde el Pérmico y presupuestas del Holoceno"
+        ],
+        correct: 1,
+        explanation: "El registro fósil indica literalmente que las feofíceas fósiles son conocidas desde el Cretácico, aunque se presuponen del Devónico."
+      },
+      {
+        q: "En el árbol de los tres dominios de los seres vivos (Vargas y Zardoya, 2012), ¿qué grupos aparecen dentro del dominio Bacteria?",
+        options: [
+          "Crenarchaeota, Euryarchaeota y Korarchaeota",
+          "Opisthokonta, Amoebozoa y Plantae",
+          "Aquificae, Thermotogales, Cloroflexi, Cyanobacteria, Actinobacteria, Firmicutes, Spirochaetes, Bacteroidetes y Proteobacteria",
+          "Alveolata, Stramenopiles, Rhizaria y Excavata"
+        ],
+        correct: 2,
+        explanation: "En la rama azul correspondiente al dominio Bacteria figuran Aquificae, Thermotogales, Cloroflexi, Cyanobacteria, Actinobacteria, Firmicutes, Spirochaetes, Bacteroidetes y Proteobacteria."
+      },
+      {
+        q: "En el árbol filogenético de los Eucariotas (Vargas y Zardoya, 2012), ¿qué linajes forman el clado Opisthokonta dentro de los unicontos?",
+        options: [
+          "Metazoa, Choanoflagellata, Ichthyosporea, Fungi y Nucleariida",
+          "Conosea, Lobosea y Archamoebae",
+          "Rhodophyta, Glaucophyta y Chlorobionta",
+          "Dinoflagellata, Ciliata y Apicomplexa"
+        ],
+        correct: 0,
+        explanation: "Dentro de los unicontos, Opisthokonta incluye Metazoa, Choanoflagellata, Ichthyosporea, Fungi y Nucleariida."
+      },
+      {
+        q: "En el mismo árbol filogenético de los Eucariotas, ¿qué grupos aparecen dentro de Amoebozoa?",
+        options: [
+          "Foraminifera, Radiolaria y Cercozoa",
+          "Jakobida, Malawimonada y Metamonada",
+          "Haptophyta, Cryptophyta y Heterokonta",
+          "Conosea, Lobosea y Archamoebae"
+        ],
+        correct: 3,
+        explanation: "El grupo Amoebozoa comprende Conosea, Lobosea y Archamoebae."
+      },
+      {
+        q: "Según el árbol filogenético de los Eucariotas (Vargas y Zardoya, 2012), ¿qué grupos integran el linaje Excavata?",
+        options: [
+          "Rhodophyta, Glaucophyta y Chlorobionta",
+          "Jakobida, Malawimonada, Metamonada y Discicristata",
+          "Ciliata, Apicomplexa y Dinoflagellata",
+          "Metazoa, Fungi y Choanoflagellata"
+        ],
+        correct: 1,
+        explanation: "En la parte inferior del árbol de los Eucariotas, Excavata agrupa Jakobida, Malawimonada, Metamonada y Discicristata."
+      },
+      {
+        q: "¿Qué ejemplo de alga bentónica marina se ilustra en la diapositiva «Otros hábitats de las algas» bajo la etiqueta «Ficobentos en el bento marino»?",
+        options: [
+          "Chlorella",
+          "Volvox",
+          "Laminaria",
+          "Ceratium"
+        ],
+        correct: 2,
+        explanation: "El ejemplo ilustrado en la diapositiva de otros hábitats para el ficobentos en el bento marino es Laminaria."
+      },
+      {
+        q: "Entre los ejemplos de algas del fitoplancton ilustrados en la diapositiva 15, ¿cuáles de los siguientes géneros aparecen identificados?",
+        options: [
+          "Chlorella, Chlamydomonas, Ochromonas, Scenedesmus, Anabaena, Gonium, Staurastrum, Microcystis, Asterionella, Ceratium y Volvox",
+          "Laminaria, Fucus, Pelvetia, Himanthalia y Padina",
+          "Lithophyllum, Corallina, Laurencia y Cystoseira",
+          "Verrucaria, Lichina y Chthamalus"
+        ],
+        correct: 0,
+        explanation: "La lámina de ejemplos de fitoplancton muestra Chlorella, Chlamydomonas, Ochromonas, Scenedesmus, Anabaena, Gonium, Staurastrum, Microcystis, Asterionella, Ceratium y Volvox."
+      },
+      {
+        q: "En el esquema de zonación de la costa mediterránea (diapositiva 21), ¿qué significa la sigla NMM que marca el límite superior del piso infralitoral?",
+        options: [
+          "Nivel mínimo de mareas",
+          "Núcleo marino mediterráneo",
+          "Nota media mareal",
+          "Nivel medio del mar"
+        ],
+        correct: 3,
+        explanation: "En el pie de figura de la zonación mediterránea se especifica literalmente que NMM significa «nivel medio del mar»."
+      },
+      {
+        q: "En el esquema de zonación de la costa mediterránea, ¿qué especies se indican en la franja superior del piso infralitoral (entre 0 y −0,5 m)?",
+        options: [
+          "Pelvetia canaliculata, Fucus spiralis y Fucus serratus",
+          "Corallina elongata, Nemoderma tingitanum, Cystoseira mediterranea, Laurencia obtusa, Padina pavonica y Dictyota dichotoma",
+          "Verrucaria maura, Lichina pygmea y Enteromorpha prolifera",
+          "Laminaria hyperborea, Dilsea carnosa y Rhodymenia pseudopalmata"
+        ],
+        correct: 1,
+        explanation: "En la banda superior del infralitoral mediterráneo figuran Corallina elongata, Nemoderma tingitanum, Cystoseira mediterranea, Laurencia obtusa, Padina pavonica y Dictyota dichotoma."
+      },
+      {
+        q: "Según los conceptos clave del Tema 12, ¿qué formas de organización y modos de vida presentan las algas?",
+        options: [
+          "Son exclusivamente unicelulares y parásitas obligadas",
+          "Son únicamente terrestres con raíces y hojas verdaderas",
+          "Abarcan desde formas unicelulares hasta talos pluricelulares, con modos de vida fotótrofos, parásitos y heterótrofos",
+          "Son siempre procariotas coloniales sin pigmentos"
+        ],
+        correct: 2,
+        explanation: "Los conceptos clave destacan la diversidad morfológica y ecológica desde formas unicelulares hasta talos pluricelulares, así como modos de vida fotótrofos, parásitos y heterótrofos."
+      },
+      {
+        q: "En las características generales de las algas (diapositiva 11), ¿cómo se describe su organización morfológica?",
+        options: [
+          "Organización sencilla; pueden ser unicelulares o pluricelulares, y en estos últimos no hay una clara diferenciación de tejidos (solo los más complejos poseen tejidos conductores rudimentarios)",
+          "Organización cormofítica compleja con raíz, tallo, hojas y flores en todas las divisiones",
+          "Organización exclusivamente cenocítica sin núcleos definidos",
+          "Organización micelial idéntica a la de los hongos basidiomicetos"
+        ],
+        correct: 0,
+        explanation: "Los apuntes indican que tienen una organización sencilla, pueden ser unicelulares o pluricelulares, y en estos últimos no hay una clara diferenciación de tejidos (solo los más complejos poseen tejidos conductores rudimentarios)."
+      },
+      {
+        q: "Según la diapositiva de «Hábitats de las algas», ¿qué condición lumínica determina su distribución en profundidad?",
+        options: [
+          "Pueden fotosintetizar a cualquier profundidad abisal sin luz",
+          "Dependen exclusivamente de la radiación ultravioleta extrema",
+          "Habitan preferentemente en las zonas abisales por debajo de 4.000 m",
+          "Están restringidas a las zonas fóticas"
+        ],
+        correct: 3,
+        explanation: "Al ser organismos fotosintéticos en su mayoría, las algas están restringidas a las zonas fóticas."
+      },
+      {
+        q: "En el tema 12, ¿cuáles son los temas que completan la Unidad temática VII tras la «Introducción al linaje de los Bicontos»?",
+        options: [
+          "Tema 13: Grupo de los Excavados y grupo de los Rizarios; Temas 14-17: Grupo de los Cromoalveolados I a IV",
+          "Tema 13: Briofitas; Tema 14: Pteridofitas; Tema 15: Gimnospermas",
+          "Tema 13: Líquenes; Tema 14: Ascomicetos; Tema 15: Basidiomicetos",
+          "Tema 13: Bacterias; Tema 14: Arqueas; Tema 15: Virus"
+        ],
+        correct: 0,
+        explanation: "En el índice de la primera diapositiva, la Unidad temática VII consta del Tema 12 (Introducción al linaje de los Bicontos), Tema 13 (Grupo de los Excavados y grupo de los Rizarios) y Temas 14 a 17 (Grupo de los Cromoalveolados I a IV)."
+      }
+    ];
+
+    const userAnswers = new Array(questions.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      questions.forEach((item, qIndex) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${qIndex}`;
+
+        let optionsHtml = "";
+        item.options.forEach((optText, optIndex) => {
+          optionsHtml += `
+            <button class="option-btn" id="opt-${qIndex}-${optIndex}" onclick="selectAnswer(${qIndex}, ${optIndex})">
+              <span class="opt-letter">${letters[optIndex]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Pregunta ${qIndex + 51} de 100 (Bloque 2: ${qIndex + 1}/50)</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options">${optionsHtml}</div>
+          <div class="feedback" id="fb-${qIndex}"></div>
+        `;
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function selectAnswer(qIndex, selectedIndex) {
+      if (userAnswers[qIndex] !== null) return;
+      userAnswers[qIndex] = selectedIndex;
+      const item = questions[qIndex];
+      const isCorrect = selectedIndex === item.correct;
+      const letters = ["A", "B", "C", "D"];
+
+      for (let i = 0; i < item.options.length; i++) {
+        const btn = document.getElementById(`opt-${qIndex}-${i}`);
+        btn.disabled = true;
+        if (i === selectedIndex) {
+          btn.classList.add(isCorrect ? "correct-selected" : "wrong-selected");
+        }
+      }
+
+      const fb = document.getElementById(`fb-${qIndex}`);
+      fb.classList.add("visible");
+
+      if (isCorrect) {
+        fb.classList.add("ok");
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.classList.add("err");
+        fb.innerHTML = `
+          <strong>Respuesta incorrecta.</strong> Has marcado la opción <strong>${letters[selectedIndex]}</strong>. ${item.explanation}
+          <span class="correct-blue">Respuesta correcta (${letters[item.correct]}): ${item.options[item.correct]}</span>
+        `;
+      }
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === questions[idx].correct) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / total) * 100);
+      const nota = ((correct / total) * 10).toFixed(1);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${total}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-wrong").textContent = `Fallos: ${wrong}`;
+      document.getElementById("stat-grade").textContent = `Nota provisional: ${nota} / 10`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const finalGradeEl = document.getElementById("final-grade");
+      const finalSummaryEl = document.getElementById("final-summary");
+      const finalMsgEl = document.getElementById("final-message");
+      finalGradeEl.textContent = `${nota} / 10`;
+
+      if (answered < total) {
+        finalSummaryEl.textContent = `Has respondido ${answered} de ${total} preguntas (${correct} aciertos y ${wrong} fallos). Completa las restantes para cerrar tu nota.`;
+        finalMsgEl.textContent = "Continúa respondiendo todas las preguntas para obtener la valoración final.";
+      } else {
+        const numericNota = parseFloat(nota);
+        finalSummaryEl.textContent = `Cuestionario completado: ${correct} aciertos y ${wrong} fallos de ${total} preguntas.`;
+        if (numericNota < 5) {
+          finalMsgEl.textContent = "Suspendido. Debes repasar el vídeo o documento antes de volver a realizar el cuestionario.";
+        } else if (numericNota < 6) {
+          finalMsgEl.textContent = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+        } else if (numericNota < 7) {
+          finalMsgEl.textContent = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+        } else if (numericNota < 9) {
+          finalMsgEl.textContent = "Notable. Demuestras un buen dominio de la materia.";
+        } else {
+          finalMsgEl.textContent = "Sobresaliente. Dominas por completo el vídeo o documento estudiado.";
+        }
+      }
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadResults() {
+      const total = questions.length;
+      const letters = ["A", "B", "C", "D"];
+      let answered = 0, correct = 0, wrong = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === questions[idx].correct) correct++;
+          else wrong++;
+        }
+      });
+
+      const nota = ((correct / total) * 10).toFixed(1);
+      let lines = [
+        "RESULTADOS - CUESTIONARIO TEMA 12: INTRODUCCION AL LINAJE DE LOS BICONTOS (PARTE 2 DE 2)",
+        "=====================================================================================",
+        `Respondidas: ${answered} / ${total}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${wrong}`,
+        `Calificacion sobre 10: ${nota} / 10`,
+        ""
+      ];
+
+      questions.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        const status = ans === null ? "SIN RESPONDER" : (ans === item.correct ? "ACIERTO" : "FALLO");
+        const userStr = ans === null ? "-" : `${letters[ans]}) ${item.options[ans]}`;
+        const corrStr = `${letters[item.correct]}) ${item.options[item.correct]}`;
+        lines.push(`Pregunta ${idx + 51}: [${status}]`);
+        lines.push(`  Enunciado: ${item.q}`);
+        lines.push(`  Tu respuesta: ${userStr}`);
+        lines.push(`  Respuesta correcta: ${corrStr}`);
+        lines.push("");
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosTema12BicontosParte2.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
