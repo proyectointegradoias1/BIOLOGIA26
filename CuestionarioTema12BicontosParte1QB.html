@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario Tema 12: Introducción al linaje de los Bicontos (Parte 1 de 2)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .header-inner { max-width: 920px; margin: 0 auto; }
+    header h1 { margin: 0 0 6px 0; font-size: 1.25rem; }
+    .subtitle { margin: 0 0 12px 0; font-size: 0.9rem; opacity: 0.9; }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #64dfdf;
+      transition: width 0.25s ease;
+    }
+    main { max-width: 920px; margin: 24px auto 48px auto; padding: 0 16px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
+    button.action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button.action-btn.secondary { background: #486581; }
+    button.action-btn:hover { opacity: 0.9; }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(16, 42, 67, 0.05);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .q-text { font-size: 1.05rem; font-weight: 600; margin: 8px 0 16px 0; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.97rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fbfd; }
+    .option-btn:disabled { cursor: default; }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .option-btn.correct-selected { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .option-btn.correct-selected .opt-letter { background: #ffffff; color: var(--green); }
+    .option-btn.wrong-selected { background: var(--orange); border-color: var(--orange); color: #ffffff; }
+    .option-btn.wrong-selected .opt-letter { background: #ffffff; color: var(--orange); }
+    .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.95rem; display: none; }
+    .feedback.visible { display: block; }
+    .feedback.ok { background: var(--green-bg); border-left: 5px solid var(--green); color: #1b5e20; }
+    .feedback.err { background: var(--blue-bg); border-left: 5px solid var(--orange); color: var(--text); }
+    .correct-blue { color: var(--blue); font-weight: 700; display: block; margin-top: 6px; }
+    .final-panel {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 28px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(16, 42, 67, 0.08);
+    }
+    .final-panel h2 { margin-top: 0; color: var(--primary); }
+    .grade-box { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
+    .grade-msg {
+      font-size: 1.08rem;
+      font-weight: 600;
+      max-width: 680px;
+      margin: 12px auto 20px auto;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--primary-light);
+    }
+    .final-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Tema 12: Introducción al linaje de los Bicontos (Cuestionario 1 de 2)</h1>
+      <p class="subtitle">Botánica I · Unidad temática VII · Preguntas 1 a 50 (basadas estrictamente en los apuntes)</p>
+      <div class="stats-bar">
+        <div class="badges">
+          <span class="badge" id="stat-answered">Respondidas: 0 / 50</span>
+          <span class="badge" id="stat-correct">Aciertos: 0</span>
+          <span class="badge" id="stat-wrong">Fallos: 0</span>
+          <span class="badge" id="stat-grade">Nota provisional: 0.0 / 10</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <button class="action-btn secondary" onclick="resetQuiz()">Reiniciar cuestionario</button>
+      <button class="action-btn" onclick="downloadResults()">Descargar resultados (.txt)</button>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <section class="final-panel" id="final-panel">
+      <h2>Resultado Final — Parte 1 (50 preguntas)</h2>
+      <p id="final-summary">Responde a las 50 preguntas para completar tu evaluación sobre 10.</p>
+      <div class="grade-box" id="final-grade">0.0 / 10</div>
+      <div class="grade-msg" id="final-message">Aún no has completado todas las preguntas del cuestionario.</div>
+      <div class="final-actions">
+        <button class="action-btn secondary" onclick="resetQuiz()">Volver a empezar</button>
+        <button class="action-btn" onclick="downloadResults()">Descargar resultados</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "En el índice general de Botánica I que encabeza los apuntes, ¿en qué unidad temática se encuadran los Rhizarios, Excavados y Chromoalveolados?",
+        options: [
+          "Unidad 03. Organismos procariotas y filogenia de Eucariotas",
+          "Unidad 05. Hongos simbiontes",
+          "Unidad 09. El linaje de las plantas II: Briofitas",
+          "Unidad 07. Rhizarios, Excavados y Chromoalveolados"
+        ],
+        correct: 3,
+        explanation: "En el programa de Botánica I de la primera diapositiva, Rhizarios, Excavados y Chromoalveolados corresponden exactamente a la Unidad 07."
+      },
+      {
+        q: "Dentro de la Unidad temática VII, ¿qué título corresponde exactamente al Tema 12?",
+        options: [
+          "Introducción al linaje de los Bicontos",
+          "Grupo de los Excavados y grupo de los Rizarios",
+          "Grupo de los Cromoalveolados I",
+          "Grupo de los Cromoalveolados IV"
+        ],
+        correct: 0,
+        explanation: "La Unidad temática VII comienza con el Tema 12, titulado literalmente «Introducción al linaje de los Bicontos»."
+      },
+      {
+        q: "Según los conceptos clave del Tema 12, ¿qué característica ancestral define filogenéticamente a los bicontos dentro de los eucariotas?",
+        options: [
+          "La presencia de una pared celular de peptidoglucanos",
+          "La formación obligatoria de un embrión pluricelular",
+          "La presencia ancestral de dos flagelos",
+          "La ausencia total de plastidios en todos sus grupos"
+        ],
+        correct: 2,
+        explanation: "Los conceptos clave del Tema 12 definen a los bicontos por la presencia ancestral de dos flagelos dentro de los eucariotas."
+      },
+      {
+        q: "¿Cuáles son los cuatro principales linajes de bicontos enumerados en los conceptos clave del Tema 12?",
+        options: [
+          "Opisthokonta, Amoebozoa, Bacteria y Archaea",
+          "Archaeplastida (Plantae), Cromoalveolados (Chromalveolata), Rizarios (Rhizaria) y Excavados (Excavata)",
+          "Cianofitas, Glaucofitas, Rodofitas y Clorofitas",
+          "Alveolata, Stramenopiles, Hacrobia y Metazoa"
+        ],
+        correct: 1,
+        explanation: "Los cuatro grandes linajes de bicontos señalados en los conceptos clave son Archaeplastida (Plantae), Cromoalveolados (Chromalveolata), Rizarios (Rhizaria) y Excavados (Excavata)."
+      },
+      {
+        q: "En los conceptos clave del tema, ¿cómo se define el concepto de «alga» y qué las diferencia de las plantas?",
+        options: [
+          "Como agrupación funcional no taxonómica, diferenciándose de las plantas por la ausencia de embrión",
+          "Como categoría taxonómica monofilética que se diferencia de las plantas por poseer semillas",
+          "Como grupo exclusivo de procariotas que carecen de clorofila a",
+          "Como conjunto de hongos fotosintéticos con tejidos vasculares verdaderos"
+        ],
+        correct: 0,
+        explanation: "El concepto de «alga» es una agrupación funcional no taxonómica y se diferencia de las plantas por la ausencia de embrión."
+      },
+      {
+        q: "Según los conceptos clave del Tema 12, ¿en qué tres grupos los plastidios tienen origen por endosimbiosis primaria?",
+        options: [
+          "Euglenozoos, cloraracniofitas y cromistas",
+          "Dinoflagelados, ciliados y apicomplejos",
+          "Foraminíferos, radiolarios y cercozoos",
+          "Glaucófitos, algas rojas y algas verdes"
+        ],
+        correct: 3,
+        explanation: "La endosimbiosis primaria dio lugar a los plastidios de glaucófitos, algas rojas y algas verdes."
+      },
+      {
+        q: "¿Qué linajes derivados se mencionan explícitamente en los conceptos clave como originados por endosimbiosis secundaria?",
+        options: [
+          "Glaucófitos, briofitas y hongos simbiontes",
+          "Amebozoos, metazoos y coanoflagelados",
+          "Euglenozoos, cloraracniofitas y cromistas",
+          "Crenarchaeota y Euryarchaeota"
+        ],
+        correct: 2,
+        explanation: "Los apuntes señalan la endosimbiosis secundaria como origen de linajes derivados tales como euglenozoos, cloraracniofitas y cromistas."
+      },
+      {
+        q: "¿Qué grupo se cita en los conceptos clave como ejemplo de diversificación adicional mediante endosimbiosis terciaria?",
+        options: [
+          "Glaucófitos",
+          "Dinoflagelados",
+          "Algas rojas",
+          "Amebozoos"
+        ],
+        correct: 1,
+        explanation: "Los conceptos clave mencionan la endosimbiosis terciaria como diversificación adicional en algunos grupos, poniendo como ejemplo a los dinoflagelados."
+      },
+      {
+        q: "Según el árbol de los tres dominios de los seres vivos (Vargas y Zardoya, 2012), ¿a partir de qué análisis filogenético se han definido Bacteria, Archaea y Eucarya?",
+        options: [
+          "Del análisis filogenético de marcadores muy conservados, como el RNA ribosómico",
+          "Del análisis exclusivo de pigmentos accesorios como la fucoxantina",
+          "De la presencia o ausencia de pared celular de celulosa",
+          "Del estudio del tamaño medio de los cloroplastos"
+        ],
+        correct: 0,
+        explanation: "Los tres dominios (Bacteria, Archaea y Eucarya) se han definido a partir del análisis filogenético de marcadores muy conservados, como el RNA ribosómico."
+      },
+      {
+        q: "En el esquema del árbol de los tres dominios de los seres vivos (Vargas y Zardoya, 2012), ¿qué dos grandes grupos aparecen rotulados dentro del dominio Archaea?",
+        options: [
+          "Opisthokonta y Amoebozoa",
+          "Proteobacteria y Cyanobacteria",
+          "Alveolata y Rhizaria",
+          "Crenarchaeota y Euryarchaeota"
+        ],
+        correct: 3,
+        explanation: "En el dominio Archaea del esquema filogenético se distinguen los dos grandes clados Crenarchaeota y Euryarchaeota."
+      },
+      {
+        q: "Según el pie de figura del árbol filogenético de los Eucariotas (Vargas y Zardoya, 2012), ¿en cuántos reinos se agrupan los linajes que se reúnen en unicontos y bicontos?",
+        options: [
+          "Tres reinos",
+          "Cuatro reinos",
+          "Seis reinos",
+          "Ocho reinos"
+        ],
+        correct: 2,
+        explanation: "El pie de figura indica textualmente que el árbol muestra los linajes más importantes de cada uno de los seis reinos, que a su vez se reúnen en unicontos y bicontos."
+      },
+      {
+        q: "En el árbol filogenético de los Eucariotas, ¿qué dos grandes grupos conforman el bloque de los UNICONTOS?",
+        options: [
+          "Opisthokonta y Amoebozoa",
+          "Plantae y Chromalveolata",
+          "Rhizaria y Excavata",
+          "Alveolata y Hacrobia"
+        ],
+        correct: 0,
+        explanation: "En la parte superior (verde) del árbol filogenético de los Eucariotas, los unicontos agrupan a Opisthokonta y Amoebozoa."
+      },
+      {
+        q: "Según la diapositiva dedicada al reino Plantae, ¿qué tres grupos de organismos fotosintéticos engloba este reino?",
+        options: [
+          "Dinoflagellata, Cryptophyta y Haptophyta",
+          "Radiolaria, Cercozoa y Foraminifera",
+          "Jakobida, Discicristata y Metamonada",
+          "Plantas y algas verdes (Chlorobionta), algas rojas (Rhodophyta) y glaucófitos (Glaucophyta)"
+        ],
+        correct: 3,
+        explanation: "El reino Plantae engloba plantas y algas verdes (Chlorobionta), algas rojas (Rhodophyta) y glaucófitos (Glaucophyta)."
+      },
+      {
+        q: "¿Cómo describe la diapositiva de Plantae el proceso de endosimbiosis primaria que originó sus plastidios (cloroplastos)?",
+        options: [
+          "Mediante la ingestión de un eucariota con plastidio por otro eucariota",
+          "Mediante la adquisición de un organismo «procariota» y la posterior reducción de su genoma",
+          "Mediante la fusión de dos células fúngicas haploide y diploide",
+          "Mediante la pérdida del núcleo celular en algas pardas"
+        ],
+        correct: 1,
+        explanation: "Los tres grupos de Plantae poseen plastidios derivados de una endosimbiosis primaria mediante la adquisición de un organismo «procariota» y la posterior reducción de su genoma."
+      },
+      {
+        q: "Según el texto sobre Plantae, ¿qué ocurre con los plastidios en aquellas especies del reino que son parásitos no fotosintéticos?",
+        options: [
+          "Desaparecen por completo sin dejar rastro orgánico",
+          "Se transforman en flagelos locomotores",
+          "Conservan un plastidio (cloroplasto) reducido",
+          "Adquieren clorofila c1 y c2 por endosimbiosis terciaria"
+        ],
+        correct: 2,
+        explanation: "Aunque la mayoría de las plantas son fotótrofas, algunas especies son parásitos no fotosintéticos pero conservan un plastidio (cloroplasto) reducido."
+      },
+      {
+        q: "Según la diapositiva de Chromalveolata, ¿en qué consiste el proceso de endosimbiosis secundaria del que derivan sus linajes de «algas»?",
+        options: [
+          "Un eucariota adquiere (por ingestión) otro eucariota (con un plastidio), que se convertirá con el tiempo en otro plastidio secundario",
+          "Una bacteria adquiere por fagocitosis una arquea fotosintética",
+          "Una planta vascular incorpora una cianobacteria libre en sus raíces",
+          "Un hongo unicelular se fusiona con una espora de briofita"
+        ],
+        correct: 0,
+        explanation: "En la endosimbiosis secundaria de los cromalveolados, un eucariota adquiere por ingestión otro eucariota con un plastidio, originando un plastidio secundario."
+      },
+      {
+        q: "¿Cuáles son los cuatro grupos principales de antiguas «algas» que componen los cromalveolados según los apuntes?",
+        options: [
+          "Chlorobionta, Rhodophyta, Glaucophyta y Bryophyta",
+          "Foraminifera, Radiolaria, Cercozoa y Euglenozoa",
+          "Jakobida, Malawimonada, Metamonada y Discicristata",
+          "Dinoflagellata, Cryptophyta, Haptophyta y Stramenopiles"
+        ],
+        correct: 3,
+        explanation: "Los cromalveolados se componen de cuatro grupos principales de antiguas «algas»: Dinoflagellata, Cryptophyta, Haptophyta y Stramenopiles."
+      },
+      {
+        q: "De los cuatro grupos principales de antiguas «algas» de los cromalveolados, ¿cuál comprende tanto formas unicelulares como pluricelulares?",
+        options: [
+          "Dinoflagellata",
+          "Stramenopiles",
+          "Cryptophyta",
+          "Haptophyta"
+        ],
+        correct: 1,
+        explanation: "Dinoflagellata, Cryptophyta y Haptophyta se indican como unicelulares, mientras que Stramenopiles incluye unicelulares y pluricelulares."
+      },
+      {
+        q: "¿Qué grupos unicelulares no fotosintéticos relacionados se citan explícitamente en la diapositiva de Chromalveolata?",
+        options: [
+          "Choanoflagellata e Ichthyosporea",
+          "Foraminifera y Radiolaria",
+          "Ciliata y Apicomplexa",
+          "Conosea y Lobosea"
+        ],
+        correct: 2,
+        explanation: "Además de los cuatro grupos de antiguas «algas», Chromalveolata incluye grupos unicelulares no fotosintéticos como Ciliata y Apicomplexa."
+      },
+      {
+        q: "En el árbol filogenético de los Eucariotas de los apuntes, ¿qué dos grupos forman el clado Hacrobia dentro de Chromalveolata?",
+        options: [
+          "Haptophyta y Cryptophyta",
+          "Alveolata y Heterokonta",
+          "Radiolaria y Cercozoa",
+          "Jakobida y Discicristata"
+        ],
+        correct: 0,
+        explanation: "Dentro de Chromalveolata, el recuadro verde de Hacrobia (hacrobia) reúne exactamente a Haptophyta y Cryptophyta."
+      },
+      {
+        q: "Según la diapositiva dedicada a Rhizaria, ¿qué organismos engloba este grupo?",
+        options: [
+          "Exclusivamente macroalgas pardas pluricelulares con aerocistes",
+          "Únicamente procariotas termófilos de aguas sulfurosas",
+          "Solo hongos parásitos de insectos terrestres",
+          "Una gran diversidad de linajes unicelulares de vida libre (entre ellos Foraminifera y Radiolaria) junto con algunos parásitos de plantas y animales"
+        ],
+        correct: 3,
+        explanation: "Los rizarios engloban una gran diversidad de linajes unicelulares de vida libre (como Foraminifera y Radiolaria) junto con algunos parásitos de plantas y animales."
+      },
+      {
+        q: "¿Qué amebas marinas pertenecientes a Rhizaria poseen capacidad fotosintética gracias a una endosimbiosis secundaria?",
+        options: [
+          "Euglenofitas",
+          "Chlorarachniofitas",
+          "Glaucofitas",
+          "Cianofitas"
+        ],
+        correct: 1,
+        explanation: "Los rizarios incluyen amebas marinas como Chlorarachniofitas, que poseen capacidad fotosintética por endosimbiosis secundaria."
+      },
+      {
+        q: "Según la diapositiva de Excavata, ¿cómo se caracterizan la mayoría de los integrantes de este linaje?",
+        options: [
+          "Son pluricelulares bentónicos autótrofos con pared silícea",
+          "Son macroalgas rojas calcificadas de gran profundidad",
+          "Son unicelulares, la mayoría flagelados y heterótrofos, y entre ellos hay muchos de gran importancia médica",
+          "Son organismos terrestres con embrión protegido por un suspensor"
+        ],
+        correct: 2,
+        explanation: "Los excavados (Excavata) son unicelulares, la mayoría flagelados y heterótrofos, y entre ellos hay muchos de gran importancia médica."
+      },
+      {
+        q: "¿Qué señala el texto de Excavata respecto a las «algas» secundarias de los euglenozoos (como Euglena)?",
+        options: [
+          "Que tienen un origen independiente del de las «algas» del grupo de los cromalveolados",
+          "Que derivan directamente de una endosimbiosis primaria con una cianófita",
+          "Que comparten exactamente el mismo plastidio ancestral que las rodofitas",
+          "Que son organismos procariotas sin núcleo definido"
+        ],
+        correct: 0,
+        explanation: "Los euglenozoos contienen «algas» secundarias, como Euglena, de origen independiente del de las «algas» del grupo de los cromalveolados."
+      },
+      {
+        q: "Según la diapositiva «El concepto de 'alga'», ¿qué amplitud de organismos abarca este término aunque no sea una categoría taxonómica?",
+        options: [
+          "Únicamente plantas superiores con flores sumergidas",
+          "Exclusivamente algas verdes pluricelulares marinas",
+          "Solo protistas unicelulares heterótrofos con flagelos",
+          "Desde procariotas sin orgánulos delimitados por membranas hasta eucariotas que sí los presentan"
+        ],
+        correct: 3,
+        explanation: "El término «alga» sigue siendo útil para agrupar organismos muy diversos, desde procariotas sin orgánulos delimitados por membranas hasta eucariotas que sí los presentan."
+      },
+      {
+        q: "En las características generales de las algas, ¿qué afirma el texto sobre los tejidos conductores en las formas pluricelulares?",
+        options: [
+          "Todas las algas pluricelulares tienen xilema y floema idénticos a los de los árboles",
+          "Solo los más complejos poseen tejidos conductores rudimentarios",
+          "Ningún alga pluricelular desarrolla jamás ningún tipo de tejido conductor",
+          "Los tejidos conductores aparecen únicamente en las algas unicelulares flageladas"
+        ],
+        correct: 1,
+        explanation: "Entre las algas pluricelulares, los apuntes especifican que solo los más complejos poseen tejidos conductores rudimentarios."
+      },
+      {
+        q: "¿En qué tres aspectos bioquímicos y metabólicos indica el texto que las algas son similares a las plantas?",
+        options: [
+          "Presencia de quitina, glucógeno y ausencia de pigmentos",
+          "Síntesis de peptidoglucanos, paramilo y bacterioclorofila",
+          "Fundamentalmente las mismas rutas metabólicas, poseen clorofila a, y proteínas y carbohidratos similares",
+          "Presencia de embrión, suspensor y lignina en todas las especies"
+        ],
+        correct: 2,
+        explanation: "Las algas son similares a las plantas en tener fundamentalmente las mismas rutas metabólicas, poseer clorofila a, y proteínas y carbohidratos similares."
+      },
+      {
+        q: "Aunque las algas son generalmente autótrofas, ¿qué tres grupos se citan como ejemplo de líneas que han perdido la capacidad de fotosintetizar y se han vuelto mixótrofas, heterótrofas o saprófitas?",
+        options: [
+          "Euglenofitas, dinofitas y ocrofitas",
+          "Clorofitas, rodofitas y glaucofitas",
+          "Cianofitas, caráceas y briofitas",
+          "Foraminíferos, radiolarios y líquenes"
+        ],
+        correct: 0,
+        explanation: "Algunas líneas de algas han perdido la capacidad de fotosintetizar y se han vuelto mixótrofas, heterótrofas o saprófitas, como ocurre en algunas euglenofitas, dinofitas y ocrofitas."
+      },
+      {
+        q: "Además de la falta de embrión, ¿qué otra característica distingue a las algas del resto de los vegetales fotosintéticos (salvo una excepción)?",
+        options: [
+          "La ausencia de clorofila a en sus células",
+          "La ausencia total de reproducción en medios acuáticos",
+          "La presencia de una pared celular formada exclusivamente por quitina",
+          "La ausencia de una envuelta multicelular alrededor de los gametangios y esporangios (salvo en caráceas)"
+        ],
+        correct: 3,
+        explanation: "Las algas se distinguen del resto de los vegetales fotosintéticos por la falta de embrión y la ausencia de una envuelta multicelular alrededor de los gametangios y esporangios (salvo en caráceas)."
+      },
+      {
+        q: "Según la diapositiva de características generales, ¿en qué se distinguen las algas de los hongos?",
+        options: [
+          "En que las algas nunca presentan formas pluricelulares",
+          "En que los hongos carecen de capacidad fotosintética",
+          "En que los hongos poseen clorofila a y embrión",
+          "En que las algas carecen de carbohidratos y proteínas"
+        ],
+        correct: 1,
+        explanation: "El texto señala explícitamente que las algas se distinguen de los hongos por carecer estos últimos de capacidad fotosintética."
+      },
+      {
+        q: "Según los apuntes sobre ecología de las algas, ¿cuántas especies de algas se han descrito aproximadamente y qué necesitan todas para su reproducción?",
+        options: [
+          "Menos de 5.000 especies y todas requieren ambientes áridos",
+          "Exactamente 10.000 especies y ninguna precisa agua para reproducirse",
+          "Más de 50.000 especies y todas necesitan el medio acuático para su reproducción",
+          "Más de 250.000 especies y todas se reproducen únicamente en aguas termales"
+        ],
+        correct: 2,
+        explanation: "Se han descrito más de 50.000 especies de algas, la mayoría son acuáticas en sentido estricto y todas necesitan el medio acuático para su reproducción."
+      },
+      {
+        q: "¿Qué dos lugares se citan en los apuntes para ilustrar diferentes especies de algas viviendo en aguas termales a temperaturas extremas?",
+        options: [
+          "El parque natural de Yellowstone y Etiopía",
+          "Las Islas Baleares y el Canal de Menorca",
+          "La costa atlántica europea y el mar Cantábrico",
+          "El mar Rojo y la fosa de las Marianas"
+        ],
+        correct: 0,
+        explanation: "En la diapositiva de ecología se muestran diferentes especies de algas viviendo en aguas termales en el parque natural de Yellowstone y Etiopía."
+      },
+      {
+        q: "¿A qué grupo pertenecen las algas presentes en la nieve y por qué se observan de color rojo según los apuntes?",
+        options: [
+          "Pertenecen a las algas pardas y su color rojo se debe a la clorofila c",
+          "Pertenecen a las algas rojas y carecen de cualquier pigmento protector",
+          "Pertenecen a los foraminíferos calcáreos",
+          "Pertenecen al grupo de las algas verdes, aunque son de color rojo debido a los pigmentos protectores que poseen en sus células"
+        ],
+        correct: 3,
+        explanation: "Las algas presentes en la nieve pertenecen al grupo de las algas verdes, aunque son de color rojo debido a los pigmentos protectores que poseen en sus células."
+      },
+      {
+        q: "¿Cuál es la importancia ecológica fundamental del fitoplancton formado por algas según los apuntes?",
+        options: [
+          "Son consumidores secundarios que eliminan el oxígeno del océano",
+          "Son los productores primarios más importantes de los medios acuáticos, base de la cadena alimentaria y responsables originales de la presencia de oxígeno (O₂) en la atmósfera",
+          "Son descomponedores exclusivos de la madera en bosques terrestres",
+          "Son parásitos obligados de los peces abisales"
+        ],
+        correct: 1,
+        explanation: "Las algas son los productores primarios más importantes de los medios acuáticos, formando el fitoplancton, base de la cadena alimentaria y responsable original del oxígeno (O₂) en la atmósfera."
+      },
+      {
+        q: "¿Entre qué valores oscila el tamaño de las algas del fitoplancton según los apuntes?",
+        options: [
+          "Entre 1 mm y 50 cm",
+          "Entre 2 nm y 20 nm",
+          "Entre 0,5 µm y 200 µm",
+          "Entre 1 m y 15 m"
+        ],
+        correct: 2,
+        explanation: "El texto indica literalmente que el tamaño de las algas del fitoplancton puede variar entre 0,5 µm y 200 µm."
+      },
+      {
+        q: "En la gráfica de eutrofización (contribución porcentual de grupos taxonómicos del fitoplancton a la biomasa total en función del fósforo total, Log TP), ¿qué grupo se vuelve cada vez más dominante al aumentar el fósforo total?",
+        options: [
+          "Cyanobacteria (cianobacterias)",
+          "Chrysophytes (crisofitas)",
+          "Cryptomonads (criptomonadas)",
+          "Dinoflagellates (dinoflagelados)"
+        ],
+        correct: 0,
+        explanation: "Según la gráfica de eutrofización (Figure 22-45), a medida que aumenta el fósforo total (Log TP), las cianobacterias se vuelven cada vez más dominantes."
+      },
+      {
+        q: "En la imagen de satélite global del fitoplancton incluida en los apuntes, ¿qué magnitud se representa para los océanos?",
+        options: [
+          "La concentración de ácido algínico (g/L)",
+          "La salinidad superficial en tanto por mil",
+          "La profundidad del piso infralitoral en metros",
+          "La concentración de clorofila a (mg/m³)"
+        ],
+        correct: 3,
+        explanation: "El mapa satelital muestra en los océanos la concentración de clorofila a medida en mg/m³."
+      },
+      {
+        q: "Comparando la penetración de la luz en el océano y en la costa según el esquema de los apuntes, ¿qué color penetra más profundamente en el océano (hasta unos 200 m) frente a la costa (donde el verde/amarillo alcanza unos 50 m)?",
+        options: [
+          "El rojo alcanza los 200 m en el océano y el violeta los 50 m en la costa",
+          "El azul alcanza alrededor de 200 m en el océano, mientras que en la costa la luz verde/amarilla llega hasta unos 50 m",
+          "El amarillo alcanza 200 m en el océano y el rojo 50 m en la costa",
+          "La luz no supera los 20 m de profundidad en ningún medio marino"
+        ],
+        correct: 1,
+        explanation: "En el esquema comparativo, en el océano la luz azul penetra hasta alrededor de 200 m, mientras que en la costa la máxima penetración (verde/amarilla) llega a unos 50 m."
+      },
+      {
+        q: "¿Qué especie de alga bentónica marina se cita en los apuntes por haberse encontrado a 120 m de profundidad en aguas claras de las Islas Baleares (Canal de Menorca)?",
+        options: [
+          "Pelvetia canaliculata",
+          "Fucus spiralis",
+          "Laminaria rodriguezii",
+          "Enteromorpha prolifera"
+        ],
+        correct: 2,
+        explanation: "En aguas claras del mar, las algas bentónicas alcanzan grandes profundidades: Laminaria rodriguezii se ha encontrado a 120 m de profundidad en las Islas Baleares."
+      },
+      {
+        q: "Según los espectros de absorción de los pigmentos fotosintéticos, ¿qué limitación presentan las clorofíceas entre 500 y 600 nm y cómo la solventan las feofíceas?",
+        options: [
+          "Las clorofíceas no presentan eficiencia entre 500 y 600 nm, y la fucoxantina solventa ese problema en las feofíceas",
+          "Las clorofíceas absorben exclusivamente a 550 nm y las feofíceas lo compensan con clorofila b",
+          "Las clorofíceas carecen de clorofila a y las feofíceas la sustituyen por ficoeritrina",
+          "Las clorofíceas solo absorben en el infrarrojo y las feofíceas usan peptidoglucanos"
+        ],
+        correct: 0,
+        explanation: "Los apuntes señalan que las clorofíceas no presentan eficiencia entre 500 y 600 nm, mientras que la fucoxantina solventa ese problema en las feofíceas."
+      },
+      {
+        q: "¿Qué cambio experimentan las cianofíceas planctónicas en su composición pigmentaria al aumentar la profundidad según los apuntes?",
+        options: [
+          "Pierden toda su clorofila a y la sustituyen por clorofila d",
+          "Aumentan su contenido de ácido algínico y celulosa",
+          "Reducen a cero todos sus pigmentos accesorios",
+          "Aumentan la cantidad de ficoeritrina con la profundidad"
+        ],
+        correct: 3,
+        explanation: "La diapositiva de pigmentos fotosintéticos indica textualmente que las cianofíceas planctónicas aumentan la cantidad de ficoeritrina con la profundidad."
+      },
+      {
+        q: "Según la diapositiva «Otros hábitats de las algas», ¿cómo se denominan las algas que viven sobre rocas y qué ejemplo se muestra?",
+        options: [
+          "Epífitas — Azolla",
+          "Epilíticas — Lithophyllum",
+          "Epipélicas — Vaucheria compacta",
+          "Epizooicas — Prochloron"
+        ],
+        correct: 1,
+        explanation: "Las algas que viven sobre rocas se denominan epilíticas, y el ejemplo ilustrado es Lithophyllum."
+      },
+      {
+        q: "¿Cómo se denominan las algas que viven sobre animales y qué ejemplo aparece en la diapositiva de otros hábitats?",
+        options: [
+          "Epilíticas — Lithophyllum",
+          "Epipélicas — Vaucheria compacta",
+          "Epizooicas — Ascidias coloniales y Prochloron",
+          "Epífitas — Laminaria"
+        ],
+        correct: 2,
+        explanation: "Las algas que viven sobre animales son epizooicas, ilustradas con ascidias coloniales y Prochloron."
+      },
+      {
+        q: "¿Cómo se denominan las algas que viven sobre limos y qué especie se muestra como ejemplo en los apuntes?",
+        options: [
+          "Epipélicas — Vaucheria compacta",
+          "Epífitas — Lithophyllum",
+          "Epizooicas — Laminaria rodriguezii",
+          "Supralitorales — Verrucaria maura"
+        ],
+        correct: 0,
+        explanation: "Las algas que viven sobre limos reciben el nombre de epipélicas, y la especie ilustrada es Vaucheria compacta."
+      },
+      {
+        q: "En la diapositiva de otros hábitats de las algas, ¿qué pareja de organismos se cita como ejemplo de hábitat epífito (sobre plantas)?",
+        options: [
+          "Ascidias coloniales y Prochloron",
+          "Lithophyllum y Verrucaria",
+          "Fucus vesiculosus y Laminaria hyperborea",
+          "Azolla y Anabaena"
+        ],
+        correct: 3,
+        explanation: "Como ejemplo de algas que viven sobre plantas (epífitas), los apuntes muestran la asociación de Azolla y Anabaena."
+      },
+      {
+        q: "Según la diapositiva de zonación altitudinal en la costa atlántica europea, ¿qué tres factores afectan a esta zonación y qué grupo de algas domina en sus costas rocosas?",
+        options: [
+          "La temperatura volcánica, el hielo y la profundidad abisal; dominan las algas verdes",
+          "La fuerza de las olas, la amplitud de la marea y el sustrato; dominan las algas pardas",
+          "La ausencia total de mareas y la salinidad nula; dominan las cianofíceas",
+          "Únicamente la radiación infrarroja; dominan los líquenes"
+        ],
+        correct: 1,
+        explanation: "En la costa atlántica europea la zonación está afectada por la fuerza de las olas, la amplitud de la marea y el sustrato, y en sus costas rocosas dominan las algas pardas."
+      },
+      {
+        q: "En el esquema de zonación altitudinal de la costa atlántica europea, ¿a qué piso corresponde la zona submareal (algas no sometidas a emersión), donde se sitúan Laminaria ochroleuca y Laminaria hyperborea?",
+        options: [
+          "Supralitoral",
+          "Eulitoral superior",
+          "Infralitoral",
+          "Eulitoral medio"
+        ],
+        correct: 2,
+        explanation: "Por debajo de la bajamar de mareas vivas (BMV) se extiende el piso infralitoral (zona submareal, con algas no sometidas a emersión), donde aparecen Laminaria ochroleuca y Laminaria hyperborea."
+      },
+      {
+        q: "En el esquema de la costa atlántica europea, ¿qué significa la sigla BMV que separa el piso eulitoral inferior del infralitoral?",
+        options: [
+          "Bajamar de mareas vivas",
+          "Base marina vegetal",
+          "Banda media vertical",
+          "Biomasa máxima verano"
+        ],
+        correct: 0,
+        explanation: "En el pie de figura de los esquemas de zonación litoral se especifica que BMV corresponde a «bajamar de mareas vivas»."
+      },
+      {
+        q: "En comparación con la costa atlántica europea, ¿qué grupo de algas domina en las costas mediterráneas y qué caracteriza a su zonación?",
+        options: [
+          "Dominan las algas pardas y la amplitud intermareal supera los 4 metros",
+          "Dominan las cianofíceas y no existe piso infralitoral",
+          "Dominan las euglenofitas y las algas no pasan de 10 cm de profundidad",
+          "Dominan las algas rojas, la zona del litoral sometida a las mareas es de menor amplitud y las algas infralitorales alcanzan mayor profundidad"
+        ],
+        correct: 3,
+        explanation: "En las costas mediterráneas dominan las algas rojas, la zona sometida a las mareas es de menor amplitud y las algas infralitorales alcanzan mayor profundidad."
+      },
+      {
+        q: "Según el esquema de zonación de la costa mediterránea, ¿qué dos especies de algas verdes (subrayadas en verde) aparecen en la zona más profunda representada del piso infralitoral?",
+        options: [
+          "Verrucaria symbalana y Chthamalus stellatus",
+          "Halimeda tuna y Codium vermilara",
+          "Pelvetia canaliculata y Fucus spiralis",
+          "Porphyra leucosticta y Rissoella verruculosa"
+        ],
+        correct: 1,
+        explanation: "En la parte inferior del piso infralitoral del esquema mediterráneo figuran las dos algas verdes Halimeda tuna y Codium vermilara."
+      }
+    ];
+
+    const userAnswers = new Array(questions.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      questions.forEach((item, qIndex) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${qIndex}`;
+
+        let optionsHtml = "";
+        item.options.forEach((optText, optIndex) => {
+          optionsHtml += `
+            <button class="option-btn" id="opt-${qIndex}-${optIndex}" onclick="selectAnswer(${qIndex}, ${optIndex})">
+              <span class="opt-letter">${letters[optIndex]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Pregunta ${qIndex + 1} de ${questions.length}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options">${optionsHtml}</div>
+          <div class="feedback" id="fb-${qIndex}"></div>
+        `;
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function selectAnswer(qIndex, selectedIndex) {
+      if (userAnswers[qIndex] !== null) return;
+      userAnswers[qIndex] = selectedIndex;
+      const item = questions[qIndex];
+      const isCorrect = selectedIndex === item.correct;
+      const letters = ["A", "B", "C", "D"];
+
+      for (let i = 0; i < item.options.length; i++) {
+        const btn = document.getElementById(`opt-${qIndex}-${i}`);
+        btn.disabled = true;
+        if (i === selectedIndex) {
+          btn.classList.add(isCorrect ? "correct-selected" : "wrong-selected");
+        }
+      }
+
+      const fb = document.getElementById(`fb-${qIndex}`);
+      fb.classList.add("visible");
+
+      if (isCorrect) {
+        fb.classList.add("ok");
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explanation}`;
+      } else {
+        fb.classList.add("err");
+        fb.innerHTML = `
+          <strong>Respuesta incorrecta.</strong> Has marcado la opción <strong>${letters[selectedIndex]}</strong>. ${item.explanation}
+          <span class="correct-blue">Respuesta correcta (${letters[item.correct]}): ${item.options[item.correct]}</span>
+        `;
+      }
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === questions[idx].correct) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / total) * 100);
+      const nota = ((correct / total) * 10).toFixed(1);
+
+      document.getElementById("stat-answered").textContent = `Respondidas: ${answered} / ${total}`;
+      document.getElementById("stat-correct").textContent = `Aciertos: ${correct}`;
+      document.getElementById("stat-wrong").textContent = `Fallos: ${wrong}`;
+      document.getElementById("stat-grade").textContent = `Nota provisional: ${nota} / 10`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const finalGradeEl = document.getElementById("final-grade");
+      const finalSummaryEl = document.getElementById("final-summary");
+      const finalMsgEl = document.getElementById("final-message");
+      finalGradeEl.textContent = `${nota} / 10`;
+
+      if (answered < total) {
+        finalSummaryEl.textContent = `Has respondido ${answered} de ${total} preguntas (${correct} aciertos y ${wrong} fallos). Completa las restantes para cerrar tu nota.`;
+        finalMsgEl.textContent = "Continúa respondiendo todas las preguntas para obtener la valoración final.";
+      } else {
+        const numericNota = parseFloat(nota);
+        finalSummaryEl.textContent = `Cuestionario completado: ${correct} aciertos y ${wrong} fallos de ${total} preguntas.`;
+        if (numericNota < 5) {
+          finalMsgEl.textContent = "Suspendido. Debes repasar el vídeo o documento antes de volver a realizar el cuestionario.";
+        } else if (numericNota < 6) {
+          finalMsgEl.textContent = "Aprobado (Suficiente). Has superado el mínimo, pero conviene repasar los contenidos fallados.";
+        } else if (numericNota < 7) {
+          finalMsgEl.textContent = "Bien. Tienes una base aceptable del tema, aunque puedes afianzar mejor los detalles.";
+        } else if (numericNota < 9) {
+          finalMsgEl.textContent = "Notable. Demuestras un buen dominio de la materia.";
+        } else {
+          finalMsgEl.textContent = "Sobresaliente. Dominas por completo el vídeo o documento estudiado.";
+        }
+      }
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadResults() {
+      const total = questions.length;
+      const letters = ["A", "B", "C", "D"];
+      let answered = 0, correct = 0, wrong = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === questions[idx].correct) correct++;
+          else wrong++;
+        }
+      });
+
+      const nota = ((correct / total) * 10).toFixed(1);
+      let lines = [
+        "RESULTADOS - CUESTIONARIO TEMA 12: INTRODUCCION AL LINAJE DE LOS BICONTOS (PARTE 1 DE 2)",
+        "=====================================================================================",
+        `Respondidas: ${answered} / ${total}`,
+        `Aciertos: ${correct}`,
+        `Fallos: ${wrong}`,
+        `Calificacion sobre 10: ${nota} / 10`,
+        ""
+      ];
+
+      questions.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        const status = ans === null ? "SIN RESPONDER" : (ans === item.correct ? "ACIERTO" : "FALLO");
+        const userStr = ans === null ? "-" : `${letters[ans]}) ${item.options[ans]}`;
+        const corrStr = `${letters[item.correct]}) ${item.options[item.correct]}`;
+        lines.push(`Pregunta ${idx + 1}: [${status}]`);
+        lines.push(`  Enunciado: ${item.q}`);
+        lines.push(`  Tu respuesta: ${userStr}`);
+        lines.push(`  Respuesta correcta: ${corrStr}`);
+        lines.push("");
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ResultadosTema12BicontosParte1.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
