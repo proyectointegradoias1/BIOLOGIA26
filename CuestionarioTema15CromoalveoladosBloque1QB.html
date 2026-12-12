@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 15 (Bloque 1): Cromoalveolados II, Stramenopiles y Ocrofitas I</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px 36px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+    header {
+      border-bottom: 3px solid #1565c0;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.65rem;
+      color: #0d47a1;
+    }
+    .subtitle {
+      margin: 0;
+      color: #555;
+      font-size: 0.98rem;
+    }
+    .status-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 600;
+      color: #0d47a1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .question-card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+    .question-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #1a1a1a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid #cfd8dc;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.97rem;
+      color: #222;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #eef5fc;
+      border-color: #1565c0;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.correct-selected {
+      background-color: #2e7d32 !important;
+      border-color: #1b5e20 !important;
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+    .option-btn.wrong-selected {
+      background-color: #e65100 !important;
+      border-color: #bf360c !important;
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback-box.correct {
+      display: block;
+      background-color: #e8f5e9;
+      border-left: 5px solid #2e7d32;
+      color: #1b5e20;
+    }
+    .feedback-box.wrong {
+      display: block;
+      background-color: #fff3e0;
+      border-left: 5px solid #e65100;
+      color: #333;
+    }
+    .correct-answer-highlight {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background-color: #e3f2fd;
+      border-left: 4px solid #1565c0;
+      color: #1565c0;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+    .actions-footer {
+      margin-top: 30px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary {
+      background-color: #1565c0;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background-color: #0d47a1;
+    }
+    .btn-secondary {
+      background-color: #546e7a;
+      color: #fff;
+    }
+    .btn-secondary:hover {
+      background-color: #37474f;
+    }
+    .result-panel {
+      display: none;
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 10px;
+      text-align: center;
+      border: 2px solid #1565c0;
+      background: #f8fbff;
+    }
+    .result-score {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #0d47a1;
+      margin: 8px 0;
+    }
+    .result-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .badge-fail { background: #ffebee; color: #c62828; }
+    .badge-pass { background: #e8f5e9; color: #2e7d32; }
+    .badge-good { background: #e3f2fd; color: #1565c0; }
+    .badge-great { background: #ede7f6; color: #4527a0; }
+    .badge-top { background: #fff8e1; color: #ef6c00; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tema 15 (Bloque 1): Cromoalveolados II, Stramenopiles y Ocrofitas I</h1>
+      <p class="subtitle">Botánica I · Filogenia, Stramenopiles, Ochrophyta, Crisofíceas, Sinurofíceas, Xantofíceas y Dictyofíceas (50 preguntas)</p>
+    </header>
+
+    <div class="status-bar">
+      <span id="progress-text">Respondidas: 0 / 50</span>
+      <span id="score-live">Aciertos: 0 | Fallos: 0</span>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="actions-footer">
+      <button class="btn-primary" onclick="calcularNotaFinal()">Calcular calificación final</button>
+      <button class="btn-secondary" onclick="reiniciarCuestionario()">Reiniciar cuestionario</button>
+    </div>
+
+    <div id="result-panel" class="result-panel">
+      <h2>Resultado del cuestionario</h2>
+      <div id="result-score" class="result-score">0.0 / 10</div>
+      <div id="result-badge" class="result-badge"></div>
+      <p id="result-message"></p>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "q": "1. ¿En qué unidad temática de Botánica I se encuadra el Tema 15 (Grupo de los Cromoalveolados II)?",
+    "options": [
+      "A) Unidad temática VIII. El linaje de las plantas I: Algas rojas y verdes",
+      "B) Unidad temática VII. Rhizarios, Excavados y Chromoalveolados",
+      "C) Unidad temática V. Hongos simbiontes",
+      "D) Unidad temática VI. Amebozoos"
+    ],
+    "answer": 1,
+    "explanation": "Según el índice de la asignatura Botánica I, el Tema 15 pertenece a la Unidad temática VII: Rhizarios, Excavados y Chromoalveolados."
+  },
+  {
+    "q": "2. ¿Cuál es el subtítulo completo del Tema 15 en el temario presentado?",
+    "options": [
+      "A) Introducción al linaje de los Bicontos y endosimbiosis primaria",
+      "B) Grupo de los Alveolados y Hacrobia: Dinoflagelados, Ciliados y Cocolitofóridos",
+      "C) Organismos Heterocontos fotosintéticos II: Clase Feofíceas (algas pardas) y Oomicotas",
+      "D) Grupo de los Heterocontos. Organismos Heterocontos fotosintéticos I (Ocrofitas): Clase Bacilariofíceas (diatomeas). Mención de Crisofíceas, Sinurofíceas, Dictyofíceas y Xantofíceas"
+    ],
+    "answer": 3,
+    "explanation": "El Tema 15 aborda el Grupo de los Heterocontos, Organismos Heterocontos fotosintéticos I (Ocrofitas), centrándose en Bacilariofíceas (diatomeas) y mencionando Crisofíceas, Sinurofíceas, Dictyofíceas y Xantofíceas."
+  },
+  {
+    "q": "3. ¿A partir de qué análisis filogenético se han definido los tres dominios de los seres vivos (Bacteria, Archaea y Eucarya) citados en el tema?",
+    "options": [
+      "A) Del análisis de pigmentos fotosintéticos accesorios",
+      "B) Del estudio exclusivo de la composición química de la pared celular",
+      "C) De la presencia o ausencia de cubierta silícea externa",
+      "D) Del análisis filogenético de marcadores muy conservados, como el RNA ribosómico"
+    ],
+    "answer": 3,
+    "explanation": "Los tres dominios (Bacteria, Archaea y Eucarya) se han definido a partir del análisis filogenético de marcadores muy conservados como el RNA ribosómico (Vargas y Zardoya, 2012)."
+  },
+  {
+    "q": "4. En el árbol filogenético de los Eucariotas que divide los seis reinos en unicontos y bicontos, ¿dentro de qué gran agrupación se sitúan los Chromalveolata?",
+    "options": [
+      "A) Dentro de los Unicontos, junto a Opisthokonta",
+      "B) Dentro de los Unicontos, como grupo hermano de Amoebozoa",
+      "C) Fuera de Eucarya, en la base de Archaea",
+      "D) Dentro de los Bicontos, junto a Plantae, Rhizaria y Excavata"
+    ],
+    "answer": 3,
+    "explanation": "En el árbol filogenético de Vargas y Zardoya (2012), los Chromalveolata forman parte de los Bicontos junto con Plantae, Rhizaria y Excavata."
+  },
+  {
+    "q": "5. ¿Mediante qué proceso evolutivo adquirieron sus plastidios los linajes fotosintéticos de los cromalveolados?",
+    "options": [
+      "A) Por endosimbiosis secundaria, al ingerir un eucariota que ya poseía un plastidio",
+      "B) Por transferencia horizontal de genes desde bacterias púrpuras",
+      "C) Por endosimbiosis primaria directa de una cianobacteria",
+      "D) Por invaginación de la membrana plasmática en condiciones anaerobias"
+    ],
+    "answer": 0,
+    "explanation": "Los cromalveolados derivan de un proceso de endosimbiosis secundaria, en el cual un eucariota adquiere por ingestión otro eucariota con un plastidio."
+  },
+  {
+    "q": "6. ¿De qué organismo concreto proceden por endosimbiosis secundaria los plastos de las Ocrofitas (Heterokontofitas)?",
+    "options": [
+      "A) De un glaucófito (Cyanophora)",
+      "B) De un alga roja (Rhodophyta)",
+      "C) De un alga verde (Clorobionta)",
+      "D) De un dinoflagelado heterótrofo"
+    ],
+    "answer": 1,
+    "explanation": "Las diapositivas indican explícitamente que los plastos de las Ocrofitas se originaron por endosimbiosis secundaria de un alga roja."
+  },
+  {
+    "q": "7. Según el esquema de los cuatro grupos principales de antiguas «algas» que componen los cromalveolados (Vargas y Zardoya, 2012), ¿cuál de ellos incluye formas tanto unicelulares como pluricelulares?",
+    "options": [
+      "A) Cryptophyta",
+      "B) Haptophyta",
+      "C) Stramenopiles",
+      "D) Dinoflagellata"
+    ],
+    "answer": 2,
+    "explanation": "De los cuatro grupos principales de antiguas «algas» de los cromalveolados, Dinoflagellata, Cryptophyta y Haptophyta son unicelulares, mientras que Stramenopiles comprende formas unicelulares y pluricelulares."
+  },
+  {
+    "q": "8. ¿Qué dos grupos unicelulares no fotosintéticos se mencionan dentro de los cromalveolados en la diapositiva introductoria del grupo?",
+    "options": [
+      "A) Radiolaria y Foraminifera",
+      "B) Ciliata y Apicomplexa",
+      "C) Choanoflagellata y Ichthyosporea",
+      "D) Jakobida y Malawimonada"
+    ],
+    "answer": 1,
+    "explanation": "Además de los cuatro grupos de antiguas algas, los cromalveolados incluyen grupos unicelulares no fotosintéticos como Ciliata y Apicomplexa."
+  },
+  {
+    "q": "9. ¿Cuántas especies conocidas aproximadamente constituyen el superfilo Stramenopiles (Heterokonta)?",
+    "options": [
+      "A) Unas 1.000 especies",
+      "B) Cerca de 10.500 especies",
+      "C) Más de 50.000 especies",
+      "D) Cerca de 600 especies"
+    ],
+    "answer": 1,
+    "explanation": "Los heterocontos (Heterokonta) o estramenopilos (Stramenopila) constituyen un grupo muy diverso con cerca de 10.500 especies conocidas."
+  },
+  {
+    "q": "10. ¿Cuál es la principal característica común que define al superfilo Stramenopiles (Heterokonta)?",
+    "options": [
+      "A) La presencia de flagelos desiguales en tamaño o forma en algún punto de su ciclo vital",
+      "B) La presencia de almidón intraplastidial en todas sus fases",
+      "C) La presencia de tres flagelos iguales insertos lateralmente",
+      "D) La ausencia total de mitocondrias en los estadios adultos"
+    ],
+    "answer": 0,
+    "explanation": "La principal característica común de los heterocontos o estramenopilos es la presencia de flagelos desiguales en tamaño o forma en algún punto de su ciclo vital."
+  },
+  {
+    "q": "11. ¿Qué ejemplo de organismo no fotosintético, generalmente parásito y con apariencia de hongo, se cita dentro de los Stramenopiles?",
+    "options": [
+      "A) Elysia chlorotica (Moluscos)",
+      "B) Nuclearia sp. (Nucleariidae)",
+      "C) Cyanophora paradoxa (Glaucófitos)",
+      "D) Phytophthora infestans (Oomicotas)"
+    ],
+    "answer": 3,
+    "explanation": "Entre los miembros notables no fotosintéticos de Stramenopiles se citan los oomicotas, generalmente parásitos y con apariencia de hongo, como Phytophthora infestans."
+  },
+  {
+    "q": "12. ¿Qué tamaño pueden llegar a alcanzar las laminariales gigantes (Phaeophyceae) mencionadas en la introducción a los Stramenopiles?",
+    "options": [
+      "A) Hasta 100 metros",
+      "B) Hasta 50 metros",
+      "C) Hasta 15 metros",
+      "D) Hasta 5 metros"
+    ],
+    "answer": 1,
+    "explanation": "Se destaca que las laminariales gigantes (Phaeophyceae) pueden medir hasta 50 metros."
+  },
+  {
+    "q": "13. En la división Ochrophyta, ¿qué tres subgrupos de «algas» filogenéticamente relacionados se distinguen inicialmente junto a las diatomeas?",
+    "options": [
+      "A) Algas doradas (Chrysophyceae), algas verde-amarillas (Xanthophyceae) y algas pardas (Phaeophyceae)",
+      "B) Euglenozoos, cloraracniófitos y foraminíferos",
+      "C) Algas rojas, algas verdes y glaucófitos",
+      "D) Dinoflagelados, criptófitos y haptófitos"
+    ],
+    "answer": 0,
+    "explanation": "Ochrophyta incluye tres subgrupos filogenéticamente relacionados: algas doradas (Chrysophyceae), algas verde-amarillas (Xanthophyceae) y algas pardas (Phaeophyceae), además de las diatomeas."
+  },
+  {
+    "q": "14. ¿Qué pigmentos clorofílicos y accesorios caracterizan de forma general a las Ocrofitas (Heterokontofitas)?",
+    "options": [
+      "A) Clorofila a y b, enmascaradas por ficobilinas",
+      "B) Únicamente clorofila d y ficoeritrina",
+      "C) Clorofila b y c, sin carotenoides asociados",
+      "D) Clorofila a y c, enmascaradas por xantófilas y beta-caroteno"
+    ],
+    "answer": 3,
+    "explanation": "Las Ocrofitas se caracterizan por tener clorofila a y c, enmascaradas por xantófilas y beta-caroteno, lo que da plastos de color verde-amarillento, dorado o pardo."
+  },
+  {
+    "q": "15. ¿Cómo se encuentran organizados los tilacoides y la envoltura externa de los plastos en las Ocrofitas?",
+    "options": [
+      "A) Tilacoides formando grana de 10 a 20 discos y sin membrana externa",
+      "B) Tilacoides aislados sin apilar y plasto rodeado por dos membranas sin retículo",
+      "C) Tilacoides apilados de 2 en 2 y rodeados por peptidoglicano",
+      "D) Tilacoides apilados de 3 en 3 (lamelas), con una laminilla zonal externa típica, y plastos rodeados exteriormente por un repliegue del retículo endoplasmático"
+    ],
+    "answer": 3,
+    "explanation": "En Ocrofitas los plastos están rodeados exteriormente por un repliegue del retículo endoplasmático y tienen tilacoides apilados de 3 en 3 (lamelas), con la más externa dispuesta como laminilla zonal."
+  },
+  {
+    "q": "16. ¿Qué sustancias de reserva acumulan las Ocrofitas y dónde se localizan?",
+    "options": [
+      "A) Glucógeno exclusivamente dentro del núcleo celular",
+      "B) Almidón verdadero en el interior del estroma plastidial",
+      "C) Aceites y crisolaminarina fuera de los plastos, nunca almidón",
+      "D) Celulosa soluble en el interior de los tilacoides"
+    ],
+    "answer": 2,
+    "explanation": "Las Ocrofitas acumulan aceites y crisolaminarina fuera de los plastos, y nunca almidón."
+  },
+  {
+    "q": "17. Respecto a los flagelos heterocontos de las Ocrofitas, ¿qué función cumple cada uno y cómo está constituido el flagelo con mastigonemas?",
+    "options": [
+      "A) Ambos son impulsores y carecen de estructura tubular",
+      "B) El liso es tractor y el de mastigonemas es impulsor, formado por 5 segmentos",
+      "C) El liso es impulsor y el de mastigonemas es tractor, formado por 3 partes: basal, tubular y apical con 3 fibrillas",
+      "D) El flagelo con mastigonemas es siempre posterior y carece de fibrillas apicales"
+    ],
+    "answer": 2,
+    "explanation": "Presentan dos flagelos: uno liso (impulsor) y otro con mastigonemas (tractor) formado por 3 partes: basal, tubular y apical con 3 fibrillas."
+  },
+  {
+    "q": "18. ¿Qué composición presentan las paredes celulares de las Ocrofitas en general?",
+    "options": [
+      "A) Celulosa y algunas veces sílice",
+      "B) Pectina pura sin celulosa ni sílice",
+      "C) Carbonato cálcico cristalino exclusivamente",
+      "D) Quitina y peptidoglicano"
+    ],
+    "answer": 0,
+    "explanation": "Las características generales de Ochrophyta señalan paredes celulares con celulosa y algunas veces sílice."
+  },
+  {
+    "q": "19. ¿Cuántas especies comprenden aproximadamente las llamadas «algas doradas» (Clase Crisofíceas) y cuál es su hábitat preferente?",
+    "options": [
+      "A) Unas 20.000 especies; son exclusivamente marinas de aguas tropicales cálidas",
+      "B) Unas 600 especies; viven en aguas hipersalinas estancadas",
+      "C) Unas 200 especies; habitan únicamente en suelos desérticos",
+      "D) Unas 1.000 especies; las formas de aguas continentales superan a las marinas y prefieren aguas limpias y frías"
+    ],
+    "answer": 3,
+    "explanation": "Las Crisofíceas comprenden unas 1.000 especies, donde las formas de aguas continentales sobrepasan a las marinas y prefieren aguas limpias y frías."
+  },
+  {
+    "q": "20. ¿Qué xantofila predomina en las Crisofíceas otorgándoles su característico color dorado (chrysos = oro)?",
+    "options": [
+      "A) Fucoxantina",
+      "B) Heteroxantina",
+      "C) Vauquerioxantina",
+      "D) Ficoeritrina"
+    ],
+    "answer": 0,
+    "explanation": "Las Crisofíceas presentan clorofila a y c, beta-caroteno y xantofilas, sobre todo fucoxantina, que les da su color dorado."
+  },
+  {
+    "q": "21. Además de ser mayoritariamente fotoautótrofos, ¿qué otras modalidades tróficas pueden presentar las Crisofíceas?",
+    "options": [
+      "A) Quimiolitótrofos del azufre",
+      "B) Parásitos intracelulares obligados de mamíferos",
+      "C) Fijadores directos de nitrógeno atmosférico",
+      "D) Heterótrofos y fagótrofos"
+    ],
+    "answer": 3,
+    "explanation": "Aunque la mayoría de las Crisofíceas son fotoautótrofos, a veces pueden ser heterótrofos y fagótrofos."
+  },
+  {
+    "q": "22. ¿Qué es la lórica presente en muchas Crisofíceas como Dinobryon u Ochromonas?",
+    "options": [
+      "A) El quiste silíceo de resistencia invernal",
+      "B) La vacuola contráctil situada junto al núcleo",
+      "C) Una cubierta celular externa (paredes de celulosa, placas de sílice o cubierta orgánica, o escamas de celulosa)",
+      "D) Un flagelo corto con función fotorreceptora"
+    ],
+    "answer": 2,
+    "explanation": "Las Crisofíceas pueden estar desnudas o presentar lórica, una cubierta formada por paredes de celulosa, placas de sílice o una cubierta orgánica (escamas de celulosa)."
+  },
+  {
+    "q": "23. ¿Cómo se denominan los quistes de sílice muy resistentes con forma de pequeño frasco ornamentado y un tapón que forman las Crisofíceas en condiciones adversas?",
+    "options": [
+      "A) Aplanosporas",
+      "B) Estatosporas",
+      "C) Sinzoosporas",
+      "D) Auxosporas"
+    ],
+    "answer": 1,
+    "explanation": "Cuando las condiciones ambientales son adversas, las Crisofíceas forman quistes de sílice muy resistentes llamados estatosporas, con forma de frasco ornamentado y con un tapón."
+  },
+  {
+    "q": "24. ¿Cuál de las siguientes descripciones corresponde al género Dinobryon (Clase Crisofíceas)?",
+    "options": [
+      "A) Presenta colonias ramificadas arborescentes donde cada célula está dentro de una lórica en forma de urna (celulosa y proteínas) fijada por su base",
+      "B) Organismo ameboide con rizópodos radiados y sin cubierta",
+      "C) Célula uniflagelada con esqueleto silíceo estrellado marino",
+      "D) Filamento sifonal plurinucleado terrestre"
+    ],
+    "answer": 0,
+    "explanation": "Dinobryon forma colonias ramificadas, arborescentes, en las que cada célula se aloja dentro de una lórica en forma de urna (de celulosa y proteínas) y se fija a ella por su base."
+  },
+  {
+    "q": "25. ¿Qué rasgos caracterizan al género Ochromonas dentro de las Crisofíceas?",
+    "options": [
+      "A) Carece de flagelos en todo su ciclo y posee frústula silícea bivalva",
+      "B) Es unicelular y biflagelado, presenta dos cloroplastos y algunas especies son heterótrofas",
+      "C) Presenta un único cloroplasto anular y tentáculos rígidos",
+      "D) Es un alga parda pluricelular de hasta 50 metros"
+    ],
+    "answer": 1,
+    "explanation": "Ochromonas es unicelular y biflagelada, presenta dos cloroplastos (además de estigma y vacuola contráctil) y algunas especies son heterótrofas."
+  },
+  {
+    "q": "26. ¿Qué ocurre con el género Chromulina (Crisofíceas) cuando las condiciones ambientales se vuelven desfavorables?",
+    "options": [
+      "A) Desarrolla una frústula de sílice con rafe",
+      "B) Forma filamentos ramificados pluricelulares",
+      "C) La célula pierde su forma flagelada y se hace ameboide",
+      "D) Expulsa sus dos plastos parietales al medio"
+    ],
+    "answer": 2,
+    "explanation": "Chromulina presenta un solo flagelo funcional, dos plastos parietales, carece de pared celular y, cuando las condiciones son desfavorables, se hace ameboide."
+  },
+  {
+    "q": "27. ¿Qué género de Crisofíceas se cita como ejemplo de forma ameboide con rizópodos radiados?",
+    "options": [
+      "A) Chrysoamoeba",
+      "B) Botrydium",
+      "C) Tribonema",
+      "D) Mallomonas"
+    ],
+    "answer": 0,
+    "explanation": "Chrysoamoeba es el ejemplo mostrado de Crisofícea ameboide con rizópodos radiados."
+  },
+  {
+    "q": "28. ¿Cómo es el ciclo biológico y la reproducción sexual de las Crisofíceas (ejemplificado en Dinobryon)?",
+    "options": [
+      "A) Reproducción sexual poco frecuente por isogamia; células vegetativas haploides, primera división del zigoto meiótica y zigoto en reposo como estatospora",
+      "B) Ciclo diplóntico con oogamia obligada",
+      "C) Bipartición exclusiva con reducción progresiva de tamaño",
+      "D) Ciclo haplodiplóntico con alternancia de generaciones heteromórfica"
+    ],
+    "answer": 0,
+    "explanation": "En Crisofíceas la reproducción sexual es poco frecuente (por isogamia), las células vegetativas son haploides, la primera división del zigoto es meiótica y el zigoto suele quedar en reposo como estatospora."
+  },
+  {
+    "q": "29. En la reproducción sexual de Dinobryon, ¿dónde tiene lugar la fecundación?",
+    "options": [
+      "A) En el interior del anteridio en forma de gancho",
+      "B) En el interior de una estatospora ya cerrada por su tapón",
+      "C) Dentro de la lórica de uno de los gametos (denominado femenino) por un gameto que ha abandonado su lórica (masculino)",
+      "D) En el exterior libre, tras abandonar ambos gametos sus respectivas lóricas"
+    ],
+    "answer": 2,
+    "explanation": "En Dinobryon la fecundación ocurre dentro de la lórica del gameto femenino por un gameto masculino que ha dejado su propia lórica; luego el zigoto emerge y forma una estatospora en el borde."
+  },
+  {
+    "q": "30. ¿Aproximadamente cuántas especies presenta la Clase Synurofíceas y qué valor ecológico tienen?",
+    "options": [
+      "A) Unas 50 especies exclusivas de fuentes termales volcánicas",
+      "B) Unas 5.000 especies parásitas de cultivos agrícolas",
+      "C) Unas 200 especies que viven en aguas continentales poco contaminadas y son buenos bioindicadores de la calidad de las aguas",
+      "D) Unas 10.000 especies responsables de las mareas rojas tóxicas marinas"
+    ],
+    "answer": 2,
+    "explanation": "Las Synurofíceas presentan unas 200 especies en aguas continentales poco contaminadas, actuando como buenos bioindicadores de la calidad del agua."
+  },
+  {
+    "q": "31. ¿De qué están recubiertas las células de las Synurofíceas como Synura y Mallomonas?",
+    "options": [
+      "A) De placas calcáreas imbricadas",
+      "B) De una gruesa pared de quitina",
+      "C) De escamas y, a veces, espinas de sílice",
+      "D) De mucílago exclusivamente, sin estructuras minerales"
+    ],
+    "answer": 2,
+    "explanation": "Las Synurofíceas son unicelulares biflageladas (heterocontos), solitarias o coloniales, cubiertas de escamas y a veces espinas de sílice."
+  },
+  {
+    "q": "32. ¿En qué dos rasgos principales se diferencian las Synurofíceas de las «algas doradas» (Crisofíceas)?",
+    "options": [
+      "A) En poseer un engrosamiento fotosensible en la base de los flagelos (en lugar de mancha ocular/estigma) y haber perdido la capacidad de fagocitar",
+      "B) En tener clorofila b y almacenar almidón",
+      "C) En carecer completamente de sílice y vivir solo en el mar",
+      "D) En tener ciclo diplóntico y gametos ameboides"
+    ],
+    "answer": 0,
+    "explanation": "Las Synurofíceas se diferencian de las algas doradas por presentar un engrosamiento fotosensible en la base de los flagelos (sin mancha ocular) y por la pérdida de la capacidad de fagocitar."
+  },
+  {
+    "q": "33. ¿Cuántos cloroplastos presentan generalmente las Synurofíceas?",
+    "options": [
+      "A) Generalmente dos cloroplastos, aunque a veces tienen solamente uno dividido en dos lóbulos",
+      "B) Ninguno, son todas heterótrofas estrictas",
+      "C) Siempre un anillo periférico de seis cloroplastos",
+      "D) Más de cincuenta plastos discoidales por célula"
+    ],
+    "answer": 0,
+    "explanation": "Generalmente las Synurofíceas presentan dos cloroplastos, aunque algunas veces tienen solamente uno dividido en dos lóbulos."
+  },
+  {
+    "q": "34. ¿Qué dos géneros representativos de la Clase Synurofíceas se ilustran en el tema?",
+    "options": [
+      "A) Synura (colonial, ej. S. spinosa, S. petersenii) y Mallomonas (unicelular con largas espinas de sílice)",
+      "B) Dictyocha y Apedinella",
+      "C) Dinobryon y Chrysoamoeba",
+      "D) Vaucheria y Botrydium"
+    ],
+    "answer": 0,
+    "explanation": "Los dos géneros representativos de Synurofíceas estudiados en el tema son Synura (colonial) y Mallomonas (unicelular con escamas y largas espinas de sílice)."
+  },
+  {
+    "q": "35. En el ciclo biológico de Synura (Clase Synurofíceas), ¿cómo es su reproducción sexual y qué ocurre con el zigoto?",
+    "options": [
+      "A) No existe reproducción sexual conocida en Synura",
+      "B) Ciclo haplóntico con isogamia; el zigoto puede permanecer como quiste (estatospora) asociado a la colonia si las condiciones son adversas",
+      "C) Ciclo haplodiplóntico con esporofito pluricelular",
+      "D) Ciclo diplóntico con anisogamia; el zigoto se divide por mitosis inmediatamente"
+    ],
+    "answer": 1,
+    "explanation": "Synura presenta reproducción sexual con ciclo haplóntico e isogamia; el zigoto resultante puede permanecer como quiste (estatospora) si las condiciones son adversas."
+  },
+  {
+    "q": "36. ¿Cuántas especies se conocen aproximadamente en la Clase Xantofíceas («algas verde-amarillas») y dónde habitan mayoritariamente?",
+    "options": [
+      "A) Unas 1.000 especies, todas epífitas marinas",
+      "B) Unas 600 especies, la mayoría de agua dulce y suelos húmedos",
+      "C) Unas 100 especies, parásitas internas de peces",
+      "D) Unas 20.000 especies, exclusivamente del plancton marino polar"
+    ],
+    "answer": 1,
+    "explanation": "Se conocen unas 600 especies de Xantofíceas («algas verde-amarillas»), la mayoría habitantes de agua dulce y suelos húmedos."
+  },
+  {
+    "q": "37. ¿Qué pigmentos presentan las Xantofíceas y de cuál carecen por completo?",
+    "options": [
+      "A) Presentan únicamente ficocianina y clorofila c",
+      "B) Carecen de xantofilas y poseen exclusivamente beta-caroteno",
+      "C) Presentan clorofila a y b y abundante fucoxantina",
+      "D) Presentan clorofila a (raramente c) y xantofilas (diadinoxantina, heteroxantina o vauquerioxantina); nunca fucoxantina ni clorofila b"
+    ],
+    "answer": 3,
+    "explanation": "Las Xantofíceas tienen clorofila a (raramente c) y xantofilas como diadinoxantina, heteroxantina o vauquerioxantina, nunca fucoxantina y tampoco clorofila b."
+  },
+  {
+    "q": "38. Aunque sus plastos son de color verde, ¿cómo se distinguen las Xantofíceas de las algas verdes?",
+    "options": [
+      "A) Por carecer de núcleo definido",
+      "B) Por tener pared de quitina y almacenar glucógeno",
+      "C) Por presentar flagelos heterocontos y no tener clorofila b (además de no acumular almidón)",
+      "D) Por poseer un esqueleto interno de sílice con seis radios"
+    ],
+    "answer": 2,
+    "explanation": "Aunque sus plastos son verdes, se distinguen de las algas verdes por presentar flagelos heterocontos y no tener clorofila b."
+  },
+  {
+    "q": "39. ¿Qué sustancias de reserva acumulan las Xantofíceas y qué componente tienen sus paredes celulares?",
+    "options": [
+      "A) Acumulan almidón y tienen paredes de sílice pura",
+      "B) Acumulan laminarina y manitol, con paredes de alginatos",
+      "C) Acumulan glucógeno y tienen paredes de peptidoglicano",
+      "D) Acumulan crisolaminarina, paramilo, glucosa y aceites, y tienen paredes celulares con celulosa"
+    ],
+    "answer": 3,
+    "explanation": "Las Xantofíceas acumulan crisolaminarina, paramilo, glucosa y aceites, y poseen paredes celulares con celulosa."
+  },
+  {
+    "q": "40. Relaciona correctamente los ejemplos de diversidad morfológica de la Clase Xantofíceas mostrados en el tema:",
+    "options": [
+      "A) Coscinodiscus (cocal), Navicula (filamentosa) y Mallomonas (sifonal)",
+      "B) Chlorobotrys (unicelular inmóvil/cocal), Tribonema (filamentosa) y Vaucheria / Botrydium (formas sifonales)",
+      "C) Dinobryon (cocal), Synura (filamentosa) y Dictyocha (sifonal)",
+      "D) Chromulina (cocal), Ochromonas (filamentosa) y Apedinella (sifonal)"
+    ],
+    "answer": 1,
+    "explanation": "En el tema se ilustran Chlorobotrys como unicelular inmóvil (cocal), Tribonema como forma filamentosa, y Vaucheria y Botrydium (con vesícula y rizoides) como formas sifonales."
+  },
+  {
+    "q": "41. En la reproducción sexual de Vaucheria (Clase Xantofíceas), ¿cómo son sus gametangios y gametos?",
+    "options": [
+      "A) Isogamia con gametos ameboides sin flagelos",
+      "B) Oogamia: oogonios separados del talo por un tabique con un solo óvulo, y anteridios septados en forma de gancho con gametos masculinos biflagelados heterocontos que penetran por un poro",
+      "C) Fecundación externa mediante espermacios inmóviles",
+      "D) Conjugación escalariforme entre filamentos paralelos"
+    ],
+    "answer": 1,
+    "explanation": "En Vaucheria los oogonios se separan del talo por un tabique y contienen un solo óvulo; los anteridios son ramificaciones septadas en gancho que liberan gametos masculinos biflagelados heterocontos que entran al oogonio por un poro."
+  },
+  {
+    "q": "42. ¿Qué tipo de meiosis presenta Vaucheria tras la fecundación y cuál es la ploidía de su talo vegetativo?",
+    "options": [
+      "A) Meiosis gamética; el talo vegetativo es diploide (2n)",
+      "B) Meiosis espórica; alterna talos haploides y diploides",
+      "C) Meiosis zigótica tras rodearse el zigoto de una pared gruesa; por tanto, el talo vegetativo es haploide (n)",
+      "D) No realiza meiosis en ningún momento de su ciclo"
+    ],
+    "answer": 2,
+    "explanation": "En Vaucheria el zigoto se rodea de una pared gruesa y sufre meiosis zigótica, por lo que el talo sifonal vegetativo es haploide (n)."
+  },
+  {
+    "q": "43. ¿Qué mecanismos de reproducción asexual presenta Vaucheria (Clase Xantofíceas)?",
+    "options": [
+      "A) Únicamente por bipartición de sus frústulas",
+      "B) Exclusivamente por gemación lateral de células uninucleadas",
+      "C) Por fragmentación del talo y por esporas plurinucleadas: aplanosporas (en aplanosporangios) y sinzoosporas (zoosporas pluriflageladas)",
+      "D) Mediante estatosporas con tapón silíceo"
+    ],
+    "answer": 2,
+    "explanation": "Vaucheria se reproduce asexualmente por fragmentación del talo y mediante esporas plurinucleadas: aplanosporas (inmóviles) y sinzoosporas (zoosporas pluriflageladas)."
+  },
+  {
+    "q": "44. ¿Qué curioso fenómeno biológico se menciona en el tema respecto a la babosa marina Elysia chlorotica y el alga xantofícea Vaucheria?",
+    "options": [
+      "A) Elysia chlorotica se alimenta de Vaucheria y acaba realizando la fotosíntesis gracias a sus plastos",
+      "B) Vaucheria vive dentro de la concha silícea de Elysia chlorotica",
+      "C) Elysia chlorotica parasita las raíces de Vaucheria destruyendo sus rizoides",
+      "D) Elysia chlorotica induce la formación de estatosporas en Vaucheria"
+    ],
+    "answer": 0,
+    "explanation": "La diapositiva destaca el caso de Elysia chlorotica, un animal (babosa marina) que se alimenta de Vaucheria y acaba realizando la fotosíntesis."
+  },
+  {
+    "q": "45. ¿Cuáles son los caracteres generales de las algas de la Clase Dictyofíceas?",
+    "options": [
+      "A) Unicelulares biflageladas cubiertas por una lórica de celulosa",
+      "B) Pluricelulares talosas marinas con talo parenquimatoso",
+      "C) Marinas o continentales, unicelulares, uniflageladas y desnudas, con un flagelo que presenta en la base un ensanchamiento alargado llamado barra paraflagelar",
+      "D) Filamentosas de agua dulce con pared celular celulósica gruesa"
+    ],
+    "answer": 2,
+    "explanation": "Las Dictyofíceas son algas marinas o continentales, unicelulares, uniflageladas y desnudas, cuyo flagelo tiene en la base un ensanchamiento alargado denominado barra paraflagelar."
+  },
+  {
+    "q": "46. ¿Qué dos grupos principales constituyen la Clase Dictyofíceas?",
+    "options": [
+      "A) Diatomeas céntricas y diatomeas pennadas",
+      "B) Oomicotas y Laberintulomicetes",
+      "C) Laminariales y Fucales",
+      "D) Silicoflagelados y Pedinélidos"
+    ],
+    "answer": 3,
+    "explanation": "La Clase Dictyofíceas está constituida por dos grupos principales: los Silicoflagelados y los Pedinélidos."
+  },
+  {
+    "q": "47. ¿Cómo se organiza el esqueleto y el citoplasma en los Silicoflagelados (como Dictyocha)?",
+    "options": [
+      "A) Poseen una concha externa rígida que encierra todo el citoplasma sin perforaciones",
+      "B) Presentan un esqueleto silíceo perforado (conocido como fósil desde el Cretácico, 145-65 Ma) rodeado por el citoplasma reticulado y vacuolado, con plastos discoidales dorados",
+      "C) Carecen de esqueleto silíceo y presentan escamas orgánicas",
+      "D) Poseen dos valvas encajadas como una caja de Petri"
+    ],
+    "answer": 1,
+    "explanation": "Los silicoflagelados (género representativo Dictyocha, con fósiles desde el Cretácico, 145-65 Ma) tienen un esqueleto silíceo perforado rodeado por el citoplasma y plastos discoidales dorados."
+  },
+  {
+    "q": "48. ¿Cómo están cubiertos y organizados internamente los Pedinélidos (como Apedinella, Pseudopedinella o Palatinella)?",
+    "options": [
+      "A) Cubiertos de espinas silíceas articuladas y sin flagelos",
+      "B) Cuerpo cubierto de escamas orgánicas (o lórica abierta en Palatinella), barra paraflagelar en el flagelo y cloroplastos dispuestos formando un anillo alrededor del núcleo",
+      "C) Desnudos sin escamas, con un único cloroplasto central",
+      "D) Cubiertos por una frústula de sílice con rafe central"
+    ],
+    "answer": 1,
+    "explanation": "Los pedinélidos tienen el cuerpo cubierto de escamas orgánicas, barra paraflagelar y sus cloroplastos forman un anillo alrededor del núcleo (en géneros como Palatinella viven en una lórica abierta con corona de tentáculos)."
+  },
+  {
+    "q": "49. En el árbol filogenético del superfilo Stramenopiles mostrado en el tema (Tree of Life), ¿con qué grupo aparecen más estrechamente emparentadas las Dictyofíceas (Dictyophytes)?",
+    "options": [
+      "A) Dentro del clado de Labyrinthulomycetes y Blastocystis",
+      "B) Con Oomycetes y Developayella en la base del árbol",
+      "C) Formando un grupo hermano directo de Synurophytes",
+      "D) En el clado superior junto a Pelagophytes, Diatoms (diatomeas) y Bolidophytes"
+    ],
+    "answer": 3,
+    "explanation": "En el cladograma de Stramenopiles del tema, Dictyophytes se sitúa en la rama superior cercana a Pelagophytes, Diatoms y Bolidophytes."
+  },
+  {
+    "q": "50. ¿Cuál de las siguientes combinaciones asocia correctamente cada clase estudiada en este bloque con su rasgo distintivo según los apuntes?",
+    "options": [
+      "A) Crisofíceas: fucoxantina y estatosporas; Sinurofíceas: escamas de sílice sin fagotrofía; Xantofíceas: sin fucoxantina ni clorofila b; Dictyofíceas: uniflageladas con barra paraflagelar",
+      "B) Crisofíceas: anillo de 6 plastos; Sinurofíceas: barra paraflagelar; Xantofíceas: esqueleto silíceo cretácico; Dictyofíceas: sinzoosporas pluriflageladas",
+      "C) Crisofíceas: sin fucoxantina; Sinurofíceas: fagótrofas sin sílice; Xantofíceas: abundantes en fucoxantina; Dictyofíceas: biflageladas con lórica de quitina",
+      "D) Crisofíceas: exclusivamente marinas; Sinurofíceas: bioindicadores de aguas muy contaminadas; Xantofíceas: almacenan almidón; Dictyofíceas: pluricelulares talosas"
+    ],
+    "answer": 0,
+    "explanation": "Según el tema: Crisofíceas tienen fucoxantina y forman estatosporas; Sinurofíceas poseen escamas/espinas de sílice y pierden la fagocitosis; Xantofíceas carecen de fucoxantina y clorofila b; Dictyofíceas son uniflageladas con barra paraflagelar."
+  }
+];
+
+    let answeredCount = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      answeredCount = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      updateStatusBar();
+      document.getElementById('result-panel').style.display = 'none';
+
+      QUESTIONS.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = 'q-card-' + qIndex;
+
+        const title = document.createElement('div');
+        title.className = 'question-title';
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+
+        item.options.forEach((optText, oIndex) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = optText;
+          btn.onclick = () => handleAnswer(qIndex, oIndex);
+          optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optionsDiv);
+
+        const feedback = document.createElement('div');
+        feedback.className = 'feedback-box';
+        feedback.id = 'feedback-' + qIndex;
+        card.appendChild(feedback);
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleAnswer(qIndex, selectedIndex) {
+      const item = QUESTIONS[qIndex];
+      const card = document.getElementById('q-card-' + qIndex);
+      const buttons = card.querySelectorAll('.option-btn');
+      const feedback = document.getElementById('feedback-' + qIndex);
+
+      if (buttons[0].disabled) return;
+
+      buttons.forEach(btn => { btn.disabled = true; });
+      answeredCount++;
+
+      if (selectedIndex === item.answer) {
+        correctCount++;
+        buttons[selectedIndex].classList.add('correct-selected');
+        feedback.className = 'feedback-box correct';
+        feedback.innerHTML = '<strong>¡Correcto!</strong> ' + item.explanation;
+      } else {
+        wrongCount++;
+        buttons[selectedIndex].classList.add('wrong-selected');
+        feedback.className = 'feedback-box wrong';
+        feedback.innerHTML =
+          '<strong>Incorrecto.</strong> ' + item.explanation +
+          '<div class="correct-answer-highlight">Respuesta correcta: ' +
+          item.options[item.answer] + '</div>';
+      }
+
+      updateStatusBar();
+      if (answeredCount === QUESTIONS.length) {
+        calcularNotaFinal();
+      }
+    }
+
+    function updateStatusBar() {
+      document.getElementById('progress-text').textContent =
+        'Respondidas: ' + answeredCount + ' / ' + QUESTIONS.length;
+      document.getElementById('score-live').textContent =
+        'Aciertos: ' + correctCount + ' | Fallos: ' + wrongCount;
+    }
+
+    function calcularNotaFinal() {
+      const panel = document.getElementById('result-panel');
+      const scoreEl = document.getElementById('result-score');
+      const badgeEl = document.getElementById('result-badge');
+      const msgEl = document.getElementById('result-message');
+
+      const nota = ((correctCount / QUESTIONS.length) * 10).toFixed(1);
+      const notaNum = parseFloat(nota);
+
+      scoreEl.textContent = nota + ' / 10 (' + correctCount + ' de ' + QUESTIONS.length + ' aciertos)';
+
+      let badgeText = '';
+      let badgeClass = '';
+      let message = '';
+
+      if (notaNum < 5.0) {
+        badgeText = 'Suspendido';
+        badgeClass = 'badge-fail';
+        message = 'Has obtenido menos de un 5 (menos del 50 % de aciertos). Estás suspendido; debes repasar el documento antes de volver a realizar el cuestionario.';
+      } else if (notaNum < 6.0) {
+        badgeText = 'Aprobado (Suficiente)';
+        badgeClass = 'badge-pass';
+        message = 'Has superado el cuestionario con Suficiente. Repasa los fallos para afianzar los detalles del tema.';
+      } else if (notaNum < 7.0) {
+        badgeText = 'Bien';
+        badgeClass = 'badge-good';
+        message = 'Buen resultado. Dominas los aspectos principales, aunque conviene revisar algunos conceptos puntuales.';
+      } else if (notaNum < 9.0) {
+        badgeText = 'Notable';
+        badgeClass = 'badge-great';
+        message = '¡Muy buen trabajo! Tienes un dominio sólido del contenido de los apuntes.';
+      } else {
+        badgeText = 'Sobresaliente';
+        badgeClass = 'badge-top';
+        message = '¡Excelente! Dominas prácticamente la totalidad de los conceptos del tema.';
+      }
+
+      badgeEl.textContent = badgeText;
+      badgeEl.className = 'result-badge ' + badgeClass;
+      msgEl.textContent = message;
+      panel.style.display = 'block';
+      panel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reiniciarCuestionario() {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
